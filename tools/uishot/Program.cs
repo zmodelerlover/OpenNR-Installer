@@ -185,6 +185,7 @@ void Flows()
     Settle(6);
     Save(main.OwnedWindows[0], "flow-2-switch-dialog");
     Click(main.OwnedWindows[0].GetVisualDescendants().OfType<Button>().First(b => b.Tag as string == "switch"));
+    SrFgShots.KeepReShade(main, card, Check, Until, Click, (w, n) => Save(w, n)); // the player's ReShade, left as it is
     Check(Until(() => card.InstalledVia == RouteFamily.OptiScaler && !session.Busy),
         $"and trades ReShade for OptiScaler ({verdict.Text})");
     Check(!File.Exists(Path.Combine(game, "amd-nr.addon64")), "leaving no add-on behind");
