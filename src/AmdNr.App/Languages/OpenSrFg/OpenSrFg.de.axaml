@@ -2,7 +2,7 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:sys="clr-namespace:System;assembly=System.Runtime">
 
-  <!-- OpenSR's and OpenFG's tiles on the OptiScaler route (GameSheet.OpenSrFg.cs), in a file of their own beside Strings.en.axaml, which merges it. Every OpenSrFg.*.axaml has these keys, in this order. -->
+  <!-- OpenSR's and OpenFG's tiles on the OptiScaler route (GameSheet.OpenSrFg.cs) and the ReShade question (GameSheet.ReShadePlugin.cs), in a file of their own beside Strings.en.axaml, which merges it. Every OpenSrFg.*.axaml has these keys, in this order. -->
 
   <sys:String x:Key="Str.OpenSrToggle">OpenSR (DLSS Super Resolution, RX 9000)</sys:String>
   <sys:String x:Key="Str.OpenSrToggleRx7000">OpenSR (DLSS Super Resolution, RX 7000, experimentell)</sys:String>
@@ -28,7 +28,11 @@
   <sys:String x:Key="Str.OpenFgUpscalerLine">{0}X vom Upscaler des Spiels: schalte dessen DLSS, FSR oder XeSS ein</sys:String>
   <sys:String x:Key="Str.OpenFgMissingChip">Keine nvngx_dlssg.dll</sys:String>
   <sys:String x:Key="Str.OpenFgMissingLine">In diesem Spiel nicht gefunden: OpenFG baut sein Netzwerk aus der des Spiels, läuft also nur, wo das Spiel eine mitbringt.</sys:String>
-  <sys:String x:Key="Str.SrFgCardChip">Nur RX 9000 / RX 7000</sys:String>
-  <sys:String x:Key="Str.SrFgCardLine">Diese Grafikkarte kann es nicht ausführen: OpenSR und OpenFG laufen auf RX-9000-Karten und experimentell auf RX 7000 und RDNA3 / RDNA 3.5.</sys:String>
   <sys:String x:Key="Str.SrFgApiChip">Nicht für dieses Spiel</sys:String>
+  <sys:String x:Key="Str.ReShadeMoveTitle">Keep ReShade with OptiScaler?</sys:String>
+  <sys:String x:Key="Str.ReShadeMoveBody">ReShade is beside this game as {0}. Next to OptiScaler it flickers and costs frame rate that way, or stops loading when OptiScaler takes its name. OptiScaler can load it itself.</sys:String>
+  <sys:String x:Key="Str.ReShadeMoveYes">Let OptiScaler load it</sys:String>
+  <sys:String x:Key="Str.ReShadeMoveYesBody">It goes in as ReShade64.dll with LoadReShade=true under [Plugins] in OptiScaler.ini. {0} goes to the backup, and uninstall puts it back.</sys:String>
+  <sys:String x:Key="Str.ReShadeMoveNo">Leave it as it is</sys:String>
+  <sys:String x:Key="Str.ReShadeMoveNoBody">Nothing of ReShade changes. The install notes say how to do it by hand.</sys:String>
 </ResourceDictionary>

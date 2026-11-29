@@ -45,5 +45,25 @@ internal static class UpdateFlow
         check(main.FindControl<TextBlock>("UpdateText")!.Text == App.UpdateOut(hotfix) && !App.UpdateOut(hotfix).Contains("Str."),
             $"a hotfix is offered as one: \"{App.UpdateOut(hotfix)}\"");
         update.SetValue(session, new UpdateCheck(UpdateState.Failed));
+
+        // The check itself (unchanged since v0.9.9) against a release tag: v0.9.9 sees v1.0.0 as newer, and not the other way.
+        var repo = new RepoRef { Owner = "o", Repo = "r" };
+        UpdateState Seen(string running, string tag)
+        {
+            using var http = new HttpClient(new Tag(tag));
+            return AppUpdate.CheckAsync(http, repo, running).GetAwaiter().GetResult().State;
+        }
+        check(Seen("0.9.9", "v1.0.0") == UpdateState.Available, "v0.9.9 is offered v1.0.0");
+        check(Seen("1.0.0", "v1.0.0") == UpdateState.UpToDate && Seen("1.0.0", "v0.9.9") == UpdateState.UpToDate,
+            "v1.0.0 is up to date against v1.0.0 and v0.9.9");
+    }
+
+    private sealed class Tag(string tag) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancel) =>
+            Task.FromResult(new HttpResponseMessage(System.Net.HttpStatusCode.OK)
+            {
+                Content = new StringContent($$"""{ "tag_name": "{{tag}}", "body": "", "html_url": "https://example.invalid", "assets": [] }"""),
+            });
     }
 }

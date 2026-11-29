@@ -2,7 +2,7 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:sys="clr-namespace:System;assembly=System.Runtime">
 
-  <!-- OpenSR's and OpenFG's tiles on the OptiScaler route (GameSheet.OpenSrFg.cs), in a file of their own beside Strings.en.axaml, which merges it. Every OpenSrFg.*.axaml has these keys, in this order. -->
+  <!-- OpenSR's and OpenFG's tiles on the OptiScaler route (GameSheet.OpenSrFg.cs) and the ReShade question (GameSheet.ReShadePlugin.cs), in a file of their own beside Strings.en.axaml, which merges it. Every OpenSrFg.*.axaml has these keys, in this order. -->
 
   <sys:String x:Key="Str.OpenSrToggle">OpenSR (DLSS Super Resolution, RX 9000)</sys:String>
   <sys:String x:Key="Str.OpenSrToggleRx7000">OpenSR (DLSS Super Resolution, RX 7000, 실험적)</sys:String>
@@ -28,7 +28,11 @@
   <sys:String x:Key="Str.OpenFgUpscalerLine">게임의 업스케일러에서 {0}X: 그 DLSS, FSR 또는 XeSS를 켜세요</sys:String>
   <sys:String x:Key="Str.OpenFgMissingChip">nvngx_dlssg.dll 없음</sys:String>
   <sys:String x:Key="Str.OpenFgMissingLine">이 게임에서 찾지 못했습니다: OpenFG는 게임 자체의 파일로 네트워크를 만들기 때문에 게임에 있는 경우에만 작동합니다.</sys:String>
-  <sys:String x:Key="Str.SrFgCardChip">RX 9000 / RX 7000 전용</sys:String>
-  <sys:String x:Key="Str.SrFgCardLine">이 그래픽카드에서는 실행할 수 없습니다: OpenSR과 OpenFG는 RX 9000 카드에서 작동하며, RX 7000과 RDNA3 / RDNA 3.5 그래픽에서는 실험적으로 작동합니다.</sys:String>
   <sys:String x:Key="Str.SrFgApiChip">이 게임에는 해당 없음</sys:String>
+  <sys:String x:Key="Str.ReShadeMoveTitle">Keep ReShade with OptiScaler?</sys:String>
+  <sys:String x:Key="Str.ReShadeMoveBody">ReShade is beside this game as {0}. Next to OptiScaler it flickers and costs frame rate that way, or stops loading when OptiScaler takes its name. OptiScaler can load it itself.</sys:String>
+  <sys:String x:Key="Str.ReShadeMoveYes">Let OptiScaler load it</sys:String>
+  <sys:String x:Key="Str.ReShadeMoveYesBody">It goes in as ReShade64.dll with LoadReShade=true under [Plugins] in OptiScaler.ini. {0} goes to the backup, and uninstall puts it back.</sys:String>
+  <sys:String x:Key="Str.ReShadeMoveNo">Leave it as it is</sys:String>
+  <sys:String x:Key="Str.ReShadeMoveNoBody">Nothing of ReShade changes. The install notes say how to do it by hand.</sys:String>
 </ResourceDictionary>

@@ -8,7 +8,10 @@ public static partial class Work
 {
     /// <param name="preflight">Said before Install is pressed: the sheet asks to switch and takes the ReShade
     /// route out first, so there it is what Install does, not a problem.</param>
-    private static void CheckOptiInTheWay(string dir, string proxyName, Manifest? m, Report report, bool preflight = false)
+    /// <param name="moving">The player said yes to handing a ReShade here to OptiScaler (Work.ReShadePlugin.cs), which
+    /// then says what happens to it.</param>
+    private static void CheckOptiInTheWay(string dir, string proxyName, Manifest? m, Report report, bool preflight = false,
+        bool moving = false)
     {
         if (OtherRouteInstalled(m, dir))
         {
@@ -29,11 +32,11 @@ public static partial class Work
         var named = product is null ? "a file with no version information" : $"{product}{(version is null ? "" : $" {version}")}";
         if (product?.Contains("OptiScaler", StringComparison.OrdinalIgnoreCase) == true)
             report.Info($"{proxyName} here is already {named}. It is backed up and replaced, and uninstall puts it back.");
-        else if (isReShade)
+        else if (isReShade && !moving)
             report.Warn(
                 $"{proxyName} here is ReShade. OptiScaler takes that name, so this ReShade is backed up and stops "
                 + "loading until you uninstall. To keep ReShade with OptiScaler, put a copy of it beside the game as "
-                + $"ReShade64.dll (the original is in the backup) and set LoadReshade=true under [Plugins] in {OptiScalerIni}. "
+                + $"{ReShadePlugin} (the original is in the backup) and set LoadReShade=true under [Plugins] in {OptiScalerIni}. "
                 + "Not as d3d12.dll: there it flickers and costs frame rate.");
         else
             report.Warn(

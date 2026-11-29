@@ -91,7 +91,8 @@ public static partial class Work
                 report.Err($"Not enough room: {free / 1_048_576} MB free, and this needs {need / 1_048_576} MB.");
         }
 
-        CheckOptiInTheWay(dir, proxyName, manifest, report, preflight: true);
+        CheckOptiInTheWay(dir, proxyName, manifest, report, preflight: true, moving: pins.MoveReShade);
+        if (!x86) CheckReShadePlugin(dir, pins, report);
         CheckStrayOptiScaler(dir, manifest, proxyName, report);
         CheckForeignMod(dir, manifest, report);
         CheckNeuralHubStub(dir, report);

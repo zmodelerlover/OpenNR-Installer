@@ -1,8 +1,8 @@
 // OpenSR and OpenFG on the OptiScaler route: two tiles side by side, off unless ticked, where the OptiScaler version
 // chosen carries them, in a 64-bit game. An RX 9000 card gets them; an RX 7000 or RDNA3 / RDNA 3.5 graphics too, marked
-// experimental, with their gfx11 kernels; any other card, or a game on an API they do not run on, sees them greyed with
-// the reason. The line under each says what the game's nvngx_dlss.dll or nvngx_dlssg.dll means for it, and the menu in
-// the title row picks OpenSR's preset, or where OpenFG takes its frames: the game's DLSS-FG, or 2X-6X from the upscaler
+// experimental, with their gfx11 kernels; any other card none at all, as OpenRR. A game on an API they do not run on
+// sees them greyed with the reason. The line under each says what the game's nvngx_dlss.dll or nvngx_dlssg.dll means
+// for it, and the menu in the title row picks OpenSR's preset, or where OpenFG takes its frames: the game's DLSS-FG, or 2X-6X from the upscaler
 // (the only way in a D3D11 game). What they install is Work.OpenSrFg.cs.
 
 using Avalonia.Interactivity;
@@ -16,18 +16,17 @@ public partial class GameSheet
 
     private bool SrFgRx7000 => !Rdna4 && Rx7000;
 
-    /// <summary>Whether the tile shows for this game and what keeps its box greyed; a card it does not run on is said
-    /// apart (<see cref="SrFgCard"/>).</summary>
+    /// <summary>Whether the tile shows for this game (never on a card they do not run on) and what keeps its box greyed.</summary>
     private (bool Shown, SrFgBlock Block) SrFgFor(GameCard card, bool sr)
     {
         var component = sr ? PayloadManifest.OpenSrComponent : PayloadManifest.OpenFgComponent;
-        if (!card.Entry.Preset.IsOptiScaler() || RouteUndecided(card) || _version?.Opti is not { } opti
+        if (!SrFgCard || !card.Entry.Preset.IsOptiScaler() || RouteUndecided(card) || _version?.Opti is not { } opti
             || !opti.Components.ContainsKey(component)) return (false, SrFgBlock.None);
         var block = sr ? Work.OpenSrBlocked(TargetFor(card), OptiApi(card)) : Work.OpenFgBlocked(TargetFor(card), OptiApi(card));
         return (block != SrFgBlock.Width, block);
     }
 
-    private bool OffersSrFg(GameCard card, bool sr) => SrFgCard && SrFgFor(card, sr) is (true, SrFgBlock.None);
+    private bool OffersSrFg(GameCard card, bool sr) => SrFgFor(card, sr) is (true, SrFgBlock.None);
 
     /// <summary>0 for the game's DLSS-FG; 2 to 6 from the upscaler, which a D3D11 game always takes.</summary>
     private int OpenFgMultiplier(GameCard card) =>
@@ -63,15 +62,14 @@ public partial class GameSheet
         {
             var tile = sr ? OpenSrSection : OpenFgSection;
             var (shown, block) = SrFgFor(card, sr);
-            var offered = shown && SrFgCard && block == SrFgBlock.None;
+            var offered = shown && block == SrFgBlock.None;
             var name = sr ? "OpenSr" : "OpenFg";
             tile.IsVisible = shown;
             tile.BoxEnabled = offered;
             tile.IsChecked = offered && (sr ? card.Entry.OpenSr : card.Entry.OpenFg) == true;
             tile.Title = Ui.Text(SrFgRx7000 ? $"Str.{name}ToggleRx7000" : $"Str.{name}Toggle");
             tile.Note = Ui.Text(SrFgRx7000 ? $"Str.{name}NoteRx7000" : $"Str.{name}Note");
-            var (chip, kind, line) = !SrFgCard ? (Ui.Text("Str.SrFgCardChip"), "err", Ui.Text("Str.SrFgCardLine"))
-                : block != SrFgBlock.None ? (Ui.Text("Str.SrFgApiChip"), "err", Ui.Text($"Str.{name}ApiLine"))
+            var (chip, kind, line) = block != SrFgBlock.None ?(Ui.Text("Str.SrFgApiChip"), "err", Ui.Text($"Str.{name}ApiLine"))
                 : sr ? OpenSrLine(target) : OpenFgLine(target, multiplier);
             tile.Chip(chip, kind);
             tile.Line = line;

@@ -118,7 +118,7 @@ public partial class GameSheet
         // what is about to happen, and do it in the order it has to happen in.
         var switching = card.InstalledVia is { } via && via != card.Entry.Preset.Family();
         if (switching && !await AskSwitchAsync(card)) return;
-
+        await AskReShadeAsync(card);
         Busy(true, InstallButton);
         // What this install is, fixed now: the route, the hashes of the chosen version and the name
         // ReShade goes in as, as the sheet showed them when Install was pressed. Read again after a

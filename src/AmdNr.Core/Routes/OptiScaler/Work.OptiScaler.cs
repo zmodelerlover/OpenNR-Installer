@@ -255,7 +255,7 @@ public static partial class Work
         var everywhere = OptiRunsEverywhere(pins.OptiScalerVersion);
         var proxyName = x86 ? OptiX86Proxy(X86Api(detected, api, pins.OptiScalerVersion))
             : OptiProxyFor(proxy, manifest, suggestedProxy, everywhere ? api : null);
-        CheckOptiInTheWay(dir, proxyName, manifest, report);
+        CheckOptiInTheWay(dir, proxyName, manifest, report, moving: pins.MoveReShade);
         CheckStrayOptiScaler(dir, manifest, proxyName, report);
         var foreign = ForeignNrMod(dir, manifest);
         CheckForeignMod(dir, manifest, report);
@@ -328,10 +328,8 @@ public static partial class Work
             report.Info($"{OptiScalerIni} was changed since it was installed and stays as it is: its NR runtime is "
                         + (KeptIniNames(homeDir) is { } named && named != "auto" ? named : "auto, which is danielblnc's")
                         + ". Delete it before installing to start from the package's.");
-        if (x86 && !files.ContainsKey(proxyName))
-            report.Err($"This OptiScaler package has no 32-bit {proxyName}: a 32-bit game needs {OptiBridges} or a later one.");
-        if (!iniWritten && LauncherBeside(dir) is { } kept)
-            report.Warn($"{kept.Launcher} sits beside the game and loads OptiScaler first, which breaks {kept.Why}. "
+        if (x86 && !files.ContainsKey(proxyName)) report.Err($"This OptiScaler package has no 32-bit {proxyName}: a 32-bit game needs {OptiBridges} or a later one.");
+        if (!iniWritten && LauncherBeside(dir) is { } kept) report.Warn($"{kept.Launcher} sits beside the game and loads OptiScaler first, which breaks {kept.Why}. "
                         + $"Set TargetProcessName={kept.Game} under [ProcessFilter] in your {OptiScalerIni}.");
         // A build the person supplied comes first; the author's version.dll goes to the backup either way.
         var author = daniel ? OwnRuntime(dir, pins) : null;
@@ -356,6 +354,7 @@ public static partial class Work
         AddOpenRr(files, dir, src, pins, x86, iniName, api, report);
         AddHexNeural(files, dir, src, pins, x86, iniName, report);
         AddOpenSrFg(files, dir, src, pins, x86, iniName, report);
+        var reShadeLeaves = AddReShadePlugin(files, dir, proxyName, pins, x86, iniName, manifest, report);
 
         if (report.Failed)
         {
@@ -382,7 +381,7 @@ public static partial class Work
         var log = new List<string>();
         try
         {
-            Transaction.Apply(dir, Preset.OptiScaler.ManifestPreset(), route, files, log, recorded, x86 ? [] : moves);
+            Transaction.Apply(dir, Preset.OptiScaler.ManifestPreset(), route, files, log, recorded, x86 ? [] : [.. moves, .. reShadeLeaves is { } leaves ? [leaves] : Array.Empty<string>()]);
             foreach (var line in log) Narrate(line, report);
         }
         catch (InstallException e)
@@ -395,6 +394,7 @@ public static partial class Work
         if (!x86 && (wrongGpu || recorded.Any(WrongGpuNames.Contains))) PointIniAtWrongGpu(dir, wrongGpu, report);
         PointIniAtOpenRr(dir, pins, x86, recorded, report);
         PointIniAtOpenSrFg(dir, pins, x86, recorded, report);
+        if (files.ContainsKey(ReShadePlugin) || manifest?.Entries.Any(e => e.Name == ReShadePlugin) == true) PointIniAtReShade(dir, true, report);
         PointIniAtHexNeural(dir, pins, x86, recorded, report);
         if (files.ContainsKey(HostFgDlssg) || recorded.Any(IsHostFgFile)) PointIniAtHostFg(dir, files.ContainsKey(HostFgDlssg), report);
         if (!files.ContainsKey(HostFgDlssg) && recorded.Any(IsHostFgFile)) PruneEmpty(dir, ["OptiScaler/streamline"], report);

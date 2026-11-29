@@ -269,6 +269,8 @@ public static partial class Engine
         // OpenSR and OpenFG (only when ticked); their kernels are matched by IsAllowed below.
         "OpenSrRuntime.dll",
         "OpenFgRuntime.dll",
+        // A ReShade the player had beside the game, handed to OptiScaler under the name it loads (Work.ReShadePlugin.cs).
+        "ReShade64.dll",
         // REFramework's licence beside its dinput8.dll (listed above), under REFramework's own manifest (Work.ReFramework.cs).
         "REFramework-LICENSE.txt",
         // The author's setup loads danielblnc's runtime under this name, and the OptiScaler route

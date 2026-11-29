@@ -115,6 +115,7 @@ public static partial class Work
         }
         if (opti) PointIniAtWrongGpu(dir, false, report);
         if (opti && before.Any(IsHostFgFile)) PointIniAtHostFg(dir, false, report);
+        if (opti && before.Contains(ReShadePlugin)) PointIniAtReShade(dir, false, report);
         if (opti) AfterOptiScalerUninstall(dir, recorded.Count > 0, report);
 
         gone += ClearElsewhere(gameDir, preset, tree, pinned, report);

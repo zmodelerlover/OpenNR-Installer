@@ -79,6 +79,9 @@ public sealed class GameEntry
     /// DLSS Frame Generation.</summary>
     public int? OpenFgMultiplier { get; set; }
 
+    /// <summary>The answer to handing the ReShade beside the game to OptiScaler as ReShade64.dll; null until asked.</summary>
+    public bool? MoveReShade { get; set; }
+
     /// <summary>REFramework ticked or unticked for this game; null until then, which follows the folder and the list.</summary>
     public bool? ReFramework { get; set; }
 
