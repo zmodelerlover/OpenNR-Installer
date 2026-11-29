@@ -247,6 +247,31 @@ public class OpenSrFgTests
     }
 
     [Fact]
+    public void TheShippedPayloadCarriesThemInTheNewestReleaseOnlyAndNothingOfNvidias()
+    {
+        var shipped = PayloadManifest.Parse(PayloadCache.Embedded("payload.json")!);
+        var newest = shipped.Newest(PayloadManifest.OptiScalerComponent);
+        var pins = newest.Pins();
+        Assert.Contains(Work.OpenSrRuntimeName, pins.OpenSrFiles.Keys);
+        Assert.Contains(Work.OpenFgRuntimeName, pins.OpenFgFiles.Keys);
+        Assert.Contains(pins.OpenSrFiles.Keys, k => k.StartsWith("opensr-gfx11/", StringComparison.Ordinal));
+        foreach (var path in pins.OpenSrFiles.Keys.Concat(pins.OpenFgFiles.Keys))
+        {
+            Assert.NotNull(Work.OpenSrFgDestination(path));
+            Assert.True(Engine.IsAllowed(Work.OpenSrFgDestination(path)!), path);
+            Assert.DoesNotContain("nvngx", path, StringComparison.OrdinalIgnoreCase);
+        }
+        // The RX 7000 kernels stay out of an RX 9000's pins, and every one of them out of other cards'.
+        var rx9000 = newest.Without(PayloadManifest.OpenSrGfx11Component, PayloadManifest.OpenFgGfx11Component).Pins();
+        Assert.DoesNotContain(rx9000.OpenSrFiles.Keys, k => k.StartsWith("opensr-gfx11/", StringComparison.Ordinal));
+        Assert.Empty(newest.WithoutLmxxf().Pins().OpenFgFiles);
+        Assert.NotEmpty(newest.WithoutLmxxf(rx7000: true).Pins().OpenFgFiles);
+        // No release before it has them, so the tiles stay hidden there.
+        Assert.All(shipped.OptiScalerMenu().Where(r => r.Version != newest.Pins().OptiScalerVersion),
+            r => Assert.DoesNotContain(PayloadManifest.OpenSrComponent, r.Components.Keys));
+    }
+
+    [Fact]
     public void TheReportNamesWhyOpenSrOrOpenFgDidNotRun()
     {
         var game = Fixture.Temp("sf-diag");
