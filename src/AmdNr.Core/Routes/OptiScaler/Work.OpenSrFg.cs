@@ -221,11 +221,14 @@ public static partial class Work
         else if (pins.OpenSr == false && Key("OpenSR", "Enabled") == "true")
             text = Engine.SetIni(text, "OpenSR", "Enabled", "auto");
         var upscaler = pins.OpenFgMultiplier is >= 2 and <= 6;
+        // As the game's DLSS-FG, up to 5 generated a real frame (6X) offered to the game: OptiScaler's own default is 2
+        // (3X), from before its pacer took 4X and up over from Streamline's
         if (pins.OpenFg == true)
-            return Engine.SetIni(Engine.SetIni(Engine.SetIni(text, "FrameGen", "FGInput", upscaler ? "upscaler" : "dlssg"),
-                "FrameGen", "FGOutput", "openfg"), "FrameGen", "OpenFGMultiplier", upscaler ? $"{pins.OpenFgMultiplier}" : "auto");
+            return Engine.SetIni(Engine.SetIni(Engine.SetIni(Engine.SetIni(text, "FrameGen", "FGInput", upscaler ? "upscaler" : "dlssg"),
+                "FrameGen", "FGOutput", "openfg"), "FrameGen", "OpenFGMultiplier", upscaler ? $"{pins.OpenFgMultiplier}" : "auto"),
+                "FrameGen", "OpenFGMaxGenerated", upscaler ? "auto" : "5");
         if (pins.OpenFg == false && Key("FrameGen", "FGOutput") == "openfg")
-            foreach (var key in new[] { "FGInput", "FGOutput", "OpenFGMultiplier" })
+            foreach (var key in new[] { "FGInput", "FGOutput", "OpenFGMultiplier", "OpenFGMaxGenerated" })
                 text = Engine.SetIni(text, "FrameGen", key, "auto");
         return text;
     }
@@ -266,7 +269,8 @@ public static partial class Work
                 ? $"OpenFG is in at {pins.OpenFgMultiplier}X from the game's upscaler (FGInput=upscaler, FGOutput=openfg, "
                   + $"OpenFGMultiplier={pins.OpenFgMultiplier}). In the game turn DLSS, FSR or XeSS on; OptiScaler's menu "
                   + "(Insert) has OpenFG's settings under Frame Generation."
-                : "OpenFG is in as the game's DLSS Frame Generation (FGInput=dlssg, FGOutput=openfg). In the game turn DLSS "
+                : "OpenFG is in as the game's DLSS Frame Generation (FGInput=dlssg, FGOutput=openfg, up to 6X with "
+                  + "OpenFGMaxGenerated=5). In the game turn DLSS "
                   + "Frame Generation on; OptiScaler's menu (Insert) has OpenFG's settings under Frame Generation. Its lines "
                   + "are in OptiScaler.log.");
     }

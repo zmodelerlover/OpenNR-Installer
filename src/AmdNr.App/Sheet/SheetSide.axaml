@@ -40,8 +40,6 @@
       <TextBlock Text="{Binding Path}" Classes="muted path" TextTrimming="PathSegmentEllipsis"
                  ToolTip.Tip="{Binding Path}" />
     </StackPanel>
-    <!-- Install above Play, Uninstall and Report under it: the sheet's own buttons, placed here by the sheet. -->
-    <ContentControl Content="{Binding $parent[local:SheetSide].Above}" />
     <!-- Green: Install is the one red button on this sheet, and Play must not look like it. -->
     <Button x:Name="PlayButton" x:FieldModifier="internal" Classes="play large" HorizontalAlignment="Stretch"
             HorizontalContentAlignment="Center" Click="OnPlay"
@@ -51,6 +49,8 @@
         <TextBlock x:Name="PlayLabel" x:FieldModifier="internal" Text="{DynamicResource Str.Play}" VerticalAlignment="Center" />
       </StackPanel>
     </Button>
+    <!-- Under Play the sheet's own buttons, placed here by the sheet: Install with its progress, then Uninstall and Report. -->
+    <ContentControl Content="{Binding $parent[local:SheetSide].Above}" />
     <ContentControl Content="{Binding $parent[local:SheetSide].Below}" />
     <!-- Only for a game that has something installed to keep up to date. -->
     <!-- A row of its own, set apart: the switch at one end, what it does at the other. -->

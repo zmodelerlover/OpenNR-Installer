@@ -13,10 +13,10 @@ public partial class SheetSide : UserControl
 
     public SheetSide() => InitializeComponent();
 
-    /// <summary>Over Play: the sheet's Install button and its progress.</summary>
+    /// <summary>Under Play: the sheet's Install button and its progress.</summary>
     public object? Above { get => GetValue(AboveProperty); set => SetValue(AboveProperty, value); }
 
-    /// <summary>Under Play: Uninstall and Report.</summary>
+    /// <summary>Under Install: Uninstall and Report.</summary>
     public object? Below { get => GetValue(BelowProperty); set => SetValue(BelowProperty, value); }
 
     /// <summary>Set by the sheet as it is built. Not looked up the visual tree: auto-update drives a sheet

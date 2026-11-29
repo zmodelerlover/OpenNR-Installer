@@ -86,6 +86,7 @@ public class OpenSrFgTests
         Assert.Equal("dlssg", Key(game, "FrameGen", "FGInput"));
         Assert.Equal("openfg", Key(game, "FrameGen", "FGOutput"));
         Assert.Equal("auto", Key(game, "FrameGen", "OpenFGMultiplier"));
+        Assert.Equal("5", Key(game, "FrameGen", "OpenFGMaxGenerated"));
         Assert.True(Fixture.HasAny(report, "nvngx_dlss.dll is 310.5.0: OpenSR builds"), report.ToLog("install"));
         Assert.True(Fixture.HasAny(report, "OpenFG is in as the game's DLSS Frame Generation"), report.ToLog("install"));
         Assert.Contains(InstallState.SrFg(game), l => l.StartsWith("opensr") && l.Contains(" on ") && l.Contains("OpenSrRuntime.dll here"));
@@ -116,6 +117,7 @@ public class OpenSrFgTests
         Assert.Equal("L", Key(game, "OpenSR", "Preset"));
         Assert.Equal("auto", Key(game, "FrameGen", "FGInput"));
         Assert.Equal("auto", Key(game, "FrameGen", "FGOutput"));
+        Assert.Equal("auto", Key(game, "FrameGen", "OpenFGMaxGenerated"));
         Assert.Contains("NrBackend=mochizuki", File.ReadAllText(kept));
         Assert.False(File.Exists(Path.Combine(game, Work.OpenFgRuntimeName)));
     }
@@ -130,6 +132,7 @@ public class OpenSrFgTests
         Assert.False(report.Failed, report.ToLog("install"));
         Assert.Equal("upscaler", Key(game, "FrameGen", "FGInput"));
         Assert.Equal("4", Key(game, "FrameGen", "OpenFGMultiplier"));
+        Assert.Equal("auto", Key(game, "FrameGen", "OpenFGMaxGenerated"));
         Assert.True(Fixture.HasAny(report, "4X from the game's upscaler"), report.ToLog("install"));
         Assert.False(File.Exists(Path.Combine(game, Work.OpenSrRuntimeName)));
 
