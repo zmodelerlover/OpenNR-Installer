@@ -71,6 +71,8 @@ public partial class GameSheet : UserControl
         WrongGpuRrSection.Click += OnWrongGpuRrChanged;
         OpenRrSection.Click += OnOpenRrChanged;
         HostFgSection.Click += OnHostFgChanged;
+        OpenSrSection.Click += OnOpenSrChanged;
+        OpenFgSection.Click += OnOpenFgChanged;
         Session.BusyChanged += () =>
         {
             Lock(Session.Busy);

@@ -1,0 +1,143 @@
+// OpenSR and OpenFG on the OptiScaler route: two tiles side by side, off unless ticked, where the OptiScaler version
+// chosen carries them, in a 64-bit game. An RX 9000 card gets them; an RX 7000 or RDNA3 / RDNA 3.5 graphics too, marked
+// experimental, with their gfx11 kernels; any other card, or a game on an API they do not run on, sees them greyed with
+// the reason. The line under each says what the game's nvngx_dlss.dll or nvngx_dlssg.dll means for it, and the menu in
+// the title row picks OpenSR's preset, or where OpenFG takes its frames: the game's DLSS-FG, or 2X-6X from the upscaler
+// (the only way in a D3D11 game). What they install is Work.OpenSrFg.cs.
+
+using Avalonia.Interactivity;
+using AmdNr.Core;
+
+namespace AmdNr.App;
+
+public partial class GameSheet
+{
+    private bool SrFgCard => Rdna4 || Rx7000;
+
+    private bool SrFgRx7000 => !Rdna4 && Rx7000;
+
+    /// <summary>Whether the tile shows for this game and what keeps its box greyed; a card it does not run on is said
+    /// apart (<see cref="SrFgCard"/>).</summary>
+    private (bool Shown, SrFgBlock Block) SrFgFor(GameCard card, bool sr)
+    {
+        var component = sr ? PayloadManifest.OpenSrComponent : PayloadManifest.OpenFgComponent;
+        if (!card.Entry.Preset.IsOptiScaler() || RouteUndecided(card) || _version?.Opti is not { } opti
+            || !opti.Components.ContainsKey(component)) return (false, SrFgBlock.None);
+        var block = sr ? Work.OpenSrBlocked(TargetFor(card), OptiApi(card)) : Work.OpenFgBlocked(TargetFor(card), OptiApi(card));
+        return (block != SrFgBlock.Width, block);
+    }
+
+    private bool OffersSrFg(GameCard card, bool sr) => SrFgCard && SrFgFor(card, sr) is (true, SrFgBlock.None);
+
+    /// <summary>0 for the game's DLSS-FG; 2 to 6 from the upscaler, which a D3D11 game always takes.</summary>
+    private int OpenFgMultiplier(GameCard card) =>
+        card.Entry.OpenFgMultiplier is int m and >= 2 and <= 6 ? m : Work.OpenFgD3D11(TargetFor(card), OptiApi(card)) ? 2 : 0;
+
+    /// <summary>The pins with the two boxes' answers on them.</summary>
+    private void SrFgPins(GameCard card, PayloadPins pins)
+    {
+        pins.OpenSr = OffersSrFg(card, true) ? card.Entry.OpenSr == true : null;
+        pins.OpenSrPreset = card.Entry.OpenSrPreset ?? Work.OpenSrPresets[0];
+        pins.OpenFg = OffersSrFg(card, false) ? card.Entry.OpenFg == true : null;
+        pins.OpenFgMultiplier = OpenFgMultiplier(card);
+    }
+
+    /// <summary>Their downloads when ticked, the RX 7000 kernels on such a card.</summary>
+    private string[] SrFgComponents(PayloadPins pins) =>
+    [
+        .. pins.OpenSr == true ? [PayloadManifest.OpenSrComponent] : Array.Empty<string>(),
+        .. pins.OpenSr == true && SrFgRx7000 ? [PayloadManifest.OpenSrGfx11Component] : Array.Empty<string>(),
+        .. pins.OpenFg == true ? [PayloadManifest.OpenFgComponent] : Array.Empty<string>(),
+        .. pins.OpenFg == true && SrFgRx7000 ? [PayloadManifest.OpenFgGfx11Component] : Array.Empty<string>(),
+    ];
+
+    private string FgModeName(int multiplier) => multiplier >= 2 ? $"{multiplier}X" : Ui.Text("Str.OpenFgModeDlssg");
+
+    private void ShowOpenSrFg()
+    {
+        if (_card is not { } card) return;
+        var target = TargetFor(card);
+        var multiplier = OpenFgMultiplier(card);
+        _setting = true;
+        foreach (var sr in new[] { true, false })
+        {
+            var tile = sr ? OpenSrSection : OpenFgSection;
+            var (shown, block) = SrFgFor(card, sr);
+            var offered = shown && SrFgCard && block == SrFgBlock.None;
+            var name = sr ? "OpenSr" : "OpenFg";
+            tile.IsVisible = shown;
+            tile.BoxEnabled = offered;
+            tile.IsChecked = offered && (sr ? card.Entry.OpenSr : card.Entry.OpenFg) == true;
+            tile.Title = Ui.Text(SrFgRx7000 ? $"Str.{name}ToggleRx7000" : $"Str.{name}Toggle");
+            tile.Note = Ui.Text(SrFgRx7000 ? $"Str.{name}NoteRx7000" : $"Str.{name}Note");
+            var (chip, kind, line) = !SrFgCard ? (Ui.Text("Str.SrFgCardChip"), "err", Ui.Text("Str.SrFgCardLine"))
+                : block != SrFgBlock.None ? (Ui.Text("Str.SrFgApiChip"), "err", Ui.Text($"Str.{name}ApiLine"))
+                : sr ? OpenSrLine(target) : OpenFgLine(target, multiplier);
+            tile.Chip(chip, kind);
+            tile.Line = line;
+        }
+        OpenSrSection.Versions(OpenSrSection.IsChecked == true ? Work.OpenSrPresets : [], card.Entry.OpenSrPreset ?? Work.OpenSrPresets[0],
+            Ui.Text("Str.OpenSrPresetTip"), OnOpenSrPreset);
+        var modes = (Work.OpenFgD3D11(target, OptiApi(card)) ? [] : new[] { 0 }).Concat(Enumerable.Range(2, 5)).Select(FgModeName).ToList();
+        OpenFgSection.Versions(OpenFgSection.IsChecked == true ? modes : [], FgModeName(multiplier), Ui.Text("Str.OpenFgModeTip"), OnOpenFgMode);
+        _setting = false;
+        ShowExtras();
+    }
+
+    private static (string Chip, string Kind, string Line) OpenSrLine(string target)
+    {
+        if (Work.OpenSrDlss(target).FirstOrDefault() is not { } best)
+            return (Ui.Text("Str.OpenSrMissingChip"), "warn", Ui.Text("Str.OpenSrMissingLine"));
+        var version = best.Version?.ToString() ?? "?";
+        var chip = Ui.Format("Str.OpenSrFoundChip", version);
+        return best.Version >= Work.OpenSrFloor ? (chip, "ok", Ui.Text("Str.OpenSrFoundLine"))
+            : best.Version >= Work.OpenSrKFloor ? (chip, "warn", Ui.Format("Str.OpenSrKOnlyLine", best.Path, version))
+            : (chip, "warn", Ui.Format("Str.OpenSrOldLine", best.Path, version));
+    }
+
+    private static (string Chip, string Kind, string Line) OpenFgLine(string target, int multiplier) =>
+        Work.OpenFgDlssg(target).FirstOrDefault() is { } dlssg
+            ? (Ui.Format("Str.OpenFgFoundChip", dlssg.Version?.ToString() ?? "?"), "ok",
+               multiplier >= 2 ? Ui.Format("Str.OpenFgUpscalerLine", multiplier) : Ui.Text("Str.OpenFgFoundLine"))
+            : (Ui.Text("Str.OpenFgMissingChip"), "warn", Ui.Text("Str.OpenFgMissingLine"));
+
+    private void OnOpenSrChanged(object? sender, RoutedEventArgs e)
+    {
+        if (_setting || _card is not { } card) return;
+        card.Entry.OpenSr = OpenSrSection.IsChecked == true;
+        SrFgChanged();
+    }
+
+    /// <summary>One frame generation per game: OpenFG ticked unticks danielblnc's DLSS-FG, and the other way round
+    /// (OnHostFgChanged).</summary>
+    private void OnOpenFgChanged(object? sender, RoutedEventArgs e)
+    {
+        if (_setting || _card is not { } card) return;
+        card.Entry.OpenFg = OpenFgSection.IsChecked == true;
+        if (card.Entry.OpenFg == true) card.Entry.HostFg = false;
+        SrFgChanged();
+    }
+
+    private void OnOpenSrPreset(string preset)
+    {
+        if (_card is not { } card) return;
+        card.Entry.OpenSrPreset = preset == Work.OpenSrPresets[0] ? null : preset;
+        SrFgChanged();
+    }
+
+    private void OnOpenFgMode(string mode)
+    {
+        if (_card is not { } card) return;
+        card.Entry.OpenFgMultiplier = int.TryParse(mode.TrimEnd('X'), out var m) ? m : null;
+        SrFgChanged();
+    }
+
+    private void SrFgChanged()
+    {
+        Library.Save();
+        ShowHostFg();
+        ShowInstallLabel();
+        // A different set of files or keys: the pre-flight says so again.
+        _ = RefreshAsync();
+    }
+}

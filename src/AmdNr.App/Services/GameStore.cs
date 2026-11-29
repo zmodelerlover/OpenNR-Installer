@@ -68,6 +68,17 @@ public sealed class GameEntry
     /// <summary>The OpenRR version picked for this game; null is the one the OptiScaler version chosen carries.</summary>
     public string? OpenRrVersion { get; set; }
 
+    /// <summary>OpenSR and OpenFG ticked or unticked for this game; null until then, which is off.</summary>
+    public bool? OpenSr { get; set; }
+    public bool? OpenFg { get; set; }
+
+    /// <summary>OpenSR's preset picked for this game (K, L or M); null is K.</summary>
+    public string? OpenSrPreset { get; set; }
+
+    /// <summary>OpenFG from the game's upscaler at this many frames out per real one (2 to 6); null is the game's own
+    /// DLSS Frame Generation.</summary>
+    public int? OpenFgMultiplier { get; set; }
+
     /// <summary>REFramework ticked or unticked for this game; null until then, which follows the folder and the list.</summary>
     public bool? ReFramework { get; set; }
 

@@ -77,7 +77,7 @@ public partial class GameSheet
         {
             (report, staged, runtime, earlier) = await Task.Run(() =>
             {
-                var folder = CachedPayloadFolder(ComponentsFor(preset, mochizuki, wrongGpu, NeedsDlss(card, pins), !Skips(card, DanielRuntime), pins.HostFg, [.. OpenRrComponents(card, pins), .. ReFrameworkComponents(pins), .. HexNeuralComponents(pins)]));
+                var folder = CachedPayloadFolder(ComponentsFor(preset, mochizuki, wrongGpu, NeedsDlss(card, pins), !Skips(card, DanielRuntime), pins.HostFg, [.. OpenRrComponents(card, pins), .. ReFrameworkComponents(pins), .. HexNeuralComponents(pins), .. SrFgComponents(pins)]));
                 var own = wanted is null ? null : Work.FindUserRuntime(wanted, TargetFor(card));
                 return (Work.Preflight(TargetFor(card), folder ?? "", preset, pins, proxy, mochizuki, own,
                     unoffered ? wanted : null, wiki, api, wrongGpu, !Skips(card, DanielRuntime)), folder, own,
@@ -153,7 +153,7 @@ public partial class GameSheet
 
             ResultBanner.IsVisible = false;
             ShowStep(StepDownload);
-            var folder = await EnsurePayloadsAsync(ComponentsFor(preset, mochizuki, wrongGpu, NeedsDlss(card, pins), !Skips(card, DanielRuntime), pins.HostFg, [.. OpenRrComponents(card, pins), .. ReFrameworkComponents(pins), .. HexNeuralComponents(pins)]));
+            var folder = await EnsurePayloadsAsync(ComponentsFor(preset, mochizuki, wrongGpu, NeedsDlss(card, pins), !Skips(card, DanielRuntime), pins.HostFg, [.. OpenRrComponents(card, pins), .. ReFrameworkComponents(pins), .. HexNeuralComponents(pins), .. SrFgComponents(pins)]));
             if (folder is null)
             {
                 ShowStep(StepDownload, failed: true);
@@ -446,8 +446,8 @@ public partial class GameSheet
         // lmxxf runs on RX 9070 and RX 9060 cards only: on a card read as anything else its weights stay out.
         var rx7000 = Session.Machine?.Rx7000 == true;
         var picked = Session.Machine?.Rdna4 == false ? versioned.WithRuntime(runtime).WithoutLmxxf(rx7000) : versioned.WithRuntime(runtime);
-        // OpenRR's RX 7000 kernels only on such a card
-        if (!rx7000) picked = picked.Without(PayloadManifest.OpenRrGfx11Component);
+        // OpenRR's, OpenSR's and OpenFG's RX 7000 kernels only on such a card
+        if (!rx7000) picked = picked.Without(PayloadManifest.OpenRrGfx11Component, PayloadManifest.OpenSrGfx11Component, PayloadManifest.OpenFgGfx11Component);
         // A runtime left out of this game is neither downloaded nor installed; person protection goes with the last of the two.
         if (Skips(_card, LmxxfRuntime)) picked = picked.Without(PayloadManifest.LmxxfComponents);
         // The RX 7000 and RX 6000 networks go nowhere they were not ticked, nor without mochizuki; HexNeural nowhere unticked.

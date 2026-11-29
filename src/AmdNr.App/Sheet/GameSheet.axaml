@@ -339,6 +339,9 @@
                             <local:OptionTile x:Name="WrongGpuSection" Margin="4,0" IsVisible="False" Title="{DynamicResource Str.WrongGpuToggle}" Note="{DynamicResource Str.WrongGpuNote}" /><!-- GameSheet.WrongGpu.cs -->
                             <local:OptionTile x:Name="OpenRrSection" Margin="4,0" IsVisible="False" Title="{DynamicResource Str.OpenRrToggle}" Note="{DynamicResource Str.OpenRrNote}" /></UniformGrid><!-- GameSheet.OpenRr.cs -->
                             <local:OptionTile x:Name="WrongGpuRrSection" IsVisible="False" Title="{DynamicResource Str.WrongGpuRrToggle}" Note="{DynamicResource Str.WrongGpuRrNote}" /><!-- GameSheet.WrongGpu.cs -->
+                            <UniformGrid x:Name="SrFgPair" Rows="1" Margin="-4,0" IsVisible="False"><!-- OpenSR and OpenFG side by side -->
+                            <local:OptionTile x:Name="OpenSrSection" Margin="4,0" IsVisible="False" Title="{DynamicResource Str.OpenSrToggle}" Note="{DynamicResource Str.OpenSrNote}" />
+                            <local:OptionTile x:Name="OpenFgSection" Margin="4,0" IsVisible="False" Title="{DynamicResource Str.OpenFgToggle}" Note="{DynamicResource Str.OpenFgNote}" /></UniformGrid><!-- GameSheet.OpenSrFg.cs -->
                             <local:OptionTile x:Name="HostFgSection" IsVisible="False" Title="{DynamicResource Str.HostFgToggle}" Note="{DynamicResource Str.HostFgNote}" /></StackPanel></Border><!-- GameSheet.HostFg.cs -->
                       </StackPanel>
                     </Border>

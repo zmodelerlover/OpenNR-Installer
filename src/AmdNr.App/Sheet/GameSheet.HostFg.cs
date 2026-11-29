@@ -32,6 +32,7 @@ public partial class GameSheet
         var pins = Pins();
         pins.HostFg = WantsHostFg(card, pins);
         pins.OpenRr = WantsOpenRr(card);
+        SrFgPins(card, pins);
         pins.HexNeural = OffersHexNeural(card) ? WantsHexNeural(card) : null;
         pins.WrongGpuRr = WantsWrongGpuRr(card);
         pins.ReFramework = OffersReFramework(card) ? WantsReFramework(card) : null;
@@ -56,13 +57,14 @@ public partial class GameSheet
             _ => on ? Ui.Text("Str.HostFgNrOff") : Ui.Text("Str.HostFgLine"),
         };
         _setting = false;
-        ShowExtras();
+        ShowOpenSrFg();
     }
 
     private void OnHostFgChanged(object? sender, RoutedEventArgs e)
     {
         if (_setting || _card is not { } card) return;
         card.Entry.HostFg = HostFgSection.IsChecked == true;
+        if (card.Entry.HostFg == true) card.Entry.OpenFg = false;
         Library.Save();
         ShowHostFg();
         ShowInstallLabel();
