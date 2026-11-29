@@ -28,9 +28,23 @@ public partial class GameSheet
     private static bool Skips(GameCard? card, string runtime) =>
         card is not null && card.Entry.Preset.IsOptiScaler() && card.Entry.SkippedRuntimes?.Contains(runtime) == true;
 
-    private CheckBox Tile(Panel column, string label)
+    /// <summary>The runtime's name, and its download's size at the right edge; screen readers get both.</summary>
+    private static void Label(CheckBox box, string name, string size)
     {
-        var box = new CheckBox { Content = label, HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch };
+        var grid = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto") };
+        grid.Children.Add(new TextBlock { Text = name, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center });
+        var mb = new TextBlock { Text = size, FontSize = 12, Margin = new Avalonia.Thickness(12, 0, 0, 0), VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center };
+        mb.Classes.Add("muted");
+        Grid.SetColumn(mb, 1);
+        grid.Children.Add(mb);
+        box.Content = grid;
+        Avalonia.Automation.AutomationProperties.SetName(box, $"{name} ({size})");
+    }
+
+    private CheckBox Tile(Panel column, string name, string size)
+    {
+        var box = new CheckBox { HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch, HorizontalContentAlignment = Avalonia.Layout.HorizontalAlignment.Stretch };
+        Label(box, name, size);
         box.Click += OnRuntimesChanged;
         var tile = new Border { Child = box };
         tile.Classes.Add("runtimeTile");
@@ -52,16 +66,16 @@ public partial class GameSheet
             row.Children.Add(column);
             return column;
         }
-        _lmxxfBox = Tile(Column(), "lmxxf (330 MB)");
-        _mochizukiBox = Tile(Column(), "mochizuki (350 MB)");
+        _lmxxfBox = Tile(Column(), "lmxxf", "330 MB");
+        _mochizukiBox = Tile(Column(), "mochizuki", "350 MB");
         var daniel = Column();
-        _danielBox = Tile(daniel, "danielblnc (205 MB)");
+        _danielBox = Tile(daniel, "danielblnc", "205 MB");
         _danielBranch = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*") };
         var line = new Border();
         line.Classes.Add("branch");
         _danielBranch.Children.Add(line);
         daniel.Children.Add(_danielBranch);
-        _hexNeuralBox = Tile(Column(), "HexNeural (22 MB)");
+        _hexNeuralBox = Tile(Column(), "HexNeural", "22 MB");
         OptiRuntimes.Children.Add(row);
         _rdna3Note = new TextBlock { Name = "MochizukiRdna3Note", TextWrapping = Avalonia.Media.TextWrapping.Wrap, IsVisible = false };
         _rdna3Note.Classes.Add("caption");
@@ -102,7 +116,7 @@ public partial class GameSheet
             _runtimeRow.ColumnDefinitions[i].Width = offered[i] ? new GridLength(Weights[i], GridUnitType.Star) : new GridLength(0);
         }
         _lmxxfBox!.IsChecked = !Skips(card, LmxxfRuntime);
-        _mochizukiBox!.Content = fp16 ? "mochizuki, experimental (380 MB)" : "mochizuki (350 MB)";
+        Label(_mochizukiBox!, fp16 ? "mochizuki, experimental" : "mochizuki", fp16 ? "380 MB" : "350 MB");
         _mochizukiBox.IsChecked = rx7000 ? WantsMochizukiRdna3(card) : rx6000 ? WantsMochizukiRdna2(card) : !Skips(card, MochizukiRuntime);
         _rdna3Note!.Text = Ui.Text(rx6000 ? "Str.MochizukiRdna2Note" : "Str.MochizukiRdna3Note");
         _rdna3Note.IsVisible = fp16;

@@ -22,7 +22,7 @@ internal static class Rdna3Flow
         TextBlock note = null!;
         bool Tile()
         {
-            box = section.GetVisualDescendants().OfType<CheckBox>().FirstOrDefault(b => (b.Content as string)?.StartsWith("mochizuki") == true)!;
+            box = section.GetVisualDescendants().OfType<CheckBox>().FirstOrDefault(b => Avalonia.Automation.AutomationProperties.GetName(b)?.StartsWith("mochizuki") == true)!;
             note = section.GetVisualDescendants().OfType<TextBlock>().FirstOrDefault(t => t.Name == "MochizukiRdna3Note")!;
             return box is not null && note is not null;
         }
@@ -46,7 +46,7 @@ internal static class Rdna3Flow
         check(until(() => reload.IsCompleted && versions.ItemCount == count + 1, 10), $"the menu lists the version that carries it ({versions.ItemCount})");
         Machine(new SystemState("AMD Radeon RX 7900 XTX", real?.Driver ?? "unknown", true, true, Rdna4: false, Rx7000: true));
         Reselect();
-        check(until(() => section.IsVisible && Tile() && box.IsEffectivelyVisible && note.IsVisible && (box.Content as string)!.Contains("experimental"), 5), "on an RX 7000 the mochizuki tile offers the RX 7000 network");
+        check(until(() => section.IsVisible && Tile() && box.IsEffectivelyVisible && note.IsVisible && Avalonia.Automation.AutomationProperties.GetName(box)!.Contains("experimental"), 5), "on an RX 7000 the mochizuki tile offers the RX 7000 network");
         check(box.IsChecked != true && note.Text == main.FindResource("Str.MochizukiRdna3Note") as string, $"off until ticked, with what it costs: {note.Text}");
         until(() => false, 1);
         if (section.FindAncestorOfType<ScrollViewer>() is { Content: Visual content } scroll
@@ -69,7 +69,7 @@ internal static class Rdna3Flow
         // The card as it really is: no box, and an install takes the RX 7000 network out again.
         Machine(real);
         Reselect();
-        check(until(() => !note.IsVisible && box.Content as string == "mochizuki (350 MB)", 5), $"on the real card ({real?.Gpu}) the tile is plain mochizuki again");
+        check(until(() => !note.IsVisible && Avalonia.Automation.AutomationProperties.GetName(box) == "mochizuki (350 MB)", 5), $"on the real card ({real?.Gpu}) the tile is plain mochizuki again");
         click(install);
         check(until(() => !main.Session.Busy, 30) && !File.Exists(rdna3), "and an install there takes the RX 7000 network out");
         card.Entry.MochizukiRdna3 = null;

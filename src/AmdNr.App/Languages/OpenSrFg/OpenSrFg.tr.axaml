@@ -35,4 +35,11 @@
   <sys:String x:Key="Str.ReShadeMoveYesBody">ReShade64.dll olarak konur ve OptiScaler.ini içinde [Plugins] altına LoadReShade=true yazılır. {0} yedeğe gider, kaldırma işlemi onu geri koyar.</sys:String>
   <sys:String x:Key="Str.ReShadeMoveNo">Olduğu gibi bırak</sys:String>
   <sys:String x:Key="Str.ReShadeMoveNoBody">ReShade'de hiçbir şey değişmez. Kurulum notları bunu elle nasıl yapacağını anlatır.</sys:String>
+  <sys:String x:Key="Str.ModulesTitle">OpenNR modülleri</sys:String>
+  <sys:String x:Key="Str.ModulesCount">{1} modülden {0} açık</sys:String>
+  <sys:String x:Key="Str.ModuleReady">Hazır</sys:String>
+  <sys:String x:Key="Str.ModuleKOnly">Yalnızca K ön ayarı</sys:String>
+  <sys:String x:Key="Str.ModuleTooOld">Çok eski</sys:String>
+  <sys:String x:Key="Str.ModuleFetched">Kurulumda indirilir</sys:String>
+  <sys:String x:Key="Str.ModuleUpdates">{0} sürümüne güncellenebilir</sys:String>
 </ResourceDictionary>

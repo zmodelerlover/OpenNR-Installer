@@ -35,4 +35,11 @@
   <sys:String x:Key="Str.ReShadeMoveYesBody">Jis dedamas kaip ReShade64.dll, o OptiScaler.ini skiltyje [Plugins] nustatoma LoadReShade=true. {0} patenka į atsarginę kopiją, o pašalinimas jį grąžina.</sys:String>
   <sys:String x:Key="Str.ReShadeMoveNo">Palikti kaip yra</sys:String>
   <sys:String x:Key="Str.ReShadeMoveNoBody">ReShade niekas nesikeičia. Diegimo pastabose parašyta, kaip tai padaryti rankiniu būdu.</sys:String>
+  <sys:String x:Key="Str.ModulesTitle">OpenNR moduliai</sys:String>
+  <sys:String x:Key="Str.ModulesCount">Įjungta {0} iš {1}</sys:String>
+  <sys:String x:Key="Str.ModuleReady">Paruošta</sys:String>
+  <sys:String x:Key="Str.ModuleKOnly">Tik K presetas</sys:String>
+  <sys:String x:Key="Str.ModuleTooOld">Per sena versija</sys:String>
+  <sys:String x:Key="Str.ModuleFetched">Atsisiunčiama diegiant</sys:String>
+  <sys:String x:Key="Str.ModuleUpdates">Atnaujinama į {0}</sys:String>
 </ResourceDictionary>

@@ -57,12 +57,12 @@ public partial class GameSheet
         var shown = OpenRrCardFor(card);
         var offered = shown == OpenRrCard.Offered;
         var listed = ListedRr(card);
-        var (chip, kind, line) = shown switch
+        var (chip, kind, line, status) = shown switch
         {
-            OpenRrCard.Vulkan or OpenRrCard.NotCompatible => (Ui.Text("Str.OpenRrBlockedChip"), "err", Ui.Format("Str.OpenRrNotCompatible", listed!.Title)),
-            OpenRrCard.Remix => (Ui.Text("Str.OpenRrBlockedChip"), "err", Ui.Format("Str.OpenRrRemix", listed!.Title)),
+            OpenRrCard.Vulkan or OpenRrCard.NotCompatible => (Ui.Text("Str.OpenRrBlockedChip"), "err", Ui.Format("Str.OpenRrNotCompatible", listed!.Title), ""),
+            OpenRrCard.Remix => (Ui.Text("Str.OpenRrBlockedChip"), "err", Ui.Format("Str.OpenRrRemix", listed!.Title), ""),
             OpenRrCard.Offered => OpenRrLineFor(TargetFor(card), OptiApi(card)),
-            _ => ("", "", ""),
+            _ => ("", "", "", ""),
         };
         _setting = true;
         OpenRrSection.IsVisible = shown != OpenRrCard.Hidden;
@@ -71,7 +71,7 @@ public partial class GameSheet
         OpenRrSection.Title = Ui.Text(OpenRrRx7000 ? "Str.OpenRrToggleRx7000" : "Str.OpenRrToggle");
         OpenRrSection.Note = Ui.Text(OpenRrRx7000 ? "Str.OpenRrNoteRx7000" : "Str.OpenRrNote");
         // A listed game says so on the chip's tooltip.
-        OpenRrSection.Chip(chip, kind, offered && listed is not null ? Ui.Format("Str.OpenRrListed", listed.Title) : null);
+        OpenRrSection.Chip(chip, kind, offered && listed is not null ? Ui.Format("Str.OpenRrListed", listed.Title) : null, status);
         OpenRrSection.Line = line;
         // Older OpenRR versions have no RX 7000 kernels
         OpenRrSection.Versions(offered && !OpenRrRx7000 ? Session.Manifest?.OpenRrVersions().Select(c => c.Version).ToList() ?? [] : [],
@@ -95,22 +95,30 @@ public partial class GameSheet
     {
         SrFgPair.IsVisible = OpenSrSection.IsVisible || OpenRrSection.IsVisible || OpenFgSection.IsVisible;
         OptiExtras.IsVisible = SrFgPair.IsVisible || WrongGpuSection.IsVisible || WrongGpuRrSection.IsVisible || HostFgSection.IsVisible;
+        CountModules();
+    }
+
+    /// <summary>"2 of 3 on" over the row: the ticked ones of those shown.</summary>
+    private void CountModules()
+    {
+        var shown = new[] { OpenSrSection, OpenRrSection, OpenFgSection }.Where(t => t.IsVisible).ToList();
+        ModulesCount.Text = Ui.Format("Str.ModulesCount", shown.Count(t => t.IsChecked == true), shown.Count);
     }
 
     /// <summary>What the game's nvngx_dlssd.dll means for OpenRR, as the chip, its colour and the line beside it. None
     /// is a listed game: 310.9.1 is supplied.</summary>
-    private static (string Chip, string Kind, string Line) OpenRrLineFor(string target, GraphicsApi? api)
+    private static (string Chip, string Kind, string Line, string Status) OpenRrLineFor(string target, GraphicsApi? api)
     {
         var found = Work.OpenRrDlssd(target);
-        if (found.Count == 0) return (Ui.Text("Str.OpenRrMissingChip"), "", Ui.Text("Str.OpenRrHint"));
+        if (found.Count == 0) return (Ui.Text("Str.OpenRrMissingChip"), "", Ui.Text("Str.OpenRrHint"), Ui.Text("Str.ModuleFetched"));
         // A Vulkan game: opennr-rr\'s copy is read first and the game keeps its own
         var vulkan = Work.OpenRrVulkan(target, api);
         if (vulkan && found[0].Works || found.FirstOrDefault(d => !d.Works) is not { } off)
-            return (Ui.Text("Str.OpenRrFoundChip"), "ok", Ui.Text("Str.OpenRrFoundLine"));
+            return (Ui.Text("Str.OpenRrFoundChip"), "ok", Ui.Text("Str.OpenRrFoundLine"), Ui.Text("Str.ModuleReady"));
         var version = off.Version?.ToString() ?? "?";
         return (Ui.Format("Str.OpenRrVersionChip", version), "warn",
             Ui.Format(!Work.SupplyOpenRrDlssd ? "Str.OpenRrOtherDlssd" : vulkan ? "Str.OpenRrSuppliedVulkan" : "Str.OpenRrSupplied",
-                off.Path, version));
+                off.Path, version), Work.SupplyOpenRrDlssd ? Ui.Format("Str.ModuleUpdates", "310.9.1") : "");
     }
 
     private void OnOpenRrChanged(object? sender, RoutedEventArgs e)

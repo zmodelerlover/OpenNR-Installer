@@ -35,4 +35,11 @@
   <sys:String x:Key="Str.ReShadeMoveYesBody">ReShade64.dll로 들어가고 OptiScaler.ini의 [Plugins]에 LoadReShade=true가 설정됩니다. {0}은(는) 백업으로 옮겨지며, 제거하면 되돌립니다.</sys:String>
   <sys:String x:Key="Str.ReShadeMoveNo">그대로 두기</sys:String>
   <sys:String x:Key="Str.ReShadeMoveNoBody">ReShade는 아무것도 바뀌지 않습니다. 직접 하는 방법은 설치 안내에 있습니다.</sys:String>
+  <sys:String x:Key="Str.ModulesTitle">OpenNR 모듈</sys:String>
+  <sys:String x:Key="Str.ModulesCount">{1}개 중 {0}개 사용</sys:String>
+  <sys:String x:Key="Str.ModuleReady">준비됨</sys:String>
+  <sys:String x:Key="Str.ModuleKOnly">프리셋 K만</sys:String>
+  <sys:String x:Key="Str.ModuleTooOld">너무 오래된 버전</sys:String>
+  <sys:String x:Key="Str.ModuleFetched">설치 시 다운로드</sys:String>
+  <sys:String x:Key="Str.ModuleUpdates">{0}(으)로 업데이트 가능</sys:String>
 </ResourceDictionary>

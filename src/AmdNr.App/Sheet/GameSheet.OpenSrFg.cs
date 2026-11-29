@@ -71,9 +71,9 @@ public partial class GameSheet
             tile.IsChecked = offered && (sr ? card.Entry.OpenSr : card.Entry.OpenFg) == true;
             tile.Title = Ui.Text(SrFgRx7000 ? $"Str.{name}ToggleRx7000" : $"Str.{name}Toggle");
             tile.Note = Ui.Text(SrFgRx7000 ? $"Str.{name}NoteRx7000" : $"Str.{name}Note");
-            var (chip, kind, line) = block != SrFgBlock.None ?(Ui.Text("Str.SrFgApiChip"), "err", Ui.Text($"Str.{name}ApiLine"))
+            var (chip, kind, line, status) = block != SrFgBlock.None ? (Ui.Text("Str.SrFgApiChip"), "err", Ui.Text($"Str.{name}ApiLine"), "")
                 : sr ? OpenSrLine(target) : OpenFgLine(target, multiplier);
-            tile.Chip(chip, kind);
+            tile.Chip(chip, kind, status: status);
             tile.Line = line;
         }
         OpenSrSection.Versions(OpenSrSection.IsChecked == true ? Work.OpenSrPresets : [], card.Entry.OpenSrPreset ?? Work.OpenSrPresets[0],
@@ -84,22 +84,22 @@ public partial class GameSheet
         ShowExtras();
     }
 
-    private static (string Chip, string Kind, string Line) OpenSrLine(string target)
+    private static (string Chip, string Kind, string Line, string Status) OpenSrLine(string target)
     {
         if (Work.OpenSrDlss(target).FirstOrDefault() is not { } best)
-            return (Ui.Text("Str.OpenSrMissingChip"), "warn", Ui.Text("Str.OpenSrMissingLine"));
+            return (Ui.Text("Str.OpenSrMissingChip"), "warn", Ui.Text("Str.OpenSrMissingLine"), "");
         var version = best.Version?.ToString() ?? "?";
         var chip = Ui.Format("Str.OpenSrFoundChip", version);
-        return best.Version >= Work.OpenSrFloor ? (chip, "ok", Ui.Text("Str.OpenSrFoundLine"))
-            : best.Version >= Work.OpenSrKFloor ? (chip, "warn", Ui.Format("Str.OpenSrKOnlyLine", best.Path, version))
-            : (chip, "warn", Ui.Format("Str.OpenSrOldLine", best.Path, version));
+        return best.Version >= Work.OpenSrFloor ? (chip, "ok", Ui.Text("Str.OpenSrFoundLine"), Ui.Text("Str.ModuleReady"))
+            : best.Version >= Work.OpenSrKFloor ? (chip, "warn", Ui.Format("Str.OpenSrKOnlyLine", best.Path, version), Ui.Text("Str.ModuleKOnly"))
+            : (chip, "warn", Ui.Format("Str.OpenSrOldLine", best.Path, version), Ui.Text("Str.ModuleTooOld"));
     }
 
-    private static (string Chip, string Kind, string Line) OpenFgLine(string target, int multiplier) =>
+    private static (string Chip, string Kind, string Line, string Status) OpenFgLine(string target, int multiplier) =>
         Work.OpenFgDlssg(target).FirstOrDefault() is { } dlssg
             ? (Ui.Format("Str.OpenFgFoundChip", dlssg.Version?.ToString() ?? "?"), "ok",
-               multiplier >= 2 ? Ui.Format("Str.OpenFgUpscalerLine", multiplier) : Ui.Text("Str.OpenFgFoundLine"))
-            : (Ui.Text("Str.OpenFgMissingChip"), "warn", Ui.Text("Str.OpenFgMissingLine"));
+               multiplier >= 2 ? Ui.Format("Str.OpenFgUpscalerLine", multiplier) : Ui.Text("Str.OpenFgFoundLine"), Ui.Text("Str.ModuleReady"))
+            : (Ui.Text("Str.OpenFgMissingChip"), "warn", Ui.Text("Str.OpenFgMissingLine"), Ui.Text("Str.ModuleFetched"));
 
     private void OnOpenSrChanged(object? sender, RoutedEventArgs e)
     {

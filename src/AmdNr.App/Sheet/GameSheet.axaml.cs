@@ -27,6 +27,7 @@ public partial class GameSheet : UserControl
     {
         InitializeComponent();
         Side.Sheet = this;
+        foreach (var tile in new[] { OpenSrSection, OpenRrSection, OpenFgSection }) tile.Click += (_, _) => CountModules();
         ReportList.ItemsSource = _report;
         _report.CollectionChanged += (_, _) =>
         {

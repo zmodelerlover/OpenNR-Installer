@@ -35,4 +35,11 @@
   <sys:String x:Key="Str.ReShadeMoveYesBody">Він ставиться як ReShade64.dll, а в OptiScaler.ini в розділі [Plugins] з'являється LoadReShade=true. {0} іде в резервну копію, а під час видалення повертається.</sys:String>
   <sys:String x:Key="Str.ReShadeMoveNo">Залишити як є</sys:String>
   <sys:String x:Key="Str.ReShadeMoveNoBody">У ReShade нічого не змінюється. У нотатках про встановлення описано, як зробити це вручну.</sys:String>
+  <sys:String x:Key="Str.ModulesTitle">Модулі OpenNR</sys:String>
+  <sys:String x:Key="Str.ModulesCount">Увімкнено {0} з {1}</sys:String>
+  <sys:String x:Key="Str.ModuleReady">Готово</sys:String>
+  <sys:String x:Key="Str.ModuleKOnly">Лише пресет K</sys:String>
+  <sys:String x:Key="Str.ModuleTooOld">Застаріла версія</sys:String>
+  <sys:String x:Key="Str.ModuleFetched">Завантажиться під час встановлення</sys:String>
+  <sys:String x:Key="Str.ModuleUpdates">Оновиться до {0}</sys:String>
 </ResourceDictionary>

@@ -2,32 +2,37 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="AmdNr.App.OptionTile">
 
-  <!-- An opt-in under the NR runtime tiles (WrongGPU, OpenRR, danielblnc's DLSS-FG), drawn like them and lit the same
-       way while ticked: the box and its name, the (i) at the right edge, and under them a chip with the state and a
-       short line. -->
-  <Border x:Name="Tile" Classes="runtimeTile" Padding="12,8">
-    <Grid x:Name="Layout" ColumnDefinitions="Auto,*,Auto,Auto" RowDefinitions="Auto,Auto">
-      <CheckBox x:Name="Box" Grid.ColumnSpan="2" Click="OnClick">
-        <TextBlock x:Name="Label" FontWeight="SemiBold" TextWrapping="Wrap" />
+  <!-- An opt-in under the NR runtime tiles (OpenSR, OpenRR, OpenFG, WrongGPU), lit like them while ticked. As a card:
+       the box, the name over what it is, the menu and the (i), then under a rule the file it reads and its state.
+       Inline (WrongGPU): one row, the chip and the line beside the name. -->
+  <Border x:Name="Tile" Classes="runtimeTile" Padding="12,10">
+    <Grid x:Name="Layout" ColumnDefinitions="Auto,*,Auto,Auto" RowDefinitions="Auto,Auto,Auto">
+      <CheckBox x:Name="Box" Grid.ColumnSpan="2" Click="OnClick" VerticalAlignment="Top">
+        <StackPanel Spacing="1">
+          <TextBlock x:Name="Label" FontWeight="SemiBold" TextWrapping="Wrap" />
+          <TextBlock x:Name="Sub" Classes="muted" FontSize="12" TextWrapping="Wrap" IsVisible="False" />
+        </StackPanel>
       </CheckBox>
       <!-- A version menu in the title row, for a tile that has one: it takes no height of its own. -->
-      <Button x:Name="Pick" Grid.Column="2" IsVisible="False" Padding="6,0" MinHeight="0" VerticalAlignment="Top" Margin="6,0,0,0">
+      <Button x:Name="Pick" Grid.Column="2" IsVisible="False" Padding="6,2" MinHeight="0" VerticalAlignment="Top" Margin="6,0,0,0">
         <StackPanel Orientation="Horizontal" Spacing="3">
-          <TextBlock x:Name="PickText" Classes="muted" FontSize="12" VerticalAlignment="Center" />
+          <TextBlock x:Name="PickText" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
           <PathIcon Data="{StaticResource IconChevronDown}" Width="10" Height="10" VerticalAlignment="Center" />
         </StackPanel>
       </Button>
-      <Border x:Name="Info" Grid.Column="3" Classes="info" VerticalAlignment="Top" Margin="6,1,0,0">
+      <Border x:Name="Info" Grid.Column="3" Classes="info" VerticalAlignment="Top" Margin="6,3,0,0">
         <PathIcon Data="{StaticResource IconInfo}" />
       </Border>
-      <DockPanel x:Name="Under" Grid.Row="1" Grid.ColumnSpan="4" Margin="28,4,0,0">
-        <Border x:Name="StateChip" DockPanel.Dock="Top" HorizontalAlignment="Left" Margin="0,0,8,2" VerticalAlignment="Center">
-          <StackPanel Orientation="Horizontal" Spacing="4">
-            <PathIcon x:Name="Dot" Data="{StaticResource IconDot}" Width="10" Height="10" VerticalAlignment="Center" />
-            <TextBlock x:Name="ChipText" />
+      <Border x:Name="Rule" Grid.Row="1" Grid.ColumnSpan="4" Height="1" Margin="0,10,0,8" Background="{DynamicResource BorderStrong}" />
+      <DockPanel x:Name="Under" Grid.Row="2" Grid.ColumnSpan="4">
+        <TextBlock x:Name="StatusText" DockPanel.Dock="Right" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" Margin="8,0,0,0" />
+        <Border x:Name="StateChip" DockPanel.Dock="Left" HorizontalAlignment="Left" Margin="0,0,8,0" VerticalAlignment="Center">
+          <StackPanel Orientation="Horizontal" Spacing="5">
+            <PathIcon x:Name="Dot" Data="{StaticResource IconDot}" Width="9" Height="9" VerticalAlignment="Center" />
+            <TextBlock x:Name="ChipText" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
           </StackPanel>
         </Border>
-        <TextBlock x:Name="LineText" Classes="muted" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,0,2" />
+        <TextBlock x:Name="LineText" Classes="muted" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
       </DockPanel>
     </Grid>
   </Border>

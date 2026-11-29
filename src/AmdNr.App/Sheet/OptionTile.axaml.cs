@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 
 namespace AmdNr.App;
 
@@ -11,24 +12,28 @@ public partial class OptionTile : UserControl
     public static readonly StyledProperty<string?> NoteProperty = AvaloniaProperty.Register<OptionTile, string?>(nameof(Note));
     public static readonly StyledProperty<bool> InlineProperty = AvaloniaProperty.Register<OptionTile, bool>(nameof(Inline));
 
-    /// <summary>One thin row: the chip and the line beside the name instead of under it.</summary>
-    public bool Inline { get => GetValue(InlineProperty); set => SetValue(InlineProperty, value); }
-
     // A chip of this kind says what an unticked box means, and goes while the box is ticked.
     private const string OffKind = "off";
+    private static readonly FontFamily Mono = new("Cascadia Mono, Consolas, monospace");
     private string _kind = "";
+    private string _line = "";
 
     public OptionTile()
     {
         InitializeComponent();
         Box.IsCheckedChanged += (_, _) => Lit();
+        Lay();
     }
 
-    /// <summary>The box's name, and what screen readers call it.</summary>
+    /// <summary>The box's name, and what screen readers call it. As a card, "Name (what it is, RX 9000)" is shown as the
+    /// name over what it is, the RX 9000 left out: the tile only shows on a card that runs it.</summary>
     public string? Title { get => GetValue(TitleProperty); set => SetValue(TitleProperty, value); }
 
     /// <summary>The (i)'s tooltip.</summary>
     public string? Note { get => GetValue(NoteProperty); set => SetValue(NoteProperty, value); }
+
+    /// <summary>One thin row: the chip and the line beside the name, no rule and no state.</summary>
+    public bool Inline { get => GetValue(InlineProperty); set => SetValue(InlineProperty, value); }
 
     /// <summary>The box was clicked.</summary>
     public event EventHandler<RoutedEventArgs>? Click;
@@ -37,32 +42,38 @@ public partial class OptionTile : UserControl
 
     public bool BoxEnabled { set => Box.IsEnabled = value; }
 
-    /// <summary>The line beside the chip, hidden when empty.</summary>
+    /// <summary>What the chip means in a sentence: beside it inline, in the (i)'s tooltip on a card.</summary>
     public string Line
     {
-        get => LineText.Text ?? "";
+        get => _line;
         set
         {
+            _line = value;
             LineText.Text = value;
-            // Inline, a long line is cut: the whole of it on hover
-            ToolTip.SetTip(LineText, Inline ? value : null);
+            ToolTip.SetTip(LineText, value);
+            Tips();
             Lit();
         }
     }
 
     /// <summary>The chip: its text (none for no chip), its colour ("ok", "warn", "err", "" for grey, or "off" for a
-    /// grey one shown only while unticked) and an optional tooltip.</summary>
-    public void Chip(string text, string kind = "", string? tip = null)
+    /// grey one shown only while unticked), an optional tooltip and, on a card, the state at the right edge.</summary>
+    public void Chip(string text, string kind = "", string? tip = null, string status = "")
     {
         ChipText.Text = text;
+        StatusText.Text = status;
         _kind = kind;
-        // A grey chip is a tag, as on the game tiles; a coloured one a status pill.
         var coloured = kind is "ok" or "warn" or "err";
-        StateChip.Classes.Set("tag", !coloured);
-        StateChip.Classes.Set("quiet", !coloured);
-        StateChip.Classes.Set("status", coloured);
-        foreach (var k in new[] { "ok", "warn", "err" }) StateChip.Classes.Set(k, k == kind);
-        Dot.IsVisible = coloured;
+        var brush = coloured ? Resource(kind switch { "ok" => "Ok", "warn" => "Warn", _ => "Err" }) : Resource("Muted");
+        StatusText.Foreground = brush;
+        Dot.Foreground = brush;
+        // Inline, a grey chip is a tag, as on the game tiles, and a coloured one a status pill. On a card, the file and
+        // its version after a dot of the state's colour.
+        StateChip.Classes.Set("tag", Inline && !coloured);
+        StateChip.Classes.Set("quiet", Inline && !coloured);
+        StateChip.Classes.Set("status", Inline && coloured);
+        foreach (var k in new[] { "ok", "warn", "err" }) StateChip.Classes.Set(k, Inline && k == kind);
+        Dot.IsVisible = coloured || !Inline;
         ToolTip.SetTip(StateChip, string.IsNullOrEmpty(tip) ? null : tip);
         Lit();
     }
@@ -84,35 +95,67 @@ public partial class OptionTile : UserControl
         }
     }
 
+    // From the application: a sheet refreshed before it is laid out has no tree to look the palette up in yet
+    private static IBrush? Resource(string key) =>
+        Application.Current?.TryGetResource(key, null, out var value) == true ? value as IBrush : null;
+
     private void Lit()
     {
         var on = Box.IsChecked == true;
         Tile.Classes.Set("on", on);
         StateChip.IsVisible = ChipText.Text is { Length: > 0 } && !(on && _kind == OffKind);
-        LineText.IsVisible = LineText.Text is { Length: > 0 };
-        Under.IsVisible = StateChip.IsVisible || LineText.IsVisible;
+        LineText.IsVisible = Inline && _line.Length > 0;
+        StatusText.IsVisible = !Inline && StatusText.Text is { Length: > 0 };
+        Under.IsVisible = StateChip.IsVisible || LineText.IsVisible || StatusText.IsVisible;
+        Rule.IsVisible = !Inline && Under.IsVisible;
+    }
+
+    // The card keeps its sentence in the (i), under the note
+    private void Tips() => ToolTip.SetTip(Info, Inline || _line.Length == 0 ? Note : $"{Note}\n\n{_line}");
+
+    private void Name()
+    {
+        var title = Title ?? "";
+        var open = title.IndexOf(" (", StringComparison.Ordinal);
+        var card = !Inline && open > 0 && title.EndsWith(')');
+        Label.Text = card ? title[..open] : title;
+        Sub.Text = card ? string.Join(", ", title[(open + 2)..^1].Split(", ").Where(p => p != "RX 9000")) : "";
+        Sub.IsVisible = Sub.Text.Length > 0;
+        AutomationProperties.SetName(Box, title);
+    }
+
+    private void Lay()
+    {
+        Grid.SetColumnSpan(Box, Inline ? 1 : 2);
+        Grid.SetRow(Under, Inline ? 0 : 2);
+        Grid.SetColumn(Under, Inline ? 1 : 0);
+        Grid.SetColumnSpan(Under, Inline ? 1 : 4);
+        Under.Margin = Inline ? new Thickness(12, 0, 0, 0) : default;
+        Box.VerticalAlignment = Inline ? Avalonia.Layout.VerticalAlignment.Center : Avalonia.Layout.VerticalAlignment.Top;
+        if (Inline)
+        {
+            ChipText.ClearValue(TextBlock.FontFamilyProperty);
+            ChipText.ClearValue(TextBlock.FontSizeProperty);
+        }
+        else
+        {
+            ChipText.FontFamily = Mono;
+            ChipText.FontSize = 12.5;
+        }
+        Tile.Padding = Inline ? new Thickness(12, 8) : new Thickness(12, 10);
     }
 
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
-        if (change.Property == TitleProperty)
-        {
-            Label.Text = Title;
-            AutomationProperties.SetName(Box, Title);
-        }
-        else if (change.Property == NoteProperty) ToolTip.SetTip(Info, Note);
+        if (change.Property == TitleProperty) Name();
+        else if (change.Property == NoteProperty) Tips();
         else if (change.Property == InlineProperty)
         {
-            Grid.SetColumnSpan(Box, Inline ? 1 : 2);
-            Grid.SetRow(Under, Inline ? 0 : 1);
-            Grid.SetColumn(Under, Inline ? 1 : 0);
-            Grid.SetColumnSpan(Under, Inline ? 1 : 4);
-            Under.Margin = Inline ? new Thickness(12, 0, 0, 0) : new Thickness(28, 4, 0, 0);
-            Under.VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center;
-            DockPanel.SetDock(StateChip, Inline ? Dock.Left : Dock.Top);
-            LineText.TextWrapping = Inline ? Avalonia.Media.TextWrapping.NoWrap : Avalonia.Media.TextWrapping.Wrap;
-            LineText.TextTrimming = Inline ? Avalonia.Media.TextTrimming.CharacterEllipsis : Avalonia.Media.TextTrimming.None;
+            Lay();
+            Name();
+            Tips();
+            Lit();
         }
     }
 

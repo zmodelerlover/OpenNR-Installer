@@ -35,4 +35,11 @@
   <sys:String x:Key="Str.ReShadeMoveYesBody">ReShade64.dll néven kerül be, az OptiScaler.ini [Plugins] szakaszában LoadReShade=true értékkel. A(z) {0} a biztonsági mentésbe kerül, az eltávolítás visszateszi.</sys:String>
   <sys:String x:Key="Str.ReShadeMoveNo">Hagyd úgy, ahogy van</sys:String>
   <sys:String x:Key="Str.ReShadeMoveNoBody">A ReShade-en nem változik semmi. A telepítési jegyzet leírja, hogyan kell kézzel.</sys:String>
+  <sys:String x:Key="Str.ModulesTitle">OpenNR-modulok</sys:String>
+  <sys:String x:Key="Str.ModulesCount">{0}/{1} bekapcsolva</sys:String>
+  <sys:String x:Key="Str.ModuleReady">Kész</sys:String>
+  <sys:String x:Key="Str.ModuleKOnly">Csak K preset</sys:String>
+  <sys:String x:Key="Str.ModuleTooOld">Túl régi</sys:String>
+  <sys:String x:Key="Str.ModuleFetched">Telepítéskor letöltődik</sys:String>
+  <sys:String x:Key="Str.ModuleUpdates">Frissíthető: {0}</sys:String>
 </ResourceDictionary>

@@ -40,7 +40,7 @@ internal static class MochizukiFlow
         }
         check(until(() => runtimes.IsEffectivelyVisible && !section.IsVisible
                           && runtimes.GetVisualDescendants().OfType<CheckBox>().Any(b => b.IsEffectivelyVisible
-                              && b.Content is string label && label.StartsWith("mochizuki") && b.IsChecked == true), 5),
+                              && Avalonia.Automation.AutomationProperties.GetName(b)?.StartsWith("mochizuki") == true && b.IsChecked == true), 5),
             "on RX 9000 the NR runtime row has mochizuki ticked");
         until(() => false, 1); // a second of layout and render ticks before the picture
         if (runtimes.FindAncestorOfType<ScrollViewer>() is { Content: Visual content } scroll

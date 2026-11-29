@@ -77,8 +77,7 @@
                     <TextBlock x:Name="UninstallLabel" Text="{DynamicResource Str.Uninstall}" VerticalAlignment="Center" />
                   </StackPanel>
                 </Button>
-                <!-- The install can say "done" and the game still show nothing: that is the most common
-                     failure this project has, so the report sits by Install and Play, whatever the result. -->
+                <!-- The install can say "done" and the game still show nothing, so the report sits by Install and Play. -->
                 <Button x:Name="ReportButton" Classes="ghost" Click="OnReport" HorizontalAlignment="Stretch"
                         HorizontalContentAlignment="Center" AutomationProperties.Name="{DynamicResource Str.Report}">
                   <ToolTip.Tip>
@@ -379,13 +378,14 @@
                         <StackPanel x:Name="OptiRuntimes" Spacing="8" IsVisible="False"><StackPanel Orientation="Horizontal"><TextBlock Text="{DynamicResource Str.MochizukiSection}" Classes="section" /><!-- tiles: GameSheet.Runtimes.cs -->
                           <Border Classes="info" ToolTip.Tip="{DynamicResource Str.RuntimesHint}"><PathIcon Data="{StaticResource IconInfo}" /></Border></StackPanel></StackPanel>
                         <Border x:Name="OptiExtras" BorderBrush="{DynamicResource Border}" BorderThickness="0,1,0,0" Padding="0,12,0,0" IsVisible="False"><!-- opt-ins, tiles like the runtimes' -->
-                          <StackPanel Spacing="8"><UniformGrid x:Name="SrFgPair" Rows="1" Margin="-4,0"><!-- OpenSR, OpenRR and OpenFG side by side; the ones shown share the row -->
+                          <StackPanel Spacing="8"><Grid x:Name="ModulesHead" ColumnDefinitions="*,Auto" IsVisible="{Binding #SrFgPair.IsVisible}"><TextBlock Text="{DynamicResource Str.ModulesTitle}" Classes="section" VerticalAlignment="Center" /><TextBlock Grid.Column="1" x:Name="ModulesCount" Classes="caption" VerticalAlignment="Center" /></Grid>
+                            <UniformGrid x:Name="SrFgPair" Rows="1" Margin="-4,0"><!-- OpenSR, OpenRR and OpenFG side by side; the ones shown share the row -->
                             <local:OptionTile x:Name="OpenSrSection" Margin="4,0" IsVisible="False" Title="{DynamicResource Str.OpenSrToggle}" Note="{DynamicResource Str.OpenSrNote}" /><!-- GameSheet.OpenSrFg.cs -->
                             <local:OptionTile x:Name="OpenRrSection" Margin="4,0" IsVisible="False" Title="{DynamicResource Str.OpenRrToggle}" Note="{DynamicResource Str.OpenRrNote}" /><!-- GameSheet.OpenRr.cs -->
                             <local:OptionTile x:Name="OpenFgSection" Margin="4,0" IsVisible="False" Title="{DynamicResource Str.OpenFgToggle}" Note="{DynamicResource Str.OpenFgNote}" /></UniformGrid>
                             <local:OptionTile x:Name="WrongGpuSection" Inline="True" IsVisible="False" Title="{DynamicResource Str.WrongGpuToggle}" Note="{DynamicResource Str.WrongGpuNote}" /><!-- GameSheet.WrongGpu.cs -->
                             <local:OptionTile x:Name="WrongGpuRrSection" Inline="True" IsVisible="False" Title="{DynamicResource Str.WrongGpuRrToggle}" Note="{DynamicResource Str.WrongGpuRrNote}" />
-                            <local:OptionTile x:Name="HostFgSection" IsVisible="False" Title="{DynamicResource Str.HostFgToggle}" Note="{DynamicResource Str.HostFgNote}" /></StackPanel></Border><!-- GameSheet.HostFg.cs -->
+                            <local:OptionTile x:Name="HostFgSection" Inline="True" IsVisible="False" Title="{DynamicResource Str.HostFgToggle}" Note="{DynamicResource Str.HostFgNote}" /></StackPanel></Border><!-- GameSheet.HostFg.cs -->
                       </StackPanel>
                     </Border>
                     <local:ReFrameworkCard x:Name="ReFrameworkPanel" IsVisible="False" /><!-- either route: GameSheet.ReFramework.cs -->
