@@ -193,6 +193,59 @@ public class OpenSrFgTests
         Assert.False(File.Exists(Path.Combine(game, Work.OpenSrRuntimeName)));
     }
 
+    /// <summary>The real archives, laid out as pin-opensr-openfg.ps1 made them, over an install of a version without
+    /// them, on an RX 9000 and an RX 7000. Set AMDNR_TEST_SRFG_DIR to a folder holding that payload.json and files\
+    /// with the four archives; skipped otherwise.</summary>
+    [Fact]
+    public void TheRealArchivesInstallOverAnOlderVersionAndComeOut()
+    {
+        var from = Environment.GetEnvironmentVariable("AMDNR_TEST_SRFG_DIR");
+        if (string.IsNullOrWhiteSpace(from) || !File.Exists(Path.Combine(from, "payload.json"))) return;
+        var manifest = PayloadManifest.Parse(File.ReadAllText(Path.Combine(from, "payload.json"))).Newest(PayloadManifest.OptiScalerComponent);
+        foreach (var rx7000 in new[] { false, true })
+        {
+            var tag = rx7000 ? "sf-real-7000" : "sf-real-9000";
+            var real = rx7000 ? manifest.Pins()
+                : manifest.Without(PayloadManifest.OpenSrGfx11Component, PayloadManifest.OpenFgGfx11Component).Pins();
+            var (src, pins) = OptiScalerRouteTests.Payloads(tag, "0.6.10-opennr");
+            var game = Game(tag, dlss: "310.9.16.0", dlssg: "310.9.16.0");
+            Assert.False(Work.Install(game, src, Preset.OptiScaler, pins).Failed);
+
+            foreach (var c in PayloadManifest.OpenSrFgComponents.Where(c => rx7000 || !c.EndsWith("gfx11")))
+            {
+                var component = manifest.Component(c);
+                using var zip = System.IO.Compression.ZipFile.OpenRead(Path.Combine(from, "files", component.Files[0].Name));
+                foreach (var f in component.Installed)
+                {
+                    var to = Path.Combine(src, f.RelativePath);
+                    Directory.CreateDirectory(Path.GetDirectoryName(to)!);
+                    using (var entry = zip.GetEntry(f.RelativePath)!.Open())
+                    using (var file = File.Create(to)) entry.CopyTo(file);
+                }
+            }
+            (pins.OpenSrFiles, pins.OpenSrVersion, pins.OpenFgFiles, pins.OpenFgVersion) = (real.OpenSrFiles, real.OpenSrVersion, real.OpenFgFiles, real.OpenFgVersion);
+            (pins.OpenSr, pins.OpenFg) = (true, true);
+            var report = Work.Install(game, src, Preset.OptiScaler, pins);
+            Assert.False(report.Failed, report.ToLog("install"));
+            int Count(string dir) => Directory.Exists(Path.Combine(game, dir)) ? Directory.GetFiles(Path.Combine(game, dir)).Length : 0;
+            Assert.Equal(196, Directory.GetFiles(Path.Combine(game, "opensr"), "*.spv").Length);
+            Assert.Equal(2, Count("opensr/aco"));
+            Assert.Equal(34, Count("openfg"));
+            Assert.Equal(32, Count("openfg/net"));
+            Assert.Equal(rx7000 ? 148 : 0, Count("opensr-gfx11"));
+            Assert.Equal(rx7000 ? 34 : 0, Count("openfg/net-gfx11"));
+            foreach (var (path, sha) in real.OpenSrFiles.Concat(real.OpenFgFiles))
+                Assert.Equal(sha, Engine.HashFile(Path.Combine(game, Work.OpenSrFgDestination(path)!)));
+            foreach (var dir in new[] { "opensr", "openfg" })
+                Assert.Empty(Directory.GetFiles(Path.Combine(game, dir), "nvngx*", SearchOption.AllDirectories));
+
+            var gone = Work.Uninstall(game, Preset.OptiScaler);
+            Assert.False(gone.Failed, gone.ToLog("uninstall"));
+            foreach (var left in new[] { "opensr", "opensr-gfx11", "openfg", Work.OpenSrRuntimeName, Work.OpenFgRuntimeName })
+                Assert.False(Path.Exists(Path.Combine(game, left)), left);
+        }
+    }
+
     [Fact]
     public void TheReportNamesWhyOpenSrOrOpenFgDidNotRun()
     {
