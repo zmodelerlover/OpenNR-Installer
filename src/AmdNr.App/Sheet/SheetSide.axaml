@@ -40,6 +40,8 @@
       <TextBlock Text="{Binding Path}" Classes="muted path" TextTrimming="PathSegmentEllipsis"
                  ToolTip.Tip="{Binding Path}" />
     </StackPanel>
+    <!-- Install above Play, Uninstall and Report under it: the sheet's own buttons, placed here by the sheet. -->
+    <ContentControl Content="{Binding $parent[local:SheetSide].Above}" />
     <!-- Green: Install is the one red button on this sheet, and Play must not look like it. -->
     <Button x:Name="PlayButton" x:FieldModifier="internal" Classes="play large" HorizontalAlignment="Stretch"
             HorizontalContentAlignment="Center" Click="OnPlay"
@@ -49,6 +51,7 @@
         <TextBlock x:Name="PlayLabel" x:FieldModifier="internal" Text="{DynamicResource Str.Play}" VerticalAlignment="Center" />
       </StackPanel>
     </Button>
+    <ContentControl Content="{Binding $parent[local:SheetSide].Below}" />
     <!-- Only for a game that has something installed to keep up to date. -->
     <!-- A row of its own, set apart: the switch at one end, what it does at the other. -->
     <Border IsVisible="{Binding Installed}" Background="{DynamicResource SurfaceHigh}" CornerRadius="8"
@@ -62,40 +65,44 @@
                    VerticalAlignment="Center" FontSize="13" />
       </Grid>
     </Border>
-    <Button Classes="ghost" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
-            Click="OnOpenFolder" AutomationProperties.Name="{DynamicResource Str.OpenFolder}">
-      <StackPanel Orientation="Horizontal" Spacing="8">
+    <!-- Open folder, NR settings and Remove as one row of icons, each named in its tooltip: three rows of their own
+         pushed the column past the sheet's height. -->
+    <UniformGrid Rows="1" ColumnSpacing="8">
+      <Button Classes="ghost" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+              Click="OnOpenFolder" ToolTip.Tip="{DynamicResource Str.OpenFolder}" AutomationProperties.Name="{DynamicResource Str.OpenFolder}">
         <PathIcon Data="{StaticResource IconFolder}" />
-        <TextBlock Text="{DynamicResource Str.OpenFolder}" VerticalAlignment="Center" />
-      </StackPanel>
-    </Button>
-    <!-- This game's NR settings in one file, out or in. Only once the mod is in: before, there are none. -->
-    <Button x:Name="TransferButton" x:FieldModifier="internal" Classes="ghost" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
-            IsVisible="{Binding Installed}" ToolTip.Tip="{DynamicResource Str.TransferTip}"
-            AutomationProperties.Name="{DynamicResource Str.Transfer}">
-      <StackPanel Orientation="Horizontal" Spacing="8">
+      </Button>
+      <!-- This game's NR settings in one file, out or in. Only once the mod is in: before, there are none. -->
+      <Button x:Name="TransferButton" x:FieldModifier="internal" Classes="ghost" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+              IsVisible="{Binding Installed}" AutomationProperties.Name="{DynamicResource Str.Transfer}">
+        <ToolTip.Tip>
+          <StackPanel Spacing="4">
+            <TextBlock Text="{DynamicResource Str.Transfer}" FontWeight="SemiBold" />
+            <TextBlock Text="{DynamicResource Str.TransferTip}" />
+          </StackPanel>
+        </ToolTip.Tip>
         <PathIcon Data="{StaticResource IconTune}" />
-        <TextBlock Text="{DynamicResource Str.Transfer}" VerticalAlignment="Center" />
-      </StackPanel>
-      <Button.Flyout>
-        <MenuFlyout Placement="BottomEdgeAlignedLeft">
-          <MenuItem Header="{DynamicResource Str.TransferExport}" Click="OnExportSettings">
-            <MenuItem.Icon><PathIcon Data="{StaticResource IconUpload}" /></MenuItem.Icon>
-          </MenuItem>
-          <MenuItem Header="{DynamicResource Str.TransferImport}" Click="OnImportSettings">
-            <MenuItem.Icon><PathIcon Data="{StaticResource IconDownload}" /></MenuItem.Icon>
-          </MenuItem>
-        </MenuFlyout>
-      </Button.Flyout>
-    </Button>
-    <Button x:Name="RemoveButton" x:FieldModifier="internal" Classes="ghost" HorizontalAlignment="Stretch"
-            HorizontalContentAlignment="Center" Click="OnRemoveGame"
-            ToolTip.Tip="{DynamicResource Str.RemoveGameHint}"
-            AutomationProperties.Name="{DynamicResource Str.RemoveGame}">
-      <StackPanel Orientation="Horizontal" Spacing="8">
+        <Button.Flyout>
+          <MenuFlyout Placement="BottomEdgeAlignedLeft">
+            <MenuItem Header="{DynamicResource Str.TransferExport}" Click="OnExportSettings">
+              <MenuItem.Icon><PathIcon Data="{StaticResource IconUpload}" /></MenuItem.Icon>
+            </MenuItem>
+            <MenuItem Header="{DynamicResource Str.TransferImport}" Click="OnImportSettings">
+              <MenuItem.Icon><PathIcon Data="{StaticResource IconDownload}" /></MenuItem.Icon>
+            </MenuItem>
+          </MenuFlyout>
+        </Button.Flyout>
+      </Button>
+      <Button x:Name="RemoveButton" x:FieldModifier="internal" Classes="ghost" HorizontalAlignment="Stretch"
+              HorizontalContentAlignment="Center" Click="OnRemoveGame" AutomationProperties.Name="{DynamicResource Str.RemoveGame}">
+        <ToolTip.Tip>
+          <StackPanel Spacing="4">
+            <TextBlock Text="{DynamicResource Str.RemoveGame}" FontWeight="SemiBold" />
+            <TextBlock Text="{DynamicResource Str.RemoveGameHint}" />
+          </StackPanel>
+        </ToolTip.Tip>
         <PathIcon Data="{StaticResource IconDelete}" />
-        <TextBlock Text="{DynamicResource Str.RemoveGame}" VerticalAlignment="Center" />
-      </StackPanel>
-    </Button>
+      </Button>
+    </UniformGrid>
   </StackPanel>
 </UserControl>

@@ -40,10 +40,10 @@ internal static class SessionFlow
             $"a session that ran says so, with its frames, the network's time and the runtime ({detail.Text})");
         save(main, "flow-session-ran");
 
-        // In the window's sheet, half its width is too narrow for a path: Detected under the last session. Docked
-        // beside the list view on a large window, where the sheet is wider, the two side by side and as tall as each other.
+        // The window's sheet is wide enough for the two side by side, and so is the docked one beside the list view,
+        // as tall as each other.
         var detected = Named<Border>("DetectedPart");
-        check(Grid.GetRow(detected) == 1 && Grid.GetColumn(detected) == 0, "in the window's sheet Detected sits under the last session");
+        check(Grid.GetRow(detected) == 0 && Grid.GetColumn(detected) == 2, "in the window's sheet Detected sits beside the last session");
         var library = main.GetVisualDescendants().OfType<LibraryPage>().First();
         library.FindControl<Button>("ListViewButton")!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         (main.Width, main.Height) = (1920, 1040);

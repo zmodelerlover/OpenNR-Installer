@@ -50,11 +50,55 @@
         </Button>
 
         <Grid x:Name="ContentGrid" ColumnDefinitions="Auto,*">
-          <local:SheetSide x:Name="Side" Grid.Column="0" />
+          <local:SheetSide x:Name="Side" Grid.Column="0">
+            <local:SheetSide.Above>
+              <StackPanel Spacing="8">
+                <Button x:Name="InstallButton" Classes="primary large" Click="OnInstall" HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center" AutomationProperties.Name="{DynamicResource Str.Install}">
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <PathIcon x:Name="InstallIcon" Data="{StaticResource IconDownload}" />
+                    <Arc x:Name="InstallSpin" Classes="spin" Stroke="White" IsVisible="False" />
+                    <TextBlock x:Name="InstallLabel" Text="{DynamicResource Str.Install}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                  </StackPanel>
+                </Button>
+                <ProgressBar x:Name="Progress" Height="4" MinHeight="4" IsVisible="False" CornerRadius="2"
+                             Foreground="{DynamicResource AccentHover}" Background="{DynamicResource SurfaceTop}" />
+                <TextBlock x:Name="StatusText" Classes="muted" TextWrapping="Wrap" FontSize="12"
+                           IsVisible="{Binding $self.Text, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+              </StackPanel>
+            </local:SheetSide.Above>
+            <local:SheetSide.Below>
+              <StackPanel Spacing="8">
+                <Button x:Name="UninstallButton" Classes="ghost danger" Click="OnUninstall" HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center" AutomationProperties.Name="{DynamicResource Str.Uninstall}">
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <PathIcon x:Name="UninstallIcon" Data="{StaticResource IconDelete}" />
+                    <Arc x:Name="UninstallSpin" Classes="spin" Stroke="{DynamicResource Text}" IsVisible="False" />
+                    <TextBlock x:Name="UninstallLabel" Text="{DynamicResource Str.Uninstall}" VerticalAlignment="Center" />
+                  </StackPanel>
+                </Button>
+                <!-- The install can say "done" and the game still show nothing: that is the most common
+                     failure this project has, so the report sits by Install and Play, whatever the result. -->
+                <Button x:Name="ReportButton" Classes="ghost" Click="OnReport" HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center" AutomationProperties.Name="{DynamicResource Str.Report}">
+                  <ToolTip.Tip>
+                    <StackPanel Spacing="4">
+                      <TextBlock Text="{DynamicResource Str.ReportTitle}" FontWeight="SemiBold" />
+                      <TextBlock Text="{DynamicResource Str.ReportBody}" />
+                    </StackPanel>
+                  </ToolTip.Tip>
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <PathIcon Data="{StaticResource IconReport}" />
+                    <TextBlock Text="{DynamicResource Str.Report}" VerticalAlignment="Center" />
+                  </StackPanel>
+                </Button>
+              </StackPanel>
+            </local:SheetSide.Below>
+          </local:SheetSide>
 
-          <Grid Grid.Column="1" RowDefinitions="Auto,*,Auto" Margin="28,0,0,0">
+          <Grid Grid.Column="1" RowDefinitions="Auto,*" Margin="20,0,0,0">
             <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
-              <StackPanel Grid.Column="0" Spacing="10" Margin="0,4,0,0">
+              <StackPanel Grid.Column="0" Spacing="6">
                 <StackPanel Orientation="Horizontal" Spacing="6">
                   <Border Classes="tag">
                     <Panel>
@@ -101,8 +145,8 @@
             </Grid>
 
             <!-- The gutter for the scroll bar is the content's margin, given back while the bar shows (ScrollGutter). -->
-            <ScrollViewer Grid.Row="1" x:Name="ReportScroll" Margin="0,12,0,0" local:ScrollGutter.Size="10" HorizontalScrollBarVisibility="Disabled">
-              <StackPanel Spacing="18" Margin="0,0,10,4">
+            <ScrollViewer Grid.Row="1" x:Name="ReportScroll" Margin="0,10,0,0" local:ScrollGutter.Size="10" HorizontalScrollBarVisibility="Disabled">
+              <StackPanel Spacing="14" Margin="0,0,10,4">
                 <!-- The verdict, or what the running action is doing: straight in the stack, so with none of it shown the stack adds no spacing for it. -->
                   <Border x:Name="ReportEmpty" Classes="result" IsVisible="False">
                     <StackPanel Orientation="Horizontal" Spacing="12">
@@ -147,7 +191,7 @@
                   </Grid>
 
                 <!-- Everything the person can change, locked as one while something is running. -->
-                <StackPanel x:Name="Options" Spacing="18">
+                <StackPanel x:Name="Options" Spacing="14">
                   <!-- The last session (GameSheet.Session.cs) beside what the route is read off and where it installs (LayInfo). -->
                   <Grid x:Name="InfoRow" ColumnDefinitions="*,12,*" RowDefinitions="Auto,Auto,Auto">
                     <local:SessionBox x:Name="LastSession" IsVisible="False" />
@@ -335,13 +379,12 @@
                         <StackPanel x:Name="OptiRuntimes" Spacing="8" IsVisible="False"><StackPanel Orientation="Horizontal"><TextBlock Text="{DynamicResource Str.MochizukiSection}" Classes="section" /><!-- tiles: GameSheet.Runtimes.cs -->
                           <Border Classes="info" ToolTip.Tip="{DynamicResource Str.RuntimesHint}"><PathIcon Data="{StaticResource IconInfo}" /></Border></StackPanel></StackPanel>
                         <Border x:Name="OptiExtras" BorderBrush="{DynamicResource Border}" BorderThickness="0,1,0,0" Padding="0,12,0,0" IsVisible="False"><!-- opt-ins, tiles like the runtimes' -->
-                          <StackPanel Spacing="8"><UniformGrid x:Name="OptiPair" Rows="1" Margin="-4,0"><!-- WrongGPU and OpenRR side by side, one alone full width -->
-                            <local:OptionTile x:Name="WrongGpuSection" Margin="4,0" IsVisible="False" Title="{DynamicResource Str.WrongGpuToggle}" Note="{DynamicResource Str.WrongGpuNote}" /><!-- GameSheet.WrongGpu.cs -->
-                            <local:OptionTile x:Name="OpenRrSection" Margin="4,0" IsVisible="False" Title="{DynamicResource Str.OpenRrToggle}" Note="{DynamicResource Str.OpenRrNote}" /></UniformGrid><!-- GameSheet.OpenRr.cs -->
-                            <local:OptionTile x:Name="WrongGpuRrSection" IsVisible="False" Title="{DynamicResource Str.WrongGpuRrToggle}" Note="{DynamicResource Str.WrongGpuRrNote}" /><!-- GameSheet.WrongGpu.cs -->
-                            <UniformGrid x:Name="SrFgPair" Rows="1" Margin="-4,0" IsVisible="False"><!-- OpenSR and OpenFG side by side -->
-                            <local:OptionTile x:Name="OpenSrSection" Margin="4,0" IsVisible="False" Title="{DynamicResource Str.OpenSrToggle}" Note="{DynamicResource Str.OpenSrNote}" />
-                            <local:OptionTile x:Name="OpenFgSection" Margin="4,0" IsVisible="False" Title="{DynamicResource Str.OpenFgToggle}" Note="{DynamicResource Str.OpenFgNote}" /></UniformGrid><!-- GameSheet.OpenSrFg.cs -->
+                          <StackPanel Spacing="8"><UniformGrid x:Name="SrFgPair" Rows="1" Margin="-4,0"><!-- OpenSR, OpenRR and OpenFG side by side; the ones shown share the row -->
+                            <local:OptionTile x:Name="OpenSrSection" Margin="4,0" IsVisible="False" Title="{DynamicResource Str.OpenSrToggle}" Note="{DynamicResource Str.OpenSrNote}" /><!-- GameSheet.OpenSrFg.cs -->
+                            <local:OptionTile x:Name="OpenRrSection" Margin="4,0" IsVisible="False" Title="{DynamicResource Str.OpenRrToggle}" Note="{DynamicResource Str.OpenRrNote}" /><!-- GameSheet.OpenRr.cs -->
+                            <local:OptionTile x:Name="OpenFgSection" Margin="4,0" IsVisible="False" Title="{DynamicResource Str.OpenFgToggle}" Note="{DynamicResource Str.OpenFgNote}" /></UniformGrid>
+                            <local:OptionTile x:Name="WrongGpuSection" Inline="True" IsVisible="False" Title="{DynamicResource Str.WrongGpuToggle}" Note="{DynamicResource Str.WrongGpuNote}" /><!-- GameSheet.WrongGpu.cs -->
+                            <local:OptionTile x:Name="WrongGpuRrSection" Inline="True" IsVisible="False" Title="{DynamicResource Str.WrongGpuRrToggle}" Note="{DynamicResource Str.WrongGpuRrNote}" />
                             <local:OptionTile x:Name="HostFgSection" IsVisible="False" Title="{DynamicResource Str.HostFgToggle}" Note="{DynamicResource Str.HostFgNote}" /></StackPanel></Border><!-- GameSheet.HostFg.cs -->
                       </StackPanel>
                     </Border>
@@ -448,50 +491,6 @@
               </StackPanel>
             </ScrollViewer>
 
-            <!-- Action bar, pinned -->
-            <Border Grid.Row="2" BorderBrush="{DynamicResource Border}" BorderThickness="0,1,0,0"
-                    Padding="0,16,0,0" Margin="0,12,0,0">
-              <StackPanel Spacing="10">
-                <ProgressBar x:Name="Progress" Height="4" MinHeight="4" IsVisible="False" CornerRadius="2"
-                             Foreground="{DynamicResource AccentHover}" Background="{DynamicResource SurfaceTop}" />
-                <!-- The sentence gets the full width above the buttons: beside them it was cut
-                     mid-word as soon as the window narrowed. -->
-                <TextBlock x:Name="StatusText" Classes="muted" TextWrapping="Wrap" />
-                <Grid ColumnDefinitions="Auto,*,Auto">
-                  <!-- The install can say "done" and the game still show nothing: that is the most common
-                       failure this project has, so the report sits beside Install, whatever the result. -->
-                  <Button Grid.Column="0" x:Name="ReportButton" Classes="ghost large" Click="OnReport"
-                          AutomationProperties.Name="{DynamicResource Str.Report}">
-                    <ToolTip.Tip>
-                      <StackPanel Spacing="4">
-                        <TextBlock Text="{DynamicResource Str.ReportTitle}" FontWeight="SemiBold" />
-                        <TextBlock Text="{DynamicResource Str.ReportBody}" />
-                      </StackPanel>
-                    </ToolTip.Tip>
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                      <PathIcon Data="{StaticResource IconReport}" />
-                      <TextBlock Text="{DynamicResource Str.Report}" VerticalAlignment="Center" />
-                    </StackPanel>
-                  </Button>
-                  <Button Grid.Column="1" HorizontalAlignment="Right" x:Name="UninstallButton" Classes="ghost danger large"
-                          Click="OnUninstall" Margin="0,0,8,0" AutomationProperties.Name="{DynamicResource Str.Uninstall}">
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                      <PathIcon x:Name="UninstallIcon" Data="{StaticResource IconDelete}" />
-                      <Arc x:Name="UninstallSpin" Classes="spin" Stroke="{DynamicResource Text}" IsVisible="False" />
-                      <TextBlock x:Name="UninstallLabel" Text="{DynamicResource Str.Uninstall}" VerticalAlignment="Center" />
-                    </StackPanel>
-                  </Button>
-                  <Button Grid.Column="2" x:Name="InstallButton" Classes="primary large" Click="OnInstall" MinWidth="168"
-                          HorizontalContentAlignment="Center" AutomationProperties.Name="{DynamicResource Str.Install}">
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                      <PathIcon x:Name="InstallIcon" Data="{StaticResource IconDownload}" />
-                      <Arc x:Name="InstallSpin" Classes="spin" Stroke="White" IsVisible="False" />
-                      <TextBlock x:Name="InstallLabel" Text="{DynamicResource Str.Install}" VerticalAlignment="Center" />
-                    </StackPanel>
-                  </Button>
-                </Grid>
-              </StackPanel>
-            </Border>
           </Grid>
         </Grid>
       </Panel>

@@ -90,12 +90,11 @@ public partial class GameSheet
         _ = RefreshAsync();
     }
 
-    /// <summary>The opt-ins' divider and the row of two show while any tile in them does.</summary>
+    /// <summary>The opt-ins' divider and the row of three show while any tile in them does.</summary>
     private void ShowExtras()
     {
-        OptiPair.IsVisible = WrongGpuSection.IsVisible || OpenRrSection.IsVisible;
-        SrFgPair.IsVisible = OpenSrSection.IsVisible || OpenFgSection.IsVisible;
-        OptiExtras.IsVisible = OptiPair.IsVisible || SrFgPair.IsVisible || HostFgSection.IsVisible;
+        SrFgPair.IsVisible = OpenSrSection.IsVisible || OpenRrSection.IsVisible || OpenFgSection.IsVisible;
+        OptiExtras.IsVisible = SrFgPair.IsVisible || WrongGpuSection.IsVisible || WrongGpuRrSection.IsVisible || HostFgSection.IsVisible;
     }
 
     /// <summary>What the game's nvngx_dlssd.dll means for OpenRR, as the chip, its colour and the line beside it. None

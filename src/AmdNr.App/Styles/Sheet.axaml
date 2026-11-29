@@ -33,8 +33,8 @@
     <Setter Property="Opacity" Value="1" />
   </Style>
   <Style Selector="Panel#Drawer Border#DrawerPanel">
-    <Setter Property="Margin" Value="24" />
-    <Setter Property="MaxWidth" Value="900" />
+    <Setter Property="Margin" Value="16" />
+    <Setter Property="MaxWidth" Value="1040" />
     <Setter Property="MaxHeight" Value="920" />
     <Setter Property="HorizontalAlignment" Value="Center" />
     <Setter Property="VerticalAlignment" Value="Center" />
@@ -133,10 +133,10 @@
     <Setter Property="IsVisible" Value="False" />
   </Style>
   <Style Selector="Panel#Drawer Grid#ContentGrid">
-    <Setter Property="Margin" Value="24" />
+    <Setter Property="Margin" Value="20,16,20,20" />
   </Style>
   <Style Selector="Panel#Drawer.docked Grid#ContentGrid">
-    <Setter Property="Margin" Value="24,190,24,24" />
+    <Setter Property="Margin" Value="20,190,20,20" />
   </Style>
 
   <!-- Install steps as a segmented bar: pending, the one running, the ones done, the one that failed. -->

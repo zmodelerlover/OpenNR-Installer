@@ -9,6 +9,10 @@ public partial class OptionTile : UserControl
 {
     public static readonly StyledProperty<string?> TitleProperty = AvaloniaProperty.Register<OptionTile, string?>(nameof(Title));
     public static readonly StyledProperty<string?> NoteProperty = AvaloniaProperty.Register<OptionTile, string?>(nameof(Note));
+    public static readonly StyledProperty<bool> InlineProperty = AvaloniaProperty.Register<OptionTile, bool>(nameof(Inline));
+
+    /// <summary>One thin row: the chip and the line beside the name instead of under it.</summary>
+    public bool Inline { get => GetValue(InlineProperty); set => SetValue(InlineProperty, value); }
 
     // A chip of this kind says what an unticked box means, and goes while the box is ticked.
     private const string OffKind = "off";
@@ -40,6 +44,8 @@ public partial class OptionTile : UserControl
         set
         {
             LineText.Text = value;
+            // Inline, a long line is cut: the whole of it on hover
+            ToolTip.SetTip(LineText, Inline ? value : null);
             Lit();
         }
     }
@@ -96,6 +102,18 @@ public partial class OptionTile : UserControl
             AutomationProperties.SetName(Box, Title);
         }
         else if (change.Property == NoteProperty) ToolTip.SetTip(Info, Note);
+        else if (change.Property == InlineProperty)
+        {
+            Grid.SetColumnSpan(Box, Inline ? 1 : 2);
+            Grid.SetRow(Under, Inline ? 0 : 1);
+            Grid.SetColumn(Under, Inline ? 1 : 0);
+            Grid.SetColumnSpan(Under, Inline ? 1 : 4);
+            Under.Margin = Inline ? new Thickness(12, 0, 0, 0) : new Thickness(28, 4, 0, 0);
+            Under.VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center;
+            DockPanel.SetDock(StateChip, Inline ? Dock.Left : Dock.Top);
+            LineText.TextWrapping = Inline ? Avalonia.Media.TextWrapping.NoWrap : Avalonia.Media.TextWrapping.Wrap;
+            LineText.TextTrimming = Inline ? Avalonia.Media.TextTrimming.CharacterEllipsis : Avalonia.Media.TextTrimming.None;
+        }
     }
 
     private void OnClick(object? sender, RoutedEventArgs e) => Click?.Invoke(this, e);

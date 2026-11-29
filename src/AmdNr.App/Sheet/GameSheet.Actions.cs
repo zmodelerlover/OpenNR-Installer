@@ -71,11 +71,11 @@ public partial class GameSheet
         ShowPill(null, Ui.Text("Str.Checking"));
 
         Report report;
-        string? staged, runtime = null;
+        string? runtime = null;
         IReadOnlyList<string> earlier = [];
         try
         {
-            (report, staged, runtime, earlier) = await Task.Run(() =>
+            (report, _, runtime, earlier) = await Task.Run(() =>
             {
                 var folder = CachedPayloadFolder(ComponentsFor(preset, mochizuki, wrongGpu, NeedsDlss(card, pins), !Skips(card, DanielRuntime), pins.HostFg, [.. OpenRrComponents(card, pins), .. ReFrameworkComponents(pins), .. HexNeuralComponents(pins), .. SrFgComponents(card, pins)]));
                 var own = wanted is null ? null : Work.FindUserRuntime(wanted, TargetFor(card));
@@ -87,7 +87,6 @@ public partial class GameSheet
         catch (Exception e)
         {
             report = Failure(e);
-            staged = null;
         }
         // The sheet moved on while this ran -- another game, a route, a version, a name -- and the
         // check that started after this one is the one to show, even if it finished first.
@@ -101,7 +100,7 @@ public partial class GameSheet
         ShowVerdict(report, card);
         await OfferCloseAsync(card, preset);
         ShowInstallLabel();
-        Status(staged is null ? Ui.Text("Str.WillDownload") : Ui.Text("Str.PayloadsReady"));
+        Status("");
     }
 
     private void OnInstall(object? sender, RoutedEventArgs e) => Install();
