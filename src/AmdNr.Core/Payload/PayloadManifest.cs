@@ -178,10 +178,9 @@ public sealed partial class PayloadManifest
         new HashSet<string>(StringComparer.Ordinal)
         {
             OptiScalerComponent, OptiRuntimeComponent, LmxxfWeightsComponent, LmxxfSmallWeightsComponent, LmxxfGfx1200Component,
-            OptiX86Component, MochizukiComponent, MochizukiModelComponent, MochizukiSmallModelComponent, MochizukiRdna3Component,
-            MochizukiRdna2Component, PersonModelComponent, WrongGpuComponent, HostDlssComponent, NrLiveComponent, StreamlineComponent, DlssgComponent,
-            LmxxfRuntimeComponent, OptiScalerLeanComponent, OpenRrComponent, OpenRrDlssdComponent, OpenRrGfx11Component, NrLiveInt4Component, HexNeuralComponent,
-            OpenSrComponent, OpenSrGfx11Component, OpenFgComponent, OpenFgGfx11Component,
+            OptiX86Component, MochizukiComponent, MochizukiModelComponent, MochizukiSmallModelComponent, MochizukiRdna3Component, MochizukiRdna2Component,
+            PersonModelComponent, WrongGpuComponent, HostDlssComponent, NrLiveComponent, StreamlineComponent, DlssgComponent, OpenSrComponent, OpenSrGfx11Component,
+            LmxxfRuntimeComponent, OptiScalerLeanComponent, OpenRrComponent, OpenRrDlssdComponent, OpenRrGfx11Component, NrLiveInt4Component, HexNeuralComponent, OpenFgComponent, OpenFgGfx11Component,
         };
 
     /// <summary>The SHA-256 a pin carries until the bytes it stands for exist: 64 zeros. A release

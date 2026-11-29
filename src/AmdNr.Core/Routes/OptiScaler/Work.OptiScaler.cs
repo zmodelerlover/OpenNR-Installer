@@ -30,15 +30,12 @@ public static partial class Work
     /// once it is empty and leave it alone when something else put files there too.</summary>
     private static readonly string[] OptiFolders =
     [
-        "OptiScaler/D3D12_OptiScaler", "OptiScaler/streamline", "OptiScaler", "experimental_lighting",
-        "lmxxf-modules", "lmxxf-modules-gfx1200", Engine.LmxxfSmallFolder, "native-game-tiled-assets", "shaders",
+        "OptiScaler/D3D12_OptiScaler", "OptiScaler/streamline", "OptiScaler", "experimental_lighting", "lmxxf-modules",
+        "lmxxf-modules-gfx1200", Engine.LmxxfSmallFolder, "native-game-tiled-assets", "shaders",
         // A 32-bit game's, after what is inside it (Work.Mochizuki takes dlssnr-amd).
-        "OptiScaler64/OptiScaler/D3D12_OptiScaler", "OptiScaler64/OptiScaler", "OptiScaler64/experimental_lighting",
-        "OptiScaler64/dlssnr-amd", "OptiScaler64/person-model", "OptiScaler64",
-        // Person protection, WrongGPU's plugin and settings folders and OpenRR's kernels.
-        "person-model", "plugins", "WrongGPU", "opennr-rr/shaders", "opennr-rr/shaders-gfx11", "opennr-rr",
-        // OpenSR's and OpenFG's.
-        "opensr/aco", "opensr", "opensr-gfx11", "openfg/net-gfx11", "openfg/net", "openfg",
+        "OptiScaler64/OptiScaler/D3D12_OptiScaler", "OptiScaler64/OptiScaler", "OptiScaler64/experimental_lighting", "OptiScaler64/dlssnr-amd", "OptiScaler64/person-model", "OptiScaler64",
+        // Person protection, WrongGPU's plugin and settings folders, OpenRR's kernels, OpenSR's and OpenFG's (deepest first).
+        "person-model", "plugins", "WrongGPU", "opennr-rr/shaders", "opennr-rr/shaders-gfx11", "opennr-rr", .. Engine.OpenSrFgFolders.Reverse(),
     ];
 
     /// <summary>Person protection's folder beside OptiScaler (0.5.4 on), with its slash.</summary>
@@ -357,8 +354,8 @@ public static partial class Work
         if (wrongGpu && x86) report.Err("WrongGPU runs in 64-bit games only. Leave it off for this one.");
         else if (wrongGpu && !report.Failed) AddWrongGpu(files, dir, src, pins, report);
         AddOpenRr(files, dir, src, pins, x86, iniName, api, report);
-        AddOpenSrFg(files, dir, src, pins, x86, iniName, report);
         AddHexNeural(files, dir, src, pins, x86, iniName, report);
+        AddOpenSrFg(files, dir, src, pins, x86, iniName, report);
 
         if (report.Failed)
         {
@@ -373,11 +370,9 @@ public static partial class Work
             // lmxxf (runtime, kernels, shaders, weights) an earlier install put in, when it is left out or the card has no
             // use for it, and person protection with it.
             .Concat(LmxxfWeighted(pins) ? [] : manifest?.Entries.Where(e => e.Owned && !files.ContainsKey(e.Name)
-                    && (LmxxfOnly(e.Name)
-                        || e.Name.StartsWith(home + PersonModelFolder, StringComparison.Ordinal))).Select(e => e.Name) ?? [])
+                    && (LmxxfOnly(e.Name) || e.Name.StartsWith(home + PersonModelFolder, StringComparison.Ordinal))).Select(e => e.Name) ?? [])
             // WrongGPU's, OpenRR's, OpenSR's, OpenFG's and HexNeural's files this install does not write again: all of them when left off.
-            .Concat(WrongGpuRecorded(manifest).Where(n => !files.ContainsKey(n))).Concat(OpenRrRecorded(manifest).Where(n => !files.ContainsKey(n)))
-            .Concat(SrFgRecorded(manifest).Where(n => !files.ContainsKey(n)))
+            .Concat(WrongGpuRecorded(manifest).Concat(OpenRrRecorded(manifest)).Concat(SrFgRecorded(manifest)).Where(n => !files.ContainsKey(n)))
             .Concat(HexNeuralLeaving(pins, manifest, files))
             // danielblnc's runtime and weights, when it is left out, passes 2 and 3 under a build that runs as one module,
             // NVIDIA's DLSS in OptiScaler\ once the runtime or the game no longer needs it, and Streamline and DLSS-FG with it.
