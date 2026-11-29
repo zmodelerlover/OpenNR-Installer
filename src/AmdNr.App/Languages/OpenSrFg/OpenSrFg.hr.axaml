@@ -18,8 +18,8 @@
   <sys:String x:Key="Str.OpenSrMissingLine">Nijedna nije nađena u ovoj igri: OpenSR radi samo ondje gdje igra donosi DLSS 310.5 ili noviji.</sys:String>
   <sys:String x:Key="Str.OpenFgToggle">OpenFG (DLSS Frame Generation, RX 9000)</sys:String>
   <sys:String x:Key="Str.OpenFgToggleRx7000">OpenFG (DLSS Frame Generation, RX 7000, eksperimentalno)</sys:String>
-  <sys:String x:Key="Str.OpenFgNote">Isključeno dok ne označiš. OpenFG, naš vlastiti DLSS Frame Generation runtime, ide uz OptiScaler (OpenFgRuntime.dll i openfg\). Mrežu gradi iz nvngx_dlssg.dll same igre; ništa se ne preuzima od NVIDIA-e. Zadano radi kao DLSS Frame Generation same igre: uključi ga u igri. Za igru bez DLSS Frame Generationa izbornik u naslovu uzima 2X do 6X iz upscalera igre (napredno; igra i dalje treba nvngx_dlssg.dll). Ne zajedno s danielblncovim DLSS-FG-om. Neoznačeno, ostaje vani.</sys:String>
-  <sys:String x:Key="Str.OpenFgNoteRx7000">Isključeno dok ne označiš. Eksperimentalno na RX 7000 i RDNA3 / RDNA 3.5 grafici: OpenFG pokreće mreže izrađene za te GPU-ove (openfg\net-gfx11\) i još nije isproban u igri na takvoj kartici. Mrežu gradi iz nvngx_dlssg.dll same igre. Ako se ne pokrene, OptiScaler.log kaže zašto.</sys:String>
+  <sys:String x:Key="Str.OpenFgNote">Isključeno dok ne označiš. OpenFG, naš vlastiti DLSS Frame Generation runtime, ide uz OptiScaler (OpenFgRuntime.dll i openfg\). Mrežu gradi iz nvngx_dlssg.dll same igre; za igru bez nje NVIDIA-ina (oko 7 MB, preuzeta jednom) ide u OptiScalerovu mapu. Zadano radi kao DLSS Frame Generation same igre: uključi ga u igri. Za igru bez DLSS Frame Generationa izbornik u naslovu uzima 2X do 6X iz upscalera igre (napredno). Ne zajedno s danielblncovim DLSS-FG-om. Neoznačeno, ostaje vani.</sys:String>
+  <sys:String x:Key="Str.OpenFgNoteRx7000">Isključeno dok ne označiš. Eksperimentalno na RX 7000 i RDNA3 / RDNA 3.5 grafici: OpenFG pokreće mreže izrađene za te GPU-ove (openfg\net-gfx11\) i još nije isproban u igri na takvoj kartici. Mrežu gradi iz nvngx_dlssg.dll, kao na RX 9000. Ako se ne pokrene, OptiScaler.log kaže zašto.</sys:String>
   <sys:String x:Key="Str.OpenFgModeTip">Odakle OpenFG uzima sličice: DLSS-FG je DLSS Frame Generation same igre; 2X do 6X dolaze iz upscalera igre, za igru bez njega (napredno)</sys:String>
   <sys:String x:Key="Str.OpenFgModeDlssg">DLSS-FG</sys:String>
   <sys:String x:Key="Str.OpenFgApiLine">OpenFG radi u D3D12 igrama, a u D3D11 iz upscalera.</sys:String>
@@ -27,7 +27,7 @@
   <sys:String x:Key="Str.OpenFgFoundLine">Radi kao DLSS Frame Generation igre: uključi ga u igri</sys:String>
   <sys:String x:Key="Str.OpenFgUpscalerLine">{0}X iz upscalera igre: uključi njegov DLSS, FSR ili XeSS</sys:String>
   <sys:String x:Key="Str.OpenFgMissingChip">Nema nvngx_dlssg.dll</sys:String>
-  <sys:String x:Key="Str.OpenFgMissingLine">Nijedna nije nađena u ovoj igri: OpenFG mrežu gradi iz one same igre, pa radi samo ondje gdje je igra donosi.</sys:String>
+  <sys:String x:Key="Str.OpenFgMissingLine">Nijedna nije nađena u ovoj igri: NVIDIA-ina (oko 7 MB) preuzima se u OptiScalerovu mapu za OpenFG.</sys:String>
   <sys:String x:Key="Str.SrFgApiChip">Nije za ovu igru</sys:String>
   <sys:String x:Key="Str.ReShadeMoveTitle">Zadržati ReShade uz OptiScaler?</sys:String>
   <sys:String x:Key="Str.ReShadeMoveBody">ReShade je uz ovu igru kao {0}. Uz OptiScaler treperi i košta broj sličica u sekundi, ili se prestane učitavati kad OptiScaler preuzme njegovo ime. OptiScaler ga može sam učitati.</sys:String>

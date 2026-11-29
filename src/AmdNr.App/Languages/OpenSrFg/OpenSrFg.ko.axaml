@@ -18,8 +18,8 @@
   <sys:String x:Key="Str.OpenSrMissingLine">이 게임에서 찾지 못했습니다: OpenSR은 게임에 DLSS 310.5 이상이 들어 있는 경우에만 작동합니다.</sys:String>
   <sys:String x:Key="Str.OpenFgToggle">OpenFG (DLSS Frame Generation, RX 9000)</sys:String>
   <sys:String x:Key="Str.OpenFgToggleRx7000">OpenFG (DLSS Frame Generation, RX 7000, 실험적)</sys:String>
-  <sys:String x:Key="Str.OpenFgNote">체크하기 전에는 꺼져 있습니다. 자체 DLSS Frame Generation 런타임인 OpenFG는 OptiScaler 옆에 들어갑니다(OpenFgRuntime.dll과 openfg\). 네트워크는 게임 자체의 nvngx_dlssg.dll로 만들며, NVIDIA에서는 아무것도 다운로드하지 않습니다. 기본적으로 게임 자체의 DLSS Frame Generation으로 작동하므로 게임에서 켜세요. DLSS Frame Generation이 없는 게임에서는 타이틀의 메뉴가 게임의 업스케일러에서 2X~6X를 가져옵니다(고급. 게임에 nvngx_dlssg.dll은 여전히 필요합니다). danielblnc의 DLSS-FG와는 함께 쓸 수 없습니다. 체크하지 않으면 들어가지 않습니다.</sys:String>
-  <sys:String x:Key="Str.OpenFgNoteRx7000">체크하기 전에는 꺼져 있습니다. RX 7000과 RDNA3 / RDNA 3.5 그래픽에서는 실험적: OpenFG는 이 GPU용으로 만든 네트워크(openfg\net-gfx11\)를 실행하며, 이런 카드에서는 아직 게임에서 시험해 보지 않았습니다. 네트워크는 게임 자체의 nvngx_dlssg.dll로 만듭니다. 시작되지 않으면 OptiScaler.log에 이유가 나옵니다.</sys:String>
+  <sys:String x:Key="Str.OpenFgNote">체크하기 전에는 꺼져 있습니다. 자체 DLSS Frame Generation 런타임인 OpenFG는 OptiScaler 옆에 들어갑니다(OpenFgRuntime.dll과 openfg\). 네트워크는 게임 자체의 nvngx_dlssg.dll로 만들며, 이 파일이 없는 게임에는 NVIDIA의 것(약 7 MB, 한 번만 다운로드)이 OptiScaler 폴더에 들어갑니다. 기본적으로 게임 자체의 DLSS Frame Generation으로 작동하므로 게임에서 켜세요. DLSS Frame Generation이 없는 게임에서는 타이틀의 메뉴가 게임의 업스케일러에서 2X~6X를 가져옵니다(고급). danielblnc의 DLSS-FG와는 함께 쓸 수 없습니다. 체크하지 않으면 들어가지 않습니다.</sys:String>
+  <sys:String x:Key="Str.OpenFgNoteRx7000">체크하기 전에는 꺼져 있습니다. RX 7000과 RDNA3 / RDNA 3.5 그래픽에서는 실험적: OpenFG는 이 GPU용으로 만든 네트워크(openfg\net-gfx11\)를 실행하며, 이런 카드에서는 아직 게임에서 시험해 보지 않았습니다. 네트워크는 RX 9000에서와 같이 nvngx_dlssg.dll로 만듭니다. 시작되지 않으면 OptiScaler.log에 이유가 나옵니다.</sys:String>
   <sys:String x:Key="Str.OpenFgModeTip">OpenFG가 프레임을 가져오는 곳: DLSS-FG는 게임 자체의 DLSS Frame Generation이고, 2X~6X는 그것이 없는 게임을 위해 게임의 업스케일러에서 옵니다(고급)</sys:String>
   <sys:String x:Key="Str.OpenFgModeDlssg">DLSS-FG</sys:String>
   <sys:String x:Key="Str.OpenFgApiLine">OpenFG는 D3D12 게임에서 작동하고, D3D11 게임에서는 업스케일러에서 작동합니다.</sys:String>
@@ -27,7 +27,7 @@
   <sys:String x:Key="Str.OpenFgFoundLine">게임 자체의 DLSS Frame Generation으로 작동합니다: 게임에서 켜세요</sys:String>
   <sys:String x:Key="Str.OpenFgUpscalerLine">게임의 업스케일러에서 {0}X: 그 DLSS, FSR 또는 XeSS를 켜세요</sys:String>
   <sys:String x:Key="Str.OpenFgMissingChip">nvngx_dlssg.dll 없음</sys:String>
-  <sys:String x:Key="Str.OpenFgMissingLine">이 게임에서 찾지 못했습니다: OpenFG는 게임 자체의 파일로 네트워크를 만들기 때문에 게임에 있는 경우에만 작동합니다.</sys:String>
+  <sys:String x:Key="Str.OpenFgMissingLine">이 게임에서 찾지 못했습니다: OpenFG용으로 NVIDIA의 것(약 7 MB)을 OptiScaler 폴더에 다운로드합니다.</sys:String>
   <sys:String x:Key="Str.SrFgApiChip">이 게임에는 해당 없음</sys:String>
   <sys:String x:Key="Str.ReShadeMoveTitle">ReShade를 OptiScaler와 함께 쓸까요?</sys:String>
   <sys:String x:Key="Str.ReShadeMoveBody">ReShade가 이 게임 옆에 {0}(으)로 있습니다. OptiScaler 옆에서는 깜빡이고 프레임 속도가 떨어지거나, OptiScaler가 그 이름을 쓰면 로드되지 않습니다. OptiScaler가 직접 불러올 수 있습니다.</sys:String>

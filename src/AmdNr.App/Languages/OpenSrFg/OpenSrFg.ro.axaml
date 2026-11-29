@@ -18,8 +18,8 @@
   <sys:String x:Key="Str.OpenSrMissingLine">Niciunul găsit în acest joc: OpenSR rulează doar unde jocul aduce DLSS 310.5 sau mai nou.</sys:String>
   <sys:String x:Key="Str.OpenFgToggle">OpenFG (DLSS Frame Generation, RX 9000)</sys:String>
   <sys:String x:Key="Str.OpenFgToggleRx7000">OpenFG (DLSS Frame Generation, RX 7000, experimental)</sys:String>
-  <sys:String x:Key="Str.OpenFgNote">Oprit până îl bifezi. OpenFG, propriul nostru runtime DLSS Frame Generation, intră lângă OptiScaler (OpenFgRuntime.dll și openfg\). Își construiește rețeaua din nvngx_dlssg.dll al jocului; nimic de la NVIDIA nu se descarcă. Implicit rulează ca DLSS Frame Generation a jocului: pornește-o în joc. Pentru un joc fără DLSS Frame Generation, meniul din titlu ia de la 2X la 6X din upscalerul jocului (avansat; jocul tot are nevoie de un nvngx_dlssg.dll). Nu împreună cu DLSS-FG al lui danielblnc. Nebifat, rămâne în afară.</sys:String>
-  <sys:String x:Key="Str.OpenFgNoteRx7000">Oprit până îl bifezi. Experimental pe RX 7000 și grafică RDNA3 / RDNA 3.5: OpenFG rulează rețele făcute pentru aceste GPU-uri (openfg\net-gfx11\) și încă n-a fost încercat într-un joc pe una. Își construiește rețeaua din nvngx_dlssg.dll al jocului. Dacă nu pornește, OptiScaler.log spune de ce.</sys:String>
+  <sys:String x:Key="Str.OpenFgNote">Oprit până îl bifezi. OpenFG, propriul nostru runtime DLSS Frame Generation, intră lângă OptiScaler (OpenFgRuntime.dll și openfg\). Își construiește rețeaua din nvngx_dlssg.dll al jocului; pentru un joc fără el, cel de la NVIDIA (circa 7 MB, descărcat o dată) intră în folderul OptiScaler. Implicit rulează ca DLSS Frame Generation a jocului: pornește-o în joc. Pentru un joc fără DLSS Frame Generation, meniul din titlu ia de la 2X la 6X din upscalerul jocului (avansat). Nu împreună cu DLSS-FG al lui danielblnc. Nebifat, rămâne în afară.</sys:String>
+  <sys:String x:Key="Str.OpenFgNoteRx7000">Oprit până îl bifezi. Experimental pe RX 7000 și grafică RDNA3 / RDNA 3.5: OpenFG rulează rețele făcute pentru aceste GPU-uri (openfg\net-gfx11\) și încă n-a fost încercat într-un joc pe una. Își construiește rețeaua din nvngx_dlssg.dll, ca pe o RX 9000. Dacă nu pornește, OptiScaler.log spune de ce.</sys:String>
   <sys:String x:Key="Str.OpenFgModeTip">De unde ia OpenFG cadrele: DLSS-FG e DLSS Frame Generation a jocului; de la 2X la 6X vin din upscalerul jocului, pentru un joc fără ea (avansat)</sys:String>
   <sys:String x:Key="Str.OpenFgModeDlssg">DLSS-FG</sys:String>
   <sys:String x:Key="Str.OpenFgApiLine">OpenFG rulează în jocuri D3D12, iar în cele D3D11 din upscaler.</sys:String>
@@ -27,7 +27,7 @@
   <sys:String x:Key="Str.OpenFgFoundLine">Rulează ca DLSS Frame Generation a jocului: pornește-o în joc</sys:String>
   <sys:String x:Key="Str.OpenFgUpscalerLine">{0}X din upscalerul jocului: pornește DLSS, FSR sau XeSS al lui</sys:String>
   <sys:String x:Key="Str.OpenFgMissingChip">Fără nvngx_dlssg.dll</sys:String>
-  <sys:String x:Key="Str.OpenFgMissingLine">Niciunul găsit în acest joc: OpenFG își construiește rețeaua din cel al jocului, deci rulează doar unde jocul aduce unul.</sys:String>
+  <sys:String x:Key="Str.OpenFgMissingLine">Niciunul găsit în acest joc: cel de la NVIDIA (circa 7 MB) se descarcă în folderul OptiScaler pentru OpenFG.</sys:String>
   <sys:String x:Key="Str.SrFgApiChip">Nu pentru acest joc</sys:String>
   <sys:String x:Key="Str.ReShadeMoveTitle">Păstrezi ReShade cu OptiScaler?</sys:String>
   <sys:String x:Key="Str.ReShadeMoveBody">ReShade se află lângă acest joc ca {0}. Lângă OptiScaler pâlpâie și costă cadre pe secundă, sau nu se mai încarcă atunci când OptiScaler îi ia numele. OptiScaler îl poate încărca singur.</sys:String>

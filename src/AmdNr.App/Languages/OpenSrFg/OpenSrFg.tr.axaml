@@ -18,8 +18,8 @@
   <sys:String x:Key="Str.OpenSrMissingLine">Bu oyunda bulunamadı: OpenSR yalnızca oyunun DLSS 310.5 veya daha yenisini getirdiği yerde çalışır.</sys:String>
   <sys:String x:Key="Str.OpenFgToggle">OpenFG (DLSS Frame Generation, RX 9000)</sys:String>
   <sys:String x:Key="Str.OpenFgToggleRx7000">OpenFG (DLSS Frame Generation, RX 7000, deneysel)</sys:String>
-  <sys:String x:Key="Str.OpenFgNote">İşaretlenmedikçe kapalı. Kendi DLSS Frame Generation runtime'ımız OpenFG, OptiScaler'ın yanına konur (OpenFgRuntime.dll ve openfg\). Ağını oyunun kendi nvngx_dlssg.dll dosyasından kurar; NVIDIA'dan hiçbir şey indirilmez. Varsayılan olarak oyunun DLSS Frame Generation'ı olarak çalışır: bunu oyunda açın. DLSS Frame Generation'ı olmayan bir oyun için başlıktaki menü, oyunun upscaler'ından 2X ile 6X arasını alır (ileri düzey; oyunun yine de bir nvngx_dlssg.dll'e ihtiyacı var). danielblnc'nin DLSS-FG'si ile birlikte olmaz. İşaretlenmezse dışarıda kalır.</sys:String>
-  <sys:String x:Key="Str.OpenFgNoteRx7000">İşaretlenmedikçe kapalı. RX 7000 ve RDNA3 / RDNA 3.5 grafiklerinde deneysel: OpenFG bu GPU'lar için yapılmış ağları çalıştırır (openfg\net-gfx11\) ve böyle bir kartta henüz bir oyunda denenmedi. Ağını oyunun kendi nvngx_dlssg.dll dosyasından kurar. Başlamazsa OptiScaler.log nedenini söyler.</sys:String>
+  <sys:String x:Key="Str.OpenFgNote">İşaretlenmedikçe kapalı. Kendi DLSS Frame Generation runtime'ımız OpenFG, OptiScaler'ın yanına konur (OpenFgRuntime.dll ve openfg\). Ağını oyunun kendi nvngx_dlssg.dll dosyasından kurar; olmayan bir oyun için NVIDIA'nın kendisininki (yaklaşık 7 MB, bir kez indirilir) OptiScaler'ın klasörüne konur. Varsayılan olarak oyunun DLSS Frame Generation'ı olarak çalışır: bunu oyunda açın. DLSS Frame Generation'ı olmayan bir oyun için başlıktaki menü, oyunun upscaler'ından 2X ile 6X arasını alır (ileri düzey). danielblnc'nin DLSS-FG'si ile birlikte olmaz. İşaretlenmezse dışarıda kalır.</sys:String>
+  <sys:String x:Key="Str.OpenFgNoteRx7000">İşaretlenmedikçe kapalı. RX 7000 ve RDNA3 / RDNA 3.5 grafiklerinde deneysel: OpenFG bu GPU'lar için yapılmış ağları çalıştırır (openfg\net-gfx11\) ve böyle bir kartta henüz bir oyunda denenmedi. Ağını nvngx_dlssg.dll dosyasından kurar, RX 9000'deki gibi. Başlamazsa OptiScaler.log nedenini söyler.</sys:String>
   <sys:String x:Key="Str.OpenFgModeTip">OpenFG kareleri nereden alır: DLSS-FG oyunun kendi DLSS Frame Generation'ıdır; 2X ile 6X arası, onu olmayan bir oyun için oyunun upscaler'ından gelir (ileri düzey)</sys:String>
   <sys:String x:Key="Str.OpenFgModeDlssg">DLSS-FG</sys:String>
   <sys:String x:Key="Str.OpenFgApiLine">OpenFG D3D12 oyunlarında çalışır, D3D11 olanlarda upscaler'dan.</sys:String>
@@ -27,7 +27,7 @@
   <sys:String x:Key="Str.OpenFgFoundLine">Oyunun DLSS Frame Generation'ı olarak çalışır: bunu oyunda açın</sys:String>
   <sys:String x:Key="Str.OpenFgUpscalerLine">Oyunun upscaler'ından {0}X: onun DLSS, FSR veya XeSS'ini açın</sys:String>
   <sys:String x:Key="Str.OpenFgMissingChip">nvngx_dlssg.dll yok</sys:String>
-  <sys:String x:Key="Str.OpenFgMissingLine">Bu oyunda bulunamadı: OpenFG ağını oyunun kendi dosyasından kurar, bu yüzden yalnızca oyunun bir tane getirdiği yerde çalışır.</sys:String>
+  <sys:String x:Key="Str.OpenFgMissingLine">Bu oyunda bulunamadı: OpenFG için NVIDIA'nınki (yaklaşık 7 MB) OptiScaler'ın klasörüne indirilir.</sys:String>
   <sys:String x:Key="Str.SrFgApiChip">Bu oyun için değil</sys:String>
   <sys:String x:Key="Str.ReShadeMoveTitle">ReShade, OptiScaler ile kalsın mı?</sys:String>
   <sys:String x:Key="Str.ReShadeMoveBody">ReShade bu oyunun yanında {0} adıyla duruyor. OptiScaler'ın yanında titrer ve kare hızına mal olur, ya da OptiScaler adını alınca yüklenmez. OptiScaler onu kendisi yükleyebilir.</sys:String>

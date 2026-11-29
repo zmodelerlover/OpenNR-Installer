@@ -18,8 +18,8 @@
   <sys:String x:Key="Str.OpenSrMissingLine">इस गेम में नहीं मिली: OpenSR सिर्फ़ वहीं चलता है जहाँ गेम DLSS 310.5 या नया साथ लाता है।</sys:String>
   <sys:String x:Key="Str.OpenFgToggle">OpenFG (DLSS Frame Generation, RX 9000)</sys:String>
   <sys:String x:Key="Str.OpenFgToggleRx7000">OpenFG (DLSS Frame Generation, RX 7000, प्रायोगिक)</sys:String>
-  <sys:String x:Key="Str.OpenFgNote">टिक किए बिना बंद। हमारा अपना DLSS Frame Generation रनटाइम OpenFG OptiScaler के बगल में जाता है (OpenFgRuntime.dll और openfg\)। यह अपना नेटवर्क गेम की अपनी nvngx_dlssg.dll से बनाता है; NVIDIA से कुछ भी डाउनलोड नहीं होता। डिफ़ॉल्ट रूप से यह गेम के अपने DLSS Frame Generation की तरह चलता है: इसे गेम में चालू करें। जिस गेम में DLSS Frame Generation नहीं है, उसके लिए शीर्षक का मेनू गेम के अपस्केलर से 2X से 6X लेता है (उन्नत; गेम को फिर भी nvngx_dlssg.dll चाहिए)। danielblnc के DLSS-FG के साथ नहीं। टिक न करें तो यह बाहर रहता है।</sys:String>
-  <sys:String x:Key="Str.OpenFgNoteRx7000">टिक किए बिना बंद। RX 7000 और RDNA3 / RDNA 3.5 ग्राफ़िक्स पर प्रायोगिक: OpenFG इन GPU के लिए बने नेटवर्क चलाता है (openfg\net-gfx11\), और इसे ऐसे कार्ड पर अभी किसी गेम में आज़माया नहीं गया है। यह अपना नेटवर्क गेम की अपनी nvngx_dlssg.dll से बनाता है। न चले तो OptiScaler.log कारण बताती है।</sys:String>
+  <sys:String x:Key="Str.OpenFgNote">टिक किए बिना बंद। हमारा अपना DLSS Frame Generation रनटाइम OpenFG OptiScaler के बगल में जाता है (OpenFgRuntime.dll और openfg\)। यह अपना नेटवर्क गेम की अपनी nvngx_dlssg.dll से बनाता है; जिस गेम में यह नहीं है, उसके लिए NVIDIA की अपनी (लगभग 7 MB, एक बार डाउनलोड) OptiScaler के फ़ोल्डर में जाती है। डिफ़ॉल्ट रूप से यह गेम के अपने DLSS Frame Generation की तरह चलता है: इसे गेम में चालू करें। जिस गेम में DLSS Frame Generation नहीं है, उसके लिए शीर्षक का मेनू गेम के अपस्केलर से 2X से 6X लेता है (उन्नत)। danielblnc के DLSS-FG के साथ नहीं। टिक न करें तो यह बाहर रहता है।</sys:String>
+  <sys:String x:Key="Str.OpenFgNoteRx7000">टिक किए बिना बंद। RX 7000 और RDNA3 / RDNA 3.5 ग्राफ़िक्स पर प्रायोगिक: OpenFG इन GPU के लिए बने नेटवर्क चलाता है (openfg\net-gfx11\), और इसे ऐसे कार्ड पर अभी किसी गेम में आज़माया नहीं गया है। यह अपना नेटवर्क nvngx_dlssg.dll से बनाता है, जैसा RX 9000 पर होता है। न चले तो OptiScaler.log कारण बताती है।</sys:String>
   <sys:String x:Key="Str.OpenFgModeTip">OpenFG फ़्रेम कहाँ से लेता है: DLSS-FG गेम का अपना DLSS Frame Generation है; 2X से 6X गेम के अपस्केलर से आते हैं, उस गेम के लिए जिसमें वह नहीं है (उन्नत)</sys:String>
   <sys:String x:Key="Str.OpenFgModeDlssg">DLSS-FG</sys:String>
   <sys:String x:Key="Str.OpenFgApiLine">OpenFG D3D12 गेम में चलता है, और D3D11 वालों में अपस्केलर से।</sys:String>
@@ -27,7 +27,7 @@
   <sys:String x:Key="Str.OpenFgFoundLine">गेम के अपने DLSS Frame Generation की तरह चलता है: इसे गेम में चालू करें</sys:String>
   <sys:String x:Key="Str.OpenFgUpscalerLine">गेम के अपस्केलर से {0}X: उसका DLSS, FSR या XeSS चालू करें</sys:String>
   <sys:String x:Key="Str.OpenFgMissingChip">nvngx_dlssg.dll नहीं है</sys:String>
-  <sys:String x:Key="Str.OpenFgMissingLine">इस गेम में नहीं मिली: OpenFG अपना नेटवर्क गेम की अपनी फ़ाइल से बनाता है, इसलिए सिर्फ़ वहीं चलता है जहाँ गेम एक साथ लाता है।</sys:String>
+  <sys:String x:Key="Str.OpenFgMissingLine">इस गेम में नहीं मिली: OpenFG के लिए NVIDIA की (लगभग 7 MB) OptiScaler के फ़ोल्डर में डाउनलोड होती है।</sys:String>
   <sys:String x:Key="Str.SrFgApiChip">इस गेम के लिए नहीं</sys:String>
   <sys:String x:Key="Str.ReShadeMoveTitle">क्या ReShade को OptiScaler के साथ रखें?</sys:String>
   <sys:String x:Key="Str.ReShadeMoveBody">ReShade इस गेम के पास {0} नाम से है। OptiScaler के साथ यह झिलमिलाता है और फ्रेम रेट घटाता है, या OptiScaler के उसका नाम लेने पर लोड होना बंद कर देता है। OptiScaler इसे खुद लोड कर सकता है।</sys:String>
