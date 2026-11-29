@@ -415,9 +415,8 @@ public class PayloadTests
         var text = File.ReadAllText(csproj);
         var m = System.Text.RegularExpressions.Regex.Match(text, @"<Version>([^<]+)</Version>");
         Assert.True(m.Success, "AmdNr.App must declare a <Version>, or the exe reports 1.0.0");
-        // 1.0.0 is a real release from v1.0.0 on, so only the declaration itself tells it from the default.
         Assert.True(Version.TryParse(m.Groups[1].Value, out var declared), m.Groups[1].Value);
-        Assert.True(declared > new Version(0, 9, 9), $"{declared} is not past v0.9.9, the version before it");
+        Assert.True(declared > new Version(0, 9, 9), $"{declared} is not past v0.9.9 (1.0.0 is a real release, declared on purpose)");
     }
 
     [Fact]
