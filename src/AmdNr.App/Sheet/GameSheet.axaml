@@ -379,7 +379,7 @@
                           <Border Classes="info" ToolTip.Tip="{DynamicResource Str.RuntimesHint}"><PathIcon Data="{StaticResource IconInfo}" /></Border></StackPanel></StackPanel>
                         <Border x:Name="OptiExtras" BorderBrush="{DynamicResource Border}" BorderThickness="0,1,0,0" Padding="0,12,0,0" IsVisible="False"><!-- opt-ins, tiles like the runtimes' -->
                           <StackPanel Spacing="8"><Grid x:Name="ModulesHead" ColumnDefinitions="*,Auto" IsVisible="{Binding #SrFgPair.IsVisible}"><TextBlock Text="{DynamicResource Str.ModulesTitle}" Classes="section" VerticalAlignment="Center" /><TextBlock Grid.Column="1" x:Name="ModulesCount" Classes="caption" VerticalAlignment="Center" /></Grid>
-                            <UniformGrid x:Name="SrFgPair" Rows="1" Margin="-4,0"><!-- OpenSR, OpenRR and OpenFG side by side; the ones shown share the row -->
+                            <UniformGrid x:Name="SrFgPair" Rows="1" RowSpacing="8" Margin="-4,0" SizeChanged="OnModulesSized"><!-- OpenSR, OpenRR and OpenFG side by side; the ones shown share the row -->
                             <local:OptionTile x:Name="OpenSrSection" Margin="4,0" IsVisible="False" Title="{DynamicResource Str.OpenSrToggle}" Note="{DynamicResource Str.OpenSrNote}" /><!-- GameSheet.OpenSrFg.cs -->
                             <local:OptionTile x:Name="OpenRrSection" Margin="4,0" IsVisible="False" Title="{DynamicResource Str.OpenRrToggle}" Note="{DynamicResource Str.OpenRrNote}" /><!-- GameSheet.OpenRr.cs -->
                             <local:OptionTile x:Name="OpenFgSection" Margin="4,0" IsVisible="False" Title="{DynamicResource Str.OpenFgToggle}" Note="{DynamicResource Str.OpenFgNote}" /></UniformGrid>

@@ -96,6 +96,19 @@ public partial class GameSheet
         SrFgPair.IsVisible = OpenSrSection.IsVisible || OpenRrSection.IsVisible || OpenFgSection.IsVisible;
         OptiExtras.IsVisible = SrFgPair.IsVisible || WrongGpuSection.IsVisible || WrongGpuRrSection.IsVisible || HostFgSection.IsVisible;
         CountModules();
+        FitModules();
+    }
+
+    /// <summary>As many cards side by side as fit at about 230 px each: three on a wide sheet, fewer on a narrow window.</summary>
+    private void OnModulesSized(object? sender, Avalonia.Controls.SizeChangedEventArgs e) => FitModules();
+
+    private void FitModules()
+    {
+        var shown = new[] { OpenSrSection, OpenRrSection, OpenFgSection }.Count(t => t.IsVisible);
+        var columns = Math.Clamp((int)(SrFgPair.Bounds.Width / 230), 1, Math.Max(1, shown));
+        if (SrFgPair.Columns == columns) return;
+        SrFgPair.Columns = columns;
+        SrFgPair.Rows = 0;
     }
 
     /// <summary>"2 of 3 on" over the row: the ticked ones of those shown.</summary>

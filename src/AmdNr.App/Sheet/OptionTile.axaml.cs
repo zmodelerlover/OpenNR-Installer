@@ -74,7 +74,8 @@ public partial class OptionTile : UserControl
         StateChip.Classes.Set("status", Inline && coloured);
         foreach (var k in new[] { "ok", "warn", "err" }) StateChip.Classes.Set(k, Inline && k == kind);
         Dot.IsVisible = coloured || !Inline;
-        ToolTip.SetTip(StateChip, string.IsNullOrEmpty(tip) ? null : tip);
+        // On a card a long file name is cut: the whole of it on hover
+        ToolTip.SetTip(StateChip, !string.IsNullOrEmpty(tip) ? tip : Inline || text.Length == 0 ? null : text);
         Lit();
     }
 
@@ -128,6 +129,8 @@ public partial class OptionTile : UserControl
     {
         Grid.SetColumnSpan(Box, Inline ? 1 : 2);
         Grid.SetRow(Under, Inline ? 0 : 2);
+        // Inline the chip keeps its size and the line is cut; on a card the file is cut and the state keeps its size
+        Under.ColumnDefinitions = new ColumnDefinitions(Inline ? "Auto,*" : "*,Auto");
         Grid.SetColumn(Under, Inline ? 1 : 0);
         Grid.SetColumnSpan(Under, Inline ? 1 : 4);
         Under.Margin = Inline ? new Thickness(12, 0, 0, 0) : default;

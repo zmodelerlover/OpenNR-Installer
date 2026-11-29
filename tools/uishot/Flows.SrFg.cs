@@ -37,6 +37,8 @@ internal static class SrFgShots
             File.WriteAllBytes(Path.Combine(dir, "Game.exe"), PeImporting(true, api));
             if (dlss is not null) Versioned.Write(Path.Combine(dir, "nvngx_dlss.dll"), "NVIDIA DLSS", dlss);
             if (dlssg is not null) Versioned.Write(Path.Combine(dir, "nvngx_dlssg.dll"), "NVIDIA DLSS-G", dlssg);
+            // An older Ray Reconstruction than OpenRR runs on, so its card shows the third with an update to offer
+            if (name == "D3D12 Game") Versioned.Write(Path.Combine(dir, "nvngx_dlssd.dll"), "NVIDIA DLSS-D", "310.7.128.0");
             games.Add(new GameEntry { Path = dir, Name = name, Preset = Preset.OptiScaler, PresetChosen = true });
         }
         GameStore.Save(games);
@@ -77,6 +79,11 @@ internal static class SrFgShots
                         until(() => false, 2);
                     }
                     Show(main, sheet, until, save, tag + "-ticked");
+                    // A window not maximised: the cards go two or one a row instead of squeezing three
+                    main.Width = 820;
+                    until(() => false, 2);
+                    Show(main, sheet, until, save, tag + "-narrow");
+                    main.Width = 1240;
                     Console.WriteLine($"{tag}: OpenSr {card.Entry.OpenSr}, OpenFg {card.Entry.OpenFg}");
                     card.Entry.OpenSr = card.Entry.OpenFg = null;
                 }
