@@ -396,8 +396,8 @@ public static partial class Work
         PointIniAtOpenSrFg(dir, pins, x86, recorded, report);
         if (files.ContainsKey(ReShadePlugin) || manifest?.Entries.Any(e => e.Name == ReShadePlugin) == true) PointIniAtReShade(dir, true, report);
         PointIniAtHexNeural(dir, pins, x86, recorded, report);
-        if (files.ContainsKey(HostFgDlssg) || recorded.Any(IsHostFgFile)) PointIniAtHostFg(dir, files.ContainsKey(HostFgDlssg), report);
-        if (!files.ContainsKey(HostFgDlssg) && recorded.Any(IsHostFgFile)) PruneEmpty(dir, ["OptiScaler/streamline"], report);
+        if (WritesHostFg(files.Keys) || recorded.Any(IsHostFgFile)) PointIniAtHostFg(dir, WritesHostFg(files.Keys), report);
+        if (!WritesHostFg(files.Keys) && recorded.Any(IsHostFgFile)) PruneEmpty(dir, ["OptiScaler/streamline"], report);
         if (!x86 && recorded.Any(LmxxfOnly))
             PruneEmpty(dir, ["lmxxf-modules", "lmxxf-modules-gfx1200", Engine.LmxxfSmallFolder, "native-game-tiled-assets", "shaders"], report);
         report.Info(x86

@@ -167,6 +167,51 @@ public class OpenSrFgTests
         Assert.Contains("OpenSR builds its network from it", Said(deep));
     }
 
+    /// <summary>A game without nvngx_dlssg.dll gets the one danielblnc's DLSS-FG downloads, in OptiScaler\, in either
+    /// mode; one with its own gets nothing; unticked or uninstalled it comes out as that option's does.</summary>
+    [Fact]
+    public void WithoutTheGamesNvngxDlssgItBringsTheDlssFgDownload()
+    {
+        var (src, pins) = Payloads("sf-dlssg");
+        var dlssg = Encoding.UTF8.GetBytes("stand-in nvngx_dlssg.dll");
+        Directory.CreateDirectory(Path.Combine(src, "dlssg"));
+        File.WriteAllBytes(Path.Combine(src, "dlssg", "nvngx_dlssg.dll"), dlssg);
+        (pins.Dlssg, pins.DlssgSha, pins.OpenFg) = ("dlssg/nvngx_dlssg.dll", Engine.Sha(dlssg), true);
+        var brought = Path.Combine("OptiScaler", "nvngx_dlssg.dll");
+
+        var own = Game("sf-dlssg-own");
+        Assert.False(Work.OpenFgBringsDlssg(own, pins));
+        Assert.False(Work.Install(own, src, Preset.OptiScaler, pins).Failed);
+        Assert.False(File.Exists(Path.Combine(own, brought)));
+
+        foreach (var (multiplier, input) in new[] { (0, "dlssg"), (4, "upscaler") })
+        {
+            var game = Game($"sf-dlssg-{multiplier}", dlssg: null);
+            pins.OpenFgMultiplier = multiplier;
+            Assert.True(Work.OpenFgBringsDlssg(game, pins));
+            var check = Work.Preflight(game, src, Preset.OptiScaler, pins);
+            Assert.True(Fixture.HasAny(check, "NVIDIA's goes in OptiScaler"), check.ToLog("preflight"));
+            for (var run = 0; run < 2; run++)
+            {
+                var report = Work.Install(game, src, Preset.OptiScaler, pins);
+                Assert.False(report.Failed, report.ToLog("install"));
+                Assert.Equal("stand-in nvngx_dlssg.dll", File.ReadAllText(Path.Combine(game, brought)));
+                Assert.Equal(input, Key(game, "FrameGen", "FGInput"));
+                Assert.Equal("openfg", Key(game, "FrameGen", "FGOutput"));
+            }
+            Assert.False(Directory.Exists(Path.Combine(game, "OptiScaler", "streamline")));
+            Assert.False(Work.HasHostFg(game));
+            if (multiplier == 0)
+            {
+                pins.OpenFg = false;
+                Assert.False(Work.Install(game, src, Preset.OptiScaler, pins).Failed);
+                pins.OpenFg = true;
+            }
+            else Assert.False(Work.Uninstall(game, Preset.OptiScaler).Failed);
+            Assert.False(File.Exists(Path.Combine(game, brought)));
+        }
+    }
+
     [Fact]
     public void OneFrameGenerationPerGameAndAVersionWithoutThemIsRefused()
     {

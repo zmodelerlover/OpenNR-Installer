@@ -41,13 +41,15 @@ public partial class GameSheet
         pins.OpenFgMultiplier = OpenFgMultiplier(card);
     }
 
-    /// <summary>Their downloads when ticked, the RX 7000 kernels on such a card.</summary>
-    private string[] SrFgComponents(PayloadPins pins) =>
+    /// <summary>Their downloads when ticked, the RX 7000 kernels on such a card, and danielblnc's DLSS-FG download of
+    /// nvngx_dlssg.dll for OpenFG in a game without one.</summary>
+    private string[] SrFgComponents(GameCard card, PayloadPins pins) =>
     [
         .. pins.OpenSr == true ? [PayloadManifest.OpenSrComponent] : Array.Empty<string>(),
         .. pins.OpenSr == true && SrFgRx7000 ? [PayloadManifest.OpenSrGfx11Component] : Array.Empty<string>(),
         .. pins.OpenFg == true ? [PayloadManifest.OpenFgComponent] : Array.Empty<string>(),
         .. pins.OpenFg == true && SrFgRx7000 ? [PayloadManifest.OpenFgGfx11Component] : Array.Empty<string>(),
+        .. pins.OpenFg == true && Work.OpenFgBringsDlssg(TargetFor(card), pins) ? [PayloadManifest.DlssgComponent] : Array.Empty<string>(),
     ];
 
     private string FgModeName(int multiplier) => multiplier >= 2 ? $"{multiplier}X" : Ui.Text("Str.OpenFgModeDlssg");

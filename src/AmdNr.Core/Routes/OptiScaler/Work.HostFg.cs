@@ -35,9 +35,9 @@ public static partial class Work
     private const string HostFgDlssg = "OptiScaler/nvngx_dlssg.dll";
     private const string StreamlinePayload = "streamline/";
 
-    /// <summary>Whether a name in the game folder is one of the files this puts in.</summary>
+    /// <summary>Whether a name in the game folder is one of the files this puts in (nvngx_dlssg.dll OpenFG may bring too).</summary>
     private static bool IsHostFgFile(string name) =>
-        name == HostFgDlssg || name.StartsWith("OptiScaler/" + StreamlinePayload, StringComparison.Ordinal);
+        name == HostFgDlssg || IsStreamline(name);
 
     /// <summary>What keeps danielblnc's DLSS-FG out of this game with this runtime, or None.</summary>
     public static HostFgBlock HostFgBlocked(string gameDir, string runtimeVersion, GraphicsApi? api = null) =>
@@ -103,8 +103,13 @@ public static partial class Work
     {
         var dir = ResolveSource(gameDir);
         return dir.Length > 0 && File.Exists(Path.Combine(dir, HostFgDlssg))
-               && InstalledManifest(dir)?.Entries.Any(e => e.Owned && e.Name == HostFgDlssg) == true;
+               && InstalledManifest(dir)?.Entries.Any(e => e.Owned && IsStreamline(e.Name)) == true;
     }
+
+    private static bool IsStreamline(string name) => name.StartsWith("OptiScaler/" + StreamlinePayload, StringComparison.Ordinal);
+
+    /// <summary>Whether this install writes danielblnc's DLSS-FG: Streamline comes with it only, nvngx_dlssg.dll with OpenFG too.</summary>
+    private static bool WritesHostFg(IEnumerable<string> names) => names.Any(IsStreamline);
 
     /// <summary>What the pre-flight says once it has been ticked.</summary>
     private static void CheckHostFg(string dir, string src, PayloadPins pins, GraphicsApi? api, Report report)

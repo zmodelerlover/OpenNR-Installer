@@ -1,9 +1,10 @@
 // OpenSR (DLSS Super Resolution K, L and M) and OpenFG (DLSS Frame Generation), this project's runtimes for RX 9000
 // (RX 7000 experimental), beside OptiScaler from 0.7.0 on, each only when ticked: OpenSrRuntime.dll with opensr\
 // (opensr\aco\, and opensr-gfx11\ on an RX 7000), OpenFgRuntime.dll with openfg\ (openfg\net\, and openfg\net-gfx11\).
-// No NVIDIA file comes with them: OpenSR builds its network from the game's own nvngx_dlss.dll (310.5 or newer for K,
-// L and M; 310.2 to 310.4 have K only) and OpenFG from the game's nvngx_dlssg.dll. What the install says about those
-// files is a hint: the runtimes check them by content when the game starts.
+// OpenSR builds its network from the game's own nvngx_dlss.dll (310.5 or newer for K, L and M; 310.2 to 310.4 have K
+// only) and OpenFG from the game's nvngx_dlssg.dll. A game without one gets in OptiScaler\ the nvngx_dlssg.dll that
+// danielblnc's DLSS-FG downloads (Work.HostFg.cs), where OptiScaler finds it for OpenFG in either mode. What the install
+// says about those files is a hint: the runtimes check them by content when the game starts.
 //
 // OptiScaler.ini: OpenSR ticked sets [OpenSR] Enabled=true and Preset; OpenFG ticked runs as the game's DLSS Frame
 // Generation (FGInput=dlssg, FGOutput=openfg) or, for a game without it, from the game's upscaler (FGInput=upscaler,
@@ -126,10 +127,16 @@ public static partial class Work
         else report.Ok($"{best.Path} is {v}: OpenSR builds its network from it.");
     }
 
-    private static void NoteOpenFg(string dir, Report report)
+    /// <summary>Whether OpenFG brings NVIDIA's nvngx_dlssg.dll into OptiScaler\ here: the game has none of its own and the
+    /// OptiScaler version chosen carries danielblnc's DLSS-FG download.</summary>
+    public static bool OpenFgBringsDlssg(string gameDir, PayloadPins pins) => pins.Dlssg.Length > 0 && OpenFgDlssg(gameDir).Count == 0;
+
+    private static void NoteOpenFg(string dir, PayloadPins pins, Report report)
     {
         if (OpenFgDlssg(dir).FirstOrDefault() is { } dlssg)
             report.Ok($"{dlssg.Path} is {Of(dlssg.Version)}: OpenFG builds its network from it.");
+        else if (OpenFgBringsDlssg(dir, pins))
+            report.Ok("No nvngx_dlssg.dll in this game: NVIDIA's goes in OptiScaler\\ and OpenFG builds its network from it.");
         else
             report.Warn("No nvngx_dlssg.dll in this game: OpenFG builds its network from the game's own DLSS Frame Generation "
                         + "file, so it runs only where the game brings one.");
@@ -171,7 +178,7 @@ public static partial class Work
             if (dir.Length > 0 && Directory.Exists(dir))
             {
                 if (sr) NoteOpenSr(dir, report);
-                else NoteOpenFg(dir, report);
+                else NoteOpenFg(dir, pins, report);
             }
         }
         if (pins.OpenFg == true && pins.HostFg) report.Err(OneFg);
@@ -198,8 +205,11 @@ public static partial class Work
                 if (OpenSrFgDestination(path) is { } to && VerifiedPayload(src, path, sha, report) is { } bytes)
                     files[to] = bytes;
         }
+        if (pins.OpenFg == true && pins.OpenFgFiles.Count > 0 && OpenFgBringsDlssg(dir, pins)
+            && VerifiedPayload(src, pins.Dlssg, pins.DlssgSha, report) is { } dlssg)
+            files[HostFgDlssg] = dlssg;
         if (pins.OpenSr == true) NoteOpenSr(dir, report);
-        if (pins.OpenFg == true) NoteOpenFg(dir, report);
+        if (pins.OpenFg == true) NoteOpenFg(dir, pins, report);
     }
 
     /// <summary>OptiScaler.ini with OpenSR's and OpenFG's keys as ticked; left off, what this set goes back to auto.</summary>

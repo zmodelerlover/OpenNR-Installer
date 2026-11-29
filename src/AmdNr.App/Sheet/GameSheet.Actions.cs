@@ -77,7 +77,7 @@ public partial class GameSheet
         {
             (report, staged, runtime, earlier) = await Task.Run(() =>
             {
-                var folder = CachedPayloadFolder(ComponentsFor(preset, mochizuki, wrongGpu, NeedsDlss(card, pins), !Skips(card, DanielRuntime), pins.HostFg, [.. OpenRrComponents(card, pins), .. ReFrameworkComponents(pins), .. HexNeuralComponents(pins), .. SrFgComponents(pins)]));
+                var folder = CachedPayloadFolder(ComponentsFor(preset, mochizuki, wrongGpu, NeedsDlss(card, pins), !Skips(card, DanielRuntime), pins.HostFg, [.. OpenRrComponents(card, pins), .. ReFrameworkComponents(pins), .. HexNeuralComponents(pins), .. SrFgComponents(card, pins)]));
                 var own = wanted is null ? null : Work.FindUserRuntime(wanted, TargetFor(card));
                 return (Work.Preflight(TargetFor(card), folder ?? "", preset, pins, proxy, mochizuki, own,
                     unoffered ? wanted : null, wiki, api, wrongGpu, !Skips(card, DanielRuntime)), folder, own,
@@ -153,7 +153,7 @@ public partial class GameSheet
 
             ResultBanner.IsVisible = false;
             ShowStep(StepDownload);
-            var folder = await EnsurePayloadsAsync(ComponentsFor(preset, mochizuki, wrongGpu, NeedsDlss(card, pins), !Skips(card, DanielRuntime), pins.HostFg, [.. OpenRrComponents(card, pins), .. ReFrameworkComponents(pins), .. HexNeuralComponents(pins), .. SrFgComponents(pins)]));
+            var folder = await EnsurePayloadsAsync(ComponentsFor(preset, mochizuki, wrongGpu, NeedsDlss(card, pins), !Skips(card, DanielRuntime), pins.HostFg, [.. OpenRrComponents(card, pins), .. ReFrameworkComponents(pins), .. HexNeuralComponents(pins), .. SrFgComponents(card, pins)]));
             if (folder is null)
             {
                 ShowStep(StepDownload, failed: true);
@@ -357,7 +357,7 @@ public partial class GameSheet
         try
         {
             // Filtered against the manifest: a manifest that predates a component skips it.
-            var components = wanted.Where(manifest.Has).ToArray();
+            var components = wanted.Where(manifest.Has).Distinct().ToArray();
             foreach (var component in components)
                 await DownloadLog.EnsureAsync(Session, manifest, component, progress);
 
@@ -422,7 +422,7 @@ public partial class GameSheet
         if (manifest is null) return null;
         try
         {
-            var components = wanted.Where(manifest.Has).ToArray();
+            var components = wanted.Where(manifest.Has).Distinct().ToArray();
             if (!components.All(c => PayloadCache.IsComplete(manifest, c))) return null;
             return Session.Cache().Stage(manifest, components);
         }
