@@ -91,19 +91,6 @@ internal static class SrFgShots
         }
     }
 
-    /// <summary>In the flows: the ReShade the player had as dxgi.dll is offered to OptiScaler on the switch, and left as
-    /// it is, so the rest of the flow runs as before.</summary>
-    public static void KeepReShade(MainWindow main, GameCard card, Action<bool, string> check, Func<Func<bool>, int, bool> until,
-        Action<Button> click, Action<Window, string> save)
-    {
-        Window? Question() => main.OwnedWindows.FirstOrDefault(w => w.GetVisualDescendants().OfType<Button>().Any(b => b.Tag as string == "move"));
-        check(until(() => Question() is not null, 10), "a ReShade beside the game is offered to OptiScaler");
-        until(() => false, 1);
-        save(Question()!, "flow-2-reshade-question");
-        click(Question()!.GetVisualDescendants().OfType<Button>().First(b => b.Tag as string == "keep"));
-        check(until(() => card.Entry.MoveReShade == false, 5), "and the answer is kept for the game");
-    }
-
     private static void Show(MainWindow main, GameSheet sheet, Func<Func<bool>, int, bool> until, Action<Window, string> save, string tag)
     {
         var pair = sheet.FindControl<Control>("SrFgPair")!;
