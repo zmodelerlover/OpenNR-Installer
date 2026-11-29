@@ -2,33 +2,33 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:sys="clr-namespace:System;assembly=System.Runtime">
 
-  <!-- OpenSR's and OpenFG's tiles on the OptiScaler route (GameSheet.OpenSrFg.cs), in a file of their own beside Strings.it.axaml, which merges it. Every OpenSrFg.*.axaml has these keys, in this order. -->
+  <!-- OpenSR's and OpenFG's tiles on the OptiScaler route (GameSheet.OpenSrFg.cs), in a file of their own beside Strings.en.axaml, which merges it. Every OpenSrFg.*.axaml has these keys, in this order. -->
 
   <sys:String x:Key="Str.OpenSrToggle">OpenSR (DLSS Super Resolution, RX 9000)</sys:String>
-  <sys:String x:Key="Str.OpenSrToggleRx7000">OpenSR (DLSS Super Resolution, RX 7000, experimental)</sys:String>
-  <sys:String x:Key="Str.OpenSrNote">Off unless ticked. OpenSR, our own DLSS Super Resolution runtime (presets K, L and M), goes in beside OptiScaler (OpenSrRuntime.dll and opensr\). It builds its network from the game's own nvngx_dlss.dll: 310.5 or newer has K, L and M, 310.2 to 310.4 K only. Nothing from NVIDIA is downloaded. In the game pick DLSS Super Resolution; OptiScaler's menu (Insert) lists OpenSR among its upscalers. The menu in the title picks the preset: K is the lightest, L and M are newer and heavier. Unticked, it stays out.</sys:String>
-  <sys:String x:Key="Str.OpenSrNoteRx7000">Off unless ticked. Experimental on RX 7000 and RDNA3 / RDNA 3.5 graphics: OpenSR runs kernels built for these GPUs (opensr-gfx11\), slower than on an RX 9000, and it has not been tried in a game on one yet. It builds its network from the game's own nvngx_dlss.dll (310.5 or newer for K, L and M). If it does not start, opensr.log beside the game says why, and the game stays on FSR.</sys:String>
-  <sys:String x:Key="Str.OpenSrPresetTip">OpenSR preset: K is the lightest, L and M are newer and heavier</sys:String>
-  <sys:String x:Key="Str.OpenSrApiLine">OpenSR runs in D3D12 games only.</sys:String>
+  <sys:String x:Key="Str.OpenSrToggleRx7000">OpenSR (DLSS Super Resolution, RX 7000, sperimentale)</sys:String>
+  <sys:String x:Key="Str.OpenSrNote">Spento finché non lo spunti. OpenSR, il nostro runtime DLSS Super Resolution (preset K, L e M), va accanto a OptiScaler (OpenSrRuntime.dll e opensr\). Costruisce la sua rete dall'nvngx_dlss.dll del gioco stesso: la 310.5 o successiva ha K, L e M, dalla 310.2 alla 310.4 solo K. Da NVIDIA non viene scaricato nulla. Nel gioco scegli DLSS Super Resolution; il menu di OptiScaler (Insert) elenca OpenSR tra i suoi upscaler. Il menu nel titolo sceglie il preset: K è il più leggero, L e M sono più recenti e più pesanti. Se non spuntato, resta fuori.</sys:String>
+  <sys:String x:Key="Str.OpenSrNoteRx7000">Spento finché non lo spunti. Sperimentale su RX 7000 e grafica RDNA3 / RDNA 3.5: OpenSR esegue kernel fatti per queste GPU (opensr-gfx11\), più lenti che su una RX 9000, e non è ancora stato provato in un gioco su una di esse. Costruisce la sua rete dall'nvngx_dlss.dll del gioco stesso (310.5 o successiva per K, L e M). Se non parte, opensr.log accanto al gioco dice perché, e il gioco resta su FSR.</sys:String>
+  <sys:String x:Key="Str.OpenSrPresetTip">Preset di OpenSR: K è il più leggero, L e M sono più recenti e più pesanti</sys:String>
+  <sys:String x:Key="Str.OpenSrApiLine">OpenSR funziona solo nei giochi D3D12.</sys:String>
   <sys:String x:Key="Str.OpenSrFoundChip">nvngx_dlss.dll {0}</sys:String>
-  <sys:String x:Key="Str.OpenSrFoundLine">OpenSR builds its network from it</sys:String>
-  <sys:String x:Key="Str.OpenSrKOnlyLine">{0} is version {1}: preset K only. L and M need 310.5 or newer.</sys:String>
-  <sys:String x:Key="Str.OpenSrOldLine">{0} is version {1}: OpenSR needs 310.5 or newer (K from 310.2), so with this one the game stays on FSR.</sys:String>
-  <sys:String x:Key="Str.OpenSrMissingChip">No nvngx_dlss.dll</sys:String>
-  <sys:String x:Key="Str.OpenSrMissingLine">None found in this game: OpenSR runs only where the game brings DLSS 310.5 or newer.</sys:String>
+  <sys:String x:Key="Str.OpenSrFoundLine">OpenSR costruisce la sua rete da questo</sys:String>
+  <sys:String x:Key="Str.OpenSrKOnlyLine">{0} è la versione {1}: solo preset K. L e M richiedono la 310.5 o successiva.</sys:String>
+  <sys:String x:Key="Str.OpenSrOldLine">{0} è la versione {1}: OpenSR richiede la 310.5 o successiva (K dalla 310.2), quindi con questa il gioco resta su FSR.</sys:String>
+  <sys:String x:Key="Str.OpenSrMissingChip">Nessun nvngx_dlss.dll</sys:String>
+  <sys:String x:Key="Str.OpenSrMissingLine">Nessuno trovato in questo gioco: OpenSR funziona solo dove il gioco porta DLSS 310.5 o successivo.</sys:String>
   <sys:String x:Key="Str.OpenFgToggle">OpenFG (DLSS Frame Generation, RX 9000)</sys:String>
-  <sys:String x:Key="Str.OpenFgToggleRx7000">OpenFG (DLSS Frame Generation, RX 7000, experimental)</sys:String>
-  <sys:String x:Key="Str.OpenFgNote">Off unless ticked. OpenFG, our own DLSS Frame Generation runtime, goes in beside OptiScaler (OpenFgRuntime.dll and openfg\). It builds its network from the game's own nvngx_dlssg.dll; nothing from NVIDIA is downloaded. By default it runs as the game's DLSS Frame Generation: turn that on in the game. For a game without DLSS Frame Generation, the menu in the title takes 2X to 6X from the game's upscaler instead (advanced; the game still needs an nvngx_dlssg.dll). Not together with danielblnc's DLSS-FG. Unticked, it stays out.</sys:String>
-  <sys:String x:Key="Str.OpenFgNoteRx7000">Off unless ticked. Experimental on RX 7000 and RDNA3 / RDNA 3.5 graphics: OpenFG runs networks built for these GPUs (openfg\net-gfx11\), and it has not been tried in a game on one yet. It builds its network from the game's own nvngx_dlssg.dll. If it does not start, OptiScaler.log says why.</sys:String>
-  <sys:String x:Key="Str.OpenFgModeTip">Where OpenFG takes its frames: DLSS-FG is the game's own DLSS Frame Generation; 2X to 6X come from the game's upscaler, for a game without it (advanced)</sys:String>
+  <sys:String x:Key="Str.OpenFgToggleRx7000">OpenFG (DLSS Frame Generation, RX 7000, sperimentale)</sys:String>
+  <sys:String x:Key="Str.OpenFgNote">Spento finché non lo spunti. OpenFG, il nostro runtime DLSS Frame Generation, va accanto a OptiScaler (OpenFgRuntime.dll e openfg\). Costruisce la sua rete dall'nvngx_dlssg.dll del gioco stesso; da NVIDIA non viene scaricato nulla. Di default funziona come la DLSS Frame Generation del gioco: attivala nel gioco. Per un gioco senza DLSS Frame Generation, il menu nel titolo prende da 2X a 6X dall'upscaler del gioco (avanzato; il gioco ha comunque bisogno di un nvngx_dlssg.dll). Non insieme al DLSS-FG di danielblnc. Se non spuntato, resta fuori.</sys:String>
+  <sys:String x:Key="Str.OpenFgNoteRx7000">Spento finché non lo spunti. Sperimentale su RX 7000 e grafica RDNA3 / RDNA 3.5: OpenFG esegue reti fatte per queste GPU (openfg\net-gfx11\), e non è ancora stato provato in un gioco su una di esse. Costruisce la sua rete dall'nvngx_dlssg.dll del gioco stesso. Se non parte, OptiScaler.log dice perché.</sys:String>
+  <sys:String x:Key="Str.OpenFgModeTip">Da dove OpenFG prende i suoi fotogrammi: DLSS-FG è la DLSS Frame Generation del gioco stesso; da 2X a 6X arrivano dall'upscaler del gioco, per un gioco che non ce l'ha (avanzato)</sys:String>
   <sys:String x:Key="Str.OpenFgModeDlssg">DLSS-FG</sys:String>
-  <sys:String x:Key="Str.OpenFgApiLine">OpenFG runs in D3D12 games, and in D3D11 ones from the upscaler.</sys:String>
+  <sys:String x:Key="Str.OpenFgApiLine">OpenFG funziona nei giochi D3D12, e in quelli D3D11 dall'upscaler.</sys:String>
   <sys:String x:Key="Str.OpenFgFoundChip">nvngx_dlssg.dll {0}</sys:String>
-  <sys:String x:Key="Str.OpenFgFoundLine">Runs as the game's DLSS Frame Generation: turn it on in the game</sys:String>
-  <sys:String x:Key="Str.OpenFgUpscalerLine">{0}X from the game's upscaler: turn its DLSS, FSR or XeSS on</sys:String>
-  <sys:String x:Key="Str.OpenFgMissingChip">No nvngx_dlssg.dll</sys:String>
-  <sys:String x:Key="Str.OpenFgMissingLine">None found in this game: OpenFG builds its network from the game's own, so it runs only where the game brings one.</sys:String>
-  <sys:String x:Key="Str.SrFgCardChip">RX 9000 / RX 7000 only</sys:String>
-  <sys:String x:Key="Str.SrFgCardLine">This graphics card cannot run it: OpenSR and OpenFG run on RX 9000 cards, and experimentally on RX 7000 and RDNA3 / RDNA 3.5 graphics.</sys:String>
-  <sys:String x:Key="Str.SrFgApiChip">Not for this game</sys:String>
+  <sys:String x:Key="Str.OpenFgFoundLine">Funziona come la DLSS Frame Generation del gioco: attivala nel gioco</sys:String>
+  <sys:String x:Key="Str.OpenFgUpscalerLine">{0}X dall'upscaler del gioco: attiva il suo DLSS, FSR o XeSS</sys:String>
+  <sys:String x:Key="Str.OpenFgMissingChip">Nessun nvngx_dlssg.dll</sys:String>
+  <sys:String x:Key="Str.OpenFgMissingLine">Nessuno trovato in questo gioco: OpenFG costruisce la sua rete da quello del gioco, quindi funziona solo dove il gioco ne porta uno.</sys:String>
+  <sys:String x:Key="Str.SrFgCardChip">Solo RX 9000 / RX 7000</sys:String>
+  <sys:String x:Key="Str.SrFgCardLine">Questa scheda grafica non può eseguirlo: OpenSR e OpenFG funzionano sulle schede RX 9000, e in via sperimentale su RX 7000 e grafica RDNA3 / RDNA 3.5.</sys:String>
+  <sys:String x:Key="Str.SrFgApiChip">Non per questo gioco</sys:String>
 </ResourceDictionary>
