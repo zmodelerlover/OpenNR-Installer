@@ -116,6 +116,7 @@ $sides = [ordered]@{
     'lmxxf-runtime'  = @{ Prefixes = @('LmxxfNrRuntime.dll', 'lmxxf-modules/', 'shaders/'); Keep = $true; Label = 'lmxxf runtime, kernels and shaders'; Files = [System.Collections.Generic.List[object]]::new() }
 }
 $sourceOf = @{}
+$srfg = 0
 $sums = @{}
 $unknown = @()
 $archive = [IO.Compression.ZipFile]::OpenRead($Zip)
@@ -135,6 +136,8 @@ try {
         if ($full.EndsWith('/')) { continue }                        # a folder
         if ($full -like 'Licenses/*') { continue }
         if ($full -notmatch '/' -and ($full -eq 'README.md' -or $full -like 'Setup*' -or $full -like 'Uninstall*' -or $full -eq 'SHA256SUMS.txt')) { continue }
+        # OpenSR and OpenFG are components of their own (tools/pin-opensr-openfg.ps1), which the published installers never ask for.
+        if ($full -cin 'OpenSrRuntime.dll', 'OpenFgRuntime.dll' -or $full -cmatch '^(opensr|opensr-gfx11|openfg)/') { $srfg++; continue }
 
         $path = if ($full -eq 'OptiScaler/D3D12_OptiScaler/D3D12Core.dll') { 'D3D12_OptiScaler/D3D12Core.dll' } else { $full }
         $segments = $path.Split('/')
@@ -161,6 +164,7 @@ try {
 } finally { $archive.Dispose() }
 
 if (-not ($extract | Where-Object { $_.path -eq 'OptiScaler.dll' })) { Fail "$zipName has no OptiScaler.dll at its root" }
+if ($srfg -gt 0) { Note "$srfg OpenSR/OpenFG files left out: tools/pin-opensr-openfg.ps1 pins them" }
 if ($sums.Count -gt 0) { Good "the archive's own SHA256SUMS.txt agrees with every file it lists" }
 else { Note "the archive has no SHA256SUMS.txt to compare against" }
 if ($unknown.Count -gt 0) {

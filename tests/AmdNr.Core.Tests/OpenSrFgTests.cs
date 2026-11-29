@@ -1,0 +1,208 @@
+using System.Text;
+using AmdNr.Core;
+
+namespace AmdNr.Core.Tests;
+
+/// <summary>OpenSR and OpenFG beside OptiScaler: where they are offered, their files and folders, the keys they set in
+/// OptiScaler.ini and give back, what the game's nvngx_dlss.dll and nvngx_dlssg.dll mean, and what the report says.</summary>
+public class OpenSrFgTests
+{
+    private static readonly string[] SrFiles =
+        [Work.OpenSrRuntimeName, "opensr/osr_pack.spv", "opensr.aco/aco.txt", "opensr.aco/hl_input_v.osra", "opensr-gfx11/rdna3.txt"];
+
+    private static readonly string[] FgFiles =
+        [Work.OpenFgRuntimeName, "openfg/fused.spv", "openfg.net/cf_r1.spv", "openfg.net-gfx11/cf_r1.spv"];
+
+    private static (string Dir, PayloadPins Pins) Payloads(string tag)
+    {
+        var (dir, pins) = OptiScalerRouteTests.Payloads(tag, "0.7.0-opennr");
+        Dictionary<string, string> Stage(string[] paths)
+        {
+            var files = new Dictionary<string, string>(StringComparer.Ordinal);
+            foreach (var path in paths)
+            {
+                var bytes = Encoding.UTF8.GetBytes($"stand-in {path}");
+                Directory.CreateDirectory(Path.GetDirectoryName(Path.Combine(dir, path))!);
+                File.WriteAllBytes(Path.Combine(dir, path), bytes);
+                files[path] = Engine.Sha(bytes);
+            }
+            return files;
+        }
+        (pins.OpenSrFiles, pins.OpenSrVersion) = (Stage(SrFiles), "0.1.0");
+        (pins.OpenFgFiles, pins.OpenFgVersion) = (Stage(FgFiles), "0.1.0");
+        return (dir, pins);
+    }
+
+    private static string Game(string tag, string? dlss = "310.5.0.0", string? dlssg = "310.5.0.0", bool x64 = true, string api = "d3d12.dll")
+    {
+        var game = Fixture.Temp(tag);
+        File.WriteAllBytes(Path.Combine(game, "Game.exe"), Fixture.PeWithImports(x64, [api]));
+        if (dlss is not null) Versioned.Write(Path.Combine(game, "nvngx_dlss.dll"), "NVIDIA DLSS", dlss);
+        if (dlssg is not null) Versioned.Write(Path.Combine(game, "nvngx_dlssg.dll"), "NVIDIA DLSS-G", dlssg);
+        return game;
+    }
+
+    private static string Key(string game, string section, string key) =>
+        Engine.Trim(Engine.GetIni(File.ReadAllText(Path.Combine(game, Work.OptiScalerIni)), section, key));
+
+    [Fact]
+    public void OpenSrIsForD3D12AndOpenFgForD3D12AndD3D11In64BitGames()
+    {
+        Assert.Equal(SrFgBlock.None, Work.OpenSrBlocked(Game("sf-sel-12")));
+        Assert.Equal(SrFgBlock.Api, Work.OpenSrBlocked(Game("sf-sel-11", api: "d3d11.dll"), GraphicsApi.D3D11));
+        Assert.Equal(SrFgBlock.None, Work.OpenFgBlocked(Game("sf-sel-11b", api: "d3d11.dll"), GraphicsApi.D3D11));
+        Assert.True(Work.OpenFgD3D11(Game("sf-sel-11c", api: "d3d11.dll"), GraphicsApi.D3D11));
+        Assert.Equal(SrFgBlock.Api, Work.OpenFgBlocked(Game("sf-sel-vk", api: "vulkan-1.dll")));
+        Assert.Equal(SrFgBlock.Width, Work.OpenSrBlocked(Game("sf-sel-32", x64: false, api: "d3d9.dll")));
+        Assert.Equal(SrFgBlock.Width, Work.OpenFgBlocked(Game("sf-sel-32b", x64: false, api: "d3d9.dll")));
+        foreach (var name in new[] { Work.OpenSrRuntimeName, "opensr/osr_pack.spv", "opensr/aco/aco.txt", "opensr-gfx11/rdna3.txt",
+                     Work.OpenFgRuntimeName, "openfg/fused.spv", "openfg/net/cf.spv", "openfg/net-gfx11/cf.spv" })
+            Assert.True(Engine.IsAllowed(name), name);
+        Assert.False(Engine.IsAllowed("opensr/aco/x/y.spv"));
+        Assert.False(Engine.IsAllowed("openfg/other/cf.spv"));
+        Assert.Equal("opensr/aco/aco.txt", Work.OpenSrFgDestination("opensr.aco/aco.txt"));
+        Assert.Equal("openfg/net-gfx11/cf.spv", Work.OpenSrFgDestination("openfg.net-gfx11/cf.spv"));
+        Assert.Equal("opensr-gfx11/rdna3.txt", Work.OpenSrFgDestination("opensr-gfx11/rdna3.txt"));
+        Assert.Null(Work.OpenSrFgDestination("opennr-rr.shaders/x.spv"));
+        foreach (var c in PayloadManifest.OpenSrFgComponents) Assert.Contains(c, PayloadManifest.OnDemand);
+    }
+
+    [Fact]
+    public void TickedTheyGoInWithTheirKeysAndUntickedTheyComeOutAndGiveTheKeysBack()
+    {
+        var game = Game("sf-tick");
+        var (src, pins) = Payloads("sf-tick");
+        (pins.OpenSr, pins.OpenSrPreset, pins.OpenFg) = (true, "L", true);
+        var check = Work.Preflight(game, src, Preset.OptiScaler, pins);
+        Assert.False(check.Failed, check.ToLog("preflight"));
+        Assert.True(Fixture.HasAny(check, "OpenSR 0.1.0 is there"), check.ToLog("preflight"));
+        var report = Work.Install(game, src, Preset.OptiScaler, pins);
+        Assert.False(report.Failed, report.ToLog("install"));
+        foreach (var file in new[] { Work.OpenSrRuntimeName, "opensr/osr_pack.spv", "opensr/aco/hl_input_v.osra", "opensr-gfx11/rdna3.txt",
+                     Work.OpenFgRuntimeName, "openfg/fused.spv", "openfg/net/cf_r1.spv", "openfg/net-gfx11/cf_r1.spv" })
+            Assert.True(File.Exists(Path.Combine(game, file)), file);
+        Assert.Equal("true", Key(game, "OpenSR", "Enabled"));
+        Assert.Equal("L", Key(game, "OpenSR", "Preset"));
+        Assert.Equal("dlssg", Key(game, "FrameGen", "FGInput"));
+        Assert.Equal("openfg", Key(game, "FrameGen", "FGOutput"));
+        Assert.Equal("auto", Key(game, "FrameGen", "OpenFGMultiplier"));
+        Assert.True(Fixture.HasAny(report, "nvngx_dlss.dll is 310.5.0: OpenSR builds"), report.ToLog("install"));
+        Assert.True(Fixture.HasAny(report, "OpenFG is in as the game's DLSS Frame Generation"), report.ToLog("install"));
+        Assert.Contains(InstallState.SrFg(game), l => l.StartsWith("opensr") && l.Contains(" on ") && l.Contains("OpenSrRuntime.dll here"));
+        Assert.Contains(InstallState.SrFg(game), l => l.StartsWith("openfg") && l.Contains(" on ") && l.Contains("FGOutput=openfg"));
+
+        File.WriteAllText(Path.Combine(game, "opensr.log"), "written while the game ran");
+        (pins.OpenSr, pins.OpenFg) = (false, false);
+        Assert.True(Fixture.HasAny(Work.Preflight(game, src, Preset.OptiScaler, pins), "OpenFG is installed here and is left off"));
+        var off = Work.Install(game, src, Preset.OptiScaler, pins);
+        Assert.False(off.Failed, off.ToLog("off"));
+        foreach (var gone in new[] { Work.OpenSrRuntimeName, Work.OpenFgRuntimeName, "opensr.log" })
+            Assert.False(File.Exists(Path.Combine(game, gone)), gone);
+        foreach (var gone in new[] { "opensr", "opensr-gfx11", "openfg" })
+            Assert.False(Directory.Exists(Path.Combine(game, gone)), gone);
+        // The package's own ini again, as it ships.
+        Assert.Equal("", Key(game, "OpenSR", "Enabled"));
+        Assert.Equal("", Key(game, "FrameGen", "FGOutput"));
+        Assert.Contains(InstallState.SrFg(game), l => l.StartsWith("opensr") && l.Contains(" off ") && l.Contains("no OpenSrRuntime.dll"));
+
+        // An ini the person changed keeps everything but what this set: back to auto.
+        (pins.OpenSr, pins.OpenFg) = (true, true);
+        Assert.False(Work.Install(game, src, Preset.OptiScaler, pins).Failed);
+        var kept = Path.Combine(game, Work.OptiScalerIni);
+        File.AppendAllText(kept, "\r\n[DlssNr]\r\nNrBackend=mochizuki\r\n");
+        (pins.OpenSr, pins.OpenFg) = (false, false);
+        Assert.False(Work.Install(game, src, Preset.OptiScaler, pins).Failed);
+        Assert.Equal("auto", Key(game, "OpenSR", "Enabled"));
+        Assert.Equal("L", Key(game, "OpenSR", "Preset"));
+        Assert.Equal("auto", Key(game, "FrameGen", "FGInput"));
+        Assert.Equal("auto", Key(game, "FrameGen", "FGOutput"));
+        Assert.Contains("NrBackend=mochizuki", File.ReadAllText(kept));
+        Assert.False(File.Exists(Path.Combine(game, Work.OpenFgRuntimeName)));
+    }
+
+    [Fact]
+    public void FromTheUpscalerItSetsTheMultiplierAndUninstallTakesEverything()
+    {
+        var game = Game("sf-upscaler", dlss: null);
+        var (src, pins) = Payloads("sf-upscaler");
+        (pins.OpenFg, pins.OpenFgMultiplier) = (true, 4);
+        var report = Work.Install(game, src, Preset.OptiScaler, pins);
+        Assert.False(report.Failed, report.ToLog("install"));
+        Assert.Equal("upscaler", Key(game, "FrameGen", "FGInput"));
+        Assert.Equal("4", Key(game, "FrameGen", "OpenFGMultiplier"));
+        Assert.True(Fixture.HasAny(report, "4X from the game's upscaler"), report.ToLog("install"));
+        Assert.False(File.Exists(Path.Combine(game, Work.OpenSrRuntimeName)));
+
+        // An ini that is the person's keeps everything but OpenFG's keys.
+        var kept = Path.Combine(game, Work.OptiScalerIni);
+        File.WriteAllText(kept, "[FrameGen]\r\nFGInput=xefg\r\nFGOutput=xefg\r\n[DlssNr]\r\nNrBackend=mochizuki\r\n");
+        pins.OpenFgMultiplier = 0;
+        Assert.False(Work.Install(game, src, Preset.OptiScaler, pins).Failed);
+        Assert.Equal("dlssg", Key(game, "FrameGen", "FGInput"));
+        Assert.Equal("openfg", Key(game, "FrameGen", "FGOutput"));
+        Assert.Contains("NrBackend=mochizuki", File.ReadAllText(kept));
+
+        var gone = Work.Uninstall(game, Preset.OptiScaler);
+        Assert.False(gone.Failed, gone.ToLog("uninstall"));
+        Assert.False(File.Exists(Path.Combine(game, Work.OpenFgRuntimeName)));
+        Assert.False(Directory.Exists(Path.Combine(game, "openfg")));
+    }
+
+    [Fact]
+    public void TheNotesSayWhatTheGamesDlssAndDlssgMean()
+    {
+        var (src, pins) = Payloads("sf-notes");
+        (pins.OpenSr, pins.OpenFg) = (true, true);
+        string Said(string game) => Work.Preflight(game, src, Preset.OptiScaler, pins).ToLog("preflight");
+        Assert.Contains("preset K only", Said(Game("sf-notes-k", dlss: "310.3.0.0")));
+        Assert.Contains("the game stays on FSR", Said(Game("sf-notes-old", dlss: "3.7.10.0")));
+        var none = Said(Game("sf-notes-none", dlss: null, dlssg: null));
+        Assert.Contains("No nvngx_dlss.dll in this game", none);
+        Assert.Contains("No nvngx_dlssg.dll in this game", none);
+        // The newest of the game's copies is the one named, a deeper one too.
+        var deep = Game("sf-notes-deep", dlss: "310.2.0.0");
+        Directory.CreateDirectory(Path.Combine(deep, "Engine", "Plugins"));
+        Versioned.Write(Path.Combine(deep, "Engine", "Plugins", "nvngx_dlss.dll"), "NVIDIA DLSS", "310.9.16.0");
+        Assert.Equal(new Version(310, 9, 16), Work.OpenSrDlss(deep)[0].Version);
+        Assert.Contains("OpenSR builds its network from it", Said(deep));
+    }
+
+    [Fact]
+    public void OneFrameGenerationPerGameAndAVersionWithoutThemIsRefused()
+    {
+        var game = Game("sf-one");
+        var (src, pins) = Payloads("sf-one");
+        (pins.OpenFg, pins.HostFg) = (true, true);
+        Assert.True(Fixture.HasErr(Work.Preflight(game, src, Preset.OptiScaler, pins), "Pick one frame generation"));
+
+        var (old, oldPins) = OptiScalerRouteTests.Payloads("sf-none", "0.6.10-opennr");
+        oldPins.OpenSr = true;
+        Assert.True(Fixture.HasErr(Work.Preflight(game, old, Preset.OptiScaler, oldPins), "no OpenSR"));
+        Assert.True(Work.Install(game, old, Preset.OptiScaler, oldPins).Failed);
+        Assert.False(File.Exists(Path.Combine(game, "dxgi.dll")));
+    }
+
+    [Fact]
+    public void NotOfferedLeavesTheIniAlone()
+    {
+        var game = Game("sf-null");
+        var (src, pins) = Payloads("sf-null");
+        Assert.False(Work.Install(game, src, Preset.OptiScaler, pins).Failed);
+        Assert.Equal("", Key(game, "OpenSR", "Enabled"));
+        Assert.Equal("", Key(game, "FrameGen", "FGOutput"));
+        Assert.False(File.Exists(Path.Combine(game, Work.OpenSrRuntimeName)));
+    }
+
+    [Fact]
+    public void TheReportNamesWhyOpenSrOrOpenFgDidNotRun()
+    {
+        var game = Fixture.Temp("sf-diag");
+        File.WriteAllText(Path.Combine(game, "OptiScaler.log"),
+            "[12:00:00] [info] OpenSR not used: no nvngx_dlss.dll with K, L or M weights\n"
+            + "[12:00:01] [error] OpenFG: no nvngx_dlssg.dll found (the game's folder or OptiScaler's); the network weights come from it\n");
+        var found = Diagnosis.Of(game, null, true);
+        Assert.Contains(found, f => f.Cause.StartsWith("OpenSR did not run"));
+        Assert.Contains(found, f => f.Cause.StartsWith("OpenFG found no nvngx_dlssg.dll"));
+        Assert.Empty(InstallState.SrFg(game));
+    }
+}
