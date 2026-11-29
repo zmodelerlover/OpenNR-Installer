@@ -81,6 +81,12 @@ internal static class SrFgShots
                     card.Entry.OpenSr = card.Entry.OpenFg = null;
                 }
             }
+            // The question before an install over a ReShade beside the game.
+            var (question, _) = GameSheet.ReShadeQuestion(main, "d3d12.dll");
+            question.Show();
+            until(() => false, 2);
+            save(question, $"reshade-question{(lang == "en" ? "" : "-" + lang)}");
+            question.Close();
             main.Close();
         }
     }

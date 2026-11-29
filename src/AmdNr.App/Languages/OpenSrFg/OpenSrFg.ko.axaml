@@ -29,10 +29,10 @@
   <sys:String x:Key="Str.OpenFgMissingChip">nvngx_dlssg.dll 없음</sys:String>
   <sys:String x:Key="Str.OpenFgMissingLine">이 게임에서 찾지 못했습니다: OpenFG는 게임 자체의 파일로 네트워크를 만들기 때문에 게임에 있는 경우에만 작동합니다.</sys:String>
   <sys:String x:Key="Str.SrFgApiChip">이 게임에는 해당 없음</sys:String>
-  <sys:String x:Key="Str.ReShadeMoveTitle">Keep ReShade with OptiScaler?</sys:String>
-  <sys:String x:Key="Str.ReShadeMoveBody">ReShade is beside this game as {0}. Next to OptiScaler it flickers and costs frame rate that way, or stops loading when OptiScaler takes its name. OptiScaler can load it itself.</sys:String>
-  <sys:String x:Key="Str.ReShadeMoveYes">Let OptiScaler load it</sys:String>
-  <sys:String x:Key="Str.ReShadeMoveYesBody">It goes in as ReShade64.dll with LoadReShade=true under [Plugins] in OptiScaler.ini. {0} goes to the backup, and uninstall puts it back.</sys:String>
-  <sys:String x:Key="Str.ReShadeMoveNo">Leave it as it is</sys:String>
-  <sys:String x:Key="Str.ReShadeMoveNoBody">Nothing of ReShade changes. The install notes say how to do it by hand.</sys:String>
+  <sys:String x:Key="Str.ReShadeMoveTitle">ReShade를 OptiScaler와 함께 쓸까요?</sys:String>
+  <sys:String x:Key="Str.ReShadeMoveBody">ReShade가 이 게임 옆에 {0}(으)로 있습니다. OptiScaler 옆에서는 깜빡이고 프레임 속도가 떨어지거나, OptiScaler가 그 이름을 쓰면 로드되지 않습니다. OptiScaler가 직접 불러올 수 있습니다.</sys:String>
+  <sys:String x:Key="Str.ReShadeMoveYes">OptiScaler가 불러오게 하기</sys:String>
+  <sys:String x:Key="Str.ReShadeMoveYesBody">ReShade64.dll로 들어가고 OptiScaler.ini의 [Plugins]에 LoadReShade=true가 설정됩니다. {0}은(는) 백업으로 옮겨지며, 제거하면 되돌립니다.</sys:String>
+  <sys:String x:Key="Str.ReShadeMoveNo">그대로 두기</sys:String>
+  <sys:String x:Key="Str.ReShadeMoveNoBody">ReShade는 아무것도 바뀌지 않습니다. 직접 하는 방법은 설치 안내에 있습니다.</sys:String>
 </ResourceDictionary>

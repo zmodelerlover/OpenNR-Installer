@@ -5948,7 +5948,7 @@
           },
           "optiscaler": {
             "version": "0.7.0-opennr",
-            "published": "2026-11-29",
+            "published": "2026-12-01",
             "files": [
               {
                 "name": "OptiScaler-0.7.0-opennr.zip",
@@ -6666,7 +6666,7 @@
           },
           "optiscaler-x86": {
             "version": "0.7.0-opennr",
-            "published": "2026-11-29",
+            "published": "2026-12-01",
             "files": [
               {
                 "name": "optiscaler-x86-0.7.0-opennr.zip",
@@ -6704,7 +6704,7 @@
           },
           "lmxxf-runtime": {
             "version": "0.7.0-opennr",
-            "published": "2026-11-29",
+            "published": "2026-12-01",
             "files": [
               {
                 "name": "lmxxf-runtime-0.7.0-opennr.zip",
@@ -7066,7 +7066,7 @@
           },
           "optiscaler-lean": {
             "version": "0.7.0-opennr",
-            "published": "2026-11-29",
+            "published": "2026-12-01",
             "files": [
               {
                 "name": "optiscaler-lean-0.7.0-opennr.zip",

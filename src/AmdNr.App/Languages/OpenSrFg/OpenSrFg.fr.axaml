@@ -29,10 +29,10 @@
   <sys:String x:Key="Str.OpenFgMissingChip">Pas de nvngx_dlssg.dll</sys:String>
   <sys:String x:Key="Str.OpenFgMissingLine">Aucun trouvé dans ce jeu : OpenFG construit son réseau à partir de celui du jeu, il ne fonctionne donc que là où le jeu en apporte un.</sys:String>
   <sys:String x:Key="Str.SrFgApiChip">Pas pour ce jeu</sys:String>
-  <sys:String x:Key="Str.ReShadeMoveTitle">Keep ReShade with OptiScaler?</sys:String>
-  <sys:String x:Key="Str.ReShadeMoveBody">ReShade is beside this game as {0}. Next to OptiScaler it flickers and costs frame rate that way, or stops loading when OptiScaler takes its name. OptiScaler can load it itself.</sys:String>
-  <sys:String x:Key="Str.ReShadeMoveYes">Let OptiScaler load it</sys:String>
-  <sys:String x:Key="Str.ReShadeMoveYesBody">It goes in as ReShade64.dll with LoadReShade=true under [Plugins] in OptiScaler.ini. {0} goes to the backup, and uninstall puts it back.</sys:String>
-  <sys:String x:Key="Str.ReShadeMoveNo">Leave it as it is</sys:String>
-  <sys:String x:Key="Str.ReShadeMoveNoBody">Nothing of ReShade changes. The install notes say how to do it by hand.</sys:String>
+  <sys:String x:Key="Str.ReShadeMoveTitle">Garder ReShade avec OptiScaler ?</sys:String>
+  <sys:String x:Key="Str.ReShadeMoveBody">ReShade est à côté de ce jeu sous le nom {0}. À côté d'OptiScaler, il scintille et coûte des images par seconde, ou cesse de se charger quand OptiScaler prend son nom. OptiScaler peut le charger lui-même.</sys:String>
+  <sys:String x:Key="Str.ReShadeMoveYes">Laisser OptiScaler le charger</sys:String>
+  <sys:String x:Key="Str.ReShadeMoveYesBody">Il est placé sous le nom ReShade64.dll avec LoadReShade=true dans [Plugins] de OptiScaler.ini. {0} va dans la sauvegarde, et la désinstallation le remet.</sys:String>
+  <sys:String x:Key="Str.ReShadeMoveNo">Laisser tel quel</sys:String>
+  <sys:String x:Key="Str.ReShadeMoveNoBody">Rien ne change pour ReShade. Les notes d'installation expliquent comment le faire à la main.</sys:String>
 </ResourceDictionary>

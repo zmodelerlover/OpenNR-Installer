@@ -29,10 +29,10 @@
   <sys:String x:Key="Str.OpenFgMissingChip">Nincs nvngx_dlssg.dll</sys:String>
   <sys:String x:Key="Str.OpenFgMissingLine">Nem található ebben a játékban: az OpenFG a játék sajátjából építi a hálóját, ezért csak ott fut, ahol a játék hoz egyet.</sys:String>
   <sys:String x:Key="Str.SrFgApiChip">Nem ehhez a játékhoz</sys:String>
-  <sys:String x:Key="Str.ReShadeMoveTitle">Keep ReShade with OptiScaler?</sys:String>
-  <sys:String x:Key="Str.ReShadeMoveBody">ReShade is beside this game as {0}. Next to OptiScaler it flickers and costs frame rate that way, or stops loading when OptiScaler takes its name. OptiScaler can load it itself.</sys:String>
-  <sys:String x:Key="Str.ReShadeMoveYes">Let OptiScaler load it</sys:String>
-  <sys:String x:Key="Str.ReShadeMoveYesBody">It goes in as ReShade64.dll with LoadReShade=true under [Plugins] in OptiScaler.ini. {0} goes to the backup, and uninstall puts it back.</sys:String>
-  <sys:String x:Key="Str.ReShadeMoveNo">Leave it as it is</sys:String>
-  <sys:String x:Key="Str.ReShadeMoveNoBody">Nothing of ReShade changes. The install notes say how to do it by hand.</sys:String>
+  <sys:String x:Key="Str.ReShadeMoveTitle">Megtartod a ReShade-et az OptiScaler mellett?</sys:String>
+  <sys:String x:Key="Str.ReShadeMoveBody">A ReShade {0} néven van a játék mellett. Az OptiScaler mellett villog és képkockát vesz el, vagy nem töltődik be, ha az OptiScaler átveszi a nevét. Az OptiScaler be tudja tölteni magától.</sys:String>
+  <sys:String x:Key="Str.ReShadeMoveYes">Töltse be az OptiScaler</sys:String>
+  <sys:String x:Key="Str.ReShadeMoveYesBody">ReShade64.dll néven kerül be, az OptiScaler.ini [Plugins] szakaszában LoadReShade=true értékkel. A(z) {0} a biztonsági mentésbe kerül, az eltávolítás visszateszi.</sys:String>
+  <sys:String x:Key="Str.ReShadeMoveNo">Hagyd úgy, ahogy van</sys:String>
+  <sys:String x:Key="Str.ReShadeMoveNoBody">A ReShade-en nem változik semmi. A telepítési jegyzet leírja, hogyan kell kézzel.</sys:String>
 </ResourceDictionary>

@@ -29,10 +29,10 @@
   <sys:String x:Key="Str.OpenFgMissingChip">Нет nvngx_dlssg.dll</sys:String>
   <sys:String x:Key="Str.OpenFgMissingLine">В этой игре не найден: OpenFG строит сеть из файла самой игры, поэтому работает только там, где игра его приносит.</sys:String>
   <sys:String x:Key="Str.SrFgApiChip">Не для этой игры</sys:String>
-  <sys:String x:Key="Str.ReShadeMoveTitle">Keep ReShade with OptiScaler?</sys:String>
-  <sys:String x:Key="Str.ReShadeMoveBody">ReShade is beside this game as {0}. Next to OptiScaler it flickers and costs frame rate that way, or stops loading when OptiScaler takes its name. OptiScaler can load it itself.</sys:String>
-  <sys:String x:Key="Str.ReShadeMoveYes">Let OptiScaler load it</sys:String>
-  <sys:String x:Key="Str.ReShadeMoveYesBody">It goes in as ReShade64.dll with LoadReShade=true under [Plugins] in OptiScaler.ini. {0} goes to the backup, and uninstall puts it back.</sys:String>
-  <sys:String x:Key="Str.ReShadeMoveNo">Leave it as it is</sys:String>
-  <sys:String x:Key="Str.ReShadeMoveNoBody">Nothing of ReShade changes. The install notes say how to do it by hand.</sys:String>
+  <sys:String x:Key="Str.ReShadeMoveTitle">Оставить ReShade вместе с OptiScaler?</sys:String>
+  <sys:String x:Key="Str.ReShadeMoveBody">ReShade лежит рядом с игрой как {0}. Рядом с OptiScaler он мерцает и снижает частоту кадров или перестаёт загружаться, когда OptiScaler занимает его имя. OptiScaler может загрузить его сам.</sys:String>
+  <sys:String x:Key="Str.ReShadeMoveYes">Пусть загружает OptiScaler</sys:String>
+  <sys:String x:Key="Str.ReShadeMoveYesBody">Он ставится как ReShade64.dll, а в OptiScaler.ini в разделе [Plugins] появляется LoadReShade=true. {0} уходит в резервную копию, а при удалении возвращается.</sys:String>
+  <sys:String x:Key="Str.ReShadeMoveNo">Оставить как есть</sys:String>
+  <sys:String x:Key="Str.ReShadeMoveNoBody">В ReShade ничего не меняется. В заметках об установке описано, как сделать это вручную.</sys:String>
 </ResourceDictionary>
