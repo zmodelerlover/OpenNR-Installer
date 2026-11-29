@@ -1,0 +1,263 @@
+// OpenSR (DLSS Super Resolution K, L and M) and OpenFG (DLSS Frame Generation), this project's runtimes for RX 9000
+// (RX 7000 experimental), beside OptiScaler from 0.7.0 on, each only when ticked: OpenSrRuntime.dll with opensr\
+// (opensr\aco\, and opensr-gfx11\ on an RX 7000), OpenFgRuntime.dll with openfg\ (openfg\net\, and openfg\net-gfx11\).
+// No NVIDIA file comes with them: OpenSR builds its network from the game's own nvngx_dlss.dll (310.5 or newer for K,
+// L and M; 310.2 to 310.4 have K only) and OpenFG from the game's nvngx_dlssg.dll. What the install says about those
+// files is a hint: the runtimes check them by content when the game starts.
+//
+// OptiScaler.ini: OpenSR ticked sets [OpenSR] Enabled=true and Preset; OpenFG ticked runs as the game's DLSS Frame
+// Generation (FGInput=dlssg, FGOutput=openfg) or, for a game without it, from the game's upscaler (FGInput=upscaler,
+// OpenFGMultiplier 2 to 6). Left off again, what this set goes back to auto, and their files come out.
+
+namespace AmdNr.Core;
+
+/// <summary>Why OpenSR or OpenFG is not offered for a game (Work.OpenSrFg.cs).</summary>
+public enum SrFgBlock { None, Width, Api }
+
+/// <summary>An NVIDIA DLL in a game folder, by its path there, and its FileVersion (null when it gives none).</summary>
+public sealed record GameDll(string Path, Version? Version);
+
+public sealed partial class PayloadPins
+{
+    /// <summary>OpenSR's and OpenFG's files by their path in the payload folder (their RX 7000 kernels with them when
+    /// downloaded), and their versions: empty when the OptiScaler version chosen does not carry them.</summary>
+    public IReadOnlyDictionary<string, string> OpenSrFiles { get; set; } = new Dictionary<string, string>();
+    public string OpenSrVersion { get; set; } = string.Empty;
+    public IReadOnlyDictionary<string, string> OpenFgFiles { get; set; } = new Dictionary<string, string>();
+    public string OpenFgVersion { get; set; } = string.Empty;
+
+    /// <summary>OpenSR and OpenFG ticked (true) or unticked (false) for this game, set by the app like <see cref="OpenRr"/>;
+    /// null where not offered, which leaves their keys in OptiScaler.ini alone.</summary>
+    public bool? OpenSr { get; set; }
+    public bool? OpenFg { get; set; }
+
+    /// <summary>OpenSR's network: K (the lightest), L or M.</summary>
+    public string OpenSrPreset { get; set; } = "K";
+
+    /// <summary>0 runs OpenFG as the game's DLSS Frame Generation; 2 to 6 is that many frames out per real one, taken
+    /// from the game's upscaler, for a game without DLSS-FG.</summary>
+    public int OpenFgMultiplier { get; set; }
+}
+
+public static partial class Work
+{
+    public const string OpenSrRuntimeName = "OpenSrRuntime.dll";
+    public const string OpenFgRuntimeName = "OpenFgRuntime.dll";
+    private const string OpenSrLog = "opensr.log";
+    private const string DlssgName = "nvngx_dlssg.dll";
+
+    public static readonly string[] OpenSrPresets = ["K", "L", "M"];
+
+    /// <summary>The first DLSS with K, L and M inside, and the first with K.</summary>
+    public static readonly Version OpenSrFloor = new(310, 5, 0), OpenSrKFloor = new(310, 2, 0);
+
+    /// <summary>Where an OpenSR or OpenFG payload file goes: the runtimes beside OptiScaler, a file under a folder
+    /// spelled with dots in the payload (opensr.aco/, openfg.net/) in that folder (opensr\aco\, openfg\net\).</summary>
+    internal static string? OpenSrFgDestination(string payloadPath) =>
+        payloadPath is OpenSrRuntimeName or OpenFgRuntimeName ? payloadPath
+        : payloadPath.Split('/') is [var folder, var file] && Engine.OpenSrFgFolders.Contains(folder.Replace('.', '/'), StringComparer.Ordinal)
+            ? $"{folder.Replace('.', '/')}/{file}"
+            : null;
+
+    private static bool IsOpenSrFile(string name) =>
+        name == OpenSrRuntimeName || name.StartsWith("opensr/", StringComparison.Ordinal) || name.StartsWith("opensr-gfx11/", StringComparison.Ordinal);
+
+    private static bool IsOpenFgFile(string name) => name == OpenFgRuntimeName || name.StartsWith("openfg/", StringComparison.Ordinal);
+
+    /// <summary>What an install recorded of OpenSR and OpenFG here: what comes out when they are left off.</summary>
+    private static IEnumerable<string> SrFgRecorded(Manifest? manifest, bool sr = true, bool fg = true) =>
+        manifest?.Entries.Where(e => e.Owned && !e.Configuration && (sr && IsOpenSrFile(e.Name) || fg && IsOpenFgFile(e.Name)))
+            .Select(e => e.Name) ?? [];
+
+    private static IEnumerable<(string Name, string Sha)> SrFgPins(PayloadManifest payload) =>
+        PayloadManifest.OpenSrFgComponents.Where(payload.Has).SelectMany(c => payload.Component(c).Installed)
+            .Select(f => (OpenSrFgDestination(f.RelativePath), Engine.Lower(f.Sha256)))
+            .Where(p => p.Item1 is not null).Select(p => (p.Item1!, p.Item2));
+
+    /// <summary>What keeps OpenSR from this game: 64-bit D3D12 games only.</summary>
+    public static SrFgBlock OpenSrBlocked(string gameDir, GraphicsApi? api = null) => SrFgBlocked(gameDir, api, GraphicsApi.D3D12);
+
+    /// <summary>What keeps OpenFG from this game: 64-bit D3D12 games, and D3D11 ones from the upscaler.</summary>
+    public static SrFgBlock OpenFgBlocked(string gameDir, GraphicsApi? api = null) =>
+        SrFgBlocked(gameDir, api, GraphicsApi.D3D12, GraphicsApi.D3D11);
+
+    private static SrFgBlock SrFgBlocked(string gameDir, GraphicsApi? api, params GraphicsApi[] runs)
+    {
+        var dir = ResolveSource(gameDir);
+        if (dir.Length == 0 || !Directory.Exists(dir)) return SrFgBlock.Api;
+        var detected = GraphicsDetector.Detect(dir);
+        if (detected.Width == Route.X86) return SrFgBlock.Width;
+        return (api ?? detected.OptiApi(true)) is { } a && runs.Contains(a) ? SrFgBlock.None : SrFgBlock.Api;
+    }
+
+    /// <summary>Whether OptiScaler runs on D3D11 in this game, where OpenFG takes its frames from the upscaler only.</summary>
+    public static bool OpenFgD3D11(string gameDir, GraphicsApi? api = null) =>
+        ResolveSource(gameDir) is { Length: > 0 } dir && Directory.Exists(dir)
+        && (api ?? GraphicsDetector.Detect(dir).OptiApi(true)) == GraphicsApi.D3D11;
+
+    /// <summary>The game's own copies of an NVIDIA DLL, newest first (any depth, OptiScaler\ and backups left out).</summary>
+    private static IReadOnlyList<GameDll> GamesDll(string gameDir, string name)
+    {
+        var dir = ResolveSource(gameDir);
+        if (dir.Length == 0 || !Directory.Exists(dir)) return [];
+        return GamesOwn(dir, [name]).Select(r => new GameDll(r, DlssVersion(Path.Combine(dir, r))))
+            .OrderByDescending(f => f.Version ?? new Version()).ToList();
+    }
+
+    /// <summary>The nvngx_dlss.dll files here OpenSR may read, newest first.</summary>
+    public static IReadOnlyList<GameDll> OpenSrDlss(string gameDir) => GamesDll(gameDir, DlssName);
+
+    /// <summary>The nvngx_dlssg.dll files here OpenFG may read, newest first.</summary>
+    public static IReadOnlyList<GameDll> OpenFgDlssg(string gameDir) => GamesDll(gameDir, DlssgName);
+
+    private static string Of(Version? v) => v?.ToString() ?? "of no version";
+
+    private static void NoteOpenSr(string dir, Report report)
+    {
+        var best = OpenSrDlss(dir).FirstOrDefault();
+        if (best is null)
+            report.Warn("No nvngx_dlss.dll in this game: OpenSR builds its network from the game's own DLSS (310.5 or newer), "
+                        + "so it runs only where the game brings DLSS Super Resolution.");
+        else if (best.Version is not { } v || v < OpenSrKFloor)
+            report.Warn($"{best.Path} is {Of(best.Version)}: OpenSR needs DLSS 310.5 or newer for K, L and M (310.2 to 310.4 have "
+                        + "K only), so with this one the game stays on FSR. The runtime checks the file itself when the game starts.");
+        else if (v < OpenSrFloor)
+            report.Warn($"{best.Path} is {v}: it has preset K only, L and M need DLSS 310.5 or newer.");
+        else report.Ok($"{best.Path} is {v}: OpenSR builds its network from it.");
+    }
+
+    private static void NoteOpenFg(string dir, Report report)
+    {
+        if (OpenFgDlssg(dir).FirstOrDefault() is { } dlssg)
+            report.Ok($"{dlssg.Path} is {Of(dlssg.Version)}: OpenFG builds its network from it.");
+        else
+            report.Warn("No nvngx_dlssg.dll in this game: OpenFG builds its network from the game's own DLSS Frame Generation "
+                        + "file, so it runs only where the game brings one.");
+    }
+
+    private static string NoSrFg(string name) =>
+        $"The OptiScaler version chosen has no {name}. Pick 0.7.0-opennr or newer, or leave {name} off.";
+
+    private const string OneFg = "Pick one frame generation for this game, OpenFG or danielblnc's DLSS-FG, not both.";
+
+    /// <summary>What the pre-flight says about OpenSR and OpenFG.</summary>
+    private static void CheckOpenSrFg(string dir, string src, PayloadPins pins, bool x86, Report report)
+    {
+        if (x86) return;
+        var manifest = dir.Length > 0 && Directory.Exists(dir) ? InstalledManifest(dir) : null;
+        foreach (var (name, on, files, version, sr) in new[]
+                 {
+                     ("OpenSR", pins.OpenSr, pins.OpenSrFiles, pins.OpenSrVersion, true),
+                     ("OpenFG", pins.OpenFg, pins.OpenFgFiles, pins.OpenFgVersion, false),
+                 })
+        {
+            if (on != true)
+            {
+                if (on == false && SrFgRecorded(manifest, sr, !sr).Any())
+                    report.Info($"{name} is installed here and is left off this time: installing takes it out.");
+                continue;
+            }
+            if (files.Count == 0)
+            {
+                report.Err(NoSrFg(name));
+                continue;
+            }
+            if (src.Length > 0 && Directory.Exists(src))
+            {
+                var missing = files.Keys.Where(n => !File.Exists(Path.Combine(src, n))).ToList();
+                if (missing.Count > 0) report.Err($"{Joined(missing)} {(missing.Count == 1 ? "is" : "are")} not in the payload folder.");
+                else report.Ok($"{name} {version} is there: {(sr ? OpenSrRuntimeName + " and opensr\\" : OpenFgRuntimeName + " and openfg\\")} go in beside OptiScaler.");
+            }
+            if (dir.Length > 0 && Directory.Exists(dir))
+            {
+                if (sr) NoteOpenSr(dir, report);
+                else NoteOpenFg(dir, report);
+            }
+        }
+        if (pins.OpenFg == true && pins.HostFg) report.Err(OneFg);
+    }
+
+    /// <summary>OpenSR's and OpenFG's files, verified, when ticked; the ini about to be written gets their keys. Never in
+    /// a 32-bit game.</summary>
+    private static void AddOpenSrFg(SortedDictionary<string, Blob> files, string dir, string src, PayloadPins pins, bool x86,
+        string iniName, Report report)
+    {
+        if (x86 || pins.OpenSr is null && pins.OpenFg is null) return;
+        if (files.TryGetValue(iniName, out var ini))
+            files[iniName] = System.Text.Encoding.UTF8.GetBytes(SrFgIni(System.Text.Encoding.UTF8.GetString(ini.ToArray()), pins));
+        if (pins.OpenFg == true && pins.HostFg) report.Err(OneFg);
+        foreach (var (name, on, map) in new[] { ("OpenSR", pins.OpenSr, pins.OpenSrFiles), ("OpenFG", pins.OpenFg, pins.OpenFgFiles) })
+        {
+            if (on != true) continue;
+            if (map.Count == 0)
+            {
+                report.Err(NoSrFg(name));
+                continue;
+            }
+            foreach (var (path, sha) in map)
+                if (OpenSrFgDestination(path) is { } to && VerifiedPayload(src, path, sha, report) is { } bytes)
+                    files[to] = bytes;
+        }
+        if (pins.OpenSr == true) NoteOpenSr(dir, report);
+        if (pins.OpenFg == true) NoteOpenFg(dir, report);
+    }
+
+    /// <summary>OptiScaler.ini with OpenSR's and OpenFG's keys as ticked; left off, what this set goes back to auto.</summary>
+    internal static string SrFgIni(string text, PayloadPins pins)
+    {
+        string Key(string section, string key) => Engine.Trim(Engine.GetIni(text, section, key)).ToLowerInvariant();
+        if (pins.OpenSr == true)
+            text = Engine.SetIni(Engine.SetIni(text, "OpenSR", "Enabled", "true"), "OpenSR", "Preset", pins.OpenSrPreset);
+        else if (pins.OpenSr == false && Key("OpenSR", "Enabled") == "true")
+            text = Engine.SetIni(text, "OpenSR", "Enabled", "auto");
+        var upscaler = pins.OpenFgMultiplier is >= 2 and <= 6;
+        if (pins.OpenFg == true)
+            return Engine.SetIni(Engine.SetIni(Engine.SetIni(text, "FrameGen", "FGInput", upscaler ? "upscaler" : "dlssg"),
+                "FrameGen", "FGOutput", "openfg"), "FrameGen", "OpenFGMultiplier", upscaler ? $"{pins.OpenFgMultiplier}" : "auto");
+        if (pins.OpenFg == false && Key("FrameGen", "FGOutput") == "openfg")
+            foreach (var key in new[] { "FGInput", "FGOutput", "OpenFGMultiplier" })
+                text = Engine.SetIni(text, "FrameGen", key, "auto");
+        return text;
+    }
+
+    /// <summary>After an install: an OptiScaler.ini kept here gets OpenSR's and OpenFG's keys as <see cref="SrFgIni"/>
+    /// says, what they wrote beside the game goes with their files, and the report says what to do in the game.</summary>
+    private static void PointIniAtOpenSrFg(string dir, PayloadPins pins, bool x86, IReadOnlyCollection<string> recorded, Report report)
+    {
+        if (x86) return;
+        var sr = pins.OpenSr == true && File.Exists(Path.Combine(dir, OpenSrRuntimeName));
+        var fg = pins.OpenFg == true && File.Exists(Path.Combine(dir, OpenFgRuntimeName));
+        if (!sr && recorded.Any(IsOpenSrFile))
+        {
+            RemoveFile(dir, OpenSrLog, report);
+            PruneEmpty(dir, ["opensr/aco", "opensr", "opensr-gfx11"], report);
+        }
+        if (!fg && recorded.Any(IsOpenFgFile)) PruneEmpty(dir, ["openfg/net-gfx11", "openfg/net", "openfg"], report);
+        if (pins.OpenSr is null && pins.OpenFg is null) return;
+        var ini = Path.Combine(dir, OptiScalerIni);
+        try
+        {
+            if (!File.Exists(ini)) return;
+            var before = File.ReadAllText(ini);
+            var after = SrFgIni(before, pins);
+            if (after != before) File.WriteAllText(ini, after);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            report.Warn($"{OptiScalerIni} could not be updated for OpenSR and OpenFG: {e.Message}");
+            return;
+        }
+        if (sr)
+            report.Info($"OpenSR is in, preset {pins.OpenSrPreset} ([OpenSR] Enabled=true). In the game pick DLSS Super Resolution: "
+                        + "OptiScaler's menu (Insert) shows OpenSR in its upscaler list, and opensr.log beside the game says "
+                        + "which nvngx_dlss.dll it read.");
+        if (fg)
+            report.Info(pins.OpenFgMultiplier is >= 2 and <= 6
+                ? $"OpenFG is in at {pins.OpenFgMultiplier}X from the game's upscaler (FGInput=upscaler, FGOutput=openfg, "
+                  + $"OpenFGMultiplier={pins.OpenFgMultiplier}). In the game turn DLSS, FSR or XeSS on; OptiScaler's menu "
+                  + "(Insert) has OpenFG's settings under Frame Generation."
+                : "OpenFG is in as the game's DLSS Frame Generation (FGInput=dlssg, FGOutput=openfg). In the game turn DLSS "
+                  + "Frame Generation on; OptiScaler's menu (Insert) has OpenFG's settings under Frame Generation. Its lines "
+                  + "are in OptiScaler.log.");
+    }
+}

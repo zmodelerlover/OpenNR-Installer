@@ -70,6 +70,25 @@ public static class InstallState
         return line;
     }
 
+    /// <summary>Whether OptiScaler.ini has OpenSR and OpenFG on, with the keys that say so, and whether their runtimes
+    /// are here, for the top of the problem report. None without an OptiScaler.ini.</summary>
+    public static IReadOnlyList<string> SrFg(string dir)
+    {
+        string text;
+        try { text = File.ReadAllText(Path.Combine(dir, Work.OptiScalerIni)); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return []; }
+        string Key(string section, string key) => Engine.Trim(Engine.GetIni(text, section, key)) is { Length: > 0 } v ? v : "-";
+        string Here(string name) => File.Exists(Path.Combine(dir, name)) ? $"{name} here" : $"no {name}";
+        bool Is(string value, string wanted) => string.Equals(value, wanted, StringComparison.OrdinalIgnoreCase);
+        return
+        [
+            $"opensr        {(Is(Key("OpenSR", "Enabled"), "true") ? "on" : "off")} (Enabled={Key("OpenSR", "Enabled")}, "
+            + $"Preset={Key("OpenSR", "Preset")}), {Here(Work.OpenSrRuntimeName)}",
+            $"openfg        {(Is(Key("FrameGen", "FGOutput"), "openfg") ? "on" : "off")} (FGInput={Key("FrameGen", "FGInput")}, "
+            + $"FGOutput={Key("FrameGen", "FGOutput")}, OpenFGMultiplier={Key("FrameGen", "OpenFGMultiplier")}), {Here(Work.OpenFgRuntimeName)}",
+        ];
+    }
+
     /// <summary>The first line of a log: ReShade's says which version loaded and from where.</summary>
     private static string? FirstLine(string path)
     {

@@ -266,6 +266,9 @@ public static partial class Engine
         "nr_runtime.dll",
         "Rdna2NrRuntime.ini",
         "HexNeural-NOTICE.txt",
+        // OpenSR and OpenFG (only when ticked); their kernels are matched by IsAllowed below.
+        "OpenSrRuntime.dll",
+        "OpenFgRuntime.dll",
         // REFramework's licence beside its dinput8.dll (listed above), under REFramework's own manifest (Work.ReFramework.cs).
         "REFramework-LICENSE.txt",
         // The author's setup loads danielblnc's runtime under this name, and the OptiScaler route
@@ -299,6 +302,11 @@ public static partial class Engine
         }
         if (IsMochizukiData(name)) return true;
         if (IsHexNeuralData(name)) return true;
+        if (name.LastIndexOf('/') is > 0 and var cut && OpenSrFgFolders.Contains(name[..cut], StringComparer.Ordinal))
+        {
+            var plain = name[(cut + 1)..];
+            return plain.Length is > 0 and <= 96 && plain is not ("." or "..") && plain.IndexOfAny(Path.GetInvalidFileNameChars()) < 0;
+        }
         if (name.StartsWith(OpenRrShaders, StringComparison.Ordinal) || name.StartsWith(OpenRrShadersGfx11, StringComparison.Ordinal))
         {
             var spv = name[(name.StartsWith(OpenRrShaders, StringComparison.Ordinal) ? OpenRrShaders : OpenRrShadersGfx11).Length..];
@@ -354,6 +362,10 @@ public static partial class Engine
 
     /// <summary>Where OpenRR's RX 7000 kernels go, beside <see cref="OpenRrShaders"/>, with its slash.</summary>
     public const string OpenRrShadersGfx11 = "opennr-rr/shaders-gfx11/";
+
+    /// <summary>The folders OpenSR's and OpenFG's files go in beside their runtimes, deepest last: every plain file in
+    /// them is theirs (Work.OpenSrFg.cs).</summary>
+    public static readonly string[] OpenSrFgFolders = ["opensr", "opensr/aco", "opensr-gfx11", "openfg", "openfg/net", "openfg/net-gfx11"];
 
     /// <summary>The folder of a 32-bit game's OptiScaler and its 64-bit host, with its slash.</summary>
     private const string OptiHostFolder = "OptiScaler64/";

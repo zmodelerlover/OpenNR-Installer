@@ -37,6 +37,8 @@ public static partial class Work
         "OptiScaler64/dlssnr-amd", "OptiScaler64/person-model", "OptiScaler64",
         // Person protection, WrongGPU's plugin and settings folders and OpenRR's kernels.
         "person-model", "plugins", "WrongGPU", "opennr-rr/shaders", "opennr-rr/shaders-gfx11", "opennr-rr",
+        // OpenSR's and OpenFG's.
+        "opensr/aco", "opensr", "opensr-gfx11", "openfg/net-gfx11", "openfg/net", "openfg",
     ];
 
     /// <summary>Person protection's folder beside OptiScaler (0.5.4 on), with its slash.</summary>
@@ -151,7 +153,7 @@ public static partial class Work
             foreach (var name in MochizukiComponents.Where(payload.Has))
                 foreach (var file in payload.Component(name).Installed)
                     pinned[MochizukiDestination(file.RelativePath)] = Engine.Lower(file.Sha256);
-        foreach (var (at, sha) in WrongGpuPins(payload).Concat(OpenRrPins(payload))) pinned[at] = sha;
+        foreach (var (at, sha) in WrongGpuPins(payload).Concat(OpenRrPins(payload)).Concat(SrFgPins(payload))) pinned[at] = sha;
         // A 32-bit game's install keeps all of it in OptiScaler64\ with the host; its proxies are left out of the
         // comparison, as OptiScaler under its proxy name is on a 64-bit game.
         foreach (var (name, sha) in pinned.ToList())
@@ -355,6 +357,7 @@ public static partial class Work
         if (wrongGpu && x86) report.Err("WrongGPU runs in 64-bit games only. Leave it off for this one.");
         else if (wrongGpu && !report.Failed) AddWrongGpu(files, dir, src, pins, report);
         AddOpenRr(files, dir, src, pins, x86, iniName, api, report);
+        AddOpenSrFg(files, dir, src, pins, x86, iniName, report);
         AddHexNeural(files, dir, src, pins, x86, iniName, report);
 
         if (report.Failed)
@@ -372,8 +375,9 @@ public static partial class Work
             .Concat(LmxxfWeighted(pins) ? [] : manifest?.Entries.Where(e => e.Owned && !files.ContainsKey(e.Name)
                     && (LmxxfOnly(e.Name)
                         || e.Name.StartsWith(home + PersonModelFolder, StringComparison.Ordinal))).Select(e => e.Name) ?? [])
-            // WrongGPU's, OpenRR's and HexNeural's files this install does not write again: all of them when left off.
+            // WrongGPU's, OpenRR's, OpenSR's, OpenFG's and HexNeural's files this install does not write again: all of them when left off.
             .Concat(WrongGpuRecorded(manifest).Where(n => !files.ContainsKey(n))).Concat(OpenRrRecorded(manifest).Where(n => !files.ContainsKey(n)))
+            .Concat(SrFgRecorded(manifest).Where(n => !files.ContainsKey(n)))
             .Concat(HexNeuralLeaving(pins, manifest, files))
             // danielblnc's runtime and weights, when it is left out, passes 2 and 3 under a build that runs as one module,
             // NVIDIA's DLSS in OptiScaler\ once the runtime or the game no longer needs it, and Streamline and DLSS-FG with it.
@@ -395,6 +399,7 @@ public static partial class Work
 
         if (!x86 && (wrongGpu || recorded.Any(WrongGpuNames.Contains))) PointIniAtWrongGpu(dir, wrongGpu, report);
         PointIniAtOpenRr(dir, pins, x86, recorded, report);
+        PointIniAtOpenSrFg(dir, pins, x86, recorded, report);
         PointIniAtHexNeural(dir, pins, x86, recorded, report);
         if (files.ContainsKey(HostFgDlssg) || recorded.Any(IsHostFgFile)) PointIniAtHostFg(dir, files.ContainsKey(HostFgDlssg), report);
         if (!files.ContainsKey(HostFgDlssg) && recorded.Any(IsHostFgFile)) PruneEmpty(dir, ["OptiScaler/streamline"], report);

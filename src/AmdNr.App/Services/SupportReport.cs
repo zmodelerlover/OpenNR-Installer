@@ -41,6 +41,8 @@ public static class SupportReport
         "OptiScaler.log", "OptiScaler.ini", "OptiScaler.saved.ini", "amd_bridge.log", "amd_presr.log",
         // WrongGPU's, when it is installed beside OptiScaler, and person protection's worker.
         "wronggpu-fsr.log", "wronggpu-rr.log", "wronggpu.ini", "WrongGPU/wronggpu.ini", "person-model/person-worker.log", "opennr_rr.log",
+        // OpenSR's own; OpenFG writes into OptiScaler.log.
+        "opensr.log",
     ];
 
     /// <summary>What a 32-bit game's OptiScaler host and its proxies write beside OptiScaler.log.</summary>
@@ -242,6 +244,8 @@ public static class SupportReport
                 o.AppendLine($"  - {f.Cause}");
                 o.AppendLine($"    {f.Evidence}");
             }
+            // A 32-bit game's OptiScaler.ini is in OptiScaler64\, where OpenSR and OpenFG never go.
+            foreach (var line in InstallState.SrFg(dir)) o.AppendLine($"  {line}");
             o.AppendLine();
         }
 

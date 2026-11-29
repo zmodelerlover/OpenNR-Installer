@@ -32,7 +32,9 @@ public static partial class Work
         else if (isReShade)
             report.Warn(
                 $"{proxyName} here is ReShade. OptiScaler takes that name, so this ReShade is backed up and stops "
-                + "loading until you uninstall. ReShade can run beside OptiScaler under another name, such as d3d12.dll.");
+                + "loading until you uninstall. To keep ReShade with OptiScaler, put a copy of it beside the game as "
+                + $"ReShade64.dll (the original is in the backup) and set LoadReshade=true under [Plugins] in {OptiScalerIni}. "
+                + "Not as d3d12.dll: there it flickers and costs frame rate.");
         else
             report.Warn(
                 $"{proxyName} here is {named}. OptiScaler replaces it, the original is backed up and uninstall "

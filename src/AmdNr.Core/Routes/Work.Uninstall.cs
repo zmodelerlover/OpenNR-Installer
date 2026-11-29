@@ -341,6 +341,8 @@ public static partial class Work
         "dlssnr_amd_present1.dll", "dlssnr_amd_present2.dll", "dlssnr_amd_present3.dll",
         // And the mochizuki runtime, beside itself, and OptiScaler 0.5.4's person protection worker in its folder.
         MochizukiLog, OpenRrLog, HexNeuralLog, "person-model/person-worker.log", "person-model/person-worker.1.log",
+        // OpenSR's beside its runtime.
+        OpenSrLog,
     ];
 
     /// <summary>Where a game's logs from its last run are kept once an uninstall sweeps them, so a report made after
@@ -375,9 +377,10 @@ public static partial class Work
         ["OptiScaler.previous.log", "dx9-host.log", "dx9-x86.log", "dxgi-x86.log", "opengl32-x86.log"];
 
     /// <summary>The folders written while a game runs. dlssnr_amd_host is OptiScaler's for danielblnc 0.8.0: a copy of
-    /// the runtime as neuralhub_host.dll, copies of NVIDIA's DLLs, neuralhub.ini and the runtime's log.</summary>
+    /// the runtime as neuralhub_host.dll, copies of NVIDIA's DLLs, neuralhub.ini and the runtime's log. openfg-dump is
+    /// what OptiScaler's OpenFG debug dump writes.</summary>
     internal static readonly string[] DroppingFolders =
-        ["amd-nr-runtime", "dlss5-runtime", "amd-nr-captures", "dlss5-captures", "dlssnr_amd_host"];
+        ["amd-nr-runtime", "dlss5-runtime", "amd-nr-captures", "dlss5-captures", "dlssnr_amd_host", "openfg-dump"];
 
     /// <summary>What the add-on itself writes while a game runs: the unpacked runtime, its logs,
     /// its capture folder. They are never in a manifest, because nothing here put them there, so

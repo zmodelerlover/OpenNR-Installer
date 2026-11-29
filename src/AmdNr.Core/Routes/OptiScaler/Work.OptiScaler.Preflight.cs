@@ -36,6 +36,7 @@ public static partial class Work
         if (mochizuki) CheckMochizukiPayload(src, pins, report);
         if (wrongGpu) CheckWrongGpu(dir, src, pins, Directory.Exists(dir) && GraphicsDetector.Detect(dir).Width == Route.X86, report);
         CheckOpenRr(dir, src, pins, Directory.Exists(dir) && GraphicsDetector.Detect(dir).Width == Route.X86, api, report);
+        CheckOpenSrFg(dir, src, pins, Directory.Exists(dir) && GraphicsDetector.Detect(dir).Width == Route.X86, report);
         CheckHexNeural(dir, src, pins, Directory.Exists(dir) && GraphicsDetector.Detect(dir).Width == Route.X86, report);
         if (daniel) CheckHostFg(dir, src, pins, api, report);
         if (daniel) CheckSupplied(ownRuntime, wantedRuntime, pins, Preset.OptiScaler, report);

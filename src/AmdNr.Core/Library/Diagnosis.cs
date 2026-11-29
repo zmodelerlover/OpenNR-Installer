@@ -45,6 +45,15 @@ public static partial class Diagnosis
             "Windows refused to load the NR runtime's DLL (a code integrity block, \"Bad Image\" 0xc0e90002): usually "
             + "Smart App Control (Windows Security > App & browser control), which blocks unsigned files. Allow the file or "
             + "turn Smart App Control off; the file itself is fine."),
+        new(["OptiScaler.log"], l => l.Contains("OpenSR not used", StringComparison.Ordinal) || l.Contains("OpenSR: not usable", StringComparison.Ordinal),
+            "OpenSR did not run and the game got FSR instead: the line says why. Usually the game's nvngx_dlss.dll is missing or "
+            + "older than 310.5 (K, L and M; 310.2 to 310.4 have K only), or the card is not an RX 9000 or RX 7000; opensr.log "
+            + "has the runtime's side."),
+        new(["OptiScaler.log"], l => l.Contains("OpenFG: no nvngx_dlssg.dll found", StringComparison.Ordinal),
+            "OpenFG found no nvngx_dlssg.dll to build its network from, so it generated no frames: it needs the game's own DLSS "
+            + "Frame Generation file, beside the game or OptiScaler."),
+        new(["OptiScaler.log"], l => l.Contains("OpenFgRuntime.dll does not offer ABI", StringComparison.Ordinal),
+            "OpenFgRuntime.dll is not the build this OptiScaler runs: install the game again from the installer so both match."),
         new([SessionLog.RuntimeLog], l => l.StartsWith("CRASH:", StringComparison.Ordinal),
             "danielblnc's runtime caught the game crashing in several sessions: the first CRASH line is the evidence, and "
             + "the report's dlssnr_on_amd.log has them all.", AtLeast: 3),
