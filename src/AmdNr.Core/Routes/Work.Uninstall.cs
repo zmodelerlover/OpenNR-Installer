@@ -112,6 +112,7 @@ public static partial class Work
             gone += SweepDroppings(hostDir, report);
             foreach (var name in OptiHostDroppings) gone += RemoveFile(hostDir, name, report);
             AfterMochizukiUninstall(hostDir, report);
+            PruneEmpty(hostDir, Engine.OpenSrFgFolders.Reverse(), report);
         }
         if (opti) PointIniAtWrongGpu(dir, false, report);
         if (opti && before.Any(IsHostFgFile)) PointIniAtHostFg(dir, false, report);
