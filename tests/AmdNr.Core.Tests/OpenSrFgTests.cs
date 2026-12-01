@@ -375,8 +375,8 @@ public class OpenSrFgTests
         Assert.DoesNotContain(rx9000.OpenSrFiles.Keys, k => k.StartsWith("opensr-gfx11/", StringComparison.Ordinal));
         Assert.Empty(newest.WithoutLmxxf().Pins().OpenFgFiles);
         Assert.NotEmpty(newest.WithoutLmxxf(rx7000: true).Pins().OpenFgFiles);
-        // No release before it has them, so the tiles stay hidden there.
-        Assert.All(shipped.OptiScalerMenu().Where(r => r.Version != newest.Pins().OptiScalerVersion),
+        // No release before 0.7.0 has them, so the tiles stay hidden there.
+        Assert.All(shipped.OptiScalerMenu().Where(r => r.Version is not ("0.7.1-opennr" or "0.7.0-opennr")),
             r => Assert.DoesNotContain(PayloadManifest.OpenSrComponent, r.Components.Keys));
     }
 
