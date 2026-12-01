@@ -41,5 +41,5 @@
   <sys:String x:Key="Str.ModuleKOnly">Nur Preset K</sys:String>
   <sys:String x:Key="Str.ModuleTooOld">Zu alt</sys:String>
   <sys:String x:Key="Str.ModuleFetched">Wird bei der Installation geladen</sys:String>
-  <sys:String x:Key="Str.ModuleUpdates">Aktualisierbar auf {0}</sys:String>
+  <sys:String x:Key="Str.ModuleUpdates">Installieren setzt {0} ein</sys:String>
 </ResourceDictionary>

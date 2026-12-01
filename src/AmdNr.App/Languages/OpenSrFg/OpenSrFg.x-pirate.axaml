@@ -41,5 +41,5 @@
   <sys:String x:Key="Str.ModuleKOnly">Only preset K, arr</sys:String>
   <sys:String x:Key="Str.ModuleTooOld">Too old a hulk</sys:String>
   <sys:String x:Key="Str.ModuleFetched">Hauled aboard at install</sys:String>
-  <sys:String x:Key="Str.ModuleUpdates">Can be refitted to {0}</sys:String>
+  <sys:String x:Key="Str.ModuleUpdates">Installin’ swaps in {0}</sys:String>
 </ResourceDictionary>

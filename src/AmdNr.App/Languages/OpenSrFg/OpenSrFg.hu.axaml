@@ -41,5 +41,5 @@
   <sys:String x:Key="Str.ModuleKOnly">Csak K preset</sys:String>
   <sys:String x:Key="Str.ModuleTooOld">Túl régi</sys:String>
   <sys:String x:Key="Str.ModuleFetched">Telepítéskor letöltődik</sys:String>
-  <sys:String x:Key="Str.ModuleUpdates">Frissíthető: {0}</sys:String>
+  <sys:String x:Key="Str.ModuleUpdates">A telepítés {0}-t tesz be</sys:String>
 </ResourceDictionary>

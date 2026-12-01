@@ -41,5 +41,5 @@
   <sys:String x:Key="Str.ModuleKOnly">เฉพาะพรีเซ็ต K</sys:String>
   <sys:String x:Key="Str.ModuleTooOld">เวอร์ชันเก่าเกินไป</sys:String>
   <sys:String x:Key="Str.ModuleFetched">ดาวน์โหลดตอนติดตั้ง</sys:String>
-  <sys:String x:Key="Str.ModuleUpdates">อัปเดตเป็น {0} ได้</sys:String>
+  <sys:String x:Key="Str.ModuleUpdates">การติดตั้งจะใส่ {0}</sys:String>
 </ResourceDictionary>

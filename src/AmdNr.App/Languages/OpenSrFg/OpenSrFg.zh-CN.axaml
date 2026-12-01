@@ -41,5 +41,5 @@
   <sys:String x:Key="Str.ModuleKOnly">仅预设 K</sys:String>
   <sys:String x:Key="Str.ModuleTooOld">版本过旧</sys:String>
   <sys:String x:Key="Str.ModuleFetched">安装时下载</sys:String>
-  <sys:String x:Key="Str.ModuleUpdates">可更新至 {0}</sys:String>
+  <sys:String x:Key="Str.ModuleUpdates">安装时替换为 {0}</sys:String>
 </ResourceDictionary>

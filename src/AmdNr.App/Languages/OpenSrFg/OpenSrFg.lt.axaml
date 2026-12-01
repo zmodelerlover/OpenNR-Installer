@@ -41,5 +41,5 @@
   <sys:String x:Key="Str.ModuleKOnly">Tik K presetas</sys:String>
   <sys:String x:Key="Str.ModuleTooOld">Per sena versija</sys:String>
   <sys:String x:Key="Str.ModuleFetched">Atsisiunčiama diegiant</sys:String>
-  <sys:String x:Key="Str.ModuleUpdates">Atnaujinama į {0}</sys:String>
+  <sys:String x:Key="Str.ModuleUpdates">Diegimas įdės {0}</sys:String>
 </ResourceDictionary>

@@ -41,5 +41,5 @@
   <sys:String x:Key="Str.ModuleKOnly">केवल प्रीसेट K</sys:String>
   <sys:String x:Key="Str.ModuleTooOld">बहुत पुराना</sys:String>
   <sys:String x:Key="Str.ModuleFetched">इंस्टॉल के समय डाउनलोड</sys:String>
-  <sys:String x:Key="Str.ModuleUpdates">{0} पर अपडेट योग्य</sys:String>
+  <sys:String x:Key="Str.ModuleUpdates">इंस्टॉल {0} लगाता है</sys:String>
 </ResourceDictionary>

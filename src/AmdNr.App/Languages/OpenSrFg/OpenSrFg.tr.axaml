@@ -41,5 +41,5 @@
   <sys:String x:Key="Str.ModuleKOnly">Yalnızca K ön ayarı</sys:String>
   <sys:String x:Key="Str.ModuleTooOld">Çok eski</sys:String>
   <sys:String x:Key="Str.ModuleFetched">Kurulumda indirilir</sys:String>
-  <sys:String x:Key="Str.ModuleUpdates">{0} sürümüne güncellenebilir</sys:String>
+  <sys:String x:Key="Str.ModuleUpdates">Kurulum {0} sürümünü koyar</sys:String>
 </ResourceDictionary>

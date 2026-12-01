@@ -41,5 +41,5 @@
   <sys:String x:Key="Str.ModuleKOnly">프리셋 K만</sys:String>
   <sys:String x:Key="Str.ModuleTooOld">너무 오래된 버전</sys:String>
   <sys:String x:Key="Str.ModuleFetched">설치 시 다운로드</sys:String>
-  <sys:String x:Key="Str.ModuleUpdates">{0}(으)로 업데이트 가능</sys:String>
+  <sys:String x:Key="Str.ModuleUpdates">설치 시 {0}(으)로 교체</sys:String>
 </ResourceDictionary>

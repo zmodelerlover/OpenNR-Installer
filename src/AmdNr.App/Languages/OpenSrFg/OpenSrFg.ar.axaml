@@ -41,5 +41,5 @@
   <sys:String x:Key="Str.ModuleKOnly">الإعداد K فقط</sys:String>
   <sys:String x:Key="Str.ModuleTooOld">إصدار قديم</sys:String>
   <sys:String x:Key="Str.ModuleFetched">يُنزَّل عند التثبيت</sys:String>
-  <sys:String x:Key="Str.ModuleUpdates">قابل للتحديث إلى {0}</sys:String>
+  <sys:String x:Key="Str.ModuleUpdates">التثبيت يضع {0}</sys:String>
 </ResourceDictionary>
