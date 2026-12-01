@@ -1,6 +1,6 @@
 // `uishot <out> srfg <payload folder>`: OpenSR's and OpenFG's tiles on the OptiScaler route, as an RX 9000, an RX 7000
 // and an RX 6000 meet them, on a D3D12 game with DLSS 310.9.16 and DLSS-G, one whose DLSS is 310.3 and has no DLSS-G,
-// and a D3D11 game; then both ticked with their menus, in English and Portuguese. The payload folder holds a
+// a D3D11 game and a 32-bit D3D9 one (OpenFG only, 2X-6X); then both ticked with their menus, in English and Portuguese. The payload folder holds a
 // payload.json whose newest OptiScaler carries them and an api-db.json; they are copied into AMDNR_HOME, which has to be
 // a folder of its own like the rest.
 
@@ -29,12 +29,12 @@ internal static class SrFgShots
         foreach (var (name, api, dlss, dlssg) in new[]
                  {
                      ("D3D12 Game", "d3d12.dll", "310.9.16.0", "310.9.16.0"), ("Old DLSS Game", "d3d12.dll", "310.3.0.0", null),
-                     ("D3D11 Game", "d3d11.dll", null, "310.9.16.0"),
+                     ("D3D11 Game", "d3d11.dll", null, "310.9.16.0"), ("32-bit Game", "d3d9.dll", null, null),
                  })
         {
             var dir = Path.Combine(root, name);
             Directory.CreateDirectory(dir);
-            File.WriteAllBytes(Path.Combine(dir, "Game.exe"), PeImporting(true, api));
+            File.WriteAllBytes(Path.Combine(dir, "Game.exe"), PeImporting(api != "d3d9.dll", api));
             if (dlss is not null) Versioned.Write(Path.Combine(dir, "nvngx_dlss.dll"), "NVIDIA DLSS", dlss);
             if (dlssg is not null) Versioned.Write(Path.Combine(dir, "nvngx_dlssg.dll"), "NVIDIA DLSS-G", dlssg);
             // An older Ray Reconstruction than OpenRR runs on, so its card shows the third with an update to offer
@@ -69,11 +69,13 @@ internal static class SrFgShots
                     until(() => false, 2);
                     var tag = $"srfg-{cardName}-{card.Name.Replace(' ', '-')}{(lang == "en" ? "" : "-" + lang)}";
                     Show(main, sheet, until, save, tag);
-                    if (card.Name != "D3D12 Game" || cardName == "rx6000") continue;
+                    if (card.Name is not ("D3D12 Game" or "32-bit Game") || cardName == "rx6000") continue;
                     // Both ticked: lit, with the preset and the source menus in their title rows.
                     foreach (var tile in new[] { "OpenSrSection", "OpenFgSection" })
                     {
-                        var box = sheet.FindControl<OptionTile>(tile)!.GetVisualDescendants().OfType<CheckBox>().First();
+                        // The 32-bit game has no OpenSR tile.
+                        if (sheet.FindControl<OptionTile>(tile)!.GetVisualDescendants().OfType<CheckBox>().FirstOrDefault() is not { IsEnabled: true } box)
+                            continue;
                         box.IsChecked = true;
                         box.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
                         until(() => false, 2);

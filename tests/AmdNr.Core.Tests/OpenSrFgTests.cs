@@ -51,10 +51,10 @@ public class OpenSrFgTests
         Assert.Equal(SrFgBlock.None, Work.OpenSrBlocked(Game("sf-sel-12")));
         Assert.Equal(SrFgBlock.Api, Work.OpenSrBlocked(Game("sf-sel-11", api: "d3d11.dll"), GraphicsApi.D3D11));
         Assert.Equal(SrFgBlock.None, Work.OpenFgBlocked(Game("sf-sel-11b", api: "d3d11.dll"), GraphicsApi.D3D11));
-        Assert.True(Work.OpenFgD3D11(Game("sf-sel-11c", api: "d3d11.dll"), GraphicsApi.D3D11));
+        Assert.True(Work.OpenFgMultiplied(Game("sf-sel-11c", api: "d3d11.dll"), GraphicsApi.D3D11));
         Assert.Equal(SrFgBlock.Api, Work.OpenFgBlocked(Game("sf-sel-vk", api: "vulkan-1.dll")));
         Assert.Equal(SrFgBlock.Width, Work.OpenSrBlocked(Game("sf-sel-32", x64: false, api: "d3d9.dll")));
-        Assert.Equal(SrFgBlock.Width, Work.OpenFgBlocked(Game("sf-sel-32b", x64: false, api: "d3d9.dll")));
+        Assert.Equal(SrFgBlock.None, Work.OpenFgBlocked(Game("sf-sel-32b", x64: false, api: "d3d9.dll")));
         foreach (var name in new[] { Work.OpenSrRuntimeName, "opensr/osr_pack.spv", "opensr/aco/aco.txt", "opensr-gfx11/rdna3.txt",
                      Work.OpenFgRuntimeName, "openfg/fused.spv", "openfg/net/cf.spv", "openfg/net-gfx11/cf.spv" })
             Assert.True(Engine.IsAllowed(name), name);
@@ -213,6 +213,67 @@ public class OpenSrFgTests
             else Assert.False(Work.Uninstall(game, Preset.OptiScaler).Failed);
             Assert.False(File.Exists(Path.Combine(game, brought)));
         }
+    }
+
+    /// <summary>A 32-bit game gets OpenFG in OptiScaler64\ with the host, 2X-6X on the finished frame and NVIDIA's
+    /// nvngx_dlssg.dll in OptiScaler64\OptiScaler\; unticked, all of it comes out. OpenSR is never offered there.</summary>
+    [Fact]
+    public void A32BitGameGetsOpenFgInTheHostsFolderOnTheFinishedFrame()
+    {
+        var (src, pins) = Payloads("sf-x86");
+        var opti = (Dictionary<string, string>)pins.OptiFiles;
+        foreach (var path in new[] { "x86/d3d9.dll", "x86/OptiScalerDx9Host.exe", "dlssg/nvngx_dlssg.dll" })
+        {
+            var bytes = Encoding.UTF8.GetBytes($"stand-in {path}");
+            Directory.CreateDirectory(Path.GetDirectoryName(Path.Combine(src, path))!);
+            File.WriteAllBytes(Path.Combine(src, path), bytes);
+            if (path.StartsWith("x86/")) opti[path] = Engine.Sha(bytes);
+            else (pins.Dlssg, pins.DlssgSha) = (path, Engine.Sha(bytes));
+        }
+        var game = Game("sf-x86", dlss: null, dlssg: null, x64: false, api: "d3d9.dll");
+        var host = Path.Combine(game, "OptiScaler64");
+        Assert.Equal(SrFgBlock.Width, Work.OpenSrBlocked(game));
+        Assert.Equal(SrFgBlock.None, Work.OpenFgBlocked(game));
+        Assert.True(Work.OpenFgMultiplied(game));
+        Assert.True(Work.OpenFgBringsDlssg(game, pins));
+
+        pins.OpenSr = true;
+        Assert.True(Fixture.HasErr(Work.Preflight(game, src, Preset.OptiScaler, pins), "OpenSR runs in 64-bit games only"));
+        (pins.OpenSr, pins.OpenFg) = (null, true);
+        var check = Work.Preflight(game, src, Preset.OptiScaler, pins);
+        Assert.False(check.Failed, check.ToLog("preflight"));
+        Assert.True(Fixture.HasAny(check, @"NVIDIA's goes in OptiScaler64\OptiScaler\"), check.ToLog("preflight"));
+        foreach (var multiplier in new[] { 0, 4 })
+        {
+            pins.OpenFgMultiplier = multiplier;
+            var report = Work.Install(game, src, Preset.OptiScaler, pins);
+            Assert.False(report.Failed, report.ToLog("install"));
+            foreach (var file in new[] { Work.OpenFgRuntimeName, "openfg/fused.spv", "openfg/net/cf_r1.spv", "OptiScaler/nvngx_dlssg.dll" })
+                Assert.True(File.Exists(Path.Combine(host, file)), file);
+            Assert.False(Path.Exists(Path.Combine(game, Work.OpenFgRuntimeName)));
+            Assert.False(Path.Exists(Path.Combine(game, "openfg")));
+            Assert.Equal("upscaler", Key(host, "FrameGen", "FGInput"));
+            Assert.Equal("openfg", Key(host, "FrameGen", "FGOutput"));
+            Assert.Equal("true", Key(host, "FrameGen", "OpenFGFinalImage"));
+            Assert.Equal("true", Key(host, "DlssNr", "PresentWithoutUpscaler"));
+            Assert.Equal(multiplier == 0 ? "2" : "4", Key(host, "FrameGen", "OpenFGMultiplier"));
+            Assert.True(Fixture.HasAny(report, $"OpenFG is in at {(multiplier == 0 ? 2 : 4)}X on the finished frame"), report.ToLog("install"));
+        }
+
+        pins.OpenFg = false;
+        Assert.True(Fixture.HasAny(Work.Preflight(game, src, Preset.OptiScaler, pins), "OpenFG is installed here and is left off"));
+        var off = Work.Install(game, src, Preset.OptiScaler, pins);
+        Assert.False(off.Failed, off.ToLog("off"));
+        foreach (var gone in new[] { Work.OpenFgRuntimeName, "openfg", "OptiScaler/nvngx_dlssg.dll" })
+            Assert.False(Path.Exists(Path.Combine(host, gone)), gone);
+        Assert.NotEqual("openfg", Key(host, "FrameGen", "FGOutput"));
+        Assert.NotEqual("true", Key(host, "FrameGen", "OpenFGFinalImage"));
+
+        pins.OpenFg = true;
+        Assert.False(Work.Install(game, src, Preset.OptiScaler, pins).Failed);
+        Assert.False(Work.Uninstall(game, Preset.OptiScaler).Failed);
+        Assert.False(Path.Exists(Path.Combine(host, Work.OpenFgRuntimeName)));
+        Assert.False(Path.Exists(Path.Combine(host, "openfg")));
     }
 
     [Fact]

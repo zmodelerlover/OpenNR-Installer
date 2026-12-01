@@ -9,6 +9,10 @@
 // OptiScaler.ini: OpenSR ticked sets [OpenSR] Enabled=true and Preset; OpenFG ticked runs as the game's DLSS Frame
 // Generation (FGInput=dlssg, FGOutput=openfg) or, for a game without it, from the game's upscaler (FGInput=upscaler,
 // OpenFGMultiplier 2 to 6). Left off again, what this set goes back to auto, and their files come out.
+//
+// A 32-bit game gets OpenFG (never OpenSR) in OptiScaler64\, where the 64-bit host runs OptiScaler as a D3D11 program on
+// the finished frame: 2X to 6X from the optical flow of NR without upscaling (OpenFGFinalImage=true), with NVIDIA's
+// nvngx_dlssg.dll in OptiScaler64\OptiScaler\, since a 32-bit game never brings a 64-bit one.
 
 namespace AmdNr.Core;
 
@@ -63,7 +67,11 @@ public static partial class Work
     private static bool IsOpenSrFile(string name) =>
         name == OpenSrRuntimeName || name.StartsWith("opensr/", StringComparison.Ordinal) || name.StartsWith("opensr-gfx11/", StringComparison.Ordinal);
 
-    private static bool IsOpenFgFile(string name) => name == OpenFgRuntimeName || name.StartsWith("openfg/", StringComparison.Ordinal);
+    /// <summary>OpenFG's files, in a 32-bit game's OptiScaler64\ too, where the nvngx_dlssg.dll is OpenFG's alone.</summary>
+    private static bool IsOpenFgFile(string name) =>
+        name.StartsWith(OptiHostFolder + "/", StringComparison.Ordinal)
+            ? name[(OptiHostFolder.Length + 1)..] is var inner && (inner == HostFgDlssg || IsOpenFgFile(inner))
+            : name == OpenFgRuntimeName || name.StartsWith("openfg/", StringComparison.Ordinal);
 
     /// <summary>What an install recorded of OpenSR and OpenFG here: what comes out when they are left off.</summary>
     private static IEnumerable<string> SrFgRecorded(Manifest? manifest, bool sr = true, bool fg = true) =>
@@ -78,9 +86,10 @@ public static partial class Work
     /// <summary>What keeps OpenSR from this game: 64-bit D3D12 games only.</summary>
     public static SrFgBlock OpenSrBlocked(string gameDir, GraphicsApi? api = null) => SrFgBlocked(gameDir, api, GraphicsApi.D3D12);
 
-    /// <summary>What keeps OpenFG from this game: 64-bit D3D12 games, and D3D11 ones from the upscaler.</summary>
+    /// <summary>What keeps OpenFG from this game: 64-bit D3D12 games, D3D11 ones from the upscaler, and 32-bit ones on
+    /// the finished frame.</summary>
     public static SrFgBlock OpenFgBlocked(string gameDir, GraphicsApi? api = null) =>
-        SrFgBlocked(gameDir, api, GraphicsApi.D3D12, GraphicsApi.D3D11);
+        SrFgBlocked(gameDir, api, GraphicsApi.D3D12, GraphicsApi.D3D11) is var block && block == SrFgBlock.Width ? SrFgBlock.None : block;
 
     private static SrFgBlock SrFgBlocked(string gameDir, GraphicsApi? api, params GraphicsApi[] runs)
     {
@@ -91,10 +100,11 @@ public static partial class Work
         return (api ?? detected.OptiApi(true)) is { } a && runs.Contains(a) ? SrFgBlock.None : SrFgBlock.Api;
     }
 
-    /// <summary>Whether OptiScaler runs on D3D11 in this game, where OpenFG takes its frames from the upscaler only.</summary>
-    public static bool OpenFgD3D11(string gameDir, GraphicsApi? api = null) =>
-        ResolveSource(gameDir) is { Length: > 0 } dir && Directory.Exists(dir)
-        && (api ?? GraphicsDetector.Detect(dir).OptiApi(true)) == GraphicsApi.D3D11;
+    /// <summary>Whether OpenFG runs 2X to 6X only here: OptiScaler on D3D11 takes its frames from the upscaler, a 32-bit
+    /// game's host from the finished frame.</summary>
+    public static bool OpenFgMultiplied(string gameDir, GraphicsApi? api = null) =>
+        ResolveSource(gameDir) is { Length: > 0 } dir && Directory.Exists(dir) && GraphicsDetector.Detect(dir) is var detected
+        && (detected.Width == Route.X86 || (api ?? detected.OptiApi(true)) == GraphicsApi.D3D11);
 
     /// <summary>The game's own copies of an NVIDIA DLL, newest first (any depth, OptiScaler\ and backups left out).</summary>
     private static IReadOnlyList<GameDll> GamesDll(string gameDir, string name)
@@ -128,15 +138,20 @@ public static partial class Work
     }
 
     /// <summary>Whether OpenFG brings NVIDIA's nvngx_dlssg.dll into OptiScaler\ here: the game has none of its own and the
-    /// OptiScaler version chosen carries danielblnc's DLSS-FG download.</summary>
-    public static bool OpenFgBringsDlssg(string gameDir, PayloadPins pins) => pins.Dlssg.Length > 0 && OpenFgDlssg(gameDir).Count == 0;
+    /// OptiScaler version chosen carries danielblnc's DLSS-FG download. A 32-bit game always gets it, in OptiScaler64\.</summary>
+    public static bool OpenFgBringsDlssg(string gameDir, PayloadPins pins) =>
+        pins.Dlssg.Length > 0 && (IsX86(gameDir) || OpenFgDlssg(gameDir).Count == 0);
 
-    private static void NoteOpenFg(string dir, PayloadPins pins, Report report)
+    private static bool IsX86(string gameDir) =>
+        ResolveSource(gameDir) is { Length: > 0 } dir && Directory.Exists(dir) && GraphicsDetector.Detect(dir).Width == Route.X86;
+
+    private static void NoteOpenFg(string dir, PayloadPins pins, bool x86, Report report)
     {
-        if (OpenFgDlssg(dir).FirstOrDefault() is { } dlssg)
+        if (!x86 && OpenFgDlssg(dir).FirstOrDefault() is { } dlssg)
             report.Ok($"{dlssg.Path} is {Of(dlssg.Version)}: OpenFG builds its network from it.");
         else if (OpenFgBringsDlssg(dir, pins))
-            report.Ok("No nvngx_dlssg.dll in this game: NVIDIA's goes in OptiScaler\\ and OpenFG builds its network from it.");
+            report.Ok($"No nvngx_dlssg.dll in this game: NVIDIA's goes in {(x86 ? OptiHostFolder + "\\" : "")}OptiScaler\\ and OpenFG "
+                      + "builds its network from it.");
         else
             report.Warn("No nvngx_dlssg.dll in this game: OpenFG builds its network from the game's own DLSS Frame Generation "
                         + "file, so it runs only where the game brings one.");
@@ -150,8 +165,8 @@ public static partial class Work
     /// <summary>What the pre-flight says about OpenSR and OpenFG.</summary>
     private static void CheckOpenSrFg(string dir, string src, PayloadPins pins, bool x86, Report report)
     {
-        if (x86) return;
-        var manifest = dir.Length > 0 && Directory.Exists(dir) ? InstalledManifest(dir) : null;
+        if (x86 && pins.OpenSr == true) report.Err("OpenSR runs in 64-bit games only. Leave it off for this one.");
+        var manifest = dir.Length > 0 && Directory.Exists(dir) ? InstalledManifest(dir, x86 ? Route.X86 : Route.X64) : null;
         foreach (var (name, on, files, version, sr) in new[]
                  {
                      ("OpenSR", pins.OpenSr, pins.OpenSrFiles, pins.OpenSrVersion, true),
@@ -178,24 +193,26 @@ public static partial class Work
             if (dir.Length > 0 && Directory.Exists(dir))
             {
                 if (sr) NoteOpenSr(dir, report);
-                else NoteOpenFg(dir, pins, report);
+                else NoteOpenFg(dir, pins, x86, report);
             }
         }
         if (pins.OpenFg == true && pins.HostFg) report.Err(OneFg);
     }
 
-    /// <summary>OpenSR's and OpenFG's files, verified, when ticked; the ini about to be written gets their keys. Never in
-    /// a 32-bit game.</summary>
+    /// <summary>OpenSR's and OpenFG's files, verified, when ticked; the ini about to be written gets their keys. A 32-bit
+    /// game takes OpenFG only, in OptiScaler64\.</summary>
     private static void AddOpenSrFg(SortedDictionary<string, Blob> files, string dir, string src, PayloadPins pins, bool x86,
         string iniName, Report report)
     {
-        if (x86 || pins.OpenSr is null && pins.OpenFg is null) return;
+        if (pins.OpenSr is null && pins.OpenFg is null) return;
+        if (x86 && pins.OpenSr == true) report.Err("OpenSR runs in 64-bit games only. Leave it off for this one.");
+        var home = x86 ? OptiHostFolder + "/" : "";
         if (files.TryGetValue(iniName, out var ini))
-            files[iniName] = System.Text.Encoding.UTF8.GetBytes(SrFgIni(System.Text.Encoding.UTF8.GetString(ini.ToArray()), pins));
+            files[iniName] = System.Text.Encoding.UTF8.GetBytes(SrFgIni(System.Text.Encoding.UTF8.GetString(ini.ToArray()), pins, x86));
         if (pins.OpenFg == true && pins.HostFg) report.Err(OneFg);
         foreach (var (name, on, map) in new[] { ("OpenSR", pins.OpenSr, pins.OpenSrFiles), ("OpenFG", pins.OpenFg, pins.OpenFgFiles) })
         {
-            if (on != true) continue;
+            if (on != true || x86 && name == "OpenSR") continue;
             if (map.Count == 0)
             {
                 report.Err(NoSrFg(name));
@@ -203,32 +220,36 @@ public static partial class Work
             }
             foreach (var (path, sha) in map)
                 if (OpenSrFgDestination(path) is { } to && VerifiedPayload(src, path, sha, report) is { } bytes)
-                    files[to] = bytes;
+                    files[home + to] = bytes;
         }
         if (pins.OpenFg == true && pins.OpenFgFiles.Count > 0 && OpenFgBringsDlssg(dir, pins)
             && VerifiedPayload(src, pins.Dlssg, pins.DlssgSha, report) is { } dlssg)
-            files[HostFgDlssg] = dlssg;
-        if (pins.OpenSr == true) NoteOpenSr(dir, report);
-        if (pins.OpenFg == true) NoteOpenFg(dir, pins, report);
+            files[home + HostFgDlssg] = dlssg;
+        if (pins.OpenSr == true && !x86) NoteOpenSr(dir, report);
+        if (pins.OpenFg == true) NoteOpenFg(dir, pins, x86, report);
     }
 
-    /// <summary>OptiScaler.ini with OpenSR's and OpenFG's keys as ticked; left off, what this set goes back to auto.</summary>
-    internal static string SrFgIni(string text, PayloadPins pins)
+    /// <summary>OptiScaler.ini with OpenSR's and OpenFG's keys as ticked; left off, what this set goes back to auto. A
+    /// 32-bit game's host runs OpenFG on the finished frame, 2X at the least.</summary>
+    internal static string SrFgIni(string text, PayloadPins pins, bool x86 = false)
     {
         string Key(string section, string key) => Engine.Trim(Engine.GetIni(text, section, key)).ToLowerInvariant();
-        if (pins.OpenSr == true)
+        if (pins.OpenSr == true && !x86)
             text = Engine.SetIni(Engine.SetIni(text, "OpenSR", "Enabled", "true"), "OpenSR", "Preset", pins.OpenSrPreset);
         else if (pins.OpenSr == false && Key("OpenSR", "Enabled") == "true")
             text = Engine.SetIni(text, "OpenSR", "Enabled", "auto");
-        var upscaler = pins.OpenFgMultiplier is >= 2 and <= 6;
+        var upscaler = x86 || pins.OpenFgMultiplier is >= 2 and <= 6;
         // As the game's DLSS-FG, up to 5 generated a real frame (6X) offered to the game: OptiScaler's own default is 2
         // (3X), from before its pacer took 4X and up over from Streamline's
         if (pins.OpenFg == true)
-            return Engine.SetIni(Engine.SetIni(Engine.SetIni(Engine.SetIni(text, "FrameGen", "FGInput", upscaler ? "upscaler" : "dlssg"),
-                "FrameGen", "FGOutput", "openfg"), "FrameGen", "OpenFGMultiplier", upscaler ? $"{pins.OpenFgMultiplier}" : "auto"),
+        {
+            text = Engine.SetIni(Engine.SetIni(Engine.SetIni(Engine.SetIni(text, "FrameGen", "FGInput", upscaler ? "upscaler" : "dlssg"),
+                "FrameGen", "FGOutput", "openfg"), "FrameGen", "OpenFGMultiplier", upscaler ? $"{Math.Clamp(pins.OpenFgMultiplier, 2, 6)}" : "auto"),
                 "FrameGen", "OpenFGMaxGenerated", upscaler ? "auto" : "5");
+            return x86 ? Engine.SetIni(text, "FrameGen", "OpenFGFinalImage", "true") : text;
+        }
         if (pins.OpenFg == false && Key("FrameGen", "FGOutput") == "openfg")
-            foreach (var key in new[] { "FGInput", "FGOutput", "OpenFGMultiplier", "OpenFGMaxGenerated" })
+            foreach (var key in new[] { "FGInput", "FGOutput", "OpenFGMultiplier", "OpenFGMaxGenerated" }.Concat(x86 ? ["OpenFGFinalImage"] : []))
                 text = Engine.SetIni(text, "FrameGen", key, "auto");
         return text;
     }
@@ -237,7 +258,8 @@ public static partial class Work
     /// says, what they wrote beside the game goes with their files, and the report says what to do in the game.</summary>
     private static void PointIniAtOpenSrFg(string dir, PayloadPins pins, bool x86, IReadOnlyCollection<string> recorded, Report report)
     {
-        if (x86) return;
+        // A 32-bit game's OptiScaler, ini and OpenFG are in OptiScaler64\.
+        if (x86) dir = Path.Combine(dir, OptiHostFolder);
         var sr = pins.OpenSr == true && File.Exists(Path.Combine(dir, OpenSrRuntimeName));
         var fg = pins.OpenFg == true && File.Exists(Path.Combine(dir, OpenFgRuntimeName));
         if (!sr && recorded.Any(IsOpenSrFile))
@@ -252,7 +274,7 @@ public static partial class Work
         {
             if (!File.Exists(ini)) return;
             var before = File.ReadAllText(ini);
-            var after = SrFgIni(before, pins);
+            var after = SrFgIni(before, pins, x86);
             if (after != before) File.WriteAllText(ini, after);
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
@@ -264,7 +286,12 @@ public static partial class Work
             report.Info($"OpenSR is in, preset {pins.OpenSrPreset} ([OpenSR] Enabled=true). In the game pick DLSS Super Resolution: "
                         + "OptiScaler's menu (Insert) shows OpenSR in its upscaler list, and opensr.log beside the game says "
                         + "which nvngx_dlss.dll it read.");
-        if (fg)
+        if (fg && x86)
+            report.Info($"OpenFG is in at {Math.Clamp(pins.OpenFgMultiplier, 2, 6)}X on the finished frame (FGOutput=openfg, "
+                        + "OpenFGFinalImage=true, with NR without upscaling): the 64-bit host makes the frames, and "
+                        + "OptiScaler's menu (Insert) has OpenFG's settings under Frame Generation. Its lines are in "
+                        + "OptiScaler64\\OptiScaler.log.");
+        else if (fg)
             report.Info(pins.OpenFgMultiplier is >= 2 and <= 6
                 ? $"OpenFG is in at {pins.OpenFgMultiplier}X from the game's upscaler (FGInput=upscaler, FGOutput=openfg, "
                   + $"OpenFGMultiplier={pins.OpenFgMultiplier}). In the game turn DLSS, FSR or XeSS on; OptiScaler's menu "

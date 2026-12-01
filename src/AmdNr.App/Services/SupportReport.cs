@@ -244,8 +244,9 @@ public static class SupportReport
                 o.AppendLine($"  - {f.Cause}");
                 o.AppendLine($"    {f.Evidence}");
             }
-            // A 32-bit game's OptiScaler.ini is in OptiScaler64\, where OpenSR and OpenFG never go.
-            foreach (var line in InstallState.SrFg(dir)) o.AppendLine($"  {line}");
+            // A 32-bit game's OptiScaler.ini and OpenFG are in OptiScaler64\.
+            var host = Path.Combine(dir, "OptiScaler64");
+            foreach (var line in InstallState.SrFg(Directory.Exists(host) ? host : dir)) o.AppendLine($"  {line}");
             o.AppendLine();
         }
 

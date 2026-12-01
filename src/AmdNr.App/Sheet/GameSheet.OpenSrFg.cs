@@ -1,9 +1,9 @@
 // OpenSR and OpenFG on the OptiScaler route: two tiles side by side, off unless ticked, where the OptiScaler version
-// chosen carries them, in a 64-bit game. An RX 9000 card gets them; an RX 7000 or RDNA3 / RDNA 3.5 graphics too, marked
+// chosen carries them, in a 64-bit game (OpenFG in a 32-bit one too, 2X-6X on the finished frame). An RX 9000 card gets them; an RX 7000 or RDNA3 / RDNA 3.5 graphics too, marked
 // experimental, with their gfx11 kernels; any other card none at all, as OpenRR. A game on an API they do not run on
 // sees them greyed with the reason. The line under each says what the game's nvngx_dlss.dll or nvngx_dlssg.dll means
 // for it, and the menu in the title row picks OpenSR's preset, or where OpenFG takes its frames: the game's DLSS-FG, or 2X-6X from the upscaler
-// (the only way in a D3D11 game). What they install is Work.OpenSrFg.cs.
+// (the only way in a D3D11 game and a 32-bit one). What they install is Work.OpenSrFg.cs.
 
 using Avalonia.Interactivity;
 using AmdNr.Core;
@@ -30,7 +30,7 @@ public partial class GameSheet
 
     /// <summary>0 for the game's DLSS-FG; 2 to 6 from the upscaler, which a D3D11 game always takes.</summary>
     private int OpenFgMultiplier(GameCard card) =>
-        card.Entry.OpenFgMultiplier is int m and >= 2 and <= 6 ? m : Work.OpenFgD3D11(TargetFor(card), OptiApi(card)) ? 2 : 0;
+        card.Entry.OpenFgMultiplier is int m and >= 2 and <= 6 ? m : Work.OpenFgMultiplied(TargetFor(card), OptiApi(card)) ? 2 : 0;
 
     /// <summary>The pins with the two boxes' answers on them.</summary>
     private void SrFgPins(GameCard card, PayloadPins pins)
@@ -78,7 +78,7 @@ public partial class GameSheet
         }
         OpenSrSection.Versions(OpenSrSection.IsChecked == true ? Work.OpenSrPresets : [], card.Entry.OpenSrPreset ?? Work.OpenSrPresets[0],
             Ui.Text("Str.OpenSrPresetTip"), OnOpenSrPreset);
-        var modes = (Work.OpenFgD3D11(target, OptiApi(card)) ? [] : new[] { 0 }).Concat(Enumerable.Range(2, 5)).Select(FgModeName).ToList();
+        var modes = (Work.OpenFgMultiplied(target, OptiApi(card)) ? [] : new[] { 0 }).Concat(Enumerable.Range(2, 5)).Select(FgModeName).ToList();
         OpenFgSection.Versions(OpenFgSection.IsChecked == true ? modes : [], FgModeName(multiplier), Ui.Text("Str.OpenFgModeTip"), OnOpenFgMode);
         _setting = false;
         ShowExtras();
