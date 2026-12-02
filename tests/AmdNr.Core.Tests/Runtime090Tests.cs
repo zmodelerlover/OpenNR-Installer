@@ -1,8 +1,8 @@
 namespace AmdNr.Core.Tests;
 
 /// <summary>danielblnc 0.9.0: its networks run on the host's D3D12 compute runtime (RX 7000 and RX 9000; AMD's HIP
-/// runtime on an RX 6000), which OptiScaler 0.7.1 on hosts. Offered beside the others, the default on no card, not
-/// flagged unstable on RX 9000, and its host serves DLSS-SR, DLSS-RR and DLSS-FG as 0.8.0's does.</summary>
+/// runtime on an RX 6000), which OptiScaler 0.7.1 on hosts. On the OptiScaler route the default and recommended build on
+/// every card it is offered on; the ReShade routes keep theirs; and its host serves DLSS-SR, DLSS-RR and DLSS-FG as 0.8.0's does.</summary>
 public class Runtime090Tests
 {
     private const string Raw090 = "2a45c7cd9714af30314997574237547f83d58f3b1f0c9bfcec48331f01b40c53";
@@ -27,25 +27,53 @@ public class Runtime090Tests
     }
 
     [Fact]
-    public void OfferedOnRdna3AndRdna4WithoutMovingTheDefault()
+    public void TheDefaultAndRecommendedOnEveryCardOnOptiScaler()
     {
+        // RX 9000: 0.9.0 the default and recommended; 0.4.3 untagged; the other HIP builds still unstable.
         var rdna4 = Work.RuntimeOffer(Runs(true, "0.7.1-opennr"), rdna4: true);
         Assert.Equal("0.9.0", rdna4[0].Version);
-        Assert.Equal("0.4.3", Work.RuntimePick(rdna4, null, rdna4: true));
-        Assert.Equal("0.9.0", Work.RuntimePick(rdna4, "0.9.0", rdna4: true));
-        Assert.Equal(Work.RuntimeBadge.None, Work.BadgeFor("0.9.0", rdna4: true));
+        Assert.Equal("0.9.0", Work.RuntimePick(rdna4, null, rdna4: true));
+        Assert.Equal(Work.RuntimeBadge.Recommended, Work.BadgeFor("0.9.0", rdna4, rdna4: true));
+        Assert.Equal(Work.RuntimeBadge.None, Work.BadgeFor("0.4.3", rdna4, rdna4: true));
+        Assert.Equal(Work.RuntimeBadge.Unstable, Work.BadgeFor("0.8.0", rdna4, rdna4: true));
+        Assert.Equal(Work.RuntimeBadge.Unstable, Work.BadgeFor("0.6.0", rdna4, rdna4: true));
         Assert.Null(Work.UnstableOnRdna4("0.9.0", rdna4: true));
-        Assert.Equal(Work.RuntimeBadge.Unstable, Work.BadgeFor("0.8.0", rdna4: true));
+        Assert.Contains("0.9.0 is the recommended one", Work.UnstableOnRdna4("0.6.0", rdna4: true));
+        // A version picked by hand stays.
+        Assert.Equal("0.4.3", Work.RuntimePick(rdna4, "0.4.3", rdna4: true));
+        Assert.Equal("0.8.0", Work.RuntimePick(rdna4, "0.8.0", rdna4: true));
 
+        // RX 7000 and others: 0.9.0 the default and recommended, the rest untagged.
         var other = Work.RuntimeOffer(Runs(true, "0.7.1-opennr"), rdna4: false);
         Assert.Equal(["0.9.0", "0.8.0", "0.6.0"], other.Select(r => r.Version));
-        Assert.Equal("0.6.0", Work.RuntimePick(other, null, rdna4: false));
+        Assert.Equal("0.9.0", Work.RuntimePick(other, null, rdna4: false));
+        Assert.Equal("0.6.0", Work.RuntimePick(other, "0.6.0", rdna4: false));
+        Assert.Equal(Work.RuntimeBadge.Recommended, Work.BadgeFor("0.9.0", other, rdna4: false));
+        Assert.Equal(Work.RuntimeBadge.None, Work.BadgeFor("0.6.0", other, rdna4: false));
 
-        // An RX 6000 gets 0.9.0 (HIP runtime) but not 0.8.0 (its D3D12 runtime crashes there), and keeps 0.6.0 by default.
+        // An RX 6000 gets 0.9.0 (HIP runtime) as its default, but not 0.8.0 (its D3D12 runtime crashes there).
         var rdna2 = Work.RuntimeOffer(Runs(true, "0.7.1-opennr"), rdna4: false, beforeRdna3: true);
         Assert.Equal(["0.9.0", "0.6.0"], rdna2.Select(r => r.Version));
-        Assert.Equal("0.6.0", Work.RuntimePick(rdna2, null, rdna4: false));
-        Assert.DoesNotContain("0.9.0", Work.RuntimeOffer(Runs(true, "0.7.0-opennr"), rdna4: true).Select(r => r.Version));
+        Assert.Equal("0.9.0", Work.RuntimePick(rdna2, null, rdna4: false));
+    }
+
+    [Fact]
+    public void BeforeOptiScaler071AndOnTheReShadeRoutesTheDefaultsStay()
+    {
+        var old = Work.RuntimeOffer(Runs(true, "0.7.0-opennr"), rdna4: true);
+        Assert.DoesNotContain("0.9.0", old.Select(r => r.Version));
+        Assert.Equal("0.4.3", Work.RuntimePick(old, null, rdna4: true));
+        Assert.Equal(Work.RuntimeBadge.Recommended, Work.BadgeFor("0.4.3", old, rdna4: true));
+        Assert.Equal("0.6.0", Work.RuntimePick(Work.RuntimeOffer(Runs(true, "0.7.0-opennr"), rdna4: false), null, rdna4: false));
+
+        var addon4 = Work.RuntimeOffer(Runs(false, "9.9.9"), rdna4: true);
+        Assert.DoesNotContain("0.9.0", addon4.Select(r => r.Version));
+        Assert.Equal("0.4.3", Work.RuntimePick(addon4, null, rdna4: true));
+        Assert.Equal(Work.RuntimeBadge.Recommended, Work.BadgeFor("0.4.3", addon4, rdna4: true));
+        Assert.Equal(Work.RuntimeBadge.Unstable, Work.BadgeFor("0.6.0", addon4, rdna4: true));
+        var addon = Work.RuntimeOffer(Runs(false, "9.9.9"), rdna4: false);
+        Assert.Null(Work.RuntimePick(addon, null, rdna4: false));
+        Assert.Equal(Work.RuntimeBadge.None, Work.BadgeFor(addon[0].Version, addon, rdna4: false));
     }
 
     [Fact]

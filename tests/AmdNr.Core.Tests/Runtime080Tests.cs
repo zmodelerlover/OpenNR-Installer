@@ -37,7 +37,7 @@ public class Runtime080Tests
         Assert.Equal(["0.8.0", "0.6.0", "0.5.1", "0.5.0", "0.4.3"], rdna4.Select(r => r.Version));
         Assert.Equal("0.4.3", Work.RuntimePick(rdna4, null, rdna4: true));
         Assert.Equal("0.8.0", Work.RuntimePick(rdna4, "0.8.0", rdna4: true));
-        Assert.Equal(Work.RuntimeBadge.Unstable, Work.BadgeFor("0.8.0", rdna4: true));
+        Assert.Equal(Work.RuntimeBadge.Unstable, Work.BadgeFor("0.8.0", rdna4, rdna4: true));
         Assert.NotNull(Work.UnstableOnRdna4("0.8.0", rdna4: true));
 
         // Any other card: 0.6.0 the default, 0.8.0 beside it, both untagged.
@@ -46,7 +46,7 @@ public class Runtime080Tests
         Assert.Equal("0.6.0", Work.RuntimeDefault(other, rdna4: false));
         Assert.Equal("0.6.0", Work.RuntimePick(other, null, rdna4: false));
         Assert.Equal("0.8.0", Work.RuntimePick(other, "0.8.0", rdna4: false));
-        Assert.Equal(Work.RuntimeBadge.None, Work.BadgeFor("0.8.0", rdna4: false));
+        Assert.Equal(Work.RuntimeBadge.None, Work.BadgeFor("0.8.0", other, rdna4: false));
 
         // An RX 6000 or older: no 0.8.0 (its D3D12 host crashed Cyberpunk at start there), a pick of it falls back.
         var rdna2 = Work.RuntimeOffer(Runs(true, "0.5.7-opennr"), rdna4: false, beforeRdna3: true);

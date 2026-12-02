@@ -56,7 +56,7 @@ public static class InstallState
     }
 
     /// <summary>[DlssNr] NrBackend from OptiScaler.ini, and a flag when danielblnc (always inline) runs on an
-    /// RX 9000 at a version other than <see cref="Work.Rdna4Recommended"/>. Null without an OptiScaler.ini.</summary>
+    /// RX 9000 at an unstable version (<see cref="Work.UnstableOnRdna4"/>). Null without an OptiScaler.ini.</summary>
     internal static string? OptiNr(string dir, string? runtime, bool? rdna4)
     {
         string text;
@@ -65,7 +65,7 @@ public static class InstallState
         var backend = Engine.Trim(Engine.GetIni(text, "DlssNr", "NrBackend"));
         var daniel = backend is not ("lmxxf" or Work.MochizukiBackend);
         var line = $"NrBackend={(backend.Length == 0 ? "-" : backend)}";
-        if (rdna4 == true && daniel && runtime is { } v && v != Work.Rdna4Recommended && !v.StartsWith("unknown"))
+        if (rdna4 == true && daniel && runtime is { } v && Work.UnstableOnRdna4(v, true) is not null && !v.StartsWith("unknown"))
             line += $" -- unstable runtime inline: danielblnc {v} on an RX 9000 can stall the GPU until the driver resets it";
         return line;
     }

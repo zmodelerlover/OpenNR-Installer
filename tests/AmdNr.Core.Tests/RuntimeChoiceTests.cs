@@ -70,9 +70,9 @@ public class RuntimeChoiceTests
         // An add-on too old for 0.4.3 keeps its own pin.
         Assert.Null(Work.RuntimeDefault(runs.Where(r => r.Version != "0.4.3").ToList(), rdna4: true));
 
-        Assert.Equal(Work.RuntimeBadge.Recommended, Work.BadgeFor("0.4.3", rdna4: true));
-        Assert.Equal(Work.RuntimeBadge.Unstable, Work.BadgeFor("0.6.0", rdna4: true));
-        Assert.Equal(Work.RuntimeBadge.None, Work.BadgeFor("0.6.0", rdna4: false));
+        Assert.Equal(Work.RuntimeBadge.Recommended, Work.BadgeFor("0.4.3", Work.RuntimeOffer(runs, true), rdna4: true));
+        Assert.Equal(Work.RuntimeBadge.Unstable, Work.BadgeFor("0.6.0", Work.RuntimeOffer(runs, true), rdna4: true));
+        Assert.Equal(Work.RuntimeBadge.None, Work.BadgeFor("0.6.0", Work.RuntimeOffer(runs, false), rdna4: false));
     }
 
     /// <summary>A folder on the newest runtime is out of date once its game is pinned to an older one, so the

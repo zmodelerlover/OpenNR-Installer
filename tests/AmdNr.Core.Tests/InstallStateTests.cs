@@ -19,6 +19,7 @@ public class InstallStateTests
         var inline = Folder("state-inline", "daniel");
         Assert.Contains("unstable runtime inline", InstallState.OptiNr(inline, "0.6.0", rdna4: true));
         Assert.DoesNotContain("unstable", InstallState.OptiNr(inline, Work.Rdna4Recommended, rdna4: true));
+        Assert.DoesNotContain("unstable", InstallState.OptiNr(inline, Work.OptiRuntimeRecommended, rdna4: true));
         Assert.DoesNotContain("unstable", InstallState.OptiNr(inline, "0.6.0", rdna4: false));
         // AmdAsync left from an older install: OptiScaler no longer reads it, so the runtime still runs inline.
         Assert.Contains("unstable runtime inline",

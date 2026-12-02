@@ -88,9 +88,13 @@ public static partial class Work
         ("430be589020685d03f0ad92194457bafe1a186bf658c8cfe2fb7a0bdb7592cc4", new(0, 7, 6)),
     ];
 
-    /// <summary>On an RX 9000 card, the danielblnc build that has not frozen a game there; every other one is
-    /// unstable on those cards (single jobs held for seconds, then a locked PC).</summary>
+    /// <summary>On an RX 9000 card, the HIP build that has not frozen a game there, the default on the ReShade routes and
+    /// on an OptiScaler before 0.7.1; the other HIP builds are unstable on those cards (jobs held for seconds, a locked PC).</summary>
     public const string Rdna4Recommended = "0.4.3";
+
+    /// <summary>The default on the OptiScaler route, on every card it is offered on: its NR runs on D3D12 there
+    /// (<see cref="D3d12Runtime"/>). The add-on never runs it, so the ReShade routes keep their defaults.</summary>
+    public const string OptiRuntimeRecommended = "0.9.0";
 
     public enum RuntimeBadge { None, Recommended, Unstable }
 
@@ -104,11 +108,13 @@ public static partial class Work
         : runs.Where(r => Hosted(r) && (!beforeRdna3 || VersionOf(r.Version) >= D3d12Runtime))
             .Concat(runs.Where(r => !Hosted(r)).Take(1)).ToList();
 
-    /// <summary>The version that goes in with nothing picked: <see cref="Rdna4Recommended"/> on an RX 9000 card when
-    /// it is offered; on any other, the newest build before <see cref="HostedRuntime"/> when a hosted one is offered
-    /// too, so a game that had the hosted one goes back to it; otherwise null, which keeps the one the release pins.</summary>
+    /// <summary>The version that goes in with nothing picked: <see cref="OptiRuntimeRecommended"/> when it is offered
+    /// (OptiScaler only); else <see cref="Rdna4Recommended"/> on an RX 9000 card when it is offered; on any other, the
+    /// newest build before <see cref="HostedRuntime"/> when a hosted one is offered too, so a game that had the hosted
+    /// one goes back to it; otherwise null, which keeps the one the release pins.</summary>
     public static string? RuntimeDefault(IReadOnlyList<ComponentRelease> offer, bool rdna4) =>
-        rdna4 ? offer.Any(r => r.Version == Rdna4Recommended) ? Rdna4Recommended : null
+        offer.Any(r => r.Version == OptiRuntimeRecommended) ? OptiRuntimeRecommended
+        : rdna4 ? offer.Any(r => r.Version == Rdna4Recommended) ? Rdna4Recommended : null
         : offer.Any(Hosted) ? offer.FirstOrDefault(r => !Hosted(r))?.Version
         : null;
 
@@ -116,18 +122,21 @@ public static partial class Work
     public static string? RuntimePick(IReadOnlyList<ComponentRelease> offer, string? picked, bool rdna4) =>
         picked is not null && offer.Any(r => r.Version == picked) ? picked : RuntimeDefault(offer, rdna4);
 
-    public static RuntimeBadge BadgeFor(string version, bool rdna4) =>
-        !rdna4 ? RuntimeBadge.None : version == Rdna4Recommended ? RuntimeBadge.Recommended
-        : VersionOf(version) >= D3d12Runtime ? RuntimeBadge.None : RuntimeBadge.Unstable;
+    /// <summary>Recommended: the default of <paramref name="offer"/> on an RX 9000, <see cref="OptiRuntimeRecommended"/> on
+    /// any card. Unstable: a HIP build other than <see cref="Rdna4Recommended"/> on an RX 9000.</summary>
+    public static RuntimeBadge BadgeFor(string version, IReadOnlyList<ComponentRelease> offer, bool rdna4) =>
+        version == OptiRuntimeRecommended || rdna4 && version == RuntimeDefault(offer, rdna4) ? RuntimeBadge.Recommended
+        : !rdna4 || version == Rdna4Recommended || VersionOf(version) >= D3d12Runtime ? RuntimeBadge.None
+        : RuntimeBadge.Unstable;
 
-    /// <summary>Said on the OptiScaler route when an RX 9000 card gets a build other than <see cref="Rdna4Recommended"/>:
+    /// <summary>Said on the OptiScaler route when an RX 9000 card gets an unstable build (<see cref="BadgeFor"/>):
     /// OptiScaler runs it inline, and danielblnc 0.6.0 there held the GPU for seconds at a time until the driver reset
     /// it (DEVICE_HUNG, RX 9070 XT). Null on any other card or build.</summary>
     public static string? UnstableOnRdna4(string version, bool rdna4) =>
-        version.Length > 0 && BadgeFor(version, rdna4) == RuntimeBadge.Unstable
+        version.Length > 0 && BadgeFor(version, [], rdna4) == RuntimeBadge.Unstable
             ? $"danielblnc {version} is unstable on RX 9000 cards: OptiScaler runs it inline, and it can hold the GPU for "
               + "seconds at a time, stall the game and crash it with a driver reset (DEVICE_HUNG). "
-              + $"{Rdna4Recommended} is the stable one there: pick it under danielblnc version."
+              + $"{OptiRuntimeRecommended} is the recommended one ({Rdna4Recommended} on an OptiScaler before 0.7.1): pick it under danielblnc version."
             : null;
 
     /// <summary>Whether a runtime version from the payload's list runs on this add-on (or bridge) version, or
@@ -183,28 +192,6 @@ public static partial class Work
                && AcceptedRuntime(sha, payload.Component(PayloadManifest.OptiScalerComponent).Version) is { } own
                && VersionOf(payload.Component(PayloadManifest.OptiRuntimeComponent).Version) is { } shipped
                && own > shipped;
-    }
-
-    /// <summary>An amdhip64_7.dll in the game folder: a copy someone put there (the HIP SDK's, say) to fix a missing
-    /// HIP. The runtimes load it before the driver's own in System32, and one that does not match the driver finds no
-    /// device ("HIP device enumeration failed: code=100 devices=0"), so NR never runs and nothing says why. Shadow of
-    /// the Tomb Raider with the SDK 7.2 copy on driver 32.0.32015 (2026-10-07). The same file as System32's is fine.</summary>
-    internal static void CheckLocalHip(string dir, Report report, string? system = null)
-    {
-        const string hip = "amdhip64_7.dll";
-        var local = Path.Combine(dir, hip);
-        if (!File.Exists(local)) return;
-        system ??= Path.Combine(Environment.SystemDirectory, hip);
-        try
-        {
-            if (File.Exists(system) && Engine.SizeOf(local) == Engine.SizeOf(system)
-                && Engine.HashFile(local) == Engine.HashFile(system))
-                return;
-        }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
-        report.Warn($"{hip} in this folder is a copy that is not the AMD driver's. NR loads it before the driver's own, "
-                    + "and a copy that does not match the driver finds no GPU, so NR never runs. Move it out of the "
-                    + "game folder: the driver already has one in System32.");
     }
 
     private static void CheckRuntimeAsVersionDll(string dir, PayloadPins pins, Report report)

@@ -390,7 +390,7 @@ public partial class GameSheet
         _setting = true;
         DanielVersionRow.IsVisible = _runtimeChoices.Count > 0;
         DanielVersionBox.ItemTemplate ??= RuntimeOption.Template;
-        DanielVersionBox.ItemsSource = _runtimeChoices.Select(r => new RuntimeOption(r.Version, Work.BadgeFor(r.Version, Rdna4)))
+        DanielVersionBox.ItemsSource = _runtimeChoices.Select(r => new RuntimeOption(r.Version, Work.BadgeFor(r.Version, _runtimeChoices, Rdna4)))
             .ToList();
         var pick = Work.RuntimePick(_runtimeChoices, card.Entry.DanielRuntime, Rdna4);
         DanielVersionBox.SelectedIndex = _runtimeChoices.Count == 0 ? -1 : Math.Max(_runtimeChoices.FindIndex(r => r.Version == pick), 0);

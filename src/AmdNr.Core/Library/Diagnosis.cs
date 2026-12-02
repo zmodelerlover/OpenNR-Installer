@@ -28,7 +28,7 @@ public static partial class Diagnosis
         new([SessionLog.RuntimeLog, SessionLog.AddonLog, "OptiScaler.log", "amd_bridge.log"],
             l => GpuReset().IsMatch(l),
             "The GPU was reset while the network ran (HIP error 719 or DEVICE_HUNG). On an RX 9000 card, use danielblnc "
-            + Work.Rdna4Recommended + "; otherwise lower the resolution the network runs at, and check the driver is current."),
+            + Work.OptiRuntimeRecommended + " on OptiScaler or " + Work.Rdna4Recommended + " on ReShade; otherwise lower the resolution the network runs at, and check the driver is current."),
         new(["amd_presr.log", SessionLog.AddonLog], l => l.Contains("HIP device enumeration failed", StringComparison.OrdinalIgnoreCase),
             "HIP found no GPU, so the network never ran. Usually an amdhip64_7.dll copied into the game folder that does "
             + "not match the driver: move it out (the driver has its own in System32), or reinstall the AMD driver."),
@@ -79,8 +79,8 @@ public static partial class Diagnosis
         }
         if (InstallState.OptiNr(dir, InstallState.RuntimeIn(dir, payload), rdna4) is { } opti && opti.Contains("unstable runtime inline"))
             found.Add(new Finding(
-                $"danielblnc's runtime runs inline on an RX 9000 card at a build that stalls there. Pick {Work.Rdna4Recommended} "
-                + "under danielblnc version and install again.", $"{Work.OptiScalerIni}: {opti}"));
+                $"danielblnc's runtime runs inline on an RX 9000 card at a build that stalls there. Pick {Work.OptiRuntimeRecommended} "
+                + $"({Work.Rdna4Recommended} on an OptiScaler before 0.7.1) under danielblnc version and install again.", $"{Work.OptiScalerIni}: {opti}"));
         return found;
     }
 
