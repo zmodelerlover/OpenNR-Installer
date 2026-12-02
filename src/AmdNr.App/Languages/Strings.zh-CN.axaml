@@ -124,7 +124,7 @@
   <sys:String x:Key="Str.DanielVersion">danielblnc 版本</sys:String>
   <sys:String x:Key="Str.RuntimeRecommended">推荐</sys:String>
   <sys:String x:Key="Str.RuntimeUnstable">不稳定</sys:String>
-  <sys:String x:Key="Str.DanielVersionTip">此游戏安装哪个版本的 danielblnc 运行时。在 OptiScaler 上，所有显卡都推荐 0.9.0。在 ReShade 上，RX 9000 显卡获得 0.4.3（更新的版本曾在这些显卡上让游戏卡死），其他显卡获得 0.6.0；0.8.0（仅限 OptiScaler）还提供 DLSS-SR、DLSS-RR 和 DLSS-FG。0.9.0（仅 OptiScaler）同样提供这些，带 DLSS-SR 预设 K 和 J 及最高 6X 的 DLSS-FG，在 D3D12 上运行，没有那些卡死（RX 6000：通过 AMD 的 HIP SDK，无 DLSS-FG）；更快的 CC 网络需要游戏中有 nvngx_dlssnr.dll 310.9.16 或更新版本。</sys:String>
+  <sys:String x:Key="Str.DanielVersionTip">此游戏安装哪个版本的 danielblnc 运行时。在 OptiScaler 上，所有显卡都推荐 0.9.0。RX 9000 显卡只提供 0.9.0、0.8.0 和 0.4.3（其他版本曾在这些显卡上让游戏卡死）。在 ReShade 上，RX 9000 显卡获得 0.4.3，其他显卡获得 0.6.0；0.8.0（仅限 OptiScaler）还提供 DLSS-SR、DLSS-RR 和 DLSS-FG。0.9.0（仅 OptiScaler）同样提供这些，带 DLSS-SR 预设 K 和 J 及最高 6X 的 DLSS-FG，在 D3D12 上运行，没有那些卡死（RX 6000：通过 AMD 的 HIP SDK，无 DLSS-FG）；更快的 CC 网络需要游戏中有 nvngx_dlssnr.dll 310.9.16 或更新版本。</sys:String>
   <sys:String x:Key="Str.RuntimeRdna4Addon">RX 9000：mochizuki（mochizuki0323 的 Vulkan 移植版，约 141 MB）也会装入并运行网络。danielblnc 的运行时留在旁边：可在插件面板的 NR runtime 中选择。每个游戏首次启动会编译网络，最多一分钟。</sys:String>
   <sys:String x:Key="Str.RuntimeRdna4Opti">RX 9000：新安装运行 mochizuki，lmxxf装在 danielblnc 运行时旁边。在 OptiScaler 的 Neural 选项卡的 NR runtime 中选择其他运行时，然后重启游戏。</sys:String>
   <sys:String x:Key="Str.MochizukiRdna3Note">不勾选则关闭。实验性：RX 7000 没有 FP8，因此 mochizuki 运行 mauri870 将其网络移植到 FP16 矩阵的版本，比在 RX 9000 上慢，1080p 下多用约 2 GB 显存。首次构建前，运行时会检查显卡并将每个 pipeline 编译一次；任何一项失败，NR 都会保持关闭，OptiScaler 的 mochizuki 页面会说明原因。勾选后，新安装运行 mochizuki；可在 OptiScaler 的 Neural 选项卡的 NR runtime 中选择其他运行时。</sys:String>
