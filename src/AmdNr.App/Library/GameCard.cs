@@ -129,8 +129,9 @@ public sealed class GameCard(GameEntry entry) : INotifyPropertyChanged
     /// question.</summary>
     public static PayloadManifest? Payload { get; set; }
 
-    /// <summary>The card is an RX 9000: danielblnc's default there on the ReShade routes is Work.Rdna4Recommended.</summary>
+    /// <summary>The card is an RX 9000, or a Radeon before the RX 7000: what danielblnc versions it is offered.</summary>
     public static bool Rdna4 { get; set; }
+    public static bool BeforeRdna3 { get; set; }
 
     /// <summary>An install older than what the payload pins now. It is not an error and nothing
     /// is broken -- it is the tile saying that pressing Install again would bring something new,
@@ -284,10 +285,16 @@ public sealed class GameCard(GameEntry entry) : INotifyPropertyChanged
         // the honest answer when the question cannot be asked.
         try
         {
-            Outdated = Installed && Payload is { } payload
-                                 && folders.Any(folder => Work.PayloadMovedOn(folder, payload.WithRuntime(
-                                     Entry.Preset.IsOptiScaler() ? Entry.DanielRuntime ?? Work.OptiRuntimeRecommended
-                                     : Rdna4 ? Entry.DanielRuntime ?? Work.Rdna4Recommended : null).WithOpenRrVersion(Entry.OpenRrVersion)));
+            var outdated = false;
+            if (Installed && Payload is { } payload)
+            {
+                // The danielblnc version an install would put in now: a pick no longer offered falls back to the default.
+                var offer = Work.RuntimeChoices(Entry.Preset.IsOptiScaler() ? payload.Newest(PayloadManifest.OptiScalerComponent) : payload,
+                    Entry.Preset, Rdna4, BeforeRdna3);
+                var wanted = payload.WithRuntime(Work.RuntimePick(offer, Entry.DanielRuntime, Rdna4)).WithOpenRrVersion(Entry.OpenRrVersion);
+                outdated = folders.Any(folder => Work.PayloadMovedOn(folder, wanted));
+            }
+            Outdated = outdated;
         }
         catch (Exception)
         {

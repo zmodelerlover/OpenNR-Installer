@@ -80,7 +80,7 @@ public static partial class Diagnosis
         if (InstallState.OptiNr(dir, InstallState.RuntimeIn(dir, payload), rdna4) is { } opti && opti.Contains("unstable runtime inline"))
             found.Add(new Finding(
                 $"danielblnc's runtime runs inline on an RX 9000 card at a build that stalls there. Pick {Work.OptiRuntimeRecommended} "
-                + $"({Work.Rdna4Recommended} on an OptiScaler before 0.7.1) under danielblnc version and install again.", $"{Work.OptiScalerIni}: {opti}"));
+                + $"(0.8.0 or {Work.Rdna4Recommended} on an OptiScaler before 0.7.1) under danielblnc version and install again.", $"{Work.OptiScalerIni}: {opti}"));
         return found;
     }
 

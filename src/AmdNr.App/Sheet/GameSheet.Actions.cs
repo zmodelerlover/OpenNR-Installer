@@ -471,16 +471,8 @@ public partial class GameSheet
 
     /// <summary>The danielblnc versions offered (Work.RuntimeOffer) of those the add-on or OptiScaler version chosen
     /// runs, newest first.</summary>
-    private List<ComponentRelease> RuntimeChoices(PayloadManifest versioned)
-    {
-        if (_card is not { } card) return [];
-        var opti = card.Entry.Preset.IsOptiScaler();
-        var pins = versioned.Pins();
-        var version = opti ? pins.OptiScalerVersion
-                      : card.Entry.Preset.Route() == Route.X86 ? pins.BridgeVersion : pins.AddonVersion;
-        return Work.RuntimeOffer(versioned.RuntimeVersions().Where(r => Work.RuntimeRunsOn(r, opti, version)).ToList(), Rdna4, BeforeRdna3)
-            .ToList();
-    }
+    private List<ComponentRelease> RuntimeChoices(PayloadManifest versioned) =>
+        _card is { } card ? Work.RuntimeChoices(versioned, card.Entry.Preset, Rdna4, BeforeRdna3).ToList() : [];
 
     /// <summary>The version that goes in for this game (Work.RuntimePick); null keeps the pinned one.</summary>
     private string? ChosenRuntime(PayloadManifest versioned) =>

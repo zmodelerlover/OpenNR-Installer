@@ -85,6 +85,7 @@ public partial class MainWindow : Window
 
         var machine = await Session.ReadMachineAsync();
         GameCard.Rdna4 = machine.Rdna4 == true;
+        GameCard.BeforeRdna3 = machine is { LooksLikeRadeon: true, Rdna4: false, Rx7000: false };
         GamesPage.ShowMachine(machine);
         LivePage.ShowMachine(machine);
         SystemPage.Show(machine);

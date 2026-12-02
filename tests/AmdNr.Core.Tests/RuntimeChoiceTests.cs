@@ -54,25 +54,25 @@ public class RuntimeChoiceTests
         Assert.True(Work.RuntimeRunsOn(versions["0.4.3"], optiScaler: false, "0.7.9"));
     }
 
-    /// <summary>RX 9000: every version, 0.4.3 the default and the recommended one, the rest unstable and async.
-    /// Any other card: the newest only, no tag, never async.</summary>
+    /// <summary>RX 9000 before OptiScaler 0.5.7: 0.4.3 alone, the default and recommended; a pick of a build left out
+    /// falls back to it. Any other card: the newest only, no tag.</summary>
     [Fact]
-    public void AnRx9000GetsEveryVersionWith043FirstAndOtherCardsTheNewestOnly()
+    public void AnRx9000Gets043AloneAndOtherCardsTheNewestOnly()
     {
         var runs = Shipped().RuntimeVersions().Where(r => Work.RuntimeRunsOn(r, optiScaler: true, "0.5.6-opennr")).ToList();
-        Assert.Equal(["0.6.0", "0.5.1", "0.5.0", "0.4.3"], Work.RuntimeOffer(runs, rdna4: true).Select(r => r.Version));
+        Assert.Equal(["0.4.3"], Work.RuntimeOffer(runs, rdna4: true).Select(r => r.Version));
         Assert.Equal(["0.6.0"], Work.RuntimeOffer(runs, rdna4: false).Select(r => r.Version));
 
         Assert.Equal("0.4.3", Work.RuntimePick(Work.RuntimeOffer(runs, true), null, rdna4: true));
-        Assert.Equal("0.5.1", Work.RuntimePick(Work.RuntimeOffer(runs, true), "0.5.1", rdna4: true));
+        Assert.Equal("0.4.3", Work.RuntimePick(Work.RuntimeOffer(runs, true), "0.5.1", rdna4: true));
         Assert.Null(Work.RuntimePick(Work.RuntimeOffer(runs, false), null, rdna4: false));
         Assert.Null(Work.RuntimePick(Work.RuntimeOffer(runs, false), "0.4.3", rdna4: false));
         // An add-on too old for 0.4.3 keeps its own pin.
         Assert.Null(Work.RuntimeDefault(runs.Where(r => r.Version != "0.4.3").ToList(), rdna4: true));
 
-        Assert.Equal(Work.RuntimeBadge.Recommended, Work.BadgeFor("0.4.3", Work.RuntimeOffer(runs, true), rdna4: true));
-        Assert.Equal(Work.RuntimeBadge.Unstable, Work.BadgeFor("0.6.0", Work.RuntimeOffer(runs, true), rdna4: true));
-        Assert.Equal(Work.RuntimeBadge.None, Work.BadgeFor("0.6.0", Work.RuntimeOffer(runs, false), rdna4: false));
+        Assert.Equal(Work.RuntimeBadge.Recommended, Work.BadgeFor("0.4.3", rdna4: true));
+        Assert.Equal(Work.RuntimeBadge.Unstable, Work.BadgeFor("0.6.0", rdna4: true));
+        Assert.Equal(Work.RuntimeBadge.None, Work.BadgeFor("0.6.0", rdna4: false));
     }
 
     /// <summary>A folder on the newest runtime is out of date once its game is pinned to an older one, so the

@@ -96,15 +96,28 @@ public static partial class Work
     /// (<see cref="D3d12Runtime"/>). The add-on never runs it, so the ReShade routes keep their defaults.</summary>
     public const string OptiRuntimeRecommended = "0.9.0";
 
+    /// <summary>The builds an RX 9000 card is offered, all recommended there; the other HIP builds stalled it.</summary>
+    private static readonly string[] Rdna4Runtimes = [Rdna4Recommended, "0.8.0", OptiRuntimeRecommended];
+
     public enum RuntimeBadge { None, Recommended, Unstable }
 
-    /// <summary>The versions offered, from those the add-on or OptiScaler version runs (newest first): all of them
-    /// on an RX 9000 card, and on any other the newest, with the hosted builds above it. A Radeon before the RX 7000
+    /// <summary>The versions a game on this route is offered at the versions <paramref name="versioned"/> pins.</summary>
+    public static IReadOnlyList<ComponentRelease> RuntimeChoices(PayloadManifest versioned, Preset preset, bool rdna4,
+        bool beforeRdna3)
+    {
+        var opti = preset.IsOptiScaler();
+        var pins = versioned.Pins();
+        var version = opti ? pins.OptiScalerVersion : preset.Route() == Route.X86 ? pins.BridgeVersion : pins.AddonVersion;
+        return RuntimeOffer(versioned.RuntimeVersions().Where(r => RuntimeRunsOn(r, opti, version)).ToList(), rdna4, beforeRdna3);
+    }
+
+    /// <summary>The versions offered, from those the add-on or OptiScaler version runs (newest first): on an RX 9000
+    /// card those of <see cref="Rdna4Runtimes"/>, and on any other the newest, with the hosted builds above it. A Radeon before the RX 7000
     /// (<paramref name="beforeRdna3"/>, RX 6000 and older) gets no 0.8.0: its D3D12 runtime has no code the driver takes
     /// there (0x887a0005, the game crashes at start). 0.9.0 is offered there: it runs on AMD's HIP runtime.</summary>
     public static IReadOnlyList<ComponentRelease> RuntimeOffer(IReadOnlyList<ComponentRelease> runs, bool rdna4,
         bool beforeRdna3 = false) =>
-        rdna4 ? runs
+        rdna4 ? runs.Where(r => Rdna4Runtimes.Contains(r.Version)).ToList()
         : runs.Where(r => Hosted(r) && (!beforeRdna3 || VersionOf(r.Version) >= D3d12Runtime))
             .Concat(runs.Where(r => !Hosted(r)).Take(1)).ToList();
 
@@ -122,21 +135,20 @@ public static partial class Work
     public static string? RuntimePick(IReadOnlyList<ComponentRelease> offer, string? picked, bool rdna4) =>
         picked is not null && offer.Any(r => r.Version == picked) ? picked : RuntimeDefault(offer, rdna4);
 
-    /// <summary>Recommended: the default of <paramref name="offer"/> on an RX 9000, <see cref="OptiRuntimeRecommended"/> on
-    /// any card. Unstable: a HIP build other than <see cref="Rdna4Recommended"/> on an RX 9000.</summary>
-    public static RuntimeBadge BadgeFor(string version, IReadOnlyList<ComponentRelease> offer, bool rdna4) =>
-        version == OptiRuntimeRecommended || rdna4 && version == RuntimeDefault(offer, rdna4) ? RuntimeBadge.Recommended
-        : !rdna4 || version == Rdna4Recommended || VersionOf(version) >= D3d12Runtime ? RuntimeBadge.None
-        : RuntimeBadge.Unstable;
+    /// <summary>Recommended: <see cref="OptiRuntimeRecommended"/> on any card, every one of <see cref="Rdna4Runtimes"/> on an
+    /// RX 9000. Unstable: any other build on an RX 9000 (one a person put in by hand, or an older install's).</summary>
+    public static RuntimeBadge BadgeFor(string version, bool rdna4) =>
+        rdna4 ? Rdna4Runtimes.Contains(version) ? RuntimeBadge.Recommended : RuntimeBadge.Unstable
+        : version == OptiRuntimeRecommended ? RuntimeBadge.Recommended : RuntimeBadge.None;
 
     /// <summary>Said on the OptiScaler route when an RX 9000 card gets an unstable build (<see cref="BadgeFor"/>):
     /// OptiScaler runs it inline, and danielblnc 0.6.0 there held the GPU for seconds at a time until the driver reset
     /// it (DEVICE_HUNG, RX 9070 XT). Null on any other card or build.</summary>
     public static string? UnstableOnRdna4(string version, bool rdna4) =>
-        version.Length > 0 && BadgeFor(version, [], rdna4) == RuntimeBadge.Unstable
+        version.Length > 0 && BadgeFor(version, rdna4) == RuntimeBadge.Unstable
             ? $"danielblnc {version} is unstable on RX 9000 cards: OptiScaler runs it inline, and it can hold the GPU for "
               + "seconds at a time, stall the game and crash it with a driver reset (DEVICE_HUNG). "
-              + $"{OptiRuntimeRecommended} is the recommended one ({Rdna4Recommended} on an OptiScaler before 0.7.1): pick it under danielblnc version."
+              + $"Pick {OptiRuntimeRecommended} under danielblnc version (0.8.0 or {Rdna4Recommended} on an OptiScaler before 0.7.1)."
             : null;
 
     /// <summary>Whether a runtime version from the payload's list runs on this add-on (or bridge) version, or
