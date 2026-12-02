@@ -240910,6 +240910,22 @@
     ],
     "opti-runtime": [
       {
+        "version": "0.9.0",
+        "components": {
+          "opti-runtime": {
+            "version": "0.9.0",
+            "files": [
+              {
+                "name": "dlssnr_amd_runtime-0.9.0.dll",
+                "size": 15692800,
+                "sha256": "2a45c7cd9714af30314997574237547f83d58f3b1f0c9bfcec48331f01b40c53",
+                "url": "https://huggingface.co/datasets/zmodelerlover/amd-nr/resolve/main/opti-runtime/dlssnr_amd_runtime-0.9.0.dll"
+              }
+            ]
+          }
+        }
+      },
+      {
         "version": "0.8.0",
         "components": {
           "opti-runtime": {

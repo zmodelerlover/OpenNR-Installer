@@ -32,12 +32,12 @@ public static partial class Work
     /// and the game's own nvngx_dlss.dll missing or older than 310.</summary>
     private static string? HostDlssReason(string dir, Version? runtime)
     {
-        if (runtime is null || runtime < HostedRuntime || dir.Length == 0 || !Directory.Exists(dir)
+        if (!ServesHostFeatures(runtime) || dir.Length == 0 || !Directory.Exists(dir)
             || GraphicsDetector.Detect(dir).Width == Route.X86) return null;
         var game = Path.Combine(dir, DlssName);
         var version = DlssVersion(game);
         if (version >= HostDlssFloor) return null;
-        var whose = $"danielblnc {runtime.ToString(3)}'s DLSS-SR";
+        var whose = $"danielblnc {runtime!.ToString(3)}'s DLSS-SR";
         return File.Exists(game)
             ? $"The game's DLSS {version?.ToString() ?? "(no version)"} is too old for {whose}"
             : $"The game has no nvngx_dlss.dll beside it for {whose}";

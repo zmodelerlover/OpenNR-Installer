@@ -9,7 +9,7 @@ namespace AmdNr.Core;
 public static partial class Work
 {
     /// <summary>The runtime builds this project has seen, by the start of their SHA-256: danielblnc's
-    /// 0.2.14, 0.2.17, 0.3.0, 0.3.1, 0.3.3, 0.4.0, 0.4.1, 0.4.2, 0.4.3, 0.5.0, 0.5.1, 0.6.0 and 0.8.0, and
+    /// 0.2.14, 0.2.17, 0.3.0, 0.3.1, 0.3.3, 0.4.0, 0.4.1, 0.4.2, 0.4.3, 0.5.0, 0.5.1, 0.6.0, 0.8.0 and 0.9.0, and
     /// the 0.3.0, 0.4.0 and 0.4.1 the add-on pins. Any of them sitting in the game folder as version.dll is the
     /// author's own way of loading the runtime.</summary>
     private static readonly string[] KnownRuntimePrefixes =
@@ -18,7 +18,7 @@ public static partial class Work
         "8321cae728d28cb7", "70af3fb757f83f71", "b108d6407eb7f094",
         "907b30a61644a6d7", "d62be3d8b9fbb3c6", "ff6feffa41abccce",
         "823063eb4c76b133", "c8808716c286a34f", "8aa2dcc5b6596aca", "d1e320862a8763ac",
-        "cddfb09e01934795", "493b4a3b80a21f72", "195c4a891b6eac4c", "be9172b68d0e77f9",
+        "cddfb09e01934795", "493b4a3b80a21f72", "195c4a891b6eac4c", "be9172b68d0e77f9", "2a45c7cd9714af30",
     ];
 
     /// <summary>Whether a file is the size of one of his builds: 0.3.0's 7 MB up to 0.8.0's 102 MB, with room above.</summary>
@@ -57,6 +57,7 @@ public static partial class Work
         ("493b4a3b80a21f7255109172ab7bb01ba08d35f2941718f441768f1abfc48acd", new(0, 5, 1), new(0, 4, 5)),
         ("195c4a891b6eac4c1cb7671e10ff62bbbe2b17f1dfae1344dc5a6714e4775721", new(0, 6, 0), new(0, 4, 7)),
         ("be9172b68d0e77f98f04f941f4e2abe2c73eb01b8aafe94b26ee31eefefb5eb8", new(0, 8, 0), new(0, 5, 7)),
+        ("2a45c7cd9714af30314997574237547f83d58f3b1f0c9bfcec48331f01b40c53", new(0, 9, 0), new(0, 7, 1)),
     ];
 
     /// <summary>The first build NeuralHub hosts: one module that runs its passes itself, which OptiScaler loads as
@@ -64,6 +65,14 @@ public static partial class Work
     private static readonly Version HostedRuntime = new(0, 8, 0);
 
     private static bool Hosted(ComponentRelease runtime) => VersionOf(runtime.Version) >= HostedRuntime;
+
+    /// <summary>From 0.9.0 the network runs on the host's D3D12 compute runtime (RX 7000 and RX 9000), recorded into the
+    /// game's command list: no HIP and no inline wait, so none of the stalls that made the HIP builds unstable on
+    /// RX 9000. OptiScaler serves only its NR; DLSS-SR, DLSS-RR and DLSS-FG through the host stay 0.8.0's.</summary>
+    private static readonly Version D3d12Runtime = new(0, 9, 0);
+
+    /// <summary>The build whose host OptiScaler also arms as NGX provider (DLSS-SR / DLSS-RR) and as DLSS-FG.</summary>
+    internal static bool ServesHostFeatures(Version? runtime) => runtime == HostedRuntime;
 
     /// <summary>The pass files a build goes in as: pass 1 alone from <see cref="HostedRuntime"/> on, one copy per pass
     /// before it.</summary>
@@ -106,7 +115,8 @@ public static partial class Work
         picked is not null && offer.Any(r => r.Version == picked) ? picked : RuntimeDefault(offer, rdna4);
 
     public static RuntimeBadge BadgeFor(string version, bool rdna4) =>
-        !rdna4 ? RuntimeBadge.None : version == Rdna4Recommended ? RuntimeBadge.Recommended : RuntimeBadge.Unstable;
+        !rdna4 ? RuntimeBadge.None : version == Rdna4Recommended ? RuntimeBadge.Recommended
+        : VersionOf(version) >= D3d12Runtime ? RuntimeBadge.None : RuntimeBadge.Unstable;
 
     /// <summary>Said on the OptiScaler route when an RX 9000 card gets a build other than <see cref="Rdna4Recommended"/>:
     /// OptiScaler runs it inline, and danielblnc 0.6.0 there held the GPU for seconds at a time until the driver reset

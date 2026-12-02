@@ -14,7 +14,7 @@ public class RuntimeChoiceTests
     [Fact]
     public void TheShippedListOffersFrom043ToTheNewestNewestFirst()
     {
-        Assert.Equal(["0.8.0", "0.6.0", "0.5.1", "0.5.0", "0.4.3"], Shipped().RuntimeVersions().Select(r => r.Version));
+        Assert.Equal(["0.9.0", "0.8.0", "0.6.0", "0.5.1", "0.5.0", "0.4.3"], Shipped().RuntimeVersions().Select(r => r.Version));
     }
 
     [Fact]
