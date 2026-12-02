@@ -1,5 +1,5 @@
 // danielblnc's DLSS frame generation for a game without its own, on the OptiScaler route: an opt-in box where the
-// OptiScaler version chosen carries NVIDIA's Streamline (0.5.8 on) and the game runs danielblnc 0.8.0, in a 64-bit
+// OptiScaler version chosen carries NVIDIA's Streamline (0.5.8 on) and the game runs danielblnc 0.8.0 or 0.9.0, in a 64-bit
 // D3D12 game. A game with its own DLSS-FG, or with no upscaler, sees the box greyed with the reason. What it installs
 // is Work.HostFg.cs.
 
@@ -14,10 +14,10 @@ public partial class GameSheet
         opti.Components.ContainsKey(PayloadManifest.StreamlineComponent) && opti.Components.ContainsKey(PayloadManifest.DlssgComponent);
 
     /// <summary>What keeps the box from this game, None when it is offered. A version without Streamline, or
-    /// danielblnc's runtime left out, counts as the runtime's.</summary>
+    /// danielblnc's runtime left out, counts as the runtime's, and so does an RX 6000 (0.9.0's HIP runtime has no FG).</summary>
     private HostFgBlock HostFgFor(GameCard card, PayloadPins pins) =>
         !card.Entry.Preset.IsOptiScaler() || RouteUndecided(card) || _version?.Opti is not { } opti || !CarriesHostFg(opti)
-        || Skips(card, DanielRuntime)
+        || Skips(card, DanielRuntime) || BeforeRdna3
             ? HostFgBlock.Runtime
             : Work.HostFgBlocked(TargetFor(card), pins.OptiRuntimeVersion, OptiApi(card));
 
@@ -55,7 +55,8 @@ public partial class GameSheet
         {
             HostFgBlock.OwnFg => Ui.Text("Str.HostFgOwnFg"),
             HostFgBlock.NoUpscaler => Ui.Text("Str.HostFgNoUpscaler"),
-            _ => on ? Ui.Text("Str.HostFgNrOff") : Ui.Text("Str.HostFgLine"),
+            // 0.9.0 runs its NR beside its FG; 0.8.0 turns its NR off while the FG runs.
+            _ => on && pins.OptiRuntimeVersion == "0.8.0" ? Ui.Text("Str.HostFgNrOff") : Ui.Text("Str.HostFgLine"),
         };
         _setting = false;
         ShowOpenSrFg();

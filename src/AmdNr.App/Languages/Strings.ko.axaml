@@ -124,7 +124,7 @@
   <sys:String x:Key="Str.DanielVersion">danielblnc 버전</sys:String>
   <sys:String x:Key="Str.RuntimeRecommended">권장</sys:String>
   <sys:String x:Key="Str.RuntimeUnstable">불안정</sys:String>
-  <sys:String x:Key="Str.DanielVersionTip">이 게임에 들어갈 danielblnc 런타임 버전입니다. RX 9000 카드에서는 0.4.3이 권장됩니다. 더 새로운 버전은 이 카드에서 게임을 멈추게 한 적이 있습니다. 다른 카드는 0.6.0을 받습니다. 0.8.0(OptiScaler 전용)은 DLSS-SR, DLSS-RR, DLSS-FG도 제공합니다. 0.9.0(OptiScaler 전용, RX 7000 및 RX 9000)은 NR을 D3D12에서 실행해 이런 멈춤이 없습니다. 더 빠른 CC 네트워크에는 게임에 nvngx_dlssnr.dll 310.9.16 이상이 필요합니다.</sys:String>
+  <sys:String x:Key="Str.DanielVersionTip">이 게임에 들어갈 danielblnc 런타임 버전입니다. RX 9000 카드에서는 0.4.3이 권장됩니다. 더 새로운 버전은 이 카드에서 게임을 멈추게 한 적이 있습니다. 다른 카드는 0.6.0을 받습니다. 0.8.0(OptiScaler 전용)은 DLSS-SR, DLSS-RR, DLSS-FG도 제공합니다. 0.9.0(OptiScaler 전용)도 이를 제공하며, DLSS-SR 프리셋 K와 J, 최대 6X의 DLSS-FG를 지원하고 D3D12에서 실행되어 이런 멈춤이 없습니다(RX 6000: AMD HIP SDK를 통해, DLSS-FG 없음). 더 빠른 CC 네트워크에는 게임에 nvngx_dlssnr.dll 310.9.16 이상이 필요합니다.</sys:String>
   <sys:String x:Key="Str.RuntimeRdna4Addon">RX 9000: mochizuki(mochizuki0323의 Vulkan 이식판, 약 141MB)도 설치되어 네트워크를 실행합니다. danielblnc 런타임은 옆에 남으며 애드온 패널의 NR runtime에서 고를 수 있습니다. 각 게임의 첫 실행에서는 네트워크를 최대 1분간 컴파일합니다.</sys:String>
   <sys:String x:Key="Str.RuntimeRdna4Opti">RX 9000: 새로 설치하면 mochizuki가 실행되고, lmxxf는 danielblnc 런타임 옆에 설치됩니다. OptiScaler의 Neural 탭 NR runtime에서 다른 것을 고른 뒤 게임을 다시 시작하세요.</sys:String>
   <sys:String x:Key="Str.MochizukiRdna3Note">체크하지 않으면 꺼져 있습니다. 실험적: RX 7000에는 FP8이 없어서 mochizuki는 mauri870이 만든 네트워크의 FP16 행렬 포트를 실행합니다. RX 9000보다 느리고 1080p에서 VRAM을 약 2 GB 더 씁니다. 첫 빌드 전에 런타임이 카드를 확인하고 모든 pipeline을 한 번 컴파일하며, 하나라도 실패하면 NR은 꺼진 채로 있고 OptiScaler의 mochizuki 페이지에 이유가 나옵니다. 체크하면 새로 설치할 때 mochizuki가 실행됩니다. 다른 것은 OptiScaler의 Neural 탭 NR runtime에서 고르세요.</sys:String>
@@ -132,7 +132,7 @@
   <sys:String x:Key="Str.WrongGpuToggle">WrongGPU (DLSS 4.5 Model M, RX 9000)</sys:String>
   <sys:String x:Key="Str.WrongGpuNote">체크하기 전에는 꺼짐. phantoslayer21의 WrongGPU가 OptiScaler 옆에 FSR 업스케일러로 들어갑니다: RDNA 4에서 DLSS 4.5의 Model M. 모델은 WrongGPU 자체 런처가 이 PC에서 내 게임에 포함된 DLSS 310.5 이상으로 변환합니다. 이 설치 프로그램은 이를 위해 NVIDIA 파일을 절대 내려받지 않습니다. 게임에서 DLSS 또는 FSR을 고르면 OptiScaler가 WrongGPU Model M을 실행합니다. 이 게임에 WrongGPU 자체 런처로 또 설치하지 마세요.</sys:String>
   <sys:String x:Key="Str.HostFgToggle">DLSS-FG가 없는 게임용 danielblnc의 DLSS-FG</sys:String>
-  <sys:String x:Key="Str.HostFgNote">체크하기 전에는 꺼져 있습니다. NVIDIA의 Streamline과 DLSS-FG 파일(약 280MB, 한 번만 다운로드)이 OptiScaler 폴더에 들어가, 자체 DLSS 프레임 생성이 없는 D3D12 게임에서 danielblnc 0.8.0이 프레임을 생성합니다. 게임에서 DLSS, FSR 또는 XeSS를 켠 다음 OptiScaler 메뉴(Insert)에서 프레임 생성을 켜세요. 작동하는 동안 danielblnc 자체의 NR은 꺼집니다. NR에는 mochizuki나 lmxxf를 사용하세요.</sys:String>
+  <sys:String x:Key="Str.HostFgNote">체크하기 전에는 꺼져 있습니다. NVIDIA의 Streamline과 DLSS-FG 파일(약 280MB, 한 번만 다운로드)이 OptiScaler 폴더에 들어가, 자체 DLSS 프레임 생성이 없는 D3D12 게임에서 danielblnc 0.8.0 또는 0.9.0이 프레임을 생성합니다. 게임에서 DLSS, FSR 또는 XeSS를 켠 다음 OptiScaler 메뉴(Insert)에서 프레임 생성을 켜세요. 0.8.0에서는 실행 중 danielblnc 자체 NR이 꺼집니다(NR에는 mochizuki나 lmxxf를 사용하세요). 0.9.0은 NR을 켠 채로 최대 6X까지 됩니다.</sys:String>
   <sys:String x:Key="Str.HostFgOwnFg">이 게임에는 자체 DLSS 프레임 생성이 있습니다. NR 런타임이 mochizuki 또는 lmxxf이면 danielblnc의 FG가 그것을 통해 작동하므로 추가할 것이 없습니다. danielblnc의 NR에서는 NR이 실행되도록 꺼진 상태로 유지됩니다.</sys:String>
   <sys:String x:Key="Str.HostFgNoUpscaler">이 게임에서 DLSS, FSR, XeSS를 찾지 못했습니다. 이 프레임 생성에는 게임의 업스케일러가 필요합니다.</sys:String>
   <sys:String x:Key="Str.HostFgNrOff">FG가 작동하는 동안 danielblnc 자체의 NR은 꺼집니다. NR 런타임으로 mochizuki나 lmxxf를 고르세요.</sys:String>

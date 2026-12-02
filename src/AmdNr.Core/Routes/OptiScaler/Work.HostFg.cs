@@ -60,7 +60,7 @@ public static partial class Work
 
     private static string HostFgWhy(HostFgBlock block) => block switch
     {
-        HostFgBlock.Runtime => "it needs danielblnc 0.8.0 as the NR runtime (0.9.0 serves only its NR through OptiScaler).",
+        HostFgBlock.Runtime => "it needs danielblnc 0.8.0 or newer as the NR runtime.",
         HostFgBlock.Width => "it runs in 64-bit games only.",
         HostFgBlock.Api => "it runs in D3D12 games only.",
         HostFgBlock.OwnFg => "the game has its own DLSS frame generation, which runs danielblnc's FG with nothing added "

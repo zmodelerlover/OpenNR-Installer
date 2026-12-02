@@ -66,13 +66,13 @@ public static partial class Work
 
     private static bool Hosted(ComponentRelease runtime) => VersionOf(runtime.Version) >= HostedRuntime;
 
-    /// <summary>From 0.9.0 the network runs on the host's D3D12 compute runtime (RX 7000 and RX 9000), recorded into the
+    /// <summary>From 0.9.0 the networks run on the host's D3D12 compute runtime (RX 7000 and RX 9000), recorded into the
     /// game's command list: no HIP and no inline wait, so none of the stalls that made the HIP builds unstable on
-    /// RX 9000. OptiScaler serves only its NR; DLSS-SR, DLSS-RR and DLSS-FG through the host stay 0.8.0's.</summary>
+    /// RX 9000. On an RX 6000 the host opens AMD's HIP runtime (the HIP SDK) itself, for NR, DLSS-SR and DLSS-RR.</summary>
     private static readonly Version D3d12Runtime = new(0, 9, 0);
 
-    /// <summary>The build whose host OptiScaler also arms as NGX provider (DLSS-SR / DLSS-RR) and as DLSS-FG.</summary>
-    internal static bool ServesHostFeatures(Version? runtime) => runtime == HostedRuntime;
+    /// <summary>The builds whose host OptiScaler also arms as NGX provider (DLSS-SR / DLSS-RR) and as DLSS-FG.</summary>
+    internal static bool ServesHostFeatures(Version? runtime) => runtime >= HostedRuntime;
 
     /// <summary>The pass files a build goes in as: pass 1 alone from <see cref="HostedRuntime"/> on, one copy per pass
     /// before it.</summary>
@@ -96,11 +96,13 @@ public static partial class Work
 
     /// <summary>The versions offered, from those the add-on or OptiScaler version runs (newest first): all of them
     /// on an RX 9000 card, and on any other the newest, with the hosted builds above it. A Radeon before the RX 7000
-    /// (<paramref name="beforeRdna3"/>, RX 6000 and older) gets no hosted build: NeuralHub's DLSS-SR/RR are RX 7000 and
-    /// RX 9000 only, and its D3D12 runtime has no code the driver takes there (0x887a0005, the game crashes at start).</summary>
+    /// (<paramref name="beforeRdna3"/>, RX 6000 and older) gets no 0.8.0: its D3D12 runtime has no code the driver takes
+    /// there (0x887a0005, the game crashes at start). 0.9.0 is offered there: it runs on AMD's HIP runtime.</summary>
     public static IReadOnlyList<ComponentRelease> RuntimeOffer(IReadOnlyList<ComponentRelease> runs, bool rdna4,
         bool beforeRdna3 = false) =>
-        rdna4 ? runs : runs.Where(r => Hosted(r) && !beforeRdna3).Concat(runs.Where(r => !Hosted(r)).Take(1)).ToList();
+        rdna4 ? runs
+        : runs.Where(r => Hosted(r) && (!beforeRdna3 || VersionOf(r.Version) >= D3d12Runtime))
+            .Concat(runs.Where(r => !Hosted(r)).Take(1)).ToList();
 
     /// <summary>The version that goes in with nothing picked: <see cref="Rdna4Recommended"/> on an RX 9000 card when
     /// it is offered; on any other, the newest build before <see cref="HostedRuntime"/> when a hosted one is offered
