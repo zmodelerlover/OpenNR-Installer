@@ -233,12 +233,12 @@
         "components": {
           "optiscaler": {
             "version": "0.7.1-opennr",
-            "published": "2026-12-02",
+            "published": "2026-12-03",
             "files": [
               {
                 "name": "OptiScaler-0.7.1-opennr.zip",
-                "size": 160368608,
-                "sha256": "308af03070399542db510451f6d14542d17d8a0fd49c139e1ce8ed09ede4e2f6",
+                "size": 158868159,
+                "sha256": "52fc86cc999e534c3e9c0b2d61562692b62d12b59e617de411787af59d395012",
                 "url": "https://github.com/MatheusFerreiraS/OpenNR-OptiScaler/releases/download/v0.7.1-opennr/OptiScaler-0.7.1-opennr.zip"
               }
             ],
@@ -534,14 +534,14 @@
               {
                 "name": "OptiScaler.dll",
                 "path": "OptiScaler.dll",
-                "size": 33315840,
-                "sha256": "ef80746df722813a6c272f38c9c85dc93da89f44b940028e86c4418fd1a4bea8"
+                "size": 33643520,
+                "sha256": "0c1ef6b6e323209a402c7a497d2734c5be7f54cd672489eec78771e392e8cc65"
               },
               {
                 "name": "OptiScaler.ini",
                 "path": "OptiScaler.ini",
-                "size": 91304,
-                "sha256": "97ffc28f8a50aa353cdd315a0274cf9dbccf4462e40fceeb883250562f8c072e"
+                "size": 92726,
+                "sha256": "29fa357eb38acf0f6e8b1fec62092bd2ba141109e8f304c7325e074abd8ac3fd"
               },
               {
                 "name": "amd_fidelityfx_denoiser_dx12.dll",
@@ -951,12 +951,12 @@
           },
           "optiscaler-x86": {
             "version": "0.7.1-opennr",
-            "published": "2026-12-02",
+            "published": "2026-12-03",
             "files": [
               {
                 "name": "optiscaler-x86-0.7.1-opennr.zip",
-                "size": 416475,
-                "sha256": "85cf85e640449c56172eddda177fcfa94b765c4dbf61099935526b6943e2f679",
+                "size": 416472,
+                "sha256": "5fb93c8b7f06dd0f494fc85efa543d941df57e2c04a9bb8c081318f350532289",
                 "url": "https://huggingface.co/datasets/zmodelerlover/amd-nr/resolve/main/optiscaler-x86/0.7.1-opennr/optiscaler-x86-0.7.1-opennr.zip"
               }
             ],
@@ -965,25 +965,25 @@
                 "name": "d3d9.dll",
                 "path": "x86/d3d9.dll",
                 "size": 186368,
-                "sha256": "435b7b5ad58bb33e546c16823ea5a68d6af674a76d6a8074c43b9a4126641912"
+                "sha256": "b1ad2bd9fab363f2972909cf75964c04fd2d185875607eaa364f721bac390442"
               },
               {
                 "name": "dxgi.dll",
                 "path": "x86/dxgi.dll",
                 "size": 189952,
-                "sha256": "9dd7c83c9bb2372a38a50ee9462d262c07568ca09d4757680baca8a896ad0c8a"
+                "sha256": "75420fc5871e2876562ff424a49e09bbe323d0bacb6648a8c85543fe646f9e0d"
               },
               {
                 "name": "opengl32.dll",
                 "path": "x86/opengl32.dll",
                 "size": 209408,
-                "sha256": "5ed50966461d60eba8e49841ef063c6db5ec44874a9f274821f28dce395696e9"
+                "sha256": "9a282f46838a959714d0bb9311e4c62db62dc4d34b831cd97b20b9a75eafa18a"
               },
               {
                 "name": "OptiScalerDx9Host.exe",
                 "path": "x86/OptiScalerDx9Host.exe",
                 "size": 182272,
-                "sha256": "e414f950d32ee38f126fedd1f5a182b55a82f1daabb82303842785b24ad54305"
+                "sha256": "f2f8433f34f6dd882862d2f1166a3b69b3934f5e09f52249be0f204578a7bff8"
               }
             ]
           },
@@ -1351,12 +1351,12 @@
           },
           "optiscaler-lean": {
             "version": "0.7.1-opennr",
-            "published": "2026-12-02",
+            "published": "2026-12-03",
             "files": [
               {
                 "name": "optiscaler-lean-0.7.1-opennr.zip",
-                "size": 146813245,
-                "sha256": "bc1e50b75d0e9c089b04adba7fee2d7978436aa512aa0d9bf42c7a2ae068f194",
+                "size": 146931848,
+                "sha256": "d2762da1f3cc3319c0da66e58ea1c7a4c6a281532c48f928dad69e80f1e7387b",
                 "url": "https://huggingface.co/datasets/zmodelerlover/amd-nr/resolve/main/optiscaler-lean/0.7.1-opennr/optiscaler-lean-0.7.1-opennr.zip"
               }
             ],
@@ -1382,14 +1382,14 @@
               {
                 "name": "OptiScaler.dll",
                 "path": "OptiScaler.dll",
-                "size": 33315840,
-                "sha256": "ef80746df722813a6c272f38c9c85dc93da89f44b940028e86c4418fd1a4bea8"
+                "size": 33643520,
+                "sha256": "0c1ef6b6e323209a402c7a497d2734c5be7f54cd672489eec78771e392e8cc65"
               },
               {
                 "name": "OptiScaler.ini",
                 "path": "OptiScaler.ini",
-                "size": 91304,
-                "sha256": "97ffc28f8a50aa353cdd315a0274cf9dbccf4462e40fceeb883250562f8c072e"
+                "size": 92726,
+                "sha256": "29fa357eb38acf0f6e8b1fec62092bd2ba141109e8f304c7325e074abd8ac3fd"
               },
               {
                 "name": "amd_fidelityfx_denoiser_dx12.dll",
@@ -5006,21 +5006,1947 @@
             ]
           },
           "openrr": {
-            "version": "0.1.7",
+            "version": "0.1.8",
             "files": [
               {
-                "name": "openrr-0.1.7.zip",
-                "size": 4006378,
-                "sha256": "f907d8bbf9284528d8b4a9c9897d659db017eec1081cf80f2f055de1eb4ce024",
-                "url": "https://huggingface.co/datasets/zmodelerlover/amd-nr/resolve/main/openrr/0.1.7/openrr-0.1.7.zip"
+                "name": "openrr-0.1.8.zip",
+                "size": 11067047,
+                "sha256": "5c97d3d7a59cfbd94120a24480be25036fac12c7445dda2a4b6c8c01bf7485c5",
+                "url": "https://huggingface.co/datasets/zmodelerlover/amd-nr/resolve/main/openrr/0.1.8/openrr-0.1.8.zip"
               }
             ],
             "extract": [
+              {
+                "name": "00b773f70effa8b6.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/00b773f70effa8b6.nrp",
+                "size": 15960,
+                "sha256": "38f6ef36776cadfdc9e36a27a056f7a03d93dd857b08939aa5c5b7b1ea790e6f"
+              },
+              {
+                "name": "06d4f4ea162332b0.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/06d4f4ea162332b0.nrp",
+                "size": 19352,
+                "sha256": "48979e0cff764e29d6ad1ffa2a572077e4a0a99545c24d35c6e1e70b330e9ee4"
+              },
+              {
+                "name": "0a17c772b283199b.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/0a17c772b283199b.nrp",
+                "size": 22640,
+                "sha256": "21b373856b7bf76275bd120e6cb48c836a0faa7977b995a8e239873f87c829d4"
+              },
+              {
+                "name": "0c5629eb03f4fe89.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/0c5629eb03f4fe89.nrp",
+                "size": 308,
+                "sha256": "e7d5fb4a16b5eced9e9037eb37cbbb80b54d2ce4abe2b446ffde179a1d5489db"
+              },
+              {
+                "name": "0d3d92c593d0387f.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/0d3d92c593d0387f.nrp",
+                "size": 27948,
+                "sha256": "d676ef68e543fe11c7a6a1d69e5e614c5d596162563b3d25805847a52bcb9887"
+              },
+              {
+                "name": "0f2a3d68270b7431.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/0f2a3d68270b7431.nrp",
+                "size": 19808,
+                "sha256": "6d8abbfdb9c83ef6e932851775c4a854bba2c3f950256ba88b32c34a9a87f566"
+              },
+              {
+                "name": "0fc423f304f4ce71.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/0fc423f304f4ce71.nrp",
+                "size": 3248,
+                "sha256": "c906fb882004a4c8a20ed57c4eb116dc128cadf79832fb9e0e5b318137bd39af"
+              },
+              {
+                "name": "122612e7b2cb0610.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/122612e7b2cb0610.nrp",
+                "size": 25660,
+                "sha256": "eb4d4f143407e6f300c54f95f66f626b96b813cd72ca64e9ad2fbe2d6738bcbd"
+              },
+              {
+                "name": "1dbe3f35e47b328f.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/1dbe3f35e47b328f.nrp",
+                "size": 18388,
+                "sha256": "3b5844fbd2d7bc42d8934dbcb09ce0050a363eed8948c1ffd6e5206e362e0efa"
+              },
+              {
+                "name": "1f360587d2116679.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/1f360587d2116679.nrp",
+                "size": 24332,
+                "sha256": "5f31707342927c7913b05241282554895c3d0aa6f9481f6508336eaa661fd5fa"
+              },
+              {
+                "name": "238fcc9bcf09fa55.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/238fcc9bcf09fa55.nrp",
+                "size": 26408,
+                "sha256": "2ed464e22ebd0d0f7e9611f7c565f821b9d06bd3038d328c0df39a5ed7394b1a"
+              },
+              {
+                "name": "24e3f9ae595157c1.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/24e3f9ae595157c1.nrp",
+                "size": 19756,
+                "sha256": "aae21ca8c83c65f120cbff13157c700c65e3774fde8108517527c75abb1d0833"
+              },
+              {
+                "name": "26979b451bfcaafd.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/26979b451bfcaafd.nrp",
+                "size": 18548,
+                "sha256": "2d4cb14dad43c2dd17f628980edd19af1c9518b5a9de1a36293c72480b907f39"
+              },
+              {
+                "name": "2765b4804a450faa.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/2765b4804a450faa.nrp",
+                "size": 26820,
+                "sha256": "f596b63f49856fe4165a0a8a5284a3d38980dabd8b9cca97a61b3a0fb9a4e0ad"
+              },
+              {
+                "name": "2a9ef3392d050563.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/2a9ef3392d050563.nrp",
+                "size": 19092,
+                "sha256": "712de222c325cea12d2fefc44a7aaa677146d3bce816072325df058b136a3136"
+              },
+              {
+                "name": "2c26cbcd3a12264e.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/2c26cbcd3a12264e.nrp",
+                "size": 25044,
+                "sha256": "88c45179d53839f2c55dc30c7d1713d3fe620267d2c3e63a11ca06b837a8c0d5"
+              },
+              {
+                "name": "306f39c834b3b355.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/306f39c834b3b355.nrp",
+                "size": 30628,
+                "sha256": "be01207c1bda97f084a2332870a9bcd43ab18b603edfa27beaaf078dae02dbd1"
+              },
+              {
+                "name": "33ef9f951904a4d6.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/33ef9f951904a4d6.nrp",
+                "size": 18188,
+                "sha256": "03f737852a9e563d33d8a1b1c7a6bf63b2fb40e03c143ece51d1e778e06facee"
+              },
+              {
+                "name": "350eb51855cd5995.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/350eb51855cd5995.nrp",
+                "size": 1468,
+                "sha256": "e76ed3a48f84a8638db3aceb92f58923c8b4c0b5657d20c17d2b484ba318e790"
+              },
+              {
+                "name": "372c4e384a7086a1.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/372c4e384a7086a1.nrp",
+                "size": 22652,
+                "sha256": "a3df3156f492062f0715c9c2a02a618f36993cbe9969e366aa64eda3092bbe3b"
+              },
+              {
+                "name": "373ca08690ac6533.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/373ca08690ac6533.nrp",
+                "size": 21656,
+                "sha256": "38ec30082466270cbaf7ba0a0211df3a485ebb8eef5ff6c13608cfc1639c6e60"
+              },
+              {
+                "name": "3743718a065cedcf.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/3743718a065cedcf.nrp",
+                "size": 24012,
+                "sha256": "6a135f308bdcc98e0a3211eb32ffa53afd47de2a126af75c3ba56c55e1365a08"
+              },
+              {
+                "name": "37b54dc8375d23da.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/37b54dc8375d23da.nrp",
+                "size": 3344,
+                "sha256": "99d1a9915e9ade4b2097e3b09fac1d2736a024f377065fe38cf957352e2a1b2d"
+              },
+              {
+                "name": "43343f0ab657d5ea.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/43343f0ab657d5ea.nrp",
+                "size": 14128,
+                "sha256": "7afcbcdb970413e6e54c3f158b52deb0f38a4b5df5934196c05ae7c6bb41cf02"
+              },
+              {
+                "name": "453f23bf9eaa4eca.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/453f23bf9eaa4eca.nrp",
+                "size": 25752,
+                "sha256": "6cbb53fa8d93356841601c5b91627867a9f649075bec48c0c3cee3ebcdcc5401"
+              },
+              {
+                "name": "487ba381e5bfa6a7.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/487ba381e5bfa6a7.nrp",
+                "size": 29852,
+                "sha256": "8b66d7c1221c49492bcdc7c3e0db6a79f8729f9e02cb2e13d1f30bc3bcc119d8"
+              },
+              {
+                "name": "4ce6d2b8170fb880.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/4ce6d2b8170fb880.nrp",
+                "size": 23632,
+                "sha256": "798aeba3f867e4f7ef86eb01cf6d4dccdcd40191243f1bb94e0c4cfb3de70e75"
+              },
+              {
+                "name": "4e77092aaa3026f0.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/4e77092aaa3026f0.nrp",
+                "size": 19776,
+                "sha256": "8248c89985c8094d8c603c3279dd1b5786aaae3f3d506764da336562fae464d6"
+              },
+              {
+                "name": "4eb9d67e0cea2b37.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/4eb9d67e0cea2b37.nrp",
+                "size": 16604,
+                "sha256": "a4ac189665287645b1fe3934da6f785a3bc3ec5f9a082f285a2993bad94a3576"
+              },
+              {
+                "name": "4f45ab30bc65f7b9.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/4f45ab30bc65f7b9.nrp",
+                "size": 21472,
+                "sha256": "82b201f773de7e4f7084dba31398636e491b85c1492bf36020e31a6edd7903e6"
+              },
+              {
+                "name": "4f856042753a7f2e.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/4f856042753a7f2e.nrp",
+                "size": 20808,
+                "sha256": "15d8a623e3899acc4553092f60e59ae2aac9cabf4a949a02416bd8f7a3c72cd3"
+              },
+              {
+                "name": "54350034bf11683c.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/54350034bf11683c.nrp",
+                "size": 22380,
+                "sha256": "884e02d3996474f776c9e79f29405af1fa9dd4eadac4570b58b6986d1166b317"
+              },
+              {
+                "name": "551044f73e6787f2.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/551044f73e6787f2.nrp",
+                "size": 16848,
+                "sha256": "9cc8db72991069fed800c09ae254b54406d71a4182bce1023e01580eccd01ba2"
+              },
+              {
+                "name": "557df5e038c073d2.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/557df5e038c073d2.nrp",
+                "size": 18576,
+                "sha256": "08c0f93d131ee1f98eb3d7a80c8e842657b45ff19c801018be6c3c20d846e430"
+              },
+              {
+                "name": "5676bbf006906b67.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/5676bbf006906b67.nrp",
+                "size": 3060,
+                "sha256": "b2f5121e1a9cac36d18157b2c1b0edb5b0c67b96717e85c5bba993c544b237b6"
+              },
+              {
+                "name": "59a8847a905b419b.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/59a8847a905b419b.nrp",
+                "size": 31912,
+                "sha256": "307ed3d4025ae4f9960912685df5f3106224949550740e47f9f042c1f957912b"
+              },
+              {
+                "name": "5d43c272cc5f7bfc.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/5d43c272cc5f7bfc.nrp",
+                "size": 27528,
+                "sha256": "6e6986f0a5b6782b84f629cfe2069f042c4868c3bb0330eff14e20b235732338"
+              },
+              {
+                "name": "5eff19ab0da39495.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/5eff19ab0da39495.nrp",
+                "size": 776,
+                "sha256": "390cb7c15ff75a29b78a08a13c022878928af409a25d427ca56676fa1decb862"
+              },
+              {
+                "name": "61b4fa225fd4484c.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/61b4fa225fd4484c.nrp",
+                "size": 35872,
+                "sha256": "8d766bbaa1cd61ccf70bc80347cb9edcf28940612ea92038b3c342131ee0a7ef"
+              },
+              {
+                "name": "63553f4d8a495490.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/63553f4d8a495490.nrp",
+                "size": 25208,
+                "sha256": "7296fbf133b5de7c68603d15411d1196692ad10452a0bafd859bf27bcf6591f8"
+              },
+              {
+                "name": "6541beaeb40a94c2.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/6541beaeb40a94c2.nrp",
+                "size": 22396,
+                "sha256": "0d206666e6895614a0fe72d7e9e8ab9b73556f066a566796c60e9ca5c42b8c26"
+              },
+              {
+                "name": "67d0e4655e659c40.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/67d0e4655e659c40.nrp",
+                "size": 17256,
+                "sha256": "fc8fd65193b29305ed34a705bab648fbc04b5f377ee1bf68ede609f48a64941f"
+              },
+              {
+                "name": "6943259a15e51c64.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/6943259a15e51c64.nrp",
+                "size": 25012,
+                "sha256": "facfc1d28b8db546da10a7792b62ce89d4fd0bd399a951cc4cad21b3d1c65119"
+              },
+              {
+                "name": "6ee5df16897d899e.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/6ee5df16897d899e.nrp",
+                "size": 1920,
+                "sha256": "b2df0fd329e453ffb858bad7170cce431ec89070e9695a0a51e8e2dcd5e087c6"
+              },
+              {
+                "name": "71f24c6a415d9f89.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/71f24c6a415d9f89.nrp",
+                "size": 20740,
+                "sha256": "9f5661eebffbd80a9010e2f44a0605eedcc6e4529a0dd196021fb6ba5af7ab63"
+              },
+              {
+                "name": "76c9238878cca007.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/76c9238878cca007.nrp",
+                "size": 22532,
+                "sha256": "56ca8cbb6d1bbbac3bf6b657c1f2c101db8d6708161ea1001cb737d929e07bc4"
+              },
+              {
+                "name": "79d324831b4fa4a0.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/79d324831b4fa4a0.nrp",
+                "size": 22124,
+                "sha256": "a885fd3482efc2d5b804ff15229268dacdd047c7325753accef2084546530dc8"
+              },
+              {
+                "name": "79e3aae14ef98805.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/79e3aae14ef98805.nrp",
+                "size": 15120,
+                "sha256": "cb75a450682cbbe220b4f20afe619ed2912456dc3ea44367f930d73a9a98fd29"
+              },
+              {
+                "name": "7c52b25d0f5dab7e.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/7c52b25d0f5dab7e.nrp",
+                "size": 14664,
+                "sha256": "e7dc1c71ab3360395ef49303ec3facc550268f634b519382f7086eca9e236f8a"
+              },
+              {
+                "name": "7fcd28c3e1986a33.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/7fcd28c3e1986a33.nrp",
+                "size": 2356,
+                "sha256": "9d0569f5a420ce2e55382823b81c673ffa481d26ff436ab700c26b8a996d16e7"
+              },
+              {
+                "name": "801fae4e8a2b7519.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/801fae4e8a2b7519.nrp",
+                "size": 32796,
+                "sha256": "0d38578aaf878c734d3871728116e7b5898cde2f2dd82122527a8797c46796bd"
+              },
+              {
+                "name": "8053435623e90df5.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/8053435623e90df5.nrp",
+                "size": 1720,
+                "sha256": "d38a97e91d4fc5e48c949e145ac5e823bde840433d82b9723a7831ceb13987f1"
+              },
+              {
+                "name": "843584f3ad514a2c.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/843584f3ad514a2c.nrp",
+                "size": 32692,
+                "sha256": "345a9500e0752933568afafb0cda134647bd642c7694027a16b7232c00049ecc"
+              },
+              {
+                "name": "84c8ff275f3c0abf.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/84c8ff275f3c0abf.nrp",
+                "size": 22800,
+                "sha256": "f3c940fda088b0a41e4deffde9f536de371499d7e894935a2ac5d1cb072326ae"
+              },
+              {
+                "name": "88d1fe38ae84de4f.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/88d1fe38ae84de4f.nrp",
+                "size": 20716,
+                "sha256": "9a817390a2d8d212b25cb938fdf101aa43a9742c913231d55d42978914a78e45"
+              },
+              {
+                "name": "8925a87c5faa8451.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/8925a87c5faa8451.nrp",
+                "size": 25860,
+                "sha256": "9f4fd4e1f0b02246dae1a461348a5c193db67cccd54cc07b24036193dec62ea5"
+              },
+              {
+                "name": "8cadc24c9e03891b.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/8cadc24c9e03891b.nrp",
+                "size": 696,
+                "sha256": "e395d6091d05db2589246e339733ca88bb16cd33e94aef808287ae19d4348a67"
+              },
+              {
+                "name": "8e180fd8e0fd3920.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/8e180fd8e0fd3920.nrp",
+                "size": 23796,
+                "sha256": "26574f7fb2e94c029cc05d6e0cc505db34eac33385d30c207c2d3ea84f534acb"
+              },
+              {
+                "name": "8f3fc495df80454e.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/8f3fc495df80454e.nrp",
+                "size": 25688,
+                "sha256": "ae0cc6274b16723c1135aaa80e02e078bd11f1530baacbec372c7c674f7ec2b6"
+              },
+              {
+                "name": "8faf927e5ac9582e.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/8faf927e5ac9582e.nrp",
+                "size": 20852,
+                "sha256": "c66119e662aa100d7fc0ed086eb42a0994779f96bee6cc63bd70ca8ee59e5842"
+              },
+              {
+                "name": "92deee5eb00fde72.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/92deee5eb00fde72.nrp",
+                "size": 3308,
+                "sha256": "c21d547beb9b0fa786896d0ca8bcb25eaf27fd3d5c3d1ed4438e176783aac90c"
+              },
+              {
+                "name": "93c785f73c8a20e2.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/93c785f73c8a20e2.nrp",
+                "size": 16072,
+                "sha256": "bebc7eb44e402b23b51788aca6d12e5dabcf9e0d815c69fb19c94f7d57dbc511"
+              },
+              {
+                "name": "9494ed55ba8520ba.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/9494ed55ba8520ba.nrp",
+                "size": 3184,
+                "sha256": "2bece105ad95db3a7d609d094643ad5646c94f1c66765ac482d525fb2faac00c"
+              },
+              {
+                "name": "9f993ecc2cd3d0d5.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/9f993ecc2cd3d0d5.nrp",
+                "size": 16096,
+                "sha256": "c0a95af4cd66401629048b86c504804018ed8161c143f21e0fe409b4b59d1f63"
+              },
+              {
+                "name": "abef1407db9fdc02.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/abef1407db9fdc02.nrp",
+                "size": 15144,
+                "sha256": "6bea722a402b439065530f197d9e44c05921a484081dff2f8120722d1e7d153d"
+              },
+              {
+                "name": "adde539629339830.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/adde539629339830.nrp",
+                "size": 19336,
+                "sha256": "99db951d477f0d12d238fd2142d70fffdad2534eb9b025ffae96716b946bac83"
+              },
+              {
+                "name": "b2002a53398d0fb9.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/b2002a53398d0fb9.nrp",
+                "size": 20308,
+                "sha256": "d16038a76a911e43f702b2deaf3e274c8542261812534525769a9b356c5231bc"
+              },
+              {
+                "name": "b32221a3d7474c82.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/b32221a3d7474c82.nrp",
+                "size": 28948,
+                "sha256": "190ee77ec5e63133dc9bea42b488f6c9952cfd6df287111c76b68d82512e956a"
+              },
+              {
+                "name": "b5e16cbcc3251031.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/b5e16cbcc3251031.nrp",
+                "size": 27488,
+                "sha256": "d162cacd6fdab121cdcb14772482de6f642b2effa26c732923e7128e8f87a72d"
+              },
+              {
+                "name": "b653a516e0c3b539.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/b653a516e0c3b539.nrp",
+                "size": 12468,
+                "sha256": "47875ba200fdd9734b33fab626e59ce9c39774f46eb2dc1d374cf210cb2e84b6"
+              },
+              {
+                "name": "b7b6617366eb7c97.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/b7b6617366eb7c97.nrp",
+                "size": 24480,
+                "sha256": "efb6b173842410275d06b0d566f4c8f250b291adee2ce84047e8779c2e036dfb"
+              },
+              {
+                "name": "b8a2132c9e09de60.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/b8a2132c9e09de60.nrp",
+                "size": 25820,
+                "sha256": "f09b507ed21d394cc565cc7eaf925a8b9c7512dc3b5a2b1356808d95db50fff1"
+              },
+              {
+                "name": "ba364e53ad15a9f7.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/ba364e53ad15a9f7.nrp",
+                "size": 21260,
+                "sha256": "71047add7a3a17a0ded4f752f7d60f677994813d55940c8e6b214b09b368aa08"
+              },
+              {
+                "name": "bb8503f851915033.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/bb8503f851915033.nrp",
+                "size": 25360,
+                "sha256": "880681af4b39581c88d3fe083e14b5404df06647c7be040d20ea2483f09bf09e"
+              },
+              {
+                "name": "bdd533a7e12bdbcf.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/bdd533a7e12bdbcf.nrp",
+                "size": 18884,
+                "sha256": "94696326634346cdb6c7d6193f028328a141ea508ae0c302025ffdb0ad55aafc"
+              },
+              {
+                "name": "c298f4aff86ee86a.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/c298f4aff86ee86a.nrp",
+                "size": 22028,
+                "sha256": "037547a62714b690b98041aafc222d717f5830a05239c7ba17da8560caa6ce8d"
+              },
+              {
+                "name": "c5ef78cb0e655cc1.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/c5ef78cb0e655cc1.nrp",
+                "size": 24164,
+                "sha256": "542930a12b22b156c7d9fa43ab72b0a1e7c4a40afe3f96a22464063d59e549b6"
+              },
+              {
+                "name": "c6b3ab48c64d3aa8.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/c6b3ab48c64d3aa8.nrp",
+                "size": 19272,
+                "sha256": "2a28ad30704bbc2a8bf50a3b1cd48f000f39cc956729805c1ea2847dea8ddd6d"
+              },
+              {
+                "name": "c6c673d268448e2a.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/c6c673d268448e2a.nrp",
+                "size": 22460,
+                "sha256": "2d5c8b3e2b018bf04cd47a08fd0ea7f93445029fb6502d82206965db68458a00"
+              },
+              {
+                "name": "c8321fe785f89ae7.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/c8321fe785f89ae7.nrp",
+                "size": 27276,
+                "sha256": "6a7fc576755d7c7b24aef2d2a9e8554f764c84e7c9e42fd5ed81b552cc126543"
+              },
+              {
+                "name": "c95a376737f2a3f1.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/c95a376737f2a3f1.nrp",
+                "size": 20352,
+                "sha256": "dbf684b01ed48f7e691226c4acca26ecae31d3ac84364df320eea160b029b849"
+              },
+              {
+                "name": "cac3310725f1f4f6.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/cac3310725f1f4f6.nrp",
+                "size": 28668,
+                "sha256": "b9dc54d012f0d6605477afdd265ee618a64ff1bf42ac61107d58f2f5adebfb8b"
+              },
+              {
+                "name": "cd80a771a4cbc46b.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/cd80a771a4cbc46b.nrp",
+                "size": 2400,
+                "sha256": "0d88c5341182023192c2ffd920181bdf0a86e39a588730134892324232403f6b"
+              },
+              {
+                "name": "cffca948d4b28dac.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/cffca948d4b28dac.nrp",
+                "size": 348,
+                "sha256": "dac96bbe59b51ba4581f31522f274ceaecb351730a3dd78fc03fdaed9b706d88"
+              },
+              {
+                "name": "d455e2dc74c994ec.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/d455e2dc74c994ec.nrp",
+                "size": 10856,
+                "sha256": "e5e4e69cd840a97f5cf85e42a765650fdff7a9c8b5dfcc3a379a680eab7773a5"
+              },
+              {
+                "name": "d59e25c5b0666f96.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/d59e25c5b0666f96.nrp",
+                "size": 15636,
+                "sha256": "564a22df03209dbb36a033fdf3abebca32d6d4103828c74900a06b6b85054329"
+              },
+              {
+                "name": "d5a6152d802eb75d.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/d5a6152d802eb75d.nrp",
+                "size": 29968,
+                "sha256": "c6e23a96be8294e58a4f43979b9cf018c55d8c9bb8594a5746606baded74ea01"
+              },
+              {
+                "name": "d726d9bf673b0b32.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/d726d9bf673b0b32.nrp",
+                "size": 23488,
+                "sha256": "076334df64e7664cabf1a3fd343cfaea5567f5d2a38b66411e3a2aace9282f0b"
+              },
+              {
+                "name": "db315e4ef64cd58a.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/db315e4ef64cd58a.nrp",
+                "size": 21884,
+                "sha256": "ae846d9bd0acbd66198c4bb456d7f1333682beac1e1512992d02afb48a9e0fdb"
+              },
+              {
+                "name": "e10a2e610ed74ff3.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/e10a2e610ed74ff3.nrp",
+                "size": 32020,
+                "sha256": "530536227042725f0890048c884a5e7cc7edc9fd2f384acf86a98870b9e2ebdc"
+              },
+              {
+                "name": "e2ed22b1f2b9f2b1.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/e2ed22b1f2b9f2b1.nrp",
+                "size": 2228,
+                "sha256": "3207fca71b23c01671ee6a5c328ec992afa84b09af0230ad32abad5f24c0cbcb"
+              },
+              {
+                "name": "ed22c6a8e6038e84.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/ed22c6a8e6038e84.nrp",
+                "size": 17260,
+                "sha256": "2fb9658a04de8eb31d9e1a5b16cc96cfc7efe4b34fcd650b89b97c26bf5e8fe8"
+              },
+              {
+                "name": "ee79ba7e144c8848.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/ee79ba7e144c8848.nrp",
+                "size": 23892,
+                "sha256": "648cf198b7f6e0efead03e44e56c67434618c49e2c8ad3c435548a10972e2cf8"
+              },
+              {
+                "name": "f0cdfb1d31d3c9e1.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/f0cdfb1d31d3c9e1.nrp",
+                "size": 15916,
+                "sha256": "68c3c8842ef281d7893155e66da1e4f813844256a07ffde86a5349f8b8974587"
+              },
+              {
+                "name": "f1ba404ee1cc35f8.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/f1ba404ee1cc35f8.nrp",
+                "size": 568,
+                "sha256": "d5e6d12dcf63ab6dd6748ac261eea0b2519a26c9f3410c79f7dfea6ec24fd61a"
+              },
+              {
+                "name": "f3028bfe39accc8e.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/f3028bfe39accc8e.nrp",
+                "size": 17064,
+                "sha256": "afa874e67c78e1742a5c5c722b4d8e004960974a02c11968d83705fe05e10eb2"
+              },
+              {
+                "name": "f9a40136548780ff.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/f9a40136548780ff.nrp",
+                "size": 1144,
+                "sha256": "86abd56d6688dc7aac305f716b73f021aeb53af8cf870ba688443a1b1ab04f47"
+              },
+              {
+                "name": "f9dd26bfe32fa41b.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/f9dd26bfe32fa41b.nrp",
+                "size": 20588,
+                "sha256": "a9f50c5f4b925b9a9a4bf1af6da5b017213891237d67ef8c2e936a7b4aa93c5a"
+              },
+              {
+                "name": "f9e0a21cd52702e9.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/f9e0a21cd52702e9.nrp",
+                "size": 12912,
+                "sha256": "c6ad83138d2e6014078d7753943129e7ba21d18585eaa2328b685627e18f2298"
+              },
+              {
+                "name": "fb2caae0b4a74a51.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/fb2caae0b4a74a51.nrp",
+                "size": 13436,
+                "sha256": "d0b88646d477776737cc873c04d0e18f4e7325024a524fa8e275daeb625c9399"
+              },
+              {
+                "name": "fba68f8c7c347acd.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/fba68f8c7c347acd.nrp",
+                "size": 28084,
+                "sha256": "9415062c07474b12d127d4796643392d11c90db6c4dba1312f3964c70b2abf1f"
+              },
+              {
+                "name": "fdc5ed41ade87e02.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/fdc5ed41ade87e02.nrp",
+                "size": 3276,
+                "sha256": "515d4fca8e2022c7a2185c65810a4767afd8d23dbf611bab09ab3b82b572955c"
+              },
+              {
+                "name": "ff1f6a432c4ed763.nrp",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/ff1f6a432c4ed763.nrp",
+                "size": 17980,
+                "sha256": "33021c415975da7aed0eb6b2e7659a664bed7b977075c804931866f1d0f782eb"
+              },
+              {
+                "name": "manifest.json",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/manifest.json",
+                "size": 156074,
+                "sha256": "f87982b3c8bec26c165e0f26a067475562d293ed15b279e8de65c74eb084090e"
+              },
+              {
+                "name": "manifest.msgpack",
+                "path": "opennr-rr.aco.gfx1200.openrr-d3d12-v1/manifest.msgpack",
+                "size": 20943,
+                "sha256": "ffb2e8bbf5fc940eea38e44dd63b604c4cc5ad7e274f09ad2f2f2c73ab1d8a17"
+              },
+              {
+                "name": "00b773f70effa8b6.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/00b773f70effa8b6.nrp",
+                "size": 15960,
+                "sha256": "35694cb30fd8e2479370d14052ecb94ae9ff7387ecd3eb53988e23f15c201b74"
+              },
+              {
+                "name": "06d4f4ea162332b0.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/06d4f4ea162332b0.nrp",
+                "size": 19352,
+                "sha256": "5387565911c7431d78b27ca3731f0722a8838038a339d8060cc165750879cc8a"
+              },
+              {
+                "name": "0a17c772b283199b.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/0a17c772b283199b.nrp",
+                "size": 22640,
+                "sha256": "965a88eacb1870743496cbfe116ff83790ade5b775e1c372dead23eaa0695cf8"
+              },
+              {
+                "name": "0c5629eb03f4fe89.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/0c5629eb03f4fe89.nrp",
+                "size": 308,
+                "sha256": "5b34e8320e7bb1bf11a2847e5b33a73eb6ad0b1390fee120afd93656d334c007"
+              },
+              {
+                "name": "0d3d92c593d0387f.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/0d3d92c593d0387f.nrp",
+                "size": 27948,
+                "sha256": "c493a814f5ef7955bec12d86b7dfa06b5e1577d697ffa9a9dfe813399810b809"
+              },
+              {
+                "name": "0f2a3d68270b7431.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/0f2a3d68270b7431.nrp",
+                "size": 19808,
+                "sha256": "cd7d2e54292dadd60432a7f80a14310ca9918edaea9c309763937f27b39d487b"
+              },
+              {
+                "name": "0fc423f304f4ce71.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/0fc423f304f4ce71.nrp",
+                "size": 3248,
+                "sha256": "24c3548e26e8330ef28a4d72d3e037eb05ca349640be4719885afb6651aae68d"
+              },
+              {
+                "name": "122612e7b2cb0610.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/122612e7b2cb0610.nrp",
+                "size": 25660,
+                "sha256": "bc3ad6542cfd51621964f46254441dd8e3c5de3735536e60ca2b619c2f4a8cd2"
+              },
+              {
+                "name": "1dbe3f35e47b328f.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/1dbe3f35e47b328f.nrp",
+                "size": 18388,
+                "sha256": "a2444b8d99b97b6afa7c22061aceb239a5e25877095a0744f73274a37cca128f"
+              },
+              {
+                "name": "1f360587d2116679.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/1f360587d2116679.nrp",
+                "size": 24332,
+                "sha256": "a0a5ddde3e9268b2eef591215ce661bc2c4f407038cdd931ea8edcd2561d7eb3"
+              },
+              {
+                "name": "238fcc9bcf09fa55.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/238fcc9bcf09fa55.nrp",
+                "size": 26408,
+                "sha256": "b1a4647086bcb475cfc22fe742528f3c8f9c31bac03063ad2f5f3dfbdcf5e0f6"
+              },
+              {
+                "name": "24e3f9ae595157c1.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/24e3f9ae595157c1.nrp",
+                "size": 19756,
+                "sha256": "17d964879d8572d247aa0a52a2a180bb1ca72fc4d199746716d0c5ffbf36c458"
+              },
+              {
+                "name": "26979b451bfcaafd.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/26979b451bfcaafd.nrp",
+                "size": 18548,
+                "sha256": "794de8d3bb28908675cc7e328a960ea8f9b4092cbb84b4a6c3684ef86a5519ab"
+              },
+              {
+                "name": "2765b4804a450faa.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/2765b4804a450faa.nrp",
+                "size": 26820,
+                "sha256": "e80a288e934ceaaea20aa70558f9ec98ae21139458cdc5744435eaa39233766e"
+              },
+              {
+                "name": "2a9ef3392d050563.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/2a9ef3392d050563.nrp",
+                "size": 19092,
+                "sha256": "762278c056828adcab9f285f1743425ce9abdf2eaf8c0a0581b6380c69a02fd9"
+              },
+              {
+                "name": "2c26cbcd3a12264e.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/2c26cbcd3a12264e.nrp",
+                "size": 25044,
+                "sha256": "4c09ea2b5cd4ef3f53ee7cb16e4dead7fa5a5836cb0a65b13260be51118a2a08"
+              },
+              {
+                "name": "306f39c834b3b355.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/306f39c834b3b355.nrp",
+                "size": 30628,
+                "sha256": "237dbbbdc2a74d09c2879ceb0502b924b9b6238fb460d6aa76ae914a12900310"
+              },
+              {
+                "name": "33ef9f951904a4d6.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/33ef9f951904a4d6.nrp",
+                "size": 18188,
+                "sha256": "c271440a218b70e017a3350ee2e3e8e39af0fa1b1c70dbf0f191b8839aa232da"
+              },
+              {
+                "name": "350eb51855cd5995.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/350eb51855cd5995.nrp",
+                "size": 1468,
+                "sha256": "5b9cafd15c301ed03da7285f183e5b06a003f3571ab1be220212f0fb40d00c31"
+              },
+              {
+                "name": "372c4e384a7086a1.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/372c4e384a7086a1.nrp",
+                "size": 22652,
+                "sha256": "631bd398d0430e3a1e2e59f68e2674779b08bf1b35d99ed8081ed3691473c662"
+              },
+              {
+                "name": "373ca08690ac6533.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/373ca08690ac6533.nrp",
+                "size": 21656,
+                "sha256": "f208392c9c4ed9ea18fef0defae0599383005be1512d88c38587c2c400b364c7"
+              },
+              {
+                "name": "3743718a065cedcf.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/3743718a065cedcf.nrp",
+                "size": 24012,
+                "sha256": "d4a8b9e136bc728c0cd7b72c07e58e2b5e391c880d8d7b7236713a37c93d993a"
+              },
+              {
+                "name": "37b54dc8375d23da.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/37b54dc8375d23da.nrp",
+                "size": 3344,
+                "sha256": "4b118102096145d336ce361711176993b6ed6bd9c2376547054cb5da5a9bcc76"
+              },
+              {
+                "name": "43343f0ab657d5ea.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/43343f0ab657d5ea.nrp",
+                "size": 14128,
+                "sha256": "636e1706bedaa177cc0ac98a466d761ddbd9731ed0f1266b548e38eb97dbe364"
+              },
+              {
+                "name": "453f23bf9eaa4eca.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/453f23bf9eaa4eca.nrp",
+                "size": 25752,
+                "sha256": "01acc031d5104c423d9ee7f476cb1c4c7edc3d85a5b3944ec82cda7f736a84f6"
+              },
+              {
+                "name": "487ba381e5bfa6a7.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/487ba381e5bfa6a7.nrp",
+                "size": 29852,
+                "sha256": "43afb546430a8383fc1586bfac7a6d30393ae79b80c8d7f20001760c15328536"
+              },
+              {
+                "name": "4ce6d2b8170fb880.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/4ce6d2b8170fb880.nrp",
+                "size": 23632,
+                "sha256": "75145debd956b5b0b285d2db900e0e586697a09b77a5b714fdedbfebeac0d8cb"
+              },
+              {
+                "name": "4e77092aaa3026f0.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/4e77092aaa3026f0.nrp",
+                "size": 19776,
+                "sha256": "ffe5673792069e4c99ba85f881abc7c77ecdc11d515884ddb3bf66a89be81f28"
+              },
+              {
+                "name": "4eb9d67e0cea2b37.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/4eb9d67e0cea2b37.nrp",
+                "size": 16604,
+                "sha256": "ffd29257d89a522d154a1158c4ad10022c555fb65b0da6437095d780edfc9d14"
+              },
+              {
+                "name": "4f45ab30bc65f7b9.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/4f45ab30bc65f7b9.nrp",
+                "size": 21472,
+                "sha256": "6d83e3fc90ef5869938e275c4a32de3270e25852baa12afedc6ba818310b5bd0"
+              },
+              {
+                "name": "4f856042753a7f2e.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/4f856042753a7f2e.nrp",
+                "size": 20808,
+                "sha256": "d2cad3cd5644e8f495bf55bc7c535ad2339c24b543a9f504910590cd1a5852f9"
+              },
+              {
+                "name": "54350034bf11683c.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/54350034bf11683c.nrp",
+                "size": 22380,
+                "sha256": "42589b44f30b39b61da28e4aff870e0ea7c6c0aa03bb57c4c15bc3d3e31da75b"
+              },
+              {
+                "name": "551044f73e6787f2.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/551044f73e6787f2.nrp",
+                "size": 16848,
+                "sha256": "1f1f71eef80594575ac49211631d0d8f798601ab4a1d44ce33eb1b360e11c256"
+              },
+              {
+                "name": "557df5e038c073d2.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/557df5e038c073d2.nrp",
+                "size": 18576,
+                "sha256": "5b8b4bc1889d50c6581b60f0e5fbbc9159035a5b8e4cb44ba9b9f0091123e930"
+              },
+              {
+                "name": "5676bbf006906b67.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/5676bbf006906b67.nrp",
+                "size": 3060,
+                "sha256": "2ea97073a6829055e19d334b08e756ba65fe5d9b1971c93f36baa05317bbfc18"
+              },
+              {
+                "name": "59a8847a905b419b.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/59a8847a905b419b.nrp",
+                "size": 31912,
+                "sha256": "964eca9faf96f6ee5301446f46540e44d78357d7f42c0c7c4af0f9e87c04ec6e"
+              },
+              {
+                "name": "5d43c272cc5f7bfc.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/5d43c272cc5f7bfc.nrp",
+                "size": 27528,
+                "sha256": "7142b0319e6fdb6e74b5e5aade209e125de8f34389fe4ab0b7ae54d02df27a45"
+              },
+              {
+                "name": "5eff19ab0da39495.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/5eff19ab0da39495.nrp",
+                "size": 776,
+                "sha256": "95cfe21b9670937cb3e08000309c4c525d9cc67ade02ae93716aaa085703fc2d"
+              },
+              {
+                "name": "61b4fa225fd4484c.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/61b4fa225fd4484c.nrp",
+                "size": 35872,
+                "sha256": "44dfde320523f31b66c794e3acca61bdee9cb9d2f43ec94ffd67279645785b85"
+              },
+              {
+                "name": "63553f4d8a495490.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/63553f4d8a495490.nrp",
+                "size": 25208,
+                "sha256": "96988daed1e252a8b07eb199f2b9e13023be1aab6fae0c06cbe1103c04de0faa"
+              },
+              {
+                "name": "6541beaeb40a94c2.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/6541beaeb40a94c2.nrp",
+                "size": 22396,
+                "sha256": "f5ab7aa447d668501e6aa4cc42209dbfe6e6c44e491d4b4e2e99a75788b671e4"
+              },
+              {
+                "name": "67d0e4655e659c40.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/67d0e4655e659c40.nrp",
+                "size": 17256,
+                "sha256": "2c7c9e56427e57cafff82f06690bedcccd9002456820487c125c115e11ddccba"
+              },
+              {
+                "name": "6943259a15e51c64.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/6943259a15e51c64.nrp",
+                "size": 25012,
+                "sha256": "59ef21e96f5b6dbc1ede5c575c5819a83d36e2cbcac4bf5abd7f4e0382e12ef7"
+              },
+              {
+                "name": "6ee5df16897d899e.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/6ee5df16897d899e.nrp",
+                "size": 1920,
+                "sha256": "e862b1a5df9920062d35de4aeeafe9b5ab9eccd090104550297649d73446ee32"
+              },
+              {
+                "name": "71f24c6a415d9f89.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/71f24c6a415d9f89.nrp",
+                "size": 20740,
+                "sha256": "18b0c219ef424d666ae8dc215ef29a740b74f21b9ecfb83701a2182a50d4dab6"
+              },
+              {
+                "name": "76c9238878cca007.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/76c9238878cca007.nrp",
+                "size": 22532,
+                "sha256": "6927ee6c36a7f622c6b428f6b8b353ded6f7cfa2fcf13f8dfbd5cb9828ddf995"
+              },
+              {
+                "name": "79d324831b4fa4a0.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/79d324831b4fa4a0.nrp",
+                "size": 22124,
+                "sha256": "6aed9ec9d827784647a27119dcec10c98d3a75b0d9735b0847e34c9acdf5c3aa"
+              },
+              {
+                "name": "79e3aae14ef98805.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/79e3aae14ef98805.nrp",
+                "size": 15120,
+                "sha256": "98ff550c6693518fcfa39efb6a4b4bc3a57eb71a8f8eeb41917dcdc40e8d3ef2"
+              },
+              {
+                "name": "7c52b25d0f5dab7e.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/7c52b25d0f5dab7e.nrp",
+                "size": 14664,
+                "sha256": "a805e718dc7f8d3ecc72fed0aee2010538c28e40257f6823ab70bda9cfe8b35b"
+              },
+              {
+                "name": "7fcd28c3e1986a33.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/7fcd28c3e1986a33.nrp",
+                "size": 2356,
+                "sha256": "924e1253ba43f2c42fa8593d1e5dd54bac08ff90c85d418fda42a30d7bfe6dc8"
+              },
+              {
+                "name": "801fae4e8a2b7519.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/801fae4e8a2b7519.nrp",
+                "size": 32796,
+                "sha256": "59226af5209e5e58b4a14851b4c5f6e561eddfd786d5ba8d5cd338fe2a8bac1c"
+              },
+              {
+                "name": "8053435623e90df5.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/8053435623e90df5.nrp",
+                "size": 1720,
+                "sha256": "481f20f549e5c2bce01383d1696f9c72cc61aee9bc513ea5dac6a39a75117865"
+              },
+              {
+                "name": "843584f3ad514a2c.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/843584f3ad514a2c.nrp",
+                "size": 32692,
+                "sha256": "10d9d45be6b2da5c43b995a5a0569f06afce6354a7da8f5bd86c27aaf0dab140"
+              },
+              {
+                "name": "84c8ff275f3c0abf.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/84c8ff275f3c0abf.nrp",
+                "size": 22800,
+                "sha256": "d84f1724ed9afc6869f2980dce7c8c3dd32ae1c437a21ee7899837847e718b3c"
+              },
+              {
+                "name": "88d1fe38ae84de4f.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/88d1fe38ae84de4f.nrp",
+                "size": 20716,
+                "sha256": "181fcde586576392ea23968c7d0971be59352a617b579e7fdff3496f2e17de56"
+              },
+              {
+                "name": "8925a87c5faa8451.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/8925a87c5faa8451.nrp",
+                "size": 25860,
+                "sha256": "2bc309e372938fd602d756eba9e30f62bc20d6ab5e264e65781c5459d5e6ca85"
+              },
+              {
+                "name": "8cadc24c9e03891b.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/8cadc24c9e03891b.nrp",
+                "size": 696,
+                "sha256": "9f680ad780c125922c04d6c4d7ea64fa4ba6f299477c138a7610d3690b91c027"
+              },
+              {
+                "name": "8e180fd8e0fd3920.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/8e180fd8e0fd3920.nrp",
+                "size": 23796,
+                "sha256": "e2d21dafb3cbb7b6c36f81f9c2bfe583c20d2545e49d389d7fbc74dbe8e64ba6"
+              },
+              {
+                "name": "8f3fc495df80454e.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/8f3fc495df80454e.nrp",
+                "size": 25688,
+                "sha256": "1ecbbfd9d5b7fdd44880946b1922fcccde3515f7bbfcb8cd0f352d542142e675"
+              },
+              {
+                "name": "8faf927e5ac9582e.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/8faf927e5ac9582e.nrp",
+                "size": 20852,
+                "sha256": "22ef5f1633f57062d4cec34f2f98b5e00c64ecf046e434058bb7d01aa9d30aec"
+              },
+              {
+                "name": "92deee5eb00fde72.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/92deee5eb00fde72.nrp",
+                "size": 3308,
+                "sha256": "35b79c3c0af85a70eae2e1706b8626fa4610dd0ddce15bdd95099ef09f548623"
+              },
+              {
+                "name": "93c785f73c8a20e2.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/93c785f73c8a20e2.nrp",
+                "size": 16072,
+                "sha256": "4d679b16a9a6a387e774edda98ea715d88c145216ee37f1e55614c67b79cf660"
+              },
+              {
+                "name": "9494ed55ba8520ba.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/9494ed55ba8520ba.nrp",
+                "size": 3184,
+                "sha256": "7d667e77b7131006cb0a567460d1e27834add8b66dbca0b0a4a88ceec91f9ee2"
+              },
+              {
+                "name": "9f993ecc2cd3d0d5.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/9f993ecc2cd3d0d5.nrp",
+                "size": 16096,
+                "sha256": "395ad4625538e081feb03f614b394db1b8558acb6032bc7bdcc5b24f0a103e99"
+              },
+              {
+                "name": "abef1407db9fdc02.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/abef1407db9fdc02.nrp",
+                "size": 15144,
+                "sha256": "18bff6a47f935275817bd20dcf0c764e84af4669824bdbded087c0f4a78f656d"
+              },
+              {
+                "name": "adde539629339830.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/adde539629339830.nrp",
+                "size": 19336,
+                "sha256": "6d6b0d564fae07eebdfdf666ffef37cb394043e3dcc88d2c1e66dfd0db282119"
+              },
+              {
+                "name": "b2002a53398d0fb9.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/b2002a53398d0fb9.nrp",
+                "size": 20308,
+                "sha256": "45a1fe5398ba17c3153624a55d69d8a3ebb5e55621266f955bbddc4feb63c1ef"
+              },
+              {
+                "name": "b32221a3d7474c82.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/b32221a3d7474c82.nrp",
+                "size": 28948,
+                "sha256": "06b3657a8557e4e68262875e3785289f57dce0d74ec92f914cf0e8708d8e5737"
+              },
+              {
+                "name": "b5e16cbcc3251031.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/b5e16cbcc3251031.nrp",
+                "size": 27488,
+                "sha256": "1f109671310f406fe90a6d54e0a7f419a9b3c9de167d637a6d6e9f5b559a70ba"
+              },
+              {
+                "name": "b653a516e0c3b539.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/b653a516e0c3b539.nrp",
+                "size": 12468,
+                "sha256": "face1b05f3b8e6cfeae568b6aa1cafac0632c4850fd1e04ad14fcff6b424ac08"
+              },
+              {
+                "name": "b7b6617366eb7c97.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/b7b6617366eb7c97.nrp",
+                "size": 24480,
+                "sha256": "2aa69793853eef361eb7c8eca3391a7fe67b8e62d6078016e865f7f95373b88a"
+              },
+              {
+                "name": "b8a2132c9e09de60.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/b8a2132c9e09de60.nrp",
+                "size": 25820,
+                "sha256": "f345ccecd906ae153830f7dcfb68192a2241e7748a451ee5c28ee50606417f8b"
+              },
+              {
+                "name": "ba364e53ad15a9f7.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/ba364e53ad15a9f7.nrp",
+                "size": 21260,
+                "sha256": "c8954c9632ab9a55a817ae6706b5eeba20675eb399eee23782bd8f1042934437"
+              },
+              {
+                "name": "bb8503f851915033.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/bb8503f851915033.nrp",
+                "size": 25360,
+                "sha256": "25a8807c4f560826863f0eb89dcd7aeabf0f1d90b5546cf152bf4573c788006d"
+              },
+              {
+                "name": "bdd533a7e12bdbcf.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/bdd533a7e12bdbcf.nrp",
+                "size": 18884,
+                "sha256": "0358b031813f11c2afecb57a7d8a42bb3d23befcd6c30ec63b8a11140c615ba2"
+              },
+              {
+                "name": "c298f4aff86ee86a.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/c298f4aff86ee86a.nrp",
+                "size": 22028,
+                "sha256": "a08290a171ae61cabb91e88b2b0e0387d98e26ffab2d8f8f534f7b5c44da667d"
+              },
+              {
+                "name": "c5ef78cb0e655cc1.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/c5ef78cb0e655cc1.nrp",
+                "size": 24164,
+                "sha256": "0eef16ce3ae785260b43b284d6226db7b3ed40a01490dfcc3deb96ed12d33746"
+              },
+              {
+                "name": "c6b3ab48c64d3aa8.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/c6b3ab48c64d3aa8.nrp",
+                "size": 19272,
+                "sha256": "fe11ba1f5dead5397944da8c26535ecef09aad6908f426efa2060b49ab64f4a2"
+              },
+              {
+                "name": "c6c673d268448e2a.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/c6c673d268448e2a.nrp",
+                "size": 22460,
+                "sha256": "9ca8518c33c4b749719caf13c2c4bba25e4aff477eb9228e6fd687dc1c6c4172"
+              },
+              {
+                "name": "c8321fe785f89ae7.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/c8321fe785f89ae7.nrp",
+                "size": 27276,
+                "sha256": "2b1411042d7a008b84d1647f9b9a382c5316f57894eeaa1235c4570083c60ae7"
+              },
+              {
+                "name": "c95a376737f2a3f1.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/c95a376737f2a3f1.nrp",
+                "size": 20352,
+                "sha256": "47bcc82549d1ea5762bfe04ca05b5d505d869285b01f7832f92bea0466f12abb"
+              },
+              {
+                "name": "cac3310725f1f4f6.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/cac3310725f1f4f6.nrp",
+                "size": 28668,
+                "sha256": "23443433f896f0869e00fdce3ba8f84afbc272a09076348cdd76c7fc309e8629"
+              },
+              {
+                "name": "cd80a771a4cbc46b.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/cd80a771a4cbc46b.nrp",
+                "size": 2400,
+                "sha256": "c6e834034d8e7621ceb6dac67248880de600bbe75f354a8b68404b768d0a5cd6"
+              },
+              {
+                "name": "cffca948d4b28dac.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/cffca948d4b28dac.nrp",
+                "size": 348,
+                "sha256": "e40cdd6632436f197c329a57f15c8fd8cfd081d2bf6cf9f73b282ba33da3838b"
+              },
+              {
+                "name": "d455e2dc74c994ec.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/d455e2dc74c994ec.nrp",
+                "size": 10856,
+                "sha256": "572e63627245c81ea540931b8be946770ce86fcba7182f3c86cd2c5296ead514"
+              },
+              {
+                "name": "d59e25c5b0666f96.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/d59e25c5b0666f96.nrp",
+                "size": 15636,
+                "sha256": "1d48a22e15629f694dae69787ff5a79c03567c941ad011d802fe0479cd895693"
+              },
+              {
+                "name": "d5a6152d802eb75d.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/d5a6152d802eb75d.nrp",
+                "size": 29968,
+                "sha256": "50a866abe26c1bd35390c27b186921323b6764c7faae01c3224ef39654005d10"
+              },
+              {
+                "name": "d726d9bf673b0b32.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/d726d9bf673b0b32.nrp",
+                "size": 23488,
+                "sha256": "17e1d97a21582f5e5b3ec430b2fca3939c687f87b2c118de72b42d6dd18b12d2"
+              },
+              {
+                "name": "db315e4ef64cd58a.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/db315e4ef64cd58a.nrp",
+                "size": 21884,
+                "sha256": "0f8e35be7f71a4dd7d3b2b325d13f6b0958405b7b7f1563aee12004264d9dce4"
+              },
+              {
+                "name": "e10a2e610ed74ff3.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/e10a2e610ed74ff3.nrp",
+                "size": 32020,
+                "sha256": "1e54f3ea1587123d669dfcfbacce4ce5b036d09dcfb9f8a8182d5936baa8f106"
+              },
+              {
+                "name": "e2ed22b1f2b9f2b1.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/e2ed22b1f2b9f2b1.nrp",
+                "size": 2228,
+                "sha256": "074c42cae3b7815f5428f8fe9a00021ead2739d134061bda12d42e77cb0286e4"
+              },
+              {
+                "name": "ed22c6a8e6038e84.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/ed22c6a8e6038e84.nrp",
+                "size": 17260,
+                "sha256": "dd6b95d74b87b3fe33f565a84df087dd8e4930dc27ee273b1a82d6f7f2a46375"
+              },
+              {
+                "name": "ee79ba7e144c8848.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/ee79ba7e144c8848.nrp",
+                "size": 23892,
+                "sha256": "0f661732401322bd057085d450d818e90603c656df6f9fd31e882aa2585930a1"
+              },
+              {
+                "name": "f0cdfb1d31d3c9e1.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/f0cdfb1d31d3c9e1.nrp",
+                "size": 15916,
+                "sha256": "6f734ec6fa98e886a45174a71b82452475c4d572cf2a81ad1e5100a1073b4153"
+              },
+              {
+                "name": "f1ba404ee1cc35f8.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/f1ba404ee1cc35f8.nrp",
+                "size": 568,
+                "sha256": "0a2b0fc70d6d377343c4b2337fc01c70a65e4283a2b7425179db16e24f872f89"
+              },
+              {
+                "name": "f3028bfe39accc8e.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/f3028bfe39accc8e.nrp",
+                "size": 17064,
+                "sha256": "044b9b1178ee6d32318eef240163c30810c7febf4dbdaf883c5eb80dfe8b1beb"
+              },
+              {
+                "name": "f9a40136548780ff.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/f9a40136548780ff.nrp",
+                "size": 1144,
+                "sha256": "1e449beb0d20efc3b59dd77050ba71e53602126ed78a6ec5285f0e0ea73d44e0"
+              },
+              {
+                "name": "f9dd26bfe32fa41b.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/f9dd26bfe32fa41b.nrp",
+                "size": 20588,
+                "sha256": "2bbe6027459e1e28db027c92b08f2e01da5716b774d06faf643999fb15d45d2f"
+              },
+              {
+                "name": "f9e0a21cd52702e9.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/f9e0a21cd52702e9.nrp",
+                "size": 12912,
+                "sha256": "888c0b47ade720317365fdea5f6ec92f358ed22b41bc70f4ee50a8c3b7bb22b5"
+              },
+              {
+                "name": "fb2caae0b4a74a51.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/fb2caae0b4a74a51.nrp",
+                "size": 13436,
+                "sha256": "822a9111c9a2f52aa0ef64e814afc7013c803ae518ab72ec602f318842fc1b95"
+              },
+              {
+                "name": "fba68f8c7c347acd.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/fba68f8c7c347acd.nrp",
+                "size": 28084,
+                "sha256": "d7ab074585d154bf3c1389527eb21e3b6a8f473e887c1ff05727f31bb707d205"
+              },
+              {
+                "name": "fdc5ed41ade87e02.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/fdc5ed41ade87e02.nrp",
+                "size": 3276,
+                "sha256": "905b51df7a46d25385f0758c5f95271a2f048050aaa678df495822d1ba68f497"
+              },
+              {
+                "name": "ff1f6a432c4ed763.nrp",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/ff1f6a432c4ed763.nrp",
+                "size": 17980,
+                "sha256": "191a06823e358155600a3247a2edff058e5833fd96f395e760460b92a1759020"
+              },
+              {
+                "name": "manifest.json",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/manifest.json",
+                "size": 156074,
+                "sha256": "41f4c2ae7f743827c8d5ac39f572cd3df787eb504b8c28d1db89e78195dcdf95"
+              },
+              {
+                "name": "manifest.msgpack",
+                "path": "opennr-rr.aco.gfx1201.openrr-d3d12-v1/manifest.msgpack",
+                "size": 20943,
+                "sha256": "e2914a5f565a207f1b7f0b1a6192e378e1a7bee7344bbe8e2147dbfece15101a"
+              },
+              {
+                "name": "THEAUTOMATIC-PERMISSION.md",
+                "path": "opennr-rr.aco/THEAUTOMATIC-PERMISSION.md",
+                "size": 932,
+                "sha256": "74e77034181358eda2f47a0164d568f9aab7ee93027bca8be38b6106d58d3942"
+              },
+              {
+                "name": "ae.spv",
+                "path": "opennr-rr.shaders-aco/ae.spv",
+                "size": 9924,
+                "sha256": "24e1376b406d56f748e85bef1b729df1257772b67ec5484408e9685b46373d6c"
+              },
+              {
+                "name": "clear_range.spv",
+                "path": "opennr-rr.shaders-aco/clear_range.spv",
+                "size": 2612,
+                "sha256": "e6a793248d9b119713c35c12218f35d382f46a12e5fb19b61aaf64f22811df9f"
+              },
+              {
+                "name": "d3d_ae.spv",
+                "path": "opennr-rr.shaders-aco/d3d_ae.spv",
+                "size": 13500,
+                "sha256": "444aa63e1d7c0c6f39a1356a09f77ff3df0b54f39254729e1bf0ac9281593a92"
+              },
+              {
+                "name": "d3d_downsample_lt.spv",
+                "path": "opennr-rr.shaders-aco/d3d_downsample_lt.spv",
+                "size": 15908,
+                "sha256": "746fccbb58c177c6333fd29b7a0a32b644aa28a5eb66ce3fedecf4023b78d4e1"
+              },
+              {
+                "name": "d3d_downsample_tl_lt.spv",
+                "path": "opennr-rr.shaders-aco/d3d_downsample_tl_lt.spv",
+                "size": 45888,
+                "sha256": "93aeb162451a2562693ff2b3ba543ba5eb5bcbd955b393a8779c8c662b585a8a"
+              },
+              {
+                "name": "d3d_downsample_tl.spv",
+                "path": "opennr-rr.shaders-aco/d3d_downsample_tl.spv",
+                "size": 40000,
+                "sha256": "09cfc2e38efe4dca2f6c6b816a1fa2c9083569f0d0d0857caaa529f3bbb7d4c1"
+              },
+              {
+                "name": "d3d_downsample.spv",
+                "path": "opennr-rr.shaders-aco/d3d_downsample.spv",
+                "size": 15860,
+                "sha256": "e3d50ee22466a324716c1c49780fe2f14fba4a493af06fdd0bf2f39bff4e42b9"
+              },
+              {
+                "name": "d3d_enc0_attr_f_lt.spv",
+                "path": "opennr-rr.shaders-aco/d3d_enc0_attr_f_lt.spv",
+                "size": 98916,
+                "sha256": "e1e1899e16afe0d6f8fdc92f73d0614e4917464c719fe57b585f1603b418d792"
+              },
+              {
+                "name": "d3d_enc0_attr_f_lx.spv",
+                "path": "opennr-rr.shaders-aco/d3d_enc0_attr_f_lx.spv",
+                "size": 98916,
+                "sha256": "e1e1899e16afe0d6f8fdc92f73d0614e4917464c719fe57b585f1603b418d792"
+              },
+              {
+                "name": "d3d_enc0_attr_f_w_lt.spv",
+                "path": "opennr-rr.shaders-aco/d3d_enc0_attr_f_w_lt.spv",
+                "size": 102844,
+                "sha256": "e2b404f2fff53618c4ee9104894dcea6916d717eaf787eba2ba7a562d676cbe7"
+              },
+              {
+                "name": "d3d_enc0_attr_f_w_lx.spv",
+                "path": "opennr-rr.shaders-aco/d3d_enc0_attr_f_w_lx.spv",
+                "size": 102844,
+                "sha256": "e2b404f2fff53618c4ee9104894dcea6916d717eaf787eba2ba7a562d676cbe7"
+              },
+              {
+                "name": "d3d_enc0_attr_f_w.spv",
+                "path": "opennr-rr.shaders-aco/d3d_enc0_attr_f_w.spv",
+                "size": 96444,
+                "sha256": "2be6ed3b5a33ae2e2f7fb79d27caf310a4f6a90d56f20057617b0047aedf573b"
+              },
+              {
+                "name": "d3d_enc0_attr_f.spv",
+                "path": "opennr-rr.shaders-aco/d3d_enc0_attr_f.spv",
+                "size": 96552,
+                "sha256": "c45fcc14856c724d2a311248c2387ddefda2066574ba37e5f53d5a32051bc62b"
+              },
+              {
+                "name": "d3d_ingest.spv",
+                "path": "opennr-rr.shaders-aco/d3d_ingest.spv",
+                "size": 18996,
+                "sha256": "6b08d9f1d85ddf675f1044c705979a55c39729025c7e8ad2642479fa53b3957e"
+              },
+              {
+                "name": "d3d_pack.spv",
+                "path": "opennr-rr.shaders-aco/d3d_pack.spv",
+                "size": 15108,
+                "sha256": "0f6710b0a481bd52c376d00be116bb5b2b16308a0eb95506aa62004f1ef1d4ec"
+              },
+              {
+                "name": "dec_dfn_128_128_f_lt.spv",
+                "path": "opennr-rr.shaders-aco/dec_dfn_128_128_f_lt.spv",
+                "size": 121100,
+                "sha256": "d25421be06226a5879979bb9e33028631841056ce00d3c58a330071025fc7908"
+              },
+              {
+                "name": "dec_dfn_128_128_f.spv",
+                "path": "opennr-rr.shaders-aco/dec_dfn_128_128_f.spv",
+                "size": 141180,
+                "sha256": "e9b5baa5953d51cd033db7c1fe8e9128455e9466ca4b2337ac9b8008ac700f2c"
+              },
+              {
+                "name": "dec_dfn_128_128_fl_lt.spv",
+                "path": "opennr-rr.shaders-aco/dec_dfn_128_128_fl_lt.spv",
+                "size": 128108,
+                "sha256": "1d6788c4f638b5727f18f03eadabdd26b2a0df9a1eeb2b71a80db4a02d32ecc8"
+              },
+              {
+                "name": "dec_dfn_128_128_fl.spv",
+                "path": "opennr-rr.shaders-aco/dec_dfn_128_128_fl.spv",
+                "size": 148188,
+                "sha256": "501a8b0098f83f9fd190092ed64da94e4a50af825ab47995ec0cab14d122bb29"
+              },
+              {
+                "name": "dec_dfn_160_256_f_lt.spv",
+                "path": "opennr-rr.shaders-aco/dec_dfn_160_256_f_lt.spv",
+                "size": 143532,
+                "sha256": "e89f419dc61f97ce8a10a587140d9a3e91cc95623c6a07de5c53113791c20949"
+              },
+              {
+                "name": "dec_dfn_160_256_f.spv",
+                "path": "opennr-rr.shaders-aco/dec_dfn_160_256_f.spv",
+                "size": 149888,
+                "sha256": "1b2f4ee126c0b3a0f175210bcdb7b016416403fcc03776aa667aca31f128960a"
+              },
+              {
+                "name": "dec_dfn_160_256_fl_lt.spv",
+                "path": "opennr-rr.shaders-aco/dec_dfn_160_256_fl_lt.spv",
+                "size": 150524,
+                "sha256": "f795c94ee95e814b2e243d8f56c5b5ea8930bbdce5cc24a23e816f81eba128e3"
+              },
+              {
+                "name": "dec_dfn_160_256_fl.spv",
+                "path": "opennr-rr.shaders-aco/dec_dfn_160_256_fl.spv",
+                "size": 156880,
+                "sha256": "cd01b6c7562d354b3d4e0741d27f1250d5c042c33e7ddc66f43e41ce78fec407"
+              },
+              {
+                "name": "dec_dfn_64_64_f_lt.spv",
+                "path": "opennr-rr.shaders-aco/dec_dfn_64_64_f_lt.spv",
+                "size": 184760,
+                "sha256": "3387aab98c4aa9c5eb1ddb277fad24c5e118708d392ca754bd9d95fd3f79571a"
+              },
+              {
+                "name": "dec_dfn_64_64_f_lx.spv",
+                "path": "opennr-rr.shaders-aco/dec_dfn_64_64_f_lx.spv",
+                "size": 180016,
+                "sha256": "755bb9bf4d82459585c17ef8e3a1d8e7019f23c286b9e86369b2cabfafa8c00a"
+              },
+              {
+                "name": "dec_dfn_64_64_f.spv",
+                "path": "opennr-rr.shaders-aco/dec_dfn_64_64_f.spv",
+                "size": 149864,
+                "sha256": "a231847a0997ccc248c12ae737ae86e03a3a26b39ecdf8ce853b4244b35da1a7"
+              },
+              {
+                "name": "dec_dfn_96_128_f_lt.spv",
+                "path": "opennr-rr.shaders-aco/dec_dfn_96_128_f_lt.spv",
+                "size": 202604,
+                "sha256": "9fea1a011d0a722c96f0ec6d279f05f9c528a709534250eec6d3ce79e17d6262"
+              },
+              {
+                "name": "dec_dfn_96_128_f_lx.spv",
+                "path": "opennr-rr.shaders-aco/dec_dfn_96_128_f_lx.spv",
+                "size": 200616,
+                "sha256": "0db451784c89ea2c4166961c23fdc5228c6b3982fb174096f6ac91a075c7b663"
+              },
+              {
+                "name": "dec_dfn_96_128_f.spv",
+                "path": "opennr-rr.shaders-aco/dec_dfn_96_128_f.spv",
+                "size": 161044,
+                "sha256": "b0d88e22c970233cac62e5bd00ce57351e2ad388ad07be8a8dec4fa864a24266"
+              },
+              {
+                "name": "dec_dfn_96_128_fl_lt.spv",
+                "path": "opennr-rr.shaders-aco/dec_dfn_96_128_fl_lt.spv",
+                "size": 209680,
+                "sha256": "3880fe53c40933270340a1e816dc2d5acb3eb4491ab7eee9de260cbcce47e6ec"
+              },
+              {
+                "name": "dec_dfn_96_128_fl.spv",
+                "path": "opennr-rr.shaders-aco/dec_dfn_96_128_fl.spv",
+                "size": 168104,
+                "sha256": "621428651c55ae267ed39c27fcfc44d472e275d9da32b8c5ae1ac5c2551936ac"
+              },
+              {
+                "name": "dec_head_32_64_f_lt.spv",
+                "path": "opennr-rr.shaders-aco/dec_head_32_64_f_lt.spv",
+                "size": 228300,
+                "sha256": "9ce588ff2618352776c44c5b031ea7d2bb01fba8c057890d366191d2f41ecc64"
+              },
+              {
+                "name": "dec_head_32_64_f_lx.spv",
+                "path": "opennr-rr.shaders-aco/dec_head_32_64_f_lx.spv",
+                "size": 228332,
+                "sha256": "ee15f8290156b756ff7f29acd86892ea007692e8c281372f78436b6f5d266607"
+              },
+              {
+                "name": "dec_head_32_64_f.spv",
+                "path": "opennr-rr.shaders-aco/dec_head_32_64_f.spv",
+                "size": 183668,
+                "sha256": "cdcc3d045caee9d9b59279fdb91d762b56201632e2ad672b07f080a06d6b0113"
+              },
+              {
+                "name": "dec_up_128_128_160_f_lt.spv",
+                "path": "opennr-rr.shaders-aco/dec_up_128_128_160_f_lt.spv",
+                "size": 127104,
+                "sha256": "c2aec1793623c8c1cc55c3505757904f03bce1117b053bad64bec2256312481b"
+              },
+              {
+                "name": "dec_up_128_128_160_f_lx.spv",
+                "path": "opennr-rr.shaders-aco/dec_up_128_128_160_f_lx.spv",
+                "size": 122164,
+                "sha256": "de6010aa6ab63f39c12a007563ba080ffa6ad87db290f1f2c4d71009f74b2322"
+              },
+              {
+                "name": "dec_up_128_128_160_f.spv",
+                "path": "opennr-rr.shaders-aco/dec_up_128_128_160_f.spv",
+                "size": 131088,
+                "sha256": "9d69098f45276b6cde72f4dc79f137bb5b3acde429c5e7bd5517cbb67602f81e"
+              },
+              {
+                "name": "dec_up_128_128_160_fl_lt.spv",
+                "path": "opennr-rr.shaders-aco/dec_up_128_128_160_fl_lt.spv",
+                "size": 134220,
+                "sha256": "c569980281eb49226c98b5d34bea516121923bc68e1d7d84dfd4b22d0421d1fa"
+              },
+              {
+                "name": "dec_up_128_128_160_fl.spv",
+                "path": "opennr-rr.shaders-aco/dec_up_128_128_160_fl.spv",
+                "size": 138204,
+                "sha256": "51501f28ec7d5c63922fa87d455ea921e2bc6ad98c62048c7415c077961dbf10"
+              },
+              {
+                "name": "dec_up_160_256_160_f_lt.spv",
+                "path": "opennr-rr.shaders-aco/dec_up_160_256_160_f_lt.spv",
+                "size": 147920,
+                "sha256": "c4d3f495e283be7b362544d996356c485b0e423b423c8e8a472d3eda0981a406"
+              },
+              {
+                "name": "dec_up_160_256_160_f.spv",
+                "path": "opennr-rr.shaders-aco/dec_up_160_256_160_f.spv",
+                "size": 134240,
+                "sha256": "4ce243bd1c60ba26b3ffc075311d4a5b07c8bcf8182f53129298702e5e74cbaa"
+              },
+              {
+                "name": "dec_up_160_256_160_fl_lt.spv",
+                "path": "opennr-rr.shaders-aco/dec_up_160_256_160_fl_lt.spv",
+                "size": 155020,
+                "sha256": "648991e3326bed211b3fa035c949293c09ab9a76af3e5944c3378f66ff7d6abe"
+              },
+              {
+                "name": "dec_up_160_256_160_fl.spv",
+                "path": "opennr-rr.shaders-aco/dec_up_160_256_160_fl.spv",
+                "size": 141340,
+                "sha256": "f2f57c67831bf9a386586b361282341699aeeff96b4e36932057dc54d0072a17"
+              },
+              {
+                "name": "dec_up_32_64_64_f_lt.spv",
+                "path": "opennr-rr.shaders-aco/dec_up_32_64_64_f_lt.spv",
+                "size": 237220,
+                "sha256": "46bdcea4ab973887aa026fb097a4034a7eedba1d0c537dbd42dab06313e5ad77"
+              },
+              {
+                "name": "dec_up_32_64_64_f_lx.spv",
+                "path": "opennr-rr.shaders-aco/dec_up_32_64_64_f_lx.spv",
+                "size": 237220,
+                "sha256": "f0f85c77d7d6df88c477798e94f47280e61c80d53ad2f51cae67219b5daf2d00"
+              },
+              {
+                "name": "dec_up_32_64_64_f.spv",
+                "path": "opennr-rr.shaders-aco/dec_up_32_64_64_f.spv",
+                "size": 184128,
+                "sha256": "cebeaac7229e9899687ddec59bd298b2b9f0e053f91029d49e014300cd5b8b4e"
+              },
+              {
+                "name": "dec_up_64_64_96_f_lt.spv",
+                "path": "opennr-rr.shaders-aco/dec_up_64_64_96_f_lt.spv",
+                "size": 205932,
+                "sha256": "ca5d129f9fa9623b9a5dd1eb2da2468a26e8d0795db6d53f8112dcdef6a433cf"
+              },
+              {
+                "name": "dec_up_64_64_96_f_lx.spv",
+                "path": "opennr-rr.shaders-aco/dec_up_64_64_96_f_lx.spv",
+                "size": 196668,
+                "sha256": "56eaf32c367e31947040ff5278be59677ea08f8106b7020e656a9068e8aaf905"
+              },
+              {
+                "name": "dec_up_64_64_96_f.spv",
+                "path": "opennr-rr.shaders-aco/dec_up_64_64_96_f.spv",
+                "size": 162300,
+                "sha256": "b93f98bcfe1135dc0c1683f9c2e1812d1192bdf88faee29a7cb13df3fe6beae7"
+              },
+              {
+                "name": "dec_up_96_128_128_f_lt.spv",
+                "path": "opennr-rr.shaders-aco/dec_up_96_128_128_f_lt.spv",
+                "size": 244208,
+                "sha256": "2fa2214167858c92bf76c034f139a9b79922c950f13221454778faf1dbae7500"
+              },
+              {
+                "name": "dec_up_96_128_128_f_lx.spv",
+                "path": "opennr-rr.shaders-aco/dec_up_96_128_128_f_lx.spv",
+                "size": 235484,
+                "sha256": "58850ce4adbc5322b63249aaecfc05c6c5b70bf0da3c2533943ec248654b5a4f"
+              },
+              {
+                "name": "dec_up_96_128_128_f.spv",
+                "path": "opennr-rr.shaders-aco/dec_up_96_128_128_f.spv",
+                "size": 108144,
+                "sha256": "cf47a7408ddd50b378ff3e0827461babd5a514aba852053b2d320db0a4f513cb"
+              },
+              {
+                "name": "dec_up_96_128_128_fl_lt.spv",
+                "path": "opennr-rr.shaders-aco/dec_up_96_128_128_fl_lt.spv",
+                "size": 251392,
+                "sha256": "64f7e56a1b0edc24c4af315a11824f52adad56b099d5c2105254f0859f363f1d"
+              },
+              {
+                "name": "dec_up_96_128_128_fl.spv",
+                "path": "opennr-rr.shaders-aco/dec_up_96_128_128_fl.spv",
+                "size": 115244,
+                "sha256": "ba808e146c7e39fadc6519262faa0d9e668642b9fa8e0959468093fa429cee13"
+              },
+              {
+                "name": "dfn_export_lt.spv",
+                "path": "opennr-rr.shaders-aco/dfn_export_lt.spv",
+                "size": 14472,
+                "sha256": "8c365a2a22a6276c3852c06fbedae980989cf03077448c9822c58e1aa0e7987d"
+              },
+              {
+                "name": "dfn_export.spv",
+                "path": "opennr-rr.shaders-aco/dfn_export.spv",
+                "size": 14428,
+                "sha256": "b54ce42f3a13767030889519ec101d08dacb3e14437ea12e8a85d4bf4e2cc7e1"
+              },
+              {
+                "name": "dfn_import_lt.spv",
+                "path": "opennr-rr.shaders-aco/dfn_import_lt.spv",
+                "size": 17332,
+                "sha256": "24bd7ab7fc833024d7bd4ff6935ed88e145da939eddbd5d6be210770437f47bf"
+              },
+              {
+                "name": "dfn_import.spv",
+                "path": "opennr-rr.shaders-aco/dfn_import.spv",
+                "size": 17216,
+                "sha256": "bb86a9700c1d4c2b8d3a5dabd2cc17be1d10e853700b59c40e22b4e34b703b8c"
+              },
+              {
+                "name": "downsample_lt.spv",
+                "path": "opennr-rr.shaders-aco/downsample_lt.spv",
+                "size": 15956,
+                "sha256": "29b31d8a7d80fe6d99fb3cacc90d3ee7f882def9482e1fc9fdf20ca4cb4c87b5"
+              },
+              {
+                "name": "downsample_tl_lt.spv",
+                "path": "opennr-rr.shaders-aco/downsample_tl_lt.spv",
+                "size": 45052,
+                "sha256": "4bff0d90f0508f94081923aed9473ff6d04b00e0d49885804907d21a315d88ff"
+              },
+              {
+                "name": "downsample_tl.spv",
+                "path": "opennr-rr.shaders-aco/downsample_tl.spv",
+                "size": 39164,
+                "sha256": "ba26fb6080cdf46088a9faa70d5775d4cacdb45cdf69e392c35a5c5a1c34275b"
+              },
+              {
+                "name": "downsample.spv",
+                "path": "opennr-rr.shaders-aco/downsample.spv",
+                "size": 15884,
+                "sha256": "20934853e20647949f485bf64e7cbce65f7f721d800b977524ff76e5a7219786"
+              },
+              {
+                "name": "enc_stage_128_128_160_f_lt.spv",
+                "path": "opennr-rr.shaders-aco/enc_stage_128_128_160_f_lt.spv",
+                "size": 136060,
+                "sha256": "c3cd45bcda4835498122b4021307003d9b0cda9f1c987bd51356af39c0eac575"
+              },
+              {
+                "name": "enc_stage_128_128_160_f.spv",
+                "path": "opennr-rr.shaders-aco/enc_stage_128_128_160_f.spv",
+                "size": 151232,
+                "sha256": "e62bdf4de66c58969b38144e23028372c46731150d816913d1111331d9f2035b"
+              },
+              {
+                "name": "enc_stage_128_128_160_fl_lt.spv",
+                "path": "opennr-rr.shaders-aco/enc_stage_128_128_160_fl_lt.spv",
+                "size": 143116,
+                "sha256": "0059594bae9f17c3b0a416f1bc730bcf4e372bcdbd37768c5b946cf9f4077640"
+              },
+              {
+                "name": "enc_stage_128_128_160_fl.spv",
+                "path": "opennr-rr.shaders-aco/enc_stage_128_128_160_fl.spv",
+                "size": 158288,
+                "sha256": "27d4999b3a62bc69d12a5ee1b25a23de4ad3e77d5a7a08201be387c786ca9f08"
+              },
+              {
+                "name": "enc_stage_160_256_0_f_lt.spv",
+                "path": "opennr-rr.shaders-aco/enc_stage_160_256_0_f_lt.spv",
+                "size": 141732,
+                "sha256": "7776fe89f89c454d7b86f75c5d6dfde9f934a052e544a210abfa4ee8321e314d"
+              },
+              {
+                "name": "enc_stage_160_256_0_f.spv",
+                "path": "opennr-rr.shaders-aco/enc_stage_160_256_0_f.spv",
+                "size": 147588,
+                "sha256": "6269ce83d7ed19a889f8df9e704de3aa946c53d5c23fd596d3ac15bd46940a6d"
+              },
+              {
+                "name": "enc_stage_160_256_0_fl_lt.spv",
+                "path": "opennr-rr.shaders-aco/enc_stage_160_256_0_fl_lt.spv",
+                "size": 148788,
+                "sha256": "d9c54a8e4d85e21450d7b7098e889c8adcba6cfc70f9e746e700241324469db1"
+              },
+              {
+                "name": "enc_stage_160_256_0_fl.spv",
+                "path": "opennr-rr.shaders-aco/enc_stage_160_256_0_fl.spv",
+                "size": 154644,
+                "sha256": "4c28aabb5d49c2ac5c86116db22658018a4c682a9414b8784d8a4dac8ed1476c"
+              },
+              {
+                "name": "enc_stage_160_256_160_f_lt.spv",
+                "path": "opennr-rr.shaders-aco/enc_stage_160_256_160_f_lt.spv",
+                "size": 155236,
+                "sha256": "a62cf369daafa7322ef92d15ef1525099f765f34445b8015deda2d6d739044c1"
+              },
+              {
+                "name": "enc_stage_160_256_160_f.spv",
+                "path": "opennr-rr.shaders-aco/enc_stage_160_256_160_f.spv",
+                "size": 160652,
+                "sha256": "958bcea5dbe037398da5a9f33211c43e78f34508657e1269e92a40a9208c5690"
+              },
+              {
+                "name": "enc_stage_160_256_160_fl_lt.spv",
+                "path": "opennr-rr.shaders-aco/enc_stage_160_256_160_fl_lt.spv",
+                "size": 162276,
+                "sha256": "dac2fa3d501a8adf88a5268cf24cd501c483d3de80bce7cc19a776f1db7a03e9"
+              },
+              {
+                "name": "enc_stage_160_256_160_fl.spv",
+                "path": "opennr-rr.shaders-aco/enc_stage_160_256_160_fl.spv",
+                "size": 167692,
+                "sha256": "6ea5ecc7712af9e18750bd86d5046a9f6da9c689701bb878e65e34e77b046f51"
+              },
+              {
+                "name": "enc_stage_64_64_96_f_lt.spv",
+                "path": "opennr-rr.shaders-aco/enc_stage_64_64_96_f_lt.spv",
+                "size": 197752,
+                "sha256": "661069802c382b7fe3223e2ca95f94a8a14bf5287294555940dc7adf9b67beb9"
+              },
+              {
+                "name": "enc_stage_64_64_96_f_lx.spv",
+                "path": "opennr-rr.shaders-aco/enc_stage_64_64_96_f_lx.spv",
+                "size": 193008,
+                "sha256": "581526d5e20ed86064dafefd513fb662c616d0d3156e07acd4cb3efcb6d42173"
+              },
+              {
+                "name": "enc_stage_64_64_96_f.spv",
+                "path": "opennr-rr.shaders-aco/enc_stage_64_64_96_f.spv",
+                "size": 160844,
+                "sha256": "35bc21c3ed713cd80296aef01cac937dc6d89d3af75a14ac20c7298fa3334073"
+              },
+              {
+                "name": "enc_stage_96_128_128_f_lt.spv",
+                "path": "opennr-rr.shaders-aco/enc_stage_96_128_128_f_lt.spv",
+                "size": 217008,
+                "sha256": "0a55e9c6dd987339cead72d4b58cf6c9c1d71590945227df0f98005dcc7a95a6"
+              },
+              {
+                "name": "enc_stage_96_128_128_f_lx.spv",
+                "path": "opennr-rr.shaders-aco/enc_stage_96_128_128_f_lx.spv",
+                "size": 215020,
+                "sha256": "888ecf02bda4ac56eba3d6fb002942ab782d76a14ea802d14d24fc54dca42420"
+              },
+              {
+                "name": "enc_stage_96_128_128_f.spv",
+                "path": "opennr-rr.shaders-aco/enc_stage_96_128_128_f.spv",
+                "size": 181468,
+                "sha256": "5c957f6303183c3f557424ccf45454b4da4636f187ffabbe37931667e5d916e3"
+              },
+              {
+                "name": "enc_stage_96_128_128_fl_lt.spv",
+                "path": "opennr-rr.shaders-aco/enc_stage_96_128_128_fl_lt.spv",
+                "size": 133456,
+                "sha256": "b193251f63af8429bc24f2569062aee7366db285cc7babf61a60d1cfb5539cd7"
+              },
+              {
+                "name": "enc_stage_96_128_128_fl.spv",
+                "path": "opennr-rr.shaders-aco/enc_stage_96_128_128_fl.spv",
+                "size": 184388,
+                "sha256": "0efa1f9c03bb0c3b6f33ef75c8c7ee0f4287cc3dea7667e20ab93611448ecb8f"
+              },
+              {
+                "name": "enc0_attr_f_lt.spv",
+                "path": "opennr-rr.shaders-aco/enc0_attr_f_lt.spv",
+                "size": 87716,
+                "sha256": "b4bb6aea5922a7256894b5773662ab3410d7ab8bf7a6f48dec6679e41bfe39c6"
+              },
+              {
+                "name": "enc0_attr_f_lx.spv",
+                "path": "opennr-rr.shaders-aco/enc0_attr_f_lx.spv",
+                "size": 87716,
+                "sha256": "b4bb6aea5922a7256894b5773662ab3410d7ab8bf7a6f48dec6679e41bfe39c6"
+              },
+              {
+                "name": "enc0_attr_f_w_lt.spv",
+                "path": "opennr-rr.shaders-aco/enc0_attr_f_w_lt.spv",
+                "size": 91500,
+                "sha256": "ae3340754702f4bc7b896f00d1de99d2867e4eb453b710296c92ced1e837b902"
+              },
+              {
+                "name": "enc0_attr_f_w_lx.spv",
+                "path": "opennr-rr.shaders-aco/enc0_attr_f_w_lx.spv",
+                "size": 91500,
+                "sha256": "ae3340754702f4bc7b896f00d1de99d2867e4eb453b710296c92ced1e837b902"
+              },
+              {
+                "name": "enc0_attr_f_w.spv",
+                "path": "opennr-rr.shaders-aco/enc0_attr_f_w.spv",
+                "size": 86624,
+                "sha256": "7e4f70947444eaf10de718a16d44a19ccbfe16cedb58e7790214e53ac65c5c63"
+              },
+              {
+                "name": "enc0_attr_f.spv",
+                "path": "opennr-rr.shaders-aco/enc0_attr_f.spv",
+                "size": 86748,
+                "sha256": "1f295c5c8eba523011ef3d3576a15c54ec0b65f191d2123a2b24cc4fd7225a2c"
+              },
+              {
+                "name": "enc0_stage_32_64_f_lt.spv",
+                "path": "opennr-rr.shaders-aco/enc0_stage_32_64_f_lt.spv",
+                "size": 261052,
+                "sha256": "04ddf1ecfff51ed05f6232aa802946b51e2b56bcd1d5cee56d5a46917a33eeb8"
+              },
+              {
+                "name": "enc0_stage_32_64_f_lx.spv",
+                "path": "opennr-rr.shaders-aco/enc0_stage_32_64_f_lx.spv",
+                "size": 261628,
+                "sha256": "317b1b1a558c58c3055d35a0f100093bfd75603ea715459d3668f21a7e061d53"
+              },
+              {
+                "name": "enc0_stage_32_64_f_w_lt.spv",
+                "path": "opennr-rr.shaders-aco/enc0_stage_32_64_f_w_lt.spv",
+                "size": 261052,
+                "sha256": "04ddf1ecfff51ed05f6232aa802946b51e2b56bcd1d5cee56d5a46917a33eeb8"
+              },
+              {
+                "name": "enc0_stage_32_64_f_w_lx.spv",
+                "path": "opennr-rr.shaders-aco/enc0_stage_32_64_f_w_lx.spv",
+                "size": 261628,
+                "sha256": "317b1b1a558c58c3055d35a0f100093bfd75603ea715459d3668f21a7e061d53"
+              },
+              {
+                "name": "enc0_stage_32_64_f_w.spv",
+                "path": "opennr-rr.shaders-aco/enc0_stage_32_64_f_w.spv",
+                "size": 224700,
+                "sha256": "ff5086643b469f806daa12d6acffa48cde8cf706094f0414dd831eadc1ef3347"
+              },
+              {
+                "name": "enc0_stage_32_64_f.spv",
+                "path": "opennr-rr.shaders-aco/enc0_stage_32_64_f.spv",
+                "size": 227900,
+                "sha256": "0ab70656f25411786039febbbd21a76b90b14c91a60e87c2b412ce64c4f3a24b"
+              },
+              {
+                "name": "enc0_stage_32_64_k32_f_lt.spv",
+                "path": "opennr-rr.shaders-aco/enc0_stage_32_64_k32_f_lt.spv",
+                "size": 253864,
+                "sha256": "8070a11ecaf193f417b1574d029491680aa55ade00734f072b4ec603fbe9fbff"
+              },
+              {
+                "name": "enc0_stage_32_64_k32_f_lx.spv",
+                "path": "opennr-rr.shaders-aco/enc0_stage_32_64_k32_f_lx.spv",
+                "size": 254440,
+                "sha256": "e89d594a043dafea711f1178c3a59bf291cbfe9419183092bc2cccf7362b8e4e"
+              },
+              {
+                "name": "ingest.spv",
+                "path": "opennr-rr.shaders-aco/ingest.spv",
+                "size": 18332,
+                "sha256": "39103b6722bc1057fee396dbe08ec5116db7793c78f32749ac92d085f88f7656"
+              },
+              {
+                "name": "pack.spv",
+                "path": "opennr-rr.shaders-aco/pack.spv",
+                "size": 14496,
+                "sha256": "fb58566c1580e13c5cbd8a3b5edd1ece0717cb41e6dfeecb10298bdb960a26fc"
+              },
+              {
+                "name": "pooled_history2_lt.spv",
+                "path": "opennr-rr.shaders-aco/pooled_history2_lt.spv",
+                "size": 4232,
+                "sha256": "e4e5fa719f38eb59ab98415c5230f6e6a36d98e7c4831420c5010130b08e3fce"
+              },
+              {
+                "name": "pooled_history2.spv",
+                "path": "opennr-rr.shaders-aco/pooled_history2.spv",
+                "size": 8888,
+                "sha256": "ca3130b952d9248c43f5854cddd1339ed461e92f2d9e3058e31a7e52702f5ff1"
+              },
+              {
+                "name": "post_dlt_f_lt.spv",
+                "path": "opennr-rr.shaders-aco/post_dlt_f_lt.spv",
+                "size": 70468,
+                "sha256": "7cfcfa1cb6323084ce2002a4f209faccd575e758bb2945500c70c268d6e2136f"
+              },
+              {
+                "name": "post_dlt_f_lx.spv",
+                "path": "opennr-rr.shaders-aco/post_dlt_f_lx.spv",
+                "size": 70416,
+                "sha256": "4eccccdb30f73199bacf1e48964302f917a6fa4bc73292e3acc52f2c91fc239b"
+              },
+              {
+                "name": "post_dlt_f.spv",
+                "path": "opennr-rr.shaders-aco/post_dlt_f.spv",
+                "size": 73928,
+                "sha256": "c8ec62e1f3a740cba2f839ceebd715062aeaefb58c6a918cbd8dc64172e491ba"
+              },
+              {
+                "name": "post_f_lt.spv",
+                "path": "opennr-rr.shaders-aco/post_f_lt.spv",
+                "size": 63860,
+                "sha256": "849572f0028b4ecdcc19cf513db535206a4c84cb29340efc0863ed8199d34fb0"
+              },
+              {
+                "name": "post_f_lx.spv",
+                "path": "opennr-rr.shaders-aco/post_f_lx.spv",
+                "size": 63808,
+                "sha256": "2c29e1fcedb9d03f5330f2d776c2fd4eafebda4bf11f5618c64c4c86c6ba1156"
+              },
+              {
+                "name": "post_f.spv",
+                "path": "opennr-rr.shaders-aco/post_f.spv",
+                "size": 63624,
+                "sha256": "401a3bdda32487c02d78078c62ae69a53ddaf09d4f0ffba383e66d3f5659896c"
+              },
+              {
+                "name": "post_tile.spv",
+                "path": "opennr-rr.shaders-aco/post_tile.spv",
+                "size": 7440,
+                "sha256": "c9514c86dff8f25ffb8cfc6a1485288ae7f99b2c4e5611a50d676c8bdb69ff9b"
+              },
+              {
+                "name": "selftest_tex.spv",
+                "path": "opennr-rr.shaders-aco/selftest_tex.spv",
+                "size": 2868,
+                "sha256": "66c79aa45a6b9040f0ee6bef0d9b37bad69223ec99be1af3b94405ff830a206a"
+              },
+              {
+                "name": "selftest.spv",
+                "path": "opennr-rr.shaders-aco/selftest.spv",
+                "size": 1960,
+                "sha256": "d35838d2d0303901f2db5601bfb3aafd364bfa491bce29e0b0523872e1bd6e00"
+              },
               {
                 "name": "ae.spv",
                 "path": "opennr-rr.shaders/ae.spv",
                 "size": 9924,
                 "sha256": "24e1376b406d56f748e85bef1b729df1257772b67ec5484408e9685b46373d6c"
+              },
+              {
+                "name": "clear_range.spv",
+                "path": "opennr-rr.shaders/clear_range.spv",
+                "size": 2612,
+                "sha256": "e6a793248d9b119713c35c12218f35d382f46a12e5fb19b61aaf64f22811df9f"
               },
               {
                 "name": "d3d_ae.spv",
@@ -5577,26 +7503,26 @@
               {
                 "name": "post_dlt_f_lt.spv",
                 "path": "opennr-rr.shaders/post_dlt_f_lt.spv",
-                "size": 71872,
-                "sha256": "9fb2b366b0bd9d2109cf4afc1af450a7b4fa36e34a3ddc22fb6adfe2bc47d3bf"
+                "size": 72000,
+                "sha256": "9db114cb9f1d2f600c2b25429a2655b6f653ac167b61680522c8e16e7b8ae054"
               },
               {
                 "name": "post_dlt_f.spv",
                 "path": "opennr-rr.shaders/post_dlt_f.spv",
-                "size": 73800,
-                "sha256": "d2edd3dc5d42f85b3da8e906565e5090a59583e479ba073dba2323936eeb327a"
+                "size": 73928,
+                "sha256": "c8ec62e1f3a740cba2f839ceebd715062aeaefb58c6a918cbd8dc64172e491ba"
               },
               {
                 "name": "post_f_lt.spv",
                 "path": "opennr-rr.shaders/post_f_lt.spv",
-                "size": 59176,
-                "sha256": "995c87b66ac9de5002ff8d6f1a778ee6899b4076fa08bd4d9532178509eb2537"
+                "size": 59304,
+                "sha256": "84c858b8a634b39ceeb915e6960405536e823b6d0fef64b75d89f27ddf6f1d7d"
               },
               {
                 "name": "post_f.spv",
                 "path": "opennr-rr.shaders/post_f.spv",
-                "size": 63496,
-                "sha256": "8747aed441acd9c3b6f84613a12093f5ed1ed9d1aed23d9c8c7bcaaa8381d4fd"
+                "size": 63624,
+                "sha256": "401a3bdda32487c02d78078c62ae69a53ddaf09d4f0ffba383e66d3f5659896c"
               },
               {
                 "name": "post_tile.spv",
@@ -5607,8 +7533,8 @@
               {
                 "name": "selftest_tex.spv",
                 "path": "opennr-rr.shaders/selftest_tex.spv",
-                "size": 2428,
-                "sha256": "a3c15a053c259f823f4aeb61757bb522533887a5eafd794e424d9db43a76a42d"
+                "size": 2868,
+                "sha256": "66c79aa45a6b9040f0ee6bef0d9b37bad69223ec99be1af3b94405ff830a206a"
               },
               {
                 "name": "selftest.spv",
@@ -5619,19 +7545,19 @@
               {
                 "name": "OpenNrRrRuntime.dll",
                 "path": "OpenNrRrRuntime.dll",
-                "size": 449536,
-                "sha256": "8dad9c4cf2eac590681fd6ed297c7556909ffdf090cab16ff52e91c5459ace24"
+                "size": 1115136,
+                "sha256": "a4a7ad9faed5835fcb5df1938bb51f44f75818272da90bc5f64d719ce86ed10a"
               }
             ]
           },
           "openrr-gfx11": {
-            "version": "0.1.7",
+            "version": "0.1.8",
             "files": [
               {
-                "name": "openrr-gfx11-0.1.7.zip",
-                "size": 4880735,
-                "sha256": "c436a62fd54f250f6c132ef837ce773ab5351c5e9fd1642c16d8701add3d04b2",
-                "url": "https://huggingface.co/datasets/zmodelerlover/amd-nr/resolve/main/openrr/0.1.7/openrr-gfx11-0.1.7.zip"
+                "name": "openrr-gfx11-0.1.8.zip",
+                "size": 4882146,
+                "sha256": "96b86bdb2b494715f6d7017287c12ec12a5745ac8edddba602f857749d0a9f94",
+                "url": "https://huggingface.co/datasets/zmodelerlover/amd-nr/resolve/main/openrr/0.1.8/openrr-gfx11-0.1.8.zip"
               }
             ],
             "extract": [
@@ -5640,6 +7566,12 @@
                 "path": "opennr-rr.shaders-gfx11/ae.spv",
                 "size": 9924,
                 "sha256": "24e1376b406d56f748e85bef1b729df1257772b67ec5484408e9685b46373d6c"
+              },
+              {
+                "name": "clear_range.spv",
+                "path": "opennr-rr.shaders-gfx11/clear_range.spv",
+                "size": 2612,
+                "sha256": "e6a793248d9b119713c35c12218f35d382f46a12e5fb19b61aaf64f22811df9f"
               },
               {
                 "name": "d3d_ae.spv",
@@ -6154,26 +8086,26 @@
               {
                 "name": "post_dlt_f_lt.spv",
                 "path": "opennr-rr.shaders-gfx11/post_dlt_f_lt.spv",
-                "size": 71872,
-                "sha256": "9fb2b366b0bd9d2109cf4afc1af450a7b4fa36e34a3ddc22fb6adfe2bc47d3bf"
+                "size": 71808,
+                "sha256": "ee54476c67c8048a40cb2e623dcffc53c3ab173699046bfbf553bff6d43cfad5"
               },
               {
                 "name": "post_dlt_f.spv",
                 "path": "opennr-rr.shaders-gfx11/post_dlt_f.spv",
-                "size": 73800,
-                "sha256": "d2edd3dc5d42f85b3da8e906565e5090a59583e479ba073dba2323936eeb327a"
+                "size": 73928,
+                "sha256": "c8ec62e1f3a740cba2f839ceebd715062aeaefb58c6a918cbd8dc64172e491ba"
               },
               {
                 "name": "post_f_lt.spv",
                 "path": "opennr-rr.shaders-gfx11/post_f_lt.spv",
-                "size": 59176,
-                "sha256": "995c87b66ac9de5002ff8d6f1a778ee6899b4076fa08bd4d9532178509eb2537"
+                "size": 59112,
+                "sha256": "a6c8cd5670bf413e46f3aefd6fc2b56a91f62f4299e5fc1b0db281329fd94692"
               },
               {
                 "name": "post_f.spv",
                 "path": "opennr-rr.shaders-gfx11/post_f.spv",
-                "size": 63496,
-                "sha256": "8747aed441acd9c3b6f84613a12093f5ed1ed9d1aed23d9c8c7bcaaa8381d4fd"
+                "size": 63624,
+                "sha256": "401a3bdda32487c02d78078c62ae69a53ddaf09d4f0ffba383e66d3f5659896c"
               },
               {
                 "name": "post_tile.spv",
@@ -6184,8 +8116,8 @@
               {
                 "name": "selftest_tex.spv",
                 "path": "opennr-rr.shaders-gfx11/selftest_tex.spv",
-                "size": 2428,
-                "sha256": "a3c15a053c259f823f4aeb61757bb522533887a5eafd794e424d9db43a76a42d"
+                "size": 2868,
+                "sha256": "66c79aa45a6b9040f0ee6bef0d9b37bad69223ec99be1af3b94405ff830a206a"
               },
               {
                 "name": "selftest.spv",
