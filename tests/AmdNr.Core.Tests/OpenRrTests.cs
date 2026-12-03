@@ -12,11 +12,11 @@ public class OpenRrTests
     private static readonly string[] Files =
         [Work.OpenRrRuntimeName, "opennr-rr.shaders/rr_enc0.spv", "opennr-rr.shaders/rr_post_fl.spv"];
 
-    private static (string Dir, PayloadPins Pins) Payloads(string tag, bool dlssd = true)
+    private static (string Dir, PayloadPins Pins) Payloads(string tag, bool dlssd = true, string[]? more = null)
     {
         var (dir, pins) = OptiScalerRouteTests.Payloads(tag, "0.5.4-amd-nr");
         var files = new Dictionary<string, string>(StringComparer.Ordinal);
-        foreach (var path in Files)
+        foreach (var path in Files.Concat(more ?? []))
         {
             var bytes = Encoding.UTF8.GetBytes($"stand-in {path}");
             Directory.CreateDirectory(Path.GetDirectoryName(Path.Combine(dir, path))!);
@@ -61,6 +61,34 @@ public class OpenRrTests
         Assert.False(Engine.IsAllowed("opennr-rr/shaders/notes.txt"));
         Assert.Equal("opennr-rr/shaders/rr_enc0.spv", Work.OpenRrDestination("opennr-rr.shaders/rr_enc0.spv"));
         Assert.Null(Work.OpenRrDestination(DlssdPayload));
+    }
+
+    [Fact]
+    public void TheAcoSetAndItsRecordsGoInAndComeOut()
+    {
+        Assert.True(Engine.IsAllowed("opennr-rr/shaders-aco/rr_enc0.spv"));
+        Assert.True(Engine.IsAllowed("opennr-rr/aco/gfx1201/openrr-d3d12-v1/00b773f70effa8b6.nrp"));
+        Assert.True(Engine.IsAllowed("opennr-rr/aco/THEAUTOMATIC-PERMISSION.md"));
+        Assert.False(Engine.IsAllowed("opennr-rr/aco/gfx1201/other/x.nrp"));
+        Assert.Equal("opennr-rr/aco/gfx1200/openrr-d3d12-v1/manifest.msgpack",
+            Work.OpenRrDestination("opennr-rr.aco.gfx1200.openrr-d3d12-v1/manifest.msgpack"));
+        Assert.Null(Work.OpenRrDestination("opennr-rr.aco/x/y.nrp"));
+
+        var game = Game("rr-aco", "310.9.1.0");
+        var (src, pins) = Payloads("rr-aco", more: ["opennr-rr.shaders-aco/rr_enc0.spv", "opennr-rr.aco/THEAUTOMATIC-PERMISSION.md",
+            "opennr-rr.aco.gfx1200.openrr-d3d12-v1/manifest.msgpack", "opennr-rr.aco.gfx1201.openrr-d3d12-v1/00b773f70effa8b6.nrp"]);
+        pins.OpenRr = true;
+        var report = Work.Install(game, src, Preset.OptiScaler, pins);
+        Assert.False(report.Failed, report.ToLog("install"));
+        Assert.True(File.Exists(Path.Combine(game, "opennr-rr", "shaders-aco", "rr_enc0.spv")));
+        Assert.True(File.Exists(Path.Combine(game, "opennr-rr", "aco", "THEAUTOMATIC-PERMISSION.md")));
+        Assert.True(File.Exists(Path.Combine(game, "opennr-rr", "aco", "gfx1200", "openrr-d3d12-v1", "manifest.msgpack")));
+        Assert.True(File.Exists(Path.Combine(game, "opennr-rr", "aco", "gfx1201", "openrr-d3d12-v1", "00b773f70effa8b6.nrp")));
+
+        pins.OpenRr = false;
+        var off = Work.Install(game, src, Preset.OptiScaler, pins);
+        Assert.False(off.Failed, off.ToLog("off"));
+        Assert.False(Directory.Exists(Path.Combine(game, "opennr-rr")));
     }
 
     [Fact]

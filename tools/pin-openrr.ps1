@@ -10,6 +10,9 @@
       OpenNrRrRuntime.dll
       opennr-rr\shaders\*.spv
       opennr-rr\shaders-gfx11\*.spv   (RX 7000 kernels, OpenRR 0.1.6 on; optional)
+      opennr-rr\shaders-aco\*.spv     (the ACO set, OpenRR 0.1.8 on; optional, with what follows)
+      opennr-rr\aco\gfx1200\openrr-d3d12-v1\*, opennr-rr\aco\gfx1201\openrr-d3d12-v1\*   (its records)
+      opennr-rr\aco\*                 (plain files beside them: the records' grant)
 
   Anything else there (INSTALAR.txt, notes) is ignored. What this does:
 
@@ -66,6 +69,21 @@ function Kernels($dir, $payload) {
     $k | ForEach-Object { [pscustomobject]@{ Path = "$payload/$($_.Name)"; File = $_.FullName } }
 }
 
+# plain files of one folder, any kind, under a payload folder (the ACO records and the text beside them)
+function Plain($dir, $payload) {
+    $k = @(Get-ChildItem -LiteralPath $dir -File)
+    if ($k.Count -eq 0) { Fail "$dir has no files" }
+    if ($k | Where-Object { $_.Name.Length -gt 96 }) { Fail "$dir has a name longer than 96" }
+    $k | ForEach-Object { [pscustomobject]@{ Path = "$payload/$($_.Name)"; File = $_.FullName } }
+}
+$aco = @()
+if (Test-Path -LiteralPath (Join-Path $From 'opennr-rr\shaders-aco')) {
+    $aco = @(Kernels (Join-Path $From 'opennr-rr\shaders-aco') 'opennr-rr.shaders-aco') + @(Plain (Join-Path $From 'opennr-rr\aco') 'opennr-rr.aco')
+    foreach ($gpu in 'gfx1200', 'gfx1201') {
+        $aco += Plain (Join-Path $From "opennr-rr\aco\$gpu\openrr-d3d12-v1") "opennr-rr.aco.$gpu.openrr-d3d12-v1"
+    }
+}
+
 New-Item -ItemType Directory -Force -Path $Out | Out-Null
 $stamp = [DateTimeOffset]::new(2026, 1, 1, 0, 0, 0, [TimeSpan]::Zero)
 # a component: the archive in <Out> and every file in it, under the payload paths, at openrr/<version>/ in the dataset
@@ -100,7 +118,7 @@ $target = @($m.releases.optiscaler) | Where-Object { $_.version -eq $Release } |
 if (-not $target) { Fail "releases.optiscaler has no $Release. Run tools/pin-optiscaler.ps1 with its archive first" }
 $uploads = @()
 $target.components | Add-Member -NotePropertyName openrr -NotePropertyValue (Pack "openrr-$Version.zip" (
-    @([pscustomobject]@{ Path = 'OpenNrRrRuntime.dll'; File = $runtime }) + @(Kernels (Join-Path $From 'opennr-rr\shaders') 'opennr-rr.shaders'))) -Force
+    @([pscustomobject]@{ Path = 'OpenNrRrRuntime.dll'; File = $runtime }) + @(Kernels (Join-Path $From 'opennr-rr\shaders') 'opennr-rr.shaders') + $aco)) -Force
 # RX 7000 kernels (OpenRR 0.1.6 on): a component of their own, which only the installers that know it ask for
 $gfx11 = Join-Path $From 'opennr-rr\shaders-gfx11'
 if (Test-Path -LiteralPath $gfx11) {

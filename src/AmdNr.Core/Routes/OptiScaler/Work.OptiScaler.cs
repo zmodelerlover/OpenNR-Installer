@@ -35,7 +35,7 @@ public static partial class Work
         // A 32-bit game's, after what is inside it (Work.Mochizuki takes dlssnr-amd).
         "OptiScaler64/OptiScaler/D3D12_OptiScaler", "OptiScaler64/OptiScaler", "OptiScaler64/experimental_lighting", "OptiScaler64/dlssnr-amd", "OptiScaler64/person-model", "OptiScaler64",
         // Person protection, WrongGPU's plugin and settings folders, OpenRR's kernels, OpenSR's and OpenFG's (deepest first).
-        "person-model", "plugins", "WrongGPU", "opennr-rr/shaders", "opennr-rr/shaders-gfx11", "opennr-rr", .. Engine.OpenSrFgFolders.Reverse(),
+        "person-model", "plugins", "WrongGPU", .. Engine.OpenRrAcoFolders, "opennr-rr/shaders", "opennr-rr/shaders-gfx11", "opennr-rr/shaders-aco", "opennr-rr", .. Engine.OpenSrFgFolders.Reverse(),
     ];
 
     /// <summary>Person protection's folder beside OptiScaler (0.5.4 on), with its slash.</summary>

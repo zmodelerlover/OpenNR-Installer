@@ -304,14 +304,15 @@ public static partial class Engine
         }
         if (IsMochizukiData(name)) return true;
         if (IsHexNeuralData(name)) return true;
-        if (name.LastIndexOf('/') is > 0 and var cut && OpenSrFgFolders.Contains(name[..cut], StringComparer.Ordinal))
+        if (name.LastIndexOf('/') is > 0 and var cut
+            && (OpenSrFgFolders.Contains(name[..cut], StringComparer.Ordinal) || OpenRrAcoFolders.Contains(name[..cut], StringComparer.Ordinal)))
         {
             var plain = name[(cut + 1)..];
             return plain.Length is > 0 and <= 96 && plain is not ("." or "..") && plain.IndexOfAny(Path.GetInvalidFileNameChars()) < 0;
         }
-        if (name.StartsWith(OpenRrShaders, StringComparison.Ordinal) || name.StartsWith(OpenRrShadersGfx11, StringComparison.Ordinal))
+        if (new[] { OpenRrShaders, OpenRrShadersGfx11, OpenRrShadersAco }.FirstOrDefault(f => name.StartsWith(f, StringComparison.Ordinal)) is { } kernels)
         {
-            var spv = name[(name.StartsWith(OpenRrShaders, StringComparison.Ordinal) ? OpenRrShaders : OpenRrShadersGfx11).Length..];
+            var spv = name[kernels.Length..];
             return spv.Length is > 4 and <= 96 && spv.EndsWith(".spv", StringComparison.Ordinal)
                    && spv.IndexOfAny(Path.GetInvalidFileNameChars()) < 0;
         }
@@ -364,6 +365,14 @@ public static partial class Engine
 
     /// <summary>Where OpenRR's RX 7000 kernels go, beside <see cref="OpenRrShaders"/>, with its slash.</summary>
     public const string OpenRrShadersGfx11 = "opennr-rr/shaders-gfx11/";
+
+    /// <summary>Where OpenRR's ACO kernel set goes (OpenRR 0.1.8 on), with its slash.</summary>
+    public const string OpenRrShadersAco = "opennr-rr/shaders-aco/";
+
+    /// <summary>The folders of the ACO records that go with <see cref="OpenRrShadersAco"/> (TheAutomatic's, under his
+    /// written grant beside them), deepest first: every plain file in them is OpenRR's.</summary>
+    public static readonly string[] OpenRrAcoFolders =
+        ["opennr-rr/aco/gfx1200/openrr-d3d12-v1", "opennr-rr/aco/gfx1201/openrr-d3d12-v1", "opennr-rr/aco/gfx1200", "opennr-rr/aco/gfx1201", "opennr-rr/aco"];
 
     /// <summary>The folders OpenSR's and OpenFG's files go in beside their runtimes, deepest last: every plain file in
     /// them is theirs (Work.OpenSrFg.cs).</summary>
