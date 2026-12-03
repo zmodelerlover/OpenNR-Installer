@@ -142,7 +142,8 @@ public static partial class Work
     public static bool OpenFgBringsDlssg(string gameDir, PayloadPins pins) =>
         pins.Dlssg.Length > 0 && (IsX86(gameDir) || OpenFgDlssg(gameDir).Count == 0);
 
-    private static bool IsX86(string gameDir) =>
+    /// <summary>A 32-bit game: OpenFG runs there in the x64 host, experimental.</summary>
+    public static bool IsX86(string gameDir) =>
         ResolveSource(gameDir) is { Length: > 0 } dir && Directory.Exists(dir) && GraphicsDetector.Detect(dir).Width == Route.X86;
 
     private static void NoteOpenFg(string dir, PayloadPins pins, bool x86, Report report)

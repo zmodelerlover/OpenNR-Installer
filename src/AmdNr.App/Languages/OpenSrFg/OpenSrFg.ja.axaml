@@ -18,6 +18,7 @@
   <sys:String x:Key="Str.OpenSrMissingLine">このゲームには見つかりません：OpenSR は、ゲームが DLSS 310.5 以降を持っている場合にのみ動きます。</sys:String>
   <sys:String x:Key="Str.OpenFgToggle">OpenFG (DLSS Frame Generation, RX 9000)</sys:String>
   <sys:String x:Key="Str.OpenFgToggleRx7000">OpenFG (DLSS Frame Generation, RX 7000, 実験的)</sys:String>
+  <sys:String x:Key="Str.OpenFgToggleX86">OpenFG (DLSS Frame Generation, 32ビット, 実験的)</sys:String>
   <sys:String x:Key="Str.OpenFgNote">チェックするまでオフ。OpenFG は私たち独自の DLSS Frame Generation ランタイムで、OptiScaler の隣に入ります（OpenFgRuntime.dll と openfg\）。ネットワークはゲーム自身の nvngx_dlssg.dll から作られます。ないゲームでは、NVIDIA 製のもの（約 7 MB、一度だけダウンロード）が OptiScaler のフォルダーに入ります。既定ではゲーム自身の DLSS Frame Generation として動くので、ゲーム内でオンにしてください。DLSS Frame Generation のないゲームでは、タイトルのメニューがゲームのアップスケーラーから 2X～6X を取ります（上級者向け）。danielblnc の DLSS-FG とは併用できません。チェックしなければ入りません。</sys:String>
   <sys:String x:Key="Str.OpenFgNoteRx7000">チェックするまでオフ。RX 7000 と RDNA3 / RDNA 3.5 のグラフィックスでは実験的：OpenFG はこれらの GPU 向けに作ったネットワーク（openfg\net-gfx11\）を動かします。これらのカードでのゲーム内テストはまだです。ネットワークは RX 9000 と同じく nvngx_dlssg.dll から作られます。起動しない場合は OptiScaler.log に理由が出ます。</sys:String>
   <sys:String x:Key="Str.OpenFgModeTip">OpenFG がフレームを取る元：DLSS-FG はゲーム自身の DLSS Frame Generation です。2X～6X は、それを持たないゲーム向けに、ゲームのアップスケーラーから来ます（上級者向け）</sys:String>

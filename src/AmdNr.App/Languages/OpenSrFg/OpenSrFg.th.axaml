@@ -18,6 +18,7 @@
   <sys:String x:Key="Str.OpenSrMissingLine">ไม่พบในเกมนี้: OpenSR ทำงานเฉพาะในเกมที่มาพร้อม DLSS 310.5 ขึ้นไป</sys:String>
   <sys:String x:Key="Str.OpenFgToggle">OpenFG (DLSS Frame Generation, RX 9000)</sys:String>
   <sys:String x:Key="Str.OpenFgToggleRx7000">OpenFG (DLSS Frame Generation, RX 7000, ทดลอง)</sys:String>
+  <sys:String x:Key="Str.OpenFgToggleX86">OpenFG (DLSS Frame Generation, 32 บิต, ทดลอง)</sys:String>
   <sys:String x:Key="Str.OpenFgNote">ปิดอยู่จนกว่าจะติ๊ก OpenFG ซึ่งเป็นรันไทม์ DLSS Frame Generation ของเราเอง จะอยู่ข้าง OptiScaler (OpenFgRuntime.dll และ openfg\) สร้างเครือข่ายจาก nvngx_dlssg.dll ของตัวเกมเอง ส่วนเกมที่ไม่มีไฟล์นี้ ไฟล์ของ NVIDIA เอง (ประมาณ 7 MB ดาวน์โหลดครั้งเดียว) จะอยู่ในโฟลเดอร์ OptiScaler ตามค่าเริ่มต้นจะทำงานเป็น DLSS Frame Generation ของเกม: ให้เปิดในเกม สำหรับเกมที่ไม่มี DLSS Frame Generation เมนูในชื่อเรื่องจะใช้ 2X ถึง 6X จากอัปสเกลเลอร์ของเกมแทน (ขั้นสูง) ใช้ร่วมกับ DLSS-FG ของ danielblnc ไม่ได้ ถ้าไม่ติ๊กก็จะไม่ถูกติดตั้ง</sys:String>
   <sys:String x:Key="Str.OpenFgNoteRx7000">ปิดอยู่จนกว่าจะติ๊ก ทดลองบน RX 7000 และกราฟิก RDNA3 / RDNA 3.5: OpenFG ใช้เครือข่ายที่สร้างมาสำหรับ GPU เหล่านี้ (openfg\net-gfx11\) และยังไม่เคยทดลองในเกมบนการ์ดแบบนี้ สร้างเครือข่ายจาก nvngx_dlssg.dll เหมือนบน RX 9000 ถ้าไม่เริ่มทำงาน OptiScaler.log จะบอกสาเหตุ</sys:String>
   <sys:String x:Key="Str.OpenFgModeTip">OpenFG เอาเฟรมมาจากไหน: DLSS-FG คือ DLSS Frame Generation ของตัวเกมเอง ส่วน 2X ถึง 6X มาจากอัปสเกลเลอร์ของเกม สำหรับเกมที่ไม่มี (ขั้นสูง)</sys:String>

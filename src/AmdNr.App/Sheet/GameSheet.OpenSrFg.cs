@@ -69,7 +69,8 @@ public partial class GameSheet
             tile.IsVisible = shown;
             tile.BoxEnabled = offered;
             tile.IsChecked = offered && (sr ? card.Entry.OpenSr : card.Entry.OpenFg) == true;
-            tile.Title = Ui.Text(SrFgRx7000 ? $"Str.{name}ToggleRx7000" : $"Str.{name}Toggle");
+            tile.Title = Ui.Text(!sr && Work.IsX86(target) ? "Str.OpenFgToggleX86"
+                : SrFgRx7000 ? $"Str.{name}ToggleRx7000" : $"Str.{name}Toggle");
             tile.Note = Ui.Text(SrFgRx7000 ? $"Str.{name}NoteRx7000" : $"Str.{name}Note");
             var (chip, kind, line, status) = block != SrFgBlock.None ? (Ui.Text("Str.SrFgApiChip"), "err", Ui.Text($"Str.{name}ApiLine"), "")
                 : sr ? OpenSrLine(target) : OpenFgLine(target, multiplier);
