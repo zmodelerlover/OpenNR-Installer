@@ -21,6 +21,27 @@ public static class AppUpdater
     /// </summary>
     public const string OldSuffix = ".old";
 
+    /// <summary>The public half of the key a release's SHA256SUMS.txt is signed with (ECDSA P-256 over
+    /// SHA-256, tools/sign-sums.ps1). The hash only says the exe is the one the sums name; the
+    /// signature says the sums came from whoever holds the private key, which a GitHub token alone
+    /// does not give.</summary>
+    public const string SumsKey = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEt90ndWuymXKXZ3Ruu6jsu9pSzqFYgpoAavvzkvbaa8tkmlfsihoV6H7sevMK0/uSb2N7ilIRCb9KufvKKHft7g==";
+
+    /// <summary>Whether `signature` (base64) signs these exact sums bytes with <paramref name="key"/>.</summary>
+    public static bool VerifySums(byte[] sums, string signature, string key = SumsKey)
+    {
+        try
+        {
+            using var ec = ECDsa.Create();
+            ec.ImportSubjectPublicKeyInfo(Convert.FromBase64String(key), out _);
+            return ec.VerifyData(sums, Convert.FromBase64String(signature.Trim()), HashAlgorithmName.SHA256);
+        }
+        catch (Exception e) when (e is FormatException or CryptographicException)
+        {
+            return false;
+        }
+    }
+
     /// <summary>Whether these bytes are what the release says that file is. `sums` is the
     /// SHA256SUMS.txt the release publishes, in the shape sha256sum writes.</summary>
     public static bool Verify(byte[] bytes, string sums, string name)

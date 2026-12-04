@@ -13,7 +13,8 @@ public sealed record AppRelease(string Version, string Notes, string Url,
     /// Without the pin there is nothing to check the download against, and an update that runs
     /// unverified bytes is worse than one the person fetches by hand.</summary>
     public bool CanSelfUpdate =>
-        Assets.ContainsKey(AppUpdate.ExeAsset) && Assets.ContainsKey(AppUpdate.SumsAsset);
+        Assets.ContainsKey(AppUpdate.ExeAsset) && Assets.ContainsKey(AppUpdate.SumsAsset) &&
+        Assets.ContainsKey(AppUpdate.SigAsset);
 
     /// <summary>The button says what pressing it does: download and install here, or send the
     /// person to GitHub for a release this cannot verify. v0.5.0 said "Open the releases page" on
@@ -97,6 +98,7 @@ public static class AppUpdate
 
     public const string ExeAsset = "OpenNR-Installer.exe";
     public const string SumsAsset = "SHA256SUMS.txt";
+    public const string SigAsset = "SHA256SUMS.txt.sig";
 
     /// <summary>Fetches the new executable and checks it against the sums the same release
     /// publishes, then puts it beside the running one. Returns where it landed.
@@ -110,7 +112,11 @@ public static class AppUpdate
         Engine.Require(release.CanSelfUpdate,
             "That release does not publish the file and the hashes this would need. Use the link instead.");
 
-        var sums = await http.GetStringAsync(release.Assets[SumsAsset], cancel);
+        var sumsBytes = await http.GetByteArrayAsync(release.Assets[SumsAsset], cancel);
+        var signature = await http.GetStringAsync(release.Assets[SigAsset], cancel);
+        Engine.Require(AppUpdater.VerifySums(sumsBytes, signature),
+            "The update's SHA256SUMS.txt is not signed by the key this app trusts. Nothing was downloaded.");
+        var sums = System.Text.Encoding.UTF8.GetString(sumsBytes);
 
         // The client's timeout ends at the headers, so a body that goes quiet is ended by this, re-armed
         // by every read -- the same minute the payload downloads get. Without it the button sat at

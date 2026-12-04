@@ -84,6 +84,21 @@ if (-not $latest) {
                 if ($got -eq $want) { Ok "$name on the release is the exe that was built" }
                 else { Bad "$name on the release is NOT the exe that was built; a stale upload is live" }
             }
+            # From v1.0.2 the installer updates itself only from sums signed with the key in AppUpdater.SumsKey.
+            gh release download $latest --repo $Repo --pattern 'SHA256SUMS.txt*' --dir $dir 2>$null
+            $sums = Join-Path $dir 'SHA256SUMS.txt'
+            if (-not (Test-Path "$sums.sig")) { Bad "the release has no SHA256SUMS.txt.sig (tools/sign-sums.ps1)" }
+            elseif ($PSVersionTable.PSVersion.Major -lt 7) { Bad 'run this with pwsh 7 to check SHA256SUMS.txt.sig' }
+            else {
+                $src = Get-Content (Join-Path $root 'src/AmdNr.Core/Payload/AppUpdater.cs') -Raw
+                $pub = [regex]::Match($src, 'SumsKey = "([^"]+)"').Groups[1].Value
+                $ec = [System.Security.Cryptography.ECDsa]::Create()
+                $ec.ImportSubjectPublicKeyInfo([Convert]::FromBase64String($pub), [ref]0)
+                $sig = [Convert]::FromBase64String((Get-Content "$sums.sig" -Raw).Trim())
+                if ($ec.VerifyData([IO.File]::ReadAllBytes($sums), $sig, [System.Security.Cryptography.HashAlgorithmName]::SHA256)) {
+                    Ok 'SHA256SUMS.txt.sig verifies with AppUpdater.SumsKey'
+                } else { Bad 'SHA256SUMS.txt.sig does not verify with AppUpdater.SumsKey' }
+            }
         } finally { Remove-Item $dir -Recurse -Force -ErrorAction SilentlyContinue }
     }
 }
