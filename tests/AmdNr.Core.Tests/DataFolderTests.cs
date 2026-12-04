@@ -171,6 +171,21 @@ public sealed class DataFolderTests : IDisposable
         Assert.False(Directory.Exists(Path.Combine(Home, "cache")));
     }
 
+    /// <summary>A fresh install moved before anything was made, onto a drive that is not empty: the folder the
+    /// pointer names exists afterwards (it pointed at a folder never made, "D:\OpenNR Installer").</summary>
+    [Fact]
+    public void NothingToCopyStillMakesTheFolderThePointerNames()
+    {
+        var drive = Path.Combine(_dir, "D");
+        Put(Path.Combine(drive, "something.txt"));
+        var to = DataMove.Target(drive);
+
+        DataMove.Move(Home, to, Home, withCache: false);
+
+        Assert.True(Directory.Exists(to));
+        Assert.Equal(new DataLocation.Found(Path.GetFullPath(to), false), DataLocation.Resolve(Home));
+    }
+
     /// <summary>A file that cannot be read halfway through: what was copied goes, the old folder and the pointer
     /// stay as they were.</summary>
     [Fact]

@@ -121,6 +121,9 @@ public static class DataMove
         var written = new List<string>();
         try
         {
+            // Made even when nothing is copied (a first run, the cache left behind): the pointer must name a folder
+            // that is there, or the next start finds it missing.
+            Directory.CreateDirectory(to);
             foreach (var file in files)
             {
                 var copy = Path.Combine(to, Path.GetRelativePath(from, file));
