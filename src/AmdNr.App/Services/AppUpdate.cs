@@ -52,9 +52,9 @@ public static class AppUpdate
 
             var latest = Normalise(tag.GetString() ?? "");
             if (latest.Length == 0) return new UpdateCheck(UpdateState.Failed);
+            // A tag that does not read as a version is not offered: "different" could be older.
             var newer = Version.TryParse(latest, out var theirs) && Version.TryParse(Normalise(currentVersion), out var mine)
-                ? theirs > mine
-                : latest != Normalise(currentVersion);
+                && theirs > mine;
             return newer
                 ? new UpdateCheck(UpdateState.Available, Build(doc, latest), DateTimeOffset.Now)
                 : new UpdateCheck(UpdateState.UpToDate, When: DateTimeOffset.Now);
@@ -145,7 +145,7 @@ public static class AppUpdate
             "The update downloaded, but it does not match the SHA-256 the release publishes. "
             + "Nothing was replaced.");
 
-        var staged = Path.Combine(AppPaths.Root, $"update-{release.Version}.exe");
+        var staged = Path.Combine(AppPaths.Root, "update.exe");
         await File.WriteAllBytesAsync(staged, bytes, cancel);
         return staged;
     }

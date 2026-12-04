@@ -66,9 +66,6 @@ public partial class MainWindow : Window
         Session.UpdateChanged += ShowUpdate;
         Activated += (_, _) => OnBack();
 
-        // The previous executable, parked by an update. The process that held it has exited by now.
-        if (Environment.ProcessPath is { } self) AppUpdater.SweepOld(self);
-
         Run("startup", StartAsync);
     }
 
@@ -103,6 +100,10 @@ public partial class MainWindow : Window
         // ignoring the only answer it asked for.
         if (Library.Cards.Count == 0 && Library.Away == 0 && !Settings.Load().ScanDeclined)
             await GamesPage.ScanAsync();
+
+        // The previous executable, parked by an update, goes once this one has started all the way: a
+        // build that fails before here leaves it to go back to.
+        if (Environment.ProcessPath is { } self) AppUpdater.SweepOld(self);
 
         // Opening read the payload list and every game's files, and a third of the heap is what that left behind.
         // Collected and given back here, once, not whenever the next full collection happens to come.
