@@ -400,6 +400,7 @@ public sealed partial class PayloadCache(HttpClient http, IReadOnlyList<string>?
 
     internal static bool TryHardLink(string source, string target)
     {
+        if (!OperatingSystem.IsWindows()) return false; // copied instead
         try { return CreateHardLinkW(target, source, IntPtr.Zero); }
         catch (EntryPointNotFoundException) { return false; }
     }

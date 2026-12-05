@@ -41,6 +41,7 @@ public static partial class Work
 
     private static bool RtssInstalledHere()
     {
+        if (!OperatingSystem.IsWindows()) return false;
         try
         {
             using var machine = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry32);

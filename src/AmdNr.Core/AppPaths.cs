@@ -14,7 +14,9 @@ public static class AppPaths
         Environment.GetEnvironmentVariable("AMDNR_HOME") is { Length: > 0 } home
             ? home
             : Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData,
+                // Outside Windows this is $XDG_DATA_HOME, or ~/.local/share.
+                Environment.GetFolderPath(OperatingSystem.IsWindows() ? Environment.SpecialFolder.ApplicationData
+                        : Environment.SpecialFolder.LocalApplicationData,
                     Environment.SpecialFolderOption.Create),
                 "AmdNrInstaller"));
 

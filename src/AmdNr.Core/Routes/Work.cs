@@ -413,8 +413,8 @@ public static partial class Work
     }
 
     /// <summary>The error a running game is, or null when nothing runs from the folder.</summary>
-    private static string? Running(string gameDir, Preset preset) =>
-        RunningFrom(gameDir, preset) is { Count: > 0 } running
+    private static string? Running(string gameDir, Preset preset) => !OperatingSystem.IsWindows() ? Transaction.NotOnThisSystem
+        : RunningFrom(gameDir, preset) is { Count: > 0 } running
             ? $"{Joined(running.Select(p => p.Name).ToList())} is running from this folder. Files it has loaded cannot be "
               + "replaced or taken out while it runs: close it first. A game that crashed or froze can stay running with "
               + "no window; end it in Task Manager (Details tab)."

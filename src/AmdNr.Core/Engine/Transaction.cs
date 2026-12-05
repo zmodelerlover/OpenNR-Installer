@@ -8,6 +8,10 @@ namespace AmdNr.Core;
 
 public static partial class Transaction
 {
+    /// <summary>Why nothing is written into a game outside Windows: the Linux build only shows the app for now.</summary>
+    public const string NotOnThisSystem =
+        "Installing into games is only supported on Windows for now. This build shows the app; nothing was changed.";
+
     /// <summary>Everything about the folder that would make the transaction fail halfway, checked
     /// before the journal is written so a refusal costs nothing and says why.
     ///
@@ -17,6 +21,7 @@ public static partial class Transaction
     /// inside a copy.</summary>
     public static void Guard(string dir, SortedDictionary<string, Blob> desired, IEnumerable<string>? displace = null)
     {
+        Engine.Require(OperatingSystem.IsWindows(), NotOnThisSystem);
         Engine.Require(Directory.Exists(dir), $"{dir} is not a folder.");
         Engine.Require(Engine.FolderIsWritable(dir),
             "That folder cannot be written to. It is either read-only or somewhere that needs "

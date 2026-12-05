@@ -38,6 +38,7 @@ public partial class SetupWindow : Window
     public SetupWindow()
     {
         InitializeComponent();
+        Ui.PlatformNote(PlatformNote);
 
         Payloads.Attach(_session, this);
         _session.BusyChanged += () => Busy(_session.Busy);
@@ -121,6 +122,7 @@ public partial class SetupWindow : Window
         if (code == App.CurrentLanguage) return;
 
         App.ChangeLanguage(code);
+        Ui.PlatformNote(PlatformNote);
         var settings = Settings.Load();
         settings.Language = code;
         settings.Save();

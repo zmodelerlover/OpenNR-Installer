@@ -14,6 +14,7 @@ public static partial class Transaction
     public static void Uninstall(string dir, Route route, bool removeConfigs, List<string> log,
         Func<string, string, bool>? ours = null, string? manifestName = null)
     {
+        Engine.Require(OperatingSystem.IsWindows(), NotOnThisSystem);
         dir = Engine.Absolute(dir);
         Engine.SafePath(dir);
         if (manifestName is null) MigrateLegacyManifest(dir, route);

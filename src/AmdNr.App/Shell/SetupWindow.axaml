@@ -21,6 +21,8 @@
              RenderOptions.BitmapInterpolationMode="HighQuality" />
       <TextBlock Text="{Binding $parent[Window].Title}" FontSize="12" Foreground="{DynamicResource Muted}"
                  VerticalAlignment="Center" />
+      <TextBlock x:Name="PlatformNote" IsVisible="False" FontSize="12" FontWeight="SemiBold"
+                 Foreground="{DynamicResource Warn}" VerticalAlignment="Center" />
     </StackPanel>
   </Border>
 

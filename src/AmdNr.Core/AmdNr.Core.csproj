@@ -2,6 +2,11 @@
 
   <PropertyGroup>
     <TargetFramework>net10.0-windows</TargetFramework>
+    <!-- dotnet publish -p:OpenNrLinux=true: the same code for Linux, where for now only the window runs.
+         Every Windows-only call it reaches is behind OperatingSystem.IsWindows(). -->
+    <TargetFramework Condition="'$(OpenNrLinux)' == 'true'">net10.0</TargetFramework>
+    <!-- The registry calls left are all behind such a check, in the method or in its only caller. -->
+    <NoWarn Condition="'$(OpenNrLinux)' == 'true'">$(NoWarn);CA1416</NoWarn>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>

@@ -102,6 +102,13 @@ public static partial class GameScanner
     /// 32-bit application and that is where it writes.</summary>
     public static string? SteamPath()
     {
+        // Linux: the usual symlink first, then where Steam itself installs. Its libraryfolders.vdf has the same shape.
+        if (!OperatingSystem.IsWindows())
+        {
+            var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            return new[] { Path.Combine(home, ".steam", "steam"), Path.Combine(home, ".local", "share", "Steam") }
+                .FirstOrDefault(p => Directory.Exists(Path.Combine(p, "steamapps")));
+        }
         try
         {
             using var machine = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry32);
@@ -308,6 +315,7 @@ public static partial class GameScanner
         Func<string, RegistryKey, ScannedGame?> read)
     {
         List<ScannedGame> games = [];
+        if (!OperatingSystem.IsWindows()) return games;
         try
         {
             using var baseKey = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, view);

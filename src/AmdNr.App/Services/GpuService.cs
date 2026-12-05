@@ -41,7 +41,7 @@ public static unsafe class GpuService
         {
             // A laptop reports the integrated adapter too; the Radeon is the one that matters, and
             // of two Radeons the one with its own memory.
-            var adapters = Adapters();
+            var adapters = OperatingSystem.IsWindows() ? Adapters() : SysAdapters();
             var best = adapters.Where(a => a.Vendor == AmdVendor).OrderByDescending(a => a.Memory).FirstOrDefault()
                        ?? adapters.FirstOrDefault();
             if (best is not null)
@@ -114,6 +114,32 @@ public static unsafe class GpuService
     /// gigabyte or more of its own; the integrated ones borrow the system's).</summary>
     private static bool IsOtherDiscrete(Adapter a) =>
         a.Vendor == NvidiaVendor || (a.Vendor == IntelVendor && a.Memory >= 1UL << 30);
+
+    /// <summary>Linux: the cards under /sys/class/drm, by PCI ids. The kernel has no marketing name, so the name is
+    /// the ids; the "driver" is the kernel's version, since amdgpu ships inside it.</summary>
+    private static List<Adapter> SysAdapters()
+    {
+        var found = new List<Adapter>();
+        foreach (var card in Directory.Exists("/sys/class/drm") ? Directory.GetDirectories("/sys/class/drm", "card?") : [])
+        {
+            try
+            {
+                var dev = Path.Combine(card, "device");
+                uint Hex(string file) => Convert.ToUInt32(File.ReadAllText(Path.Combine(dev, file)).Trim(), 16);
+                var vram = Path.Combine(dev, "mem_info_vram_total");
+                var memory = File.Exists(vram) && ulong.TryParse(File.ReadAllText(vram).Trim(), out var m) ? m : 0;
+                var kernel = File.Exists("/proc/sys/kernel/osrelease") ? File.ReadAllText("/proc/sys/kernel/osrelease").Trim() : null;
+                var (vendor, device) = (Hex("vendor"), Hex("device"));
+                found.Add(new Adapter($"{(vendor == AmdVendor ? "AMD Radeon" : "GPU")} [{vendor:x4}:{device:x4}] (Linux)",
+                    vendor, device, memory, kernel is null ? null : $"Linux {kernel}"));
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException or OverflowException)
+            {
+                // A card whose ids cannot be read is left out.
+            }
+        }
+        return found;
+    }
 
     [StructLayout(LayoutKind.Sequential)]
     private struct AdapterDesc1

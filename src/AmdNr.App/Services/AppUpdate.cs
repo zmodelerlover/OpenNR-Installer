@@ -12,7 +12,7 @@ public sealed record AppRelease(string Version, string Notes, string Url,
     /// <summary>Whether this release publishes both the executable and the sums that pin it.
     /// Without the pin there is nothing to check the download against, and an update that runs
     /// unverified bytes is worse than one the person fetches by hand.</summary>
-    public bool CanSelfUpdate =>
+    public bool CanSelfUpdate => OperatingSystem.IsWindows() && // the release is a Windows exe: elsewhere, the page
         Assets.ContainsKey(AppUpdate.ExeAsset) && Assets.ContainsKey(AppUpdate.SumsAsset) &&
         Assets.ContainsKey(AppUpdate.SigAsset);
 

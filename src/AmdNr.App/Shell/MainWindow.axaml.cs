@@ -32,6 +32,7 @@ public partial class MainWindow : Window
             CoverWidth = (int)Math.Ceiling(LibraryPage.WidestTile * Screens.All.Select(s => s.Scaling).DefaultIfEmpty(1).Max()),
         };
         InitializeComponent();
+        Ui.PlatformNote(PlatformNote);
         _lastTab = TabGames;
         if (NrLivePage.ComingSoon)
         {

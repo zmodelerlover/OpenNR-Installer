@@ -36,6 +36,7 @@ public static partial class Work
     /// <summary>The 64-bit ReShade layer the Vulkan loader would load, machine-wide first, or null.</summary>
     internal static ReShadeLayer? FindReShadeLayer()
     {
+        if (!OperatingSystem.IsWindows()) return null;
         foreach (var hive in TestLayerKey is null ? new[] { Registry.LocalMachine, Registry.CurrentUser } : [Registry.CurrentUser])
         {
             using var key = hive.OpenSubKey(ImplicitLayersKey);

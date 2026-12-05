@@ -54,6 +54,17 @@ internal static class Ui
     public static void Localize(TextBlock block, string key) =>
         block[!TextBlock.TextProperty] = block.GetResourceObservable(key).ToBinding();
 
+    /// <summary>Outside Windows, the line in the title bar that says this build only shows the app, so a tester is
+    /// not left to find out by trying an install (LINUX-PLANO.md 8.2).</summary>
+    public static void PlatformNote(TextBlock note)
+    {
+        if (OperatingSystem.IsWindows()) return;
+        note.Text = App.CurrentLanguage == "pt-BR"
+            ? "Prévia para Linux: instalar nos jogos ainda não funciona aqui."
+            : "Linux preview: installing into games is not supported here yet.";
+        note.IsVisible = true;
+    }
+
     /// <summary>A size someone can compare against their connection. Whole megabytes truncate every
     /// component but the weights to "0 MB", which reads as "nothing to download".</summary>
     public static string Megabytes(ulong bytes) => bytes switch
