@@ -338,10 +338,10 @@ public sealed partial class PayloadManifest
         return runtime is null ? manifest : manifest.Merge(runtime);
     }
 
-    /// <summary>This manifest with the mochizuki runtime and its model, for the ReShade routes. The
-    /// add-on (v0.6.8 on) drives the same MochizukiNrRuntime.dll OptiScaler does, so it takes the build
-    /// the newest OptiScaler release carries: the payload lists mochizuki only inside those releases,
-    /// where apps from before this one never look. Unchanged when it is already here or nowhere.</summary>
+    /// <summary>This manifest with the mochizuki runtime and its model, for the ReShade routes. The add-on (v0.6.8 on)
+    /// drives the same MochizukiNrRuntime.dll OptiScaler does, so it takes the build the newest OptiScaler release carries,
+    /// its RX 7000 and RX 6000 networks too (add-on v0.8.0 on; the sheet drops them where unwanted): the payload lists
+    /// mochizuki only inside those releases, where older apps never look. Unchanged when it is already here or nowhere.</summary>
     public PayloadManifest WithMochizuki()
     {
         if (Has(MochizukiComponent) && Has(MochizukiModelComponent)) return this;
@@ -353,7 +353,7 @@ public sealed partial class PayloadManifest
             [MochizukiComponent] = carrier.Components[MochizukiComponent],
             [MochizukiModelComponent] = carrier.Components[MochizukiModelComponent],
         };
-        if (carrier.Components.TryGetValue(MochizukiSmallModelComponent, out var small)) components[MochizukiSmallModelComponent] = small;
+        foreach (var extra in new[] { MochizukiSmallModelComponent, MochizukiRdna3Component, MochizukiRdna2Component }.Where(carrier.Components.ContainsKey)) components[extra] = carrier.Components[extra];
         return With(new ComponentRelease { Version = carrier.Version, Components = components });
     }
 

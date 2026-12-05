@@ -92,13 +92,37 @@ public class ReShadeMochizukiTests
         foreach (var own in new[] { PayloadManifest.AddonComponent, PayloadManifest.BridgeComponent })
             Assert.True(AddonReleases.Version(shipped.Component(own).Version) >= new Version(0, 6, 8), own);
         var pins = shipped.WithMochizuki().Pins();
-        // The RX 7000 and RX 6000 networks are the OptiScaler route's opt-ins only; the add-on takes the rest of the newest build.
-        var newest = shipped.Newest(PayloadManifest.OptiScalerComponent).Without(PayloadManifest.MochizukiRdna3Component).Without(PayloadManifest.MochizukiRdna2Component).Pins();
+        // The whole of the newest build, the RX 7000 and RX 6000 networks too (add-on v0.8.0 runs them; the sheet
+        // leaves them out unless picked there).
+        var newest = shipped.Newest(PayloadManifest.OptiScalerComponent).Pins();
         Assert.NotEmpty(pins.MochizukiFiles);
         Assert.Equal(newest.MochizukiFiles.OrderBy(p => p.Key, StringComparer.Ordinal),
             pins.MochizukiFiles.OrderBy(p => p.Key, StringComparer.Ordinal));
         foreach (var path in pins.MochizukiFiles.Keys)
             Assert.True(Engine.IsAllowed(Work.MochizukiDestination(path)), path);
+    }
+
+    [Fact]
+    public void TheReShadeRoutesTakeTheRx7000AndRx6000NetworksOfThatBuildToo()
+    {
+        var shipped = PayloadManifest.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "payload.json")));
+        var withIt = shipped.WithMochizuki();
+        var carrier = shipped.Newest(PayloadManifest.OptiScalerComponent);
+        foreach (var network in new[] { PayloadManifest.MochizukiRdna3Component, PayloadManifest.MochizukiRdna2Component })
+        {
+            Assert.True(withIt.Has(network), network);
+            Assert.Equal(carrier.Component(network).Version, withIt.Component(network).Version);
+            Assert.Equal(carrier.Component(network).Files.Select(f => f.Sha256), withIt.Component(network).Files.Select(f => f.Sha256));
+        }
+        var pins = withIt.Pins().MochizukiFiles.Keys.Select(Work.MochizukiDestination).ToList();
+        Assert.Contains(pins, p => p.StartsWith("dlssnr-amd/shaders-rdna3/", StringComparison.Ordinal));
+        Assert.Contains(pins, p => p.StartsWith("dlssnr-amd/shaders-rdna2/", StringComparison.Ordinal));
+
+        // Left out, as the sheet does on a card or add-on that does not run them, nothing of either is pinned.
+        var rx9000 = withIt.Without(PayloadManifest.MochizukiRdna3Component).Without(PayloadManifest.MochizukiRdna2Component)
+            .Pins().MochizukiFiles.Keys.Select(Work.MochizukiDestination).ToList();
+        Assert.NotEmpty(rx9000);
+        Assert.DoesNotContain(rx9000, p => p.Contains("shaders-rdna", StringComparison.Ordinal));
     }
 
     [Fact]

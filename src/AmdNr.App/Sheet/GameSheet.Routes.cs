@@ -421,10 +421,14 @@ public partial class GameSheet
         if (card.Entry.Preset.IsOptiScaler()) return _version?.Opti is { } opti && CarriesMochizuki(opti);
         if (card.Entry.Preset == Preset.FiveM) return false;
         if (Selected() is not { } manifest) return false;
+        return AddonVersion(card, manifest) >= MochizukiAddon && manifest.Pins().MochizukiFiles.Count > 0;
+    }
+
+    /// <summary>The add-on version chosen, or the one the manifest pins for this route.</summary>
+    private Version? AddonVersion(GameCard card, PayloadManifest manifest)
+    {
         var own = card.Entry.Preset.Route() == Route.X86 ? PayloadManifest.BridgeComponent : PayloadManifest.AddonComponent;
-        var version = _version?.Version
-                      ?? (manifest.Has(own) ? AddonReleases.Version(manifest.Component(own).Version) : null);
-        return version >= MochizukiAddon && manifest.Pins().MochizukiFiles.Count > 0;
+        return _version?.Version ?? (manifest.Has(own) ? AddonReleases.Version(manifest.Component(own).Version) : null);
     }
 
     /// <summary>The card's default is kept as no pick, so a later default comes with an update.</summary>
