@@ -16,6 +16,7 @@
   <sys:String x:Key="Str.OpenSrOldLine">{0} はバージョン {1} です：OpenSR には 310.5 以降が必要です（K は 310.2 から）。これだとゲームは FSR のままになります。</sys:String>
   <sys:String x:Key="Str.OpenSrMissingChip">nvngx_dlss.dll なし</sys:String>
   <sys:String x:Key="Str.OpenSrMissingLine">このゲームには見つかりません：OpenSR は、ゲームが DLSS 310.5 以降を持っている場合にのみ動きます。</sys:String>
+  <sys:String x:Key="Str.OpenSrFetchLine">このゲームには DLSS 310.5 以降がありません：NVIDIA 製のもの（約 59 MB）が OpenSR 用に opensr フォルダーにダウンロードされます。</sys:String>
   <sys:String x:Key="Str.OpenFgToggle">OpenFG (DLSS Frame Generation, RX 9000)</sys:String>
   <sys:String x:Key="Str.OpenFgToggleRx7000">OpenFG (DLSS Frame Generation, RX 7000, 実験的)</sys:String>
   <sys:String x:Key="Str.OpenFgToggleX86">OpenFG (DLSS Frame Generation, 32ビット, 実験的)</sys:String>

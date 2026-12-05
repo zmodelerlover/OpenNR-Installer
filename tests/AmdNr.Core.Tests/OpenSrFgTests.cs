@@ -170,6 +170,41 @@ public class OpenSrFgTests
         Assert.Contains("OpenSR builds its network from it", Said(deep));
     }
 
+    /// <summary>An Unreal game keeps its DLLs in Engine\Plugins beside the project, where OptiScaler finds them too; a
+    /// game without a DLSS 310.5 gets NVIDIA's nvngx_dlss.dll in opensr\ for OpenSR, which comes out once it is off.</summary>
+    [Fact]
+    public void TheUnrealPluginsCountAndWithoutDlss3105ItBringsNvidiasForOpenSr()
+    {
+        var (src, pins) = Payloads("sf-dlss");
+        var dlss = Encoding.UTF8.GetBytes("stand-in nvngx_dlss.dll");
+        Directory.CreateDirectory(Path.Combine(src, "host-dlss"));
+        File.WriteAllBytes(Path.Combine(src, "host-dlss", "nvngx_dlss.dll"), dlss);
+        (pins.HostDlss, pins.HostDlssSha, pins.OpenSr) = ("host-dlss/nvngx_dlss.dll", Engine.Sha(dlss), true);
+        var brought = Path.Combine("opensr", "nvngx_dlss_nvidia.dll");
+
+        var root = Fixture.Temp("sf-dlss-unreal");
+        var game = Path.Combine(root, "Game", "Binaries", "Win64");
+        Directory.CreateDirectory(game);
+        File.WriteAllBytes(Path.Combine(game, "Game.exe"), Fixture.PeWithImports(true, ["d3d12.dll"]));
+        var plugin = Path.Combine(root, "Engine", "Plugins", "Runtime", "Nvidia", "DLSS", "Binaries", "ThirdParty", "Win64");
+        Directory.CreateDirectory(plugin);
+        Versioned.Write(Path.Combine(plugin, "nvngx_dlss.dll"), "NVIDIA DLSS", "310.9.16.0");
+        Assert.Equal(new Version(310, 9, 16), Work.OpenSrDlss(game)[0].Version);
+        Assert.False(Work.OpenSrBringsDlss(game, pins));
+        Assert.False(Work.Install(game, src, Preset.OptiScaler, pins).Failed);
+        Assert.False(File.Exists(Path.Combine(game, brought)));
+
+        var old = Game("sf-dlss-old", dlss: "3.7.10.0");
+        Assert.True(Work.OpenSrBringsDlss(old, pins));
+        var report = Work.Install(old, src, Preset.OptiScaler, pins);
+        Assert.False(report.Failed, report.ToLog("install"));
+        Assert.True(Fixture.HasAny(report, "NVIDIA's goes in opensr"), report.ToLog("install"));
+        Assert.Equal("stand-in nvngx_dlss.dll", File.ReadAllText(Path.Combine(old, brought)));
+        pins.OpenSr = false;
+        Assert.False(Work.Install(old, src, Preset.OptiScaler, pins).Failed);
+        Assert.False(File.Exists(Path.Combine(old, brought)));
+    }
+
     /// <summary>A game without nvngx_dlssg.dll gets the one danielblnc's DLSS-FG downloads, in OptiScaler\, in either
     /// mode; one with its own gets nothing; unticked or uninstalled it comes out as that option's does.</summary>
     [Fact]

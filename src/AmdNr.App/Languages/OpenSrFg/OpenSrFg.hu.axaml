@@ -16,6 +16,7 @@
   <sys:String x:Key="Str.OpenSrOldLine">A(z) {0} verziója {1}: az OpenSR 310.5-öt vagy újabbat igényel (a K a 310.2-től), ezért ezzel a játék FSR-en marad.</sys:String>
   <sys:String x:Key="Str.OpenSrMissingChip">Nincs nvngx_dlss.dll</sys:String>
   <sys:String x:Key="Str.OpenSrMissingLine">Nem található ebben a játékban: az OpenSR csak ott fut, ahol a játék DLSS 310.5-öt vagy újabbat hoz.</sys:String>
+  <sys:String x:Key="Str.OpenSrFetchLine">Ebben a játékban nincs DLSS 310.5 vagy újabb: a NVIDIA-é (kb. 59 MB) letöltődik az opensr mappába az OpenSR-hez.</sys:String>
   <sys:String x:Key="Str.OpenFgToggle">OpenFG (DLSS Frame Generation, RX 9000)</sys:String>
   <sys:String x:Key="Str.OpenFgToggleRx7000">OpenFG (DLSS Frame Generation, RX 7000, kísérleti)</sys:String>
   <sys:String x:Key="Str.OpenFgToggleX86">OpenFG (DLSS Frame Generation, 32 bites, kísérleti)</sys:String>

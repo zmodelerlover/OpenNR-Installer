@@ -50,6 +50,7 @@ public partial class GameSheet
         .. pins.OpenFg == true ? [PayloadManifest.OpenFgComponent] : Array.Empty<string>(),
         .. pins.OpenFg == true && SrFgRx7000 ? [PayloadManifest.OpenFgGfx11Component] : Array.Empty<string>(),
         .. pins.OpenFg == true && Work.OpenFgBringsDlssg(TargetFor(card), pins) ? [PayloadManifest.DlssgComponent] : Array.Empty<string>(),
+        .. pins.OpenSr == true && Work.OpenSrBringsDlss(TargetFor(card), pins) ? [PayloadManifest.HostDlssComponent] : Array.Empty<string>(),
     ];
 
     private string FgModeName(int multiplier) => multiplier >= 2 ? $"{multiplier}X" : Ui.Text("Str.OpenFgModeDlssg");
@@ -73,7 +74,8 @@ public partial class GameSheet
                 : SrFgRx7000 ? $"Str.{name}ToggleRx7000" : $"Str.{name}Toggle");
             tile.Note = Ui.Text(SrFgRx7000 ? $"Str.{name}NoteRx7000" : $"Str.{name}Note");
             var (chip, kind, line, status) = block != SrFgBlock.None ? (Ui.Text("Str.SrFgApiChip"), "err", Ui.Text($"Str.{name}ApiLine"), "")
-                : sr ? OpenSrLine(target) : OpenFgLine(target, multiplier);
+                : sr ? OpenSrLine(target, _version?.Opti?.Components.ContainsKey(PayloadManifest.HostDlssComponent) == true)
+                : OpenFgLine(target, multiplier);
             tile.Chip(chip, kind, status: status);
             tile.Line = line;
         }
@@ -85,14 +87,17 @@ public partial class GameSheet
         ShowExtras();
     }
 
-    private static (string Chip, string Kind, string Line, string Status) OpenSrLine(string target)
+    /// <summary>The chip and line for OpenSR; <paramref name="fetch"/>: NVIDIA's nvngx_dlss.dll is downloaded where the
+    /// game has no DLSS 310.5 or newer.</summary>
+    private static (string Chip, string Kind, string Line, string Status) OpenSrLine(string target, bool fetch)
     {
-        if (Work.OpenSrDlss(target).FirstOrDefault() is not { } best)
-            return (Ui.Text("Str.OpenSrMissingChip"), "warn", Ui.Text("Str.OpenSrMissingLine"), "");
+        var best = Work.OpenSrDlss(target).FirstOrDefault();
+        var chip = best is null ? Ui.Text("Str.OpenSrMissingChip") : Ui.Format("Str.OpenSrFoundChip", best.Version?.ToString() ?? "?");
+        if (best?.Version >= Work.OpenSrFloor) return (chip, "ok", Ui.Text("Str.OpenSrFoundLine"), Ui.Text("Str.ModuleReady"));
+        if (fetch) return (chip, "warn", Ui.Text("Str.OpenSrFetchLine"), Ui.Text("Str.ModuleFetched"));
+        if (best is null) return (chip, "warn", Ui.Text("Str.OpenSrMissingLine"), "");
         var version = best.Version?.ToString() ?? "?";
-        var chip = Ui.Format("Str.OpenSrFoundChip", version);
-        return best.Version >= Work.OpenSrFloor ? (chip, "ok", Ui.Text("Str.OpenSrFoundLine"), Ui.Text("Str.ModuleReady"))
-            : best.Version >= Work.OpenSrKFloor ? (chip, "warn", Ui.Format("Str.OpenSrKOnlyLine", best.Path, version), Ui.Text("Str.ModuleKOnly"))
+        return best.Version >= Work.OpenSrKFloor ? (chip, "warn", Ui.Format("Str.OpenSrKOnlyLine", best.Path, version), Ui.Text("Str.ModuleKOnly"))
             : (chip, "warn", Ui.Format("Str.OpenSrOldLine", best.Path, version), Ui.Text("Str.ModuleTooOld"));
     }
 

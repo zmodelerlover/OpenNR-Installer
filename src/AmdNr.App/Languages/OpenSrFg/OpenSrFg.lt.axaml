@@ -16,6 +16,7 @@
   <sys:String x:Key="Str.OpenSrOldLine">{0} yra {1} versija: OpenSR reikia 310.5 ar naujesnės (K nuo 310.2), todėl su šia žaidimas lieka su FSR.</sys:String>
   <sys:String x:Key="Str.OpenSrMissingChip">Nėra nvngx_dlss.dll</sys:String>
   <sys:String x:Key="Str.OpenSrMissingLine">Šiame žaidime nerasta: OpenSR veikia tik ten, kur žaidimas turi DLSS 310.5 ar naujesnį.</sys:String>
+  <sys:String x:Key="Str.OpenSrFetchLine">Šiame žaidime nėra DLSS 310.5 ar naujesnio: NVIDIA savasis (apie 59 MB) atsisiunčiamas į opensr aplanką, skirtą OpenSR.</sys:String>
   <sys:String x:Key="Str.OpenFgToggle">OpenFG (DLSS Frame Generation, RX 9000)</sys:String>
   <sys:String x:Key="Str.OpenFgToggleRx7000">OpenFG (DLSS Frame Generation, RX 7000, eksperimentinis)</sys:String>
   <sys:String x:Key="Str.OpenFgToggleX86">OpenFG (DLSS Frame Generation, 32 bitų, eksperimentinis)</sys:String>

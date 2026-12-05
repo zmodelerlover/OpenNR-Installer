@@ -67,8 +67,8 @@ public sealed partial class PayloadPins
 
     /// <summary>NVIDIA's DLSS file for OptiScaler\ under danielblnc 0.8.0 (Work.HostDlss.cs), by its path in the
     /// payload folder; empty when it was not downloaded.</summary>
-    public string HostDlss { get; init; } = string.Empty;
-    public string HostDlssSha { get; init; } = string.Empty;
+    public string HostDlss { get; set; } = string.Empty;
+    public string HostDlssSha { get; set; } = string.Empty;
 
     /// <summary>The add-on and bridge versions pinned: which of <see cref="UserRuntimes"/> the ReShade
     /// routes can run. Empty when not known, which runs none of them.</summary>

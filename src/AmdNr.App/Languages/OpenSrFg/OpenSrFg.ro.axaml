@@ -16,6 +16,7 @@
   <sys:String x:Key="Str.OpenSrOldLine">{0} e versiunea {1}: OpenSR cere 310.5 sau mai nou (K de la 310.2), așa că cu aceasta jocul rămâne pe FSR.</sys:String>
   <sys:String x:Key="Str.OpenSrMissingChip">Fără nvngx_dlss.dll</sys:String>
   <sys:String x:Key="Str.OpenSrMissingLine">Niciunul găsit în acest joc: OpenSR rulează doar unde jocul aduce DLSS 310.5 sau mai nou.</sys:String>
+  <sys:String x:Key="Str.OpenSrFetchLine">Niciun DLSS 310.5 sau mai nou în acest joc: cel de la NVIDIA (circa 59 MB) se descarcă în folderul opensr pentru OpenSR.</sys:String>
   <sys:String x:Key="Str.OpenFgToggle">OpenFG (DLSS Frame Generation, RX 9000)</sys:String>
   <sys:String x:Key="Str.OpenFgToggleRx7000">OpenFG (DLSS Frame Generation, RX 7000, experimental)</sys:String>
   <sys:String x:Key="Str.OpenFgToggleX86">OpenFG (DLSS Frame Generation, 32 de biți, experimental)</sys:String>

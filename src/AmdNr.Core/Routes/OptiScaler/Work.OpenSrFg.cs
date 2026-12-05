@@ -2,7 +2,8 @@
 // (RX 7000 experimental), beside OptiScaler from 0.7.0 on, each only when ticked: OpenSrRuntime.dll with opensr\
 // (opensr\aco\, and opensr-gfx11\ on an RX 7000), OpenFgRuntime.dll with openfg\ (openfg\net\, and openfg\net-gfx11\).
 // OpenSR builds its network from the game's own nvngx_dlss.dll (310.5 or newer for K, L and M; 310.2 to 310.4 have K
-// only) and OpenFG from the game's nvngx_dlssg.dll. A game without one gets in OptiScaler\ the nvngx_dlssg.dll that
+// only) and OpenFG from the game's nvngx_dlssg.dll. A game without a DLSS 310.5 gets NVIDIA's nvngx_dlss.dll (host-dlss)
+// in opensr\ for OpenSR alone. A game without a DLSS-FG gets in OptiScaler\ the nvngx_dlssg.dll that
 // danielblnc's DLSS-FG downloads (Work.HostFg.cs), where OptiScaler finds it for OpenFG in either mode. What the install
 // says about those files is a hint: the runtimes check them by content when the game starts.
 //
@@ -106,13 +107,26 @@ public static partial class Work
         ResolveSource(gameDir) is { Length: > 0 } dir && Directory.Exists(dir) && GraphicsDetector.Detect(dir) is var detected
         && (detected.Width == Route.X86 || (api ?? detected.OptiApi(true)) == GraphicsApi.D3D11);
 
-    /// <summary>The game's own copies of an NVIDIA DLL, newest first (any depth, OptiScaler\ and backups left out).</summary>
+    /// <summary>The game's own copies of an NVIDIA DLL, newest first (any depth, OptiScaler\ and backups left out), from
+    /// where OptiScaler looks too: in an Unreal game the folder above the project, where Engine\Plugins keeps them.</summary>
     private static IReadOnlyList<GameDll> GamesDll(string gameDir, string name)
     {
         var dir = ResolveSource(gameDir);
         if (dir.Length == 0 || !Directory.Exists(dir)) return [];
-        return GamesOwn(dir, [name]).Select(r => new GameDll(r, DlssVersion(Path.Combine(dir, r))))
-            .OrderByDescending(f => f.Version ?? new Version()).ToList();
+        var root = UnrealRoot(dir);
+        IEnumerable<string> above = root is null ? [] : GamesOwn(root, [name]).Select(r => Path.GetRelativePath(dir, Path.Combine(root, r))).Where(GamesOwnFile);
+        return GamesOwn(dir, [name]).Concat(above).Distinct(StringComparer.OrdinalIgnoreCase)
+            .Select(r => new GameDll(r, DlssVersion(Path.Combine(dir, r)))).OrderByDescending(f => f.Version ?? new Version()).ToList();
+    }
+
+    /// <summary>The folder above an Unreal project (...\Game\Binaries\Win64 gives ...), as OptiScaler's lookup climbs to;
+    /// null for any other layout.</summary>
+    private static string? UnrealRoot(string dir)
+    {
+        var d = new DirectoryInfo(dir);
+        string[] win = ["Win64", "WinGDK", "Win64MasterMasterSteamPGO"];
+        return win.Contains(d.Name, StringComparer.OrdinalIgnoreCase) && d.Parent is { } b
+               && b.Name.Equals("Binaries", StringComparison.OrdinalIgnoreCase) && b.Parent?.Parent is { } root ? root.FullName : null;
     }
 
     /// <summary>The nvngx_dlss.dll files here OpenSR may read, newest first.</summary>
@@ -123,10 +137,20 @@ public static partial class Work
 
     private static string Of(Version? v) => v?.ToString() ?? "of no version";
 
-    private static void NoteOpenSr(string dir, Report report)
+    /// <summary>NVIDIA's nvngx_dlss.dll for OpenSR alone, in opensr\ under a name OptiScaler's own lookup never takes.</summary>
+    private const string OpenSrDlssCopy = "opensr/nvngx_dlss_nvidia.dll";
+
+    /// <summary>Whether OpenSR brings NVIDIA's nvngx_dlss.dll (the payload's host-dlss) here: the game has no DLSS 310.5
+    /// or newer, which the runtime would take before the copy in opensr\ anyway.</summary>
+    public static bool OpenSrBringsDlss(string gameDir, PayloadPins pins) =>
+        pins.HostDlss.Length > 0 && !(OpenSrDlss(gameDir).FirstOrDefault()?.Version >= OpenSrFloor);
+
+    private static void NoteOpenSr(string dir, PayloadPins pins, Report report)
     {
         var best = OpenSrDlss(dir).FirstOrDefault();
-        if (best is null)
+        if (OpenSrBringsDlss(dir, pins))
+            report.Ok($"No DLSS 310.5 or newer in this game: NVIDIA's goes in opensr\\ and OpenSR builds its network from it.");
+        else if (best is null)
             report.Warn("No nvngx_dlss.dll in this game: OpenSR builds its network from the game's own DLSS (310.5 or newer), "
                         + "so it runs only where the game brings DLSS Super Resolution.");
         else if (best.Version is not { } v || v < OpenSrKFloor)
@@ -193,7 +217,7 @@ public static partial class Work
             }
             if (dir.Length > 0 && Directory.Exists(dir))
             {
-                if (sr) NoteOpenSr(dir, report);
+                if (sr) NoteOpenSr(dir, pins, report);
                 else NoteOpenFg(dir, pins, x86, report);
             }
         }
@@ -226,7 +250,10 @@ public static partial class Work
         if (pins.OpenFg == true && pins.OpenFgFiles.Count > 0 && OpenFgBringsDlssg(dir, pins)
             && VerifiedPayload(src, pins.Dlssg, pins.DlssgSha, report) is { } dlssg)
             files[home + HostFgDlssg] = dlssg;
-        if (pins.OpenSr == true && !x86) NoteOpenSr(dir, report);
+        if (pins.OpenSr == true && !x86 && pins.OpenSrFiles.Count > 0 && OpenSrBringsDlss(dir, pins)
+            && File.Exists(Path.Combine(src, pins.HostDlss)) && VerifiedPayload(src, pins.HostDlss, pins.HostDlssSha, report) is { } dlss)
+            files[OpenSrDlssCopy] = dlss;
+        if (pins.OpenSr == true && !x86) NoteOpenSr(dir, pins, report);
         if (pins.OpenFg == true) NoteOpenFg(dir, pins, x86, report);
     }
 

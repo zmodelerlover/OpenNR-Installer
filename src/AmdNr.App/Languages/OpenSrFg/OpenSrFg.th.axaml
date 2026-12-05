@@ -16,6 +16,7 @@
   <sys:String x:Key="Str.OpenSrOldLine">{0} เป็นเวอร์ชัน {1}: OpenSR ต้องใช้ 310.5 ขึ้นไป (K ตั้งแต่ 310.2) ดังนั้นกับไฟล์นี้เกมจะอยู่ที่ FSR</sys:String>
   <sys:String x:Key="Str.OpenSrMissingChip">ไม่มี nvngx_dlss.dll</sys:String>
   <sys:String x:Key="Str.OpenSrMissingLine">ไม่พบในเกมนี้: OpenSR ทำงานเฉพาะในเกมที่มาพร้อม DLSS 310.5 ขึ้นไป</sys:String>
+  <sys:String x:Key="Str.OpenSrFetchLine">เกมนี้ไม่มี DLSS 310.5 หรือใหม่กว่า: ไฟล์ของ NVIDIA (ประมาณ 59 MB) จะถูกดาวน์โหลดไปไว้ในโฟลเดอร์ opensr สำหรับ OpenSR</sys:String>
   <sys:String x:Key="Str.OpenFgToggle">OpenFG (DLSS Frame Generation, RX 9000)</sys:String>
   <sys:String x:Key="Str.OpenFgToggleRx7000">OpenFG (DLSS Frame Generation, RX 7000, ทดลอง)</sys:String>
   <sys:String x:Key="Str.OpenFgToggleX86">OpenFG (DLSS Frame Generation, 32 บิต, ทดลอง)</sys:String>

@@ -16,6 +16,7 @@
   <sys:String x:Key="Str.OpenSrOldLine">{0} sürüm {1}: OpenSR 310.5 veya daha yenisini ister (K 310.2'den itibaren), bu yüzden bununla oyun FSR'de kalır.</sys:String>
   <sys:String x:Key="Str.OpenSrMissingChip">nvngx_dlss.dll yok</sys:String>
   <sys:String x:Key="Str.OpenSrMissingLine">Bu oyunda bulunamadı: OpenSR yalnızca oyunun DLSS 310.5 veya daha yenisini getirdiği yerde çalışır.</sys:String>
+  <sys:String x:Key="Str.OpenSrFetchLine">Bu oyunda DLSS 310.5 veya daha yenisi yok: OpenSR için NVIDIA'nınki (yaklaşık 59 MB) opensr klasörüne indirilir.</sys:String>
   <sys:String x:Key="Str.OpenFgToggle">OpenFG (DLSS Frame Generation, RX 9000)</sys:String>
   <sys:String x:Key="Str.OpenFgToggleRx7000">OpenFG (DLSS Frame Generation, RX 7000, deneysel)</sys:String>
   <sys:String x:Key="Str.OpenFgToggleX86">OpenFG (DLSS Frame Generation, 32 bit, deneysel)</sys:String>
