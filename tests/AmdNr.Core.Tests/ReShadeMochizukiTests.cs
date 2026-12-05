@@ -155,6 +155,74 @@ public class ReShadeMochizukiTests
     }
 
     [Fact]
+    public void TheRuntimePickedGoesIntoTheIniAndIsReadBack()
+    {
+        var game = Fixture.Temp("rs-mochizuki-pick");
+        var (src, pins) = Payloads("rs-mochizuki-pick");
+        var ini = Path.Combine(game, "amd-nr.ini");
+        File.WriteAllText(ini, "[amd-nr]\r\nScale=0.7\r\n[other]\r\nNrBackend=x\r\n");
+        Assert.Null(Work.AddonBackend(game, Preset.Dx11));
+
+        pins.AddonBackend = Work.DanielBackend;
+        var daniel = Work.Install(game, src, Preset.Dx11, pins, mochizuki: true);
+        Assert.False(daniel.Failed, daniel.ToLog("danielblnc"));
+        Assert.Equal("[amd-nr]\r\nScale=0.7\r\nNrBackend=danielblnc\r\n[other]\r\nNrBackend=x\r\n", File.ReadAllText(ini));
+        Assert.Equal(Work.DanielBackend, Work.AddonBackend(game, Preset.Dx11));
+
+        pins.AddonBackend = "mochizuki";
+        Assert.False(Work.Install(game, src, Preset.Dx11, pins, mochizuki: true).Failed);
+        Assert.Equal("mochizuki", Work.AddonBackend(game, Preset.Dx11));
+        Assert.Equal("0.7", Engine.GetIni(File.ReadAllText(ini), "amd-nr", "Scale"));
+
+        // mochizuki is never named where it did not go in, and no pick leaves the ini as it is.
+        File.WriteAllText(ini, "[amd-nr]\r\nNrBackend=danielblnc\r\n");
+        Assert.False(Work.Install(game, src, Preset.Dx11, pins, mochizuki: false).Failed);
+        Assert.Equal(Work.DanielBackend, Work.AddonBackend(game, Preset.Dx11));
+        pins.AddonBackend = null;
+        Assert.False(Work.Install(game, src, Preset.Dx11, pins, mochizuki: true).Failed);
+        Assert.Equal("[amd-nr]\r\nNrBackend=danielblnc\r\n", File.ReadAllText(ini));
+
+        // As the add-on reads it: anything but mochizuki is danielblnc. And never on the OptiScaler route.
+        File.WriteAllText(ini, "[amd-nr]\r\nNrBackend=Daniel\r\n");
+        Assert.Equal(Work.DanielBackend, Work.AddonBackend(game, Preset.Dx11));
+        Assert.Null(Work.AddonBackend(game, Preset.OptiScaler));
+    }
+
+    [Fact]
+    public void WithNoIniThePickMakesOne()
+    {
+        var game = Fixture.Temp("rs-mochizuki-pick-fresh");
+        var (src, pins) = Payloads("rs-mochizuki-pick-fresh");
+        pins.AddonBackend = "mochizuki";
+        var report = Work.Install(game, src, Preset.Dx11, pins, mochizuki: true);
+        Assert.False(report.Failed, report.ToLog("fresh"));
+        Assert.Equal("mochizuki", Engine.Trim(Engine.GetIni(File.ReadAllText(Path.Combine(game, "amd-nr.ini")), "amd-nr", "NrBackend")));
+        Assert.True(Fixture.HasAny(report, "NrBackend=mochizuki"), report.ToLog("fresh"));
+    }
+
+    [Fact]
+    public void OnThe32BitRouteThePickGoesIntoTheBridgesIni()
+    {
+        var game = Fixture.Temp("x86-mochizuki-pick");
+        var exe = Path.Combine(game, "Game.exe");
+        File.WriteAllBytes(exe, Fixture.Pe(false));
+        var (app, _) = UninstallInvariantTests.X86Release("x86-pick");
+        var pins = new PayloadPins
+        {
+            AddonSha = "", AddonSize = 0, RuntimeSha = app.RuntimeSha, WeightsSha = app.WeightsSha,
+            ReShade32Sha = app.ReShadeSha, D3d8To9Sha = app.D3d8To9Sha, BridgeVersion = "0.8.0",
+            AddonBackend = Work.DanielBackend,
+        };
+        var report = Work.Install(exe, app.Release, Preset.X86Dx9, pins);
+        Assert.False(report.Failed, report.ToLog("x86"));
+        var ini = File.ReadAllText(Path.Combine(game, "amd-nr.ini"));
+        Assert.Equal("danielblnc", Engine.GetIni(ini, "amd-nr", "NrBackend"));
+        // The fresh 32-bit ini's own values stay.
+        Assert.Equal("-1", Engine.GetIni(ini, "amd-nr", "Skin"));
+        Assert.Equal(Work.DanielBackend, Work.AddonBackend(exe, Preset.X86Dx9));
+    }
+
+    [Fact]
     public void UninstallTakesMochizukiAndWhatItWroteWithTheAddOn()
     {
         var game = Fixture.Temp("rs-mochizuki-uninstall");

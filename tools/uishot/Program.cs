@@ -240,6 +240,7 @@ void Flows()
     Click(install);
     Check(Until(() => !session.Busy) && card.InstalledVia == RouteFamily.ReShade, $"ReShade again ({verdict.Text})");
     Save(main, "flow-3-reshade-again");
+    AddonRuntimeFlow.Run(main, sheet, card, game, Check, Until, Click, (w, n) => Save(w, n)); // leaves the folder as it was
     SeedPayload("1.0.1");
     var reload = session.LoadManifestAsync();
     Check(Until(() => reload.IsCompleted && card.Outdated), "a payload that moves on marks the install out of date");

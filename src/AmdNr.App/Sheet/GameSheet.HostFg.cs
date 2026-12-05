@@ -37,6 +37,7 @@ public partial class GameSheet
         pins.HexNeural = OffersHexNeural(card) ? WantsHexNeural(card) : null;
         pins.WrongGpuRr = WantsWrongGpuRr(card);
         pins.ReFramework = OffersReFramework(card) ? WantsReFramework(card) : null;
+        pins.AddonBackend = AddonBackendPick(card);
         return pins;
     }
 

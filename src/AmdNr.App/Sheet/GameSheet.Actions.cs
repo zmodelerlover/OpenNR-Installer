@@ -186,6 +186,8 @@ public partial class GameSheet
             card.RefreshInstalled();
             // Recorded from the install and not only from the menu, so the version is remembered
             // for somebody who never opened that menu -- which is nearly everybody.
+            // The pick is in amd-nr.ini now: the page shows what the ini names from here.
+            if (!report.Failed) ForgetAddonPick();
             if (!report.Failed && _version is { } installed)
             {
                 Remember(card, installed);

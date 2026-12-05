@@ -90,6 +90,7 @@ public partial class GameSheet : UserControl
     {
         if (_card is not null && _card != card) _card.IsSelected = false;
         _card = card;
+        ForgetAddonPick();
         card.IsSelected = true;
         DrawerHeader.DataContext = card;
         ShowCustom(card);

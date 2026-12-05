@@ -297,6 +297,7 @@ public static partial class Work
 
         if (mochizuki) report.Info(MochizukiInstalled + " " + MochizukiPickInAddon);
         else if (recorded.Count > 0) AfterMochizukiRetired(dir, report);
+        WriteAddonBackend(dir, pins, mochizuki, report);
         if (supplied is { } kept) report.Info(SuppliedInstalled(kept.Build));
         if (!report.Failed)
         {

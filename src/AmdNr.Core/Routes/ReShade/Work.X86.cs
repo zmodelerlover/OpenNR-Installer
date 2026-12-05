@@ -100,6 +100,7 @@ public static partial class Work
             if (!HasStandardShaders(installDir)) LeaveOutEffect(installDir, report);
             if (mochizuki) report.Info(MochizukiInstalled + " " + MochizukiPickInAddon);
             else if (recorded.Count > 0) AfterMochizukiRetired(installDir, report);
+            WriteAddonBackend(installDir, pins, mochizuki, report);
             if (supplied is { } kept) report.Info(SuppliedInstalled(kept.Build));
             report.Info(preset.Note());
             report.Info(

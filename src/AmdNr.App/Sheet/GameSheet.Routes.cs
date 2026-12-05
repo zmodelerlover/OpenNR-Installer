@@ -386,18 +386,20 @@ public partial class GameSheet
         if (_card is not { } card) return;
         var addon = !card.Entry.Preset.IsOptiScaler();
         _runtimeChoices = Session.Manifest is { } manifest ? RuntimeChoices(Versioned(manifest)) : [];
-        MochizukiSection.IsVisible = _runtimeChoices.Count > 0 || WantsMochizuki(card);
+        var pick = addon && OffersAddonPick(card);
+        MochizukiSection.IsVisible = _runtimeChoices.Count > 0 || WantsMochizuki(card) || pick;
         _setting = true;
         DanielVersionRow.IsVisible = _runtimeChoices.Count > 0;
         DanielVersionBox.ItemTemplate ??= RuntimeOption.Template;
         DanielVersionBox.ItemsSource = _runtimeChoices.Select(r => new RuntimeOption(r.Version, Work.BadgeFor(r.Version, Rdna4)))
             .ToList();
-        var pick = Work.RuntimePick(_runtimeChoices, card.Entry.DanielRuntime, Rdna4);
-        DanielVersionBox.SelectedIndex = _runtimeChoices.Count == 0 ? -1 : Math.Max(_runtimeChoices.FindIndex(r => r.Version == pick), 0);
+        var version = Work.RuntimePick(_runtimeChoices, card.Entry.DanielRuntime, Rdna4);
+        DanielVersionBox.SelectedIndex = _runtimeChoices.Count == 0 ? -1 : Math.Max(_runtimeChoices.FindIndex(r => r.Version == version), 0);
         _setting = false;
-        MochizukiNote.Text = WantsMochizuki(card) ? Ui.Text(addon ? "Str.RuntimeRdna4Addon" : "Str.RuntimeRdna4Opti") : "";
+        MochizukiNote.Text = pick ? Ui.Text("Str.RuntimeRdna4Addon") : !addon && WantsMochizuki(card) ? Ui.Text("Str.RuntimeRdna4Opti") : "";
         // Said under the section, not in a tooltip: people took the missing mochizuki tick box for mochizuki gone.
         MochizukiNote.IsVisible = MochizukiNote.Text.Length > 0;
+        ShowAddonRuntimes(card);
         ShowRuntimes();
     }
 
