@@ -2,13 +2,13 @@
   "schema": 1,
   "components": {
     "addon": {
-      "version": "0.7.15",
+      "version": "0.8.0",
       "files": [
         {
           "name": "amd-nr.addon64",
-          "size": 887296,
-          "sha256": "31a1664f0ceee46349498199fad3479598de1a640e03e285cf5dfe004a5075b6",
-          "url": "https://huggingface.co/datasets/zmodelerlover/amd-nr/resolve/main/addon/0.7.15/amd-nr.addon64"
+          "size": 916992,
+          "sha256": "8717a938cad0a8fbae80d33b808f939b445ff0eccb55d8a3a0b6a4e8979ea405",
+          "url": "https://huggingface.co/datasets/zmodelerlover/amd-nr/resolve/main/addon/0.8.0/amd-nr.addon64"
         }
       ]
     },
@@ -56,27 +56,27 @@
       ]
     },
     "bridge": {
-      "version": "0.7.15",
+      "version": "0.8.0",
       "files": [
         {
           "name": "amd-nr.addon32",
           "path": "files/amd-nr.addon32",
-          "size": 320000,
-          "sha256": "66ff4cf47a56b1d78856fecf059757888fa752d165af54e958d0672afcd56b27",
-          "url": "https://huggingface.co/datasets/zmodelerlover/amd-nr/resolve/main/bridge/0.7.15/amd-nr.addon32"
+          "size": 328704,
+          "sha256": "266e60db8a8ad60519fe1858ef04e38076a90e2385dfed8072ecb5c8d0c6da46",
+          "url": "https://huggingface.co/datasets/zmodelerlover/amd-nr/resolve/main/bridge/0.8.0/amd-nr.addon32"
         },
         {
           "name": "amd-nr-host64.exe",
           "path": "files/amd-nr-host64.exe",
-          "size": 595968,
-          "sha256": "5b51ac28cee703ab1b20c2215e7ce9b128a11b84371dfe204a5c4402dcee44d3",
-          "url": "https://huggingface.co/datasets/zmodelerlover/amd-nr/resolve/main/bridge/0.7.15/amd-nr-host64.exe"
+          "size": 615936,
+          "sha256": "b11ebafe2ebbe90299f04f71177dbe1ace9b7017a3d035ea37758d7b4c0936d6",
+          "url": "https://huggingface.co/datasets/zmodelerlover/amd-nr/resolve/main/bridge/0.8.0/amd-nr-host64.exe"
         },
         {
           "name": "payload.sha256",
           "size": 167,
-          "sha256": "89221bdcbbf5f9a375d1106c78ac04a39981e2ae8f29250bedaaf08e7a8237da",
-          "url": "https://huggingface.co/datasets/zmodelerlover/amd-nr/resolve/main/bridge/0.7.15/payload.sha256"
+          "sha256": "6a8c7173875a75d252f97946b9e81738803660c44f265b617169b5884e5afb6f",
+          "url": "https://huggingface.co/datasets/zmodelerlover/amd-nr/resolve/main/bridge/0.8.0/payload.sha256"
         }
       ]
     },
