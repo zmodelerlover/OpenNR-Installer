@@ -22,4 +22,6 @@
   <sys:String x:Key="Str.WrongGpuFetchNo">不下载任何东西</sys:String>
   <sys:String x:Key="Str.WrongGpuDeclined">未安装 WrongGPU：需要先在本机转换它的模型。保持 WrongGPU 关闭即可不带它安装。</sys:String>
   <sys:String x:Key="Str.WrongGpuFetchFailed">无法下载 WrongGPU</sys:String>
+  <sys:String x:Key="Str.DriverHintLinux">显卡驱动的 Mesa (RADV) 版本；读不到 Mesa 时为内核版本。</sys:String>
+  <sys:String x:Key="Str.HipNotNeeded">Linux 上不需要</sys:String>
 </ResourceDictionary>

@@ -22,4 +22,6 @@
   <sys:String x:Key="Str.WrongGpuFetchNo">Nu se descarcă nimic</sys:String>
   <sys:String x:Key="Str.WrongGpuDeclined">WrongGPU nu a fost instalat: modelul lui trebuie mai întâi convertit pe acest PC. Lasă WrongGPU dezactivat ca să instalezi fără el.</sys:String>
   <sys:String x:Key="Str.WrongGpuFetchFailed">WrongGPU nu a putut fi descărcat</sys:String>
+  <sys:String x:Key="Str.DriverHintLinux">Versiunea Mesa (RADV) a driverului grafic sau a kernelului când Mesa nu poate fi citit.</sys:String>
+  <sys:String x:Key="Str.HipNotNeeded">Nu e necesar pe Linux</sys:String>
 </ResourceDictionary>

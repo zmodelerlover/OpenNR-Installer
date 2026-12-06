@@ -22,4 +22,6 @@
   <sys:String x:Key="Str.WrongGpuFetchNo">ไม่มีการดาวน์โหลด</sys:String>
   <sys:String x:Key="Str.WrongGpuDeclined">ไม่ได้ติดตั้ง WrongGPU: ต้องแปลงโมเดลบนพีซีนี้ก่อน ปิด WrongGPU ไว้หากต้องการติดตั้งโดยไม่มีมัน</sys:String>
   <sys:String x:Key="Str.WrongGpuFetchFailed">ดาวน์โหลด WrongGPU ไม่ได้</sys:String>
+  <sys:String x:Key="Str.DriverHintLinux">เวอร์ชัน Mesa (RADV) ของไดรเวอร์กราฟิก หรือของเคอร์เนลเมื่ออ่าน Mesa ไม่ได้</sys:String>
+  <sys:String x:Key="Str.HipNotNeeded">ไม่จำเป็นบน Linux</sys:String>
 </ResourceDictionary>

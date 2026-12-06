@@ -22,4 +22,6 @@
   <sys:String x:Key="Str.WrongGpuFetchNo">لن يُنزَّل شيء</sys:String>
   <sys:String x:Key="Str.WrongGpuDeclined">لم يُثبَّت WrongGPU: يجب تحويل نموذجه على هذا الحاسوب أولًا. اترك WrongGPU معطّلًا للتثبيت من دونه.</sys:String>
   <sys:String x:Key="Str.WrongGpuFetchFailed">تعذّر تنزيل WrongGPU</sys:String>
+  <sys:String x:Key="Str.DriverHintLinux">إصدار Mesa (RADV) لبرنامج تشغيل الرسوميات، أو إصدار النواة إذا تعذّرت قراءة Mesa.</sys:String>
+  <sys:String x:Key="Str.HipNotNeeded">غير مطلوب على Linux</sys:String>
 </ResourceDictionary>

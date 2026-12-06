@@ -22,4 +22,6 @@
   <sys:String x:Key="Str.WrongGpuFetchNo">Hiçbir şey indirilmez</sys:String>
   <sys:String x:Key="Str.WrongGpuDeclined">WrongGPU kurulmadı: önce modelinin bu bilgisayarda dönüştürülmesi gerekiyor. Onsuz kurmak için WrongGPU'yu kapalı bırakın.</sys:String>
   <sys:String x:Key="Str.WrongGpuFetchFailed">WrongGPU indirilemedi</sys:String>
+  <sys:String x:Key="Str.DriverHintLinux">Ekran kartı sürücüsünün Mesa (RADV) sürümü; Mesa okunamazsa çekirdeğin sürümü.</sys:String>
+  <sys:String x:Key="Str.HipNotNeeded">Linux'ta gerekmez</sys:String>
 </ResourceDictionary>

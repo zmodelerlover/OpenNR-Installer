@@ -22,4 +22,6 @@
   <sys:String x:Key="Str.WrongGpuFetchNo">Niekas nesiunčiama</sys:String>
   <sys:String x:Key="Str.WrongGpuDeclined">WrongGPU neįdiegtas: pirmiausia jo modelį reikia konvertuoti šiame PC. Palik WrongGPU išjungtą, kad įdiegtum be jo.</sys:String>
   <sys:String x:Key="Str.WrongGpuFetchFailed">Nepavyko atsisiųsti WrongGPU</sys:String>
+  <sys:String x:Key="Str.DriverHintLinux">Vaizdo tvarkyklės Mesa (RADV) versija arba branduolio versija, jei Mesa nepavyko perskaityti.</sys:String>
+  <sys:String x:Key="Str.HipNotNeeded">Linux sistemoje nereikia</sys:String>
 </ResourceDictionary>

@@ -22,4 +22,6 @@
   <sys:String x:Key="Str.WrongGpuFetchNo">Ничего не скачивается</sys:String>
   <sys:String x:Key="Str.WrongGpuDeclined">WrongGPU не установлен: сначала нужно сконвертировать его модель на этом ПК. Оставьте WrongGPU выключенным, чтобы установить без него.</sys:String>
   <sys:String x:Key="Str.WrongGpuFetchFailed">Не удалось скачать WrongGPU</sys:String>
+  <sys:String x:Key="Str.DriverHintLinux">Версия Mesa (RADV) графического драйвера или ядра, если Mesa прочитать не удалось.</sys:String>
+  <sys:String x:Key="Str.HipNotNeeded">В Linux не нужна</sys:String>
 </ResourceDictionary>

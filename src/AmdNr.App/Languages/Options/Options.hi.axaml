@@ -22,4 +22,6 @@
   <sys:String x:Key="Str.WrongGpuFetchNo">कुछ भी डाउनलोड नहीं होगा</sys:String>
   <sys:String x:Key="Str.WrongGpuDeclined">WrongGPU इंस्टॉल नहीं हुआ: पहले इस PC पर उसका मॉडल बदलना होगा। उसके बिना इंस्टॉल करने के लिए WrongGPU बंद रखें।</sys:String>
   <sys:String x:Key="Str.WrongGpuFetchFailed">WrongGPU डाउनलोड नहीं हो सका</sys:String>
+  <sys:String x:Key="Str.DriverHintLinux">ग्राफ़िक्स ड्राइवर का Mesa (RADV) वर्ज़न, या Mesa न पढ़ा जा सके तो कर्नेल का।</sys:String>
+  <sys:String x:Key="Str.HipNotNeeded">Linux पर ज़रूरी नहीं</sys:String>
 </ResourceDictionary>

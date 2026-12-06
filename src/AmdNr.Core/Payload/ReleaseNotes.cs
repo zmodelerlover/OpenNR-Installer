@@ -34,7 +34,12 @@ public static partial class ReleaseNotes
         {
             var url = $"https://api.github.com/repos/{owner}/{repo}/releases/tags/{Uri.EscapeDataString(tag)}";
             using var response = await http.GetAsync(url, cancel);
-            if (!response.IsSuccessStatusCode) return null;
+            if (!response.IsSuccessStatusCode)
+            {
+                var left = response.Headers.TryGetValues("X-RateLimit-Remaining", out var v) ? string.Join(",", v) : "?";
+                LastFailure = $"{url}: {(int)response.StatusCode} {response.ReasonPhrase} (API calls left this hour: {left})";
+                return null;
+            }
             using var doc = JsonDocument.Parse(await response.Content.ReadAsStringAsync(cancel));
             var body = doc.RootElement.TryGetProperty("body", out var b) && b.ValueKind == JsonValueKind.String
                 ? b.GetString() ?? ""
@@ -52,9 +57,14 @@ public static partial class ReleaseNotes
         }
         catch (Exception e) when (e is HttpRequestException or TaskCanceledException or JsonException)
         {
+            LastFailure = $"{owner}/{repo} {tag}: {e.GetType().Name}: {e.Message}";
             return null;
         }
     }
+
+    /// <summary>Why the last read from GitHub gave nothing, for the log: the status and the API calls left, or the
+    /// exception.</summary>
+    public static string? LastFailure { get; private set; }
 
     /// <summary>The repository and tag of a GitHub release asset address, or null for any other address.</summary>
     public static (string Owner, string Repo, string Tag)? FromAssetUrl(string? url)

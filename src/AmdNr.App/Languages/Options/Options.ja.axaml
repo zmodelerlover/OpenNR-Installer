@@ -22,4 +22,6 @@
   <sys:String x:Key="Str.WrongGpuFetchNo">何もダウンロードしません</sys:String>
   <sys:String x:Key="Str.WrongGpuDeclined">WrongGPU はインストールされませんでした: 先にこの PC でモデルを変換する必要があります。WrongGPU なしでインストールするにはオフのままにしてください。</sys:String>
   <sys:String x:Key="Str.WrongGpuFetchFailed">WrongGPU をダウンロードできませんでした</sys:String>
+  <sys:String x:Key="Str.DriverHintLinux">グラフィックスドライバーの Mesa (RADV) バージョンです。Mesa を読めないときはカーネルのバージョンです。</sys:String>
+  <sys:String x:Key="Str.HipNotNeeded">Linux では不要</sys:String>
 </ResourceDictionary>

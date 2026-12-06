@@ -23,7 +23,11 @@ namespace AmdNr.App;
 public sealed record SystemState(string Gpu, string Driver, bool Hip7, bool LooksLikeRadeon, bool? Rdna4 = null, bool? Rx7000 = null,
     bool? Rx6000 = null, bool? Rx6000Card = null)
 {
-    public bool Ready => Hip7 && LooksLikeRadeon;
+    public bool Ready => (Hip7 || !HipApplies) && LooksLikeRadeon;
+
+    /// <summary>HIP 7 is what the OptiScaler route's runtimes load on Windows; on Linux they are off and it is
+    /// shown as not needed rather than missing.</summary>
+    public static bool HipApplies => OperatingSystem.IsWindows();
 }
 
 public static unsafe class GpuService
@@ -115,12 +119,17 @@ public static unsafe class GpuService
     private static bool IsOtherDiscrete(Adapter a) =>
         a.Vendor == NvidiaVendor || (a.Vendor == IntelVendor && a.Memory >= 1UL << 30);
 
-    /// <summary>Linux: the cards under /sys/class/drm, by PCI ids. The kernel has no marketing name, so the name is
-    /// the ids; the "driver" is the kernel's version, since amdgpu ships inside it.</summary>
+    /// <summary>Linux: the cards under /sys/class/drm, by PCI ids, named from the system's pci.ids when it has one.
+    /// The "driver" is Mesa's version (RADV is what games run on), or the kernel's, where amdgpu lives, when Mesa
+    /// cannot be read.</summary>
     private static List<Adapter> SysAdapters()
     {
         var found = new List<Adapter>();
-        foreach (var card in Directory.Exists("/sys/class/drm") ? Directory.GetDirectories("/sys/class/drm", "card?") : [])
+        var cards = Directory.Exists("/sys/class/drm") ? Directory.GetDirectories("/sys/class/drm", "card?") : [];
+        if (cards.Length == 0) return found;
+        var kernel = File.Exists("/proc/sys/kernel/osrelease") ? File.ReadAllText("/proc/sys/kernel/osrelease").Trim() : null;
+        var driver = MesaVersion() ?? (kernel is null ? null : $"Linux {kernel}");
+        foreach (var card in cards)
         {
             try
             {
@@ -128,10 +137,10 @@ public static unsafe class GpuService
                 uint Hex(string file) => Convert.ToUInt32(File.ReadAllText(Path.Combine(dev, file)).Trim(), 16);
                 var vram = Path.Combine(dev, "mem_info_vram_total");
                 var memory = File.Exists(vram) && ulong.TryParse(File.ReadAllText(vram).Trim(), out var m) ? m : 0;
-                var kernel = File.Exists("/proc/sys/kernel/osrelease") ? File.ReadAllText("/proc/sys/kernel/osrelease").Trim() : null;
                 var (vendor, device) = (Hex("vendor"), Hex("device"));
-                found.Add(new Adapter($"{(vendor == AmdVendor ? "AMD Radeon" : "GPU")} [{vendor:x4}:{device:x4}] (Linux)",
-                    vendor, device, memory, kernel is null ? null : $"Linux {kernel}"));
+                var name = PciName(vendor, device)
+                           ?? $"{(vendor == AmdVendor ? "AMD Radeon" : "GPU")} [{vendor:x4}:{device:x4}] (Linux)";
+                found.Add(new Adapter(name, vendor, device, memory, driver));
             }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException or OverflowException)
             {
@@ -139,6 +148,67 @@ public static unsafe class GpuService
             }
         }
         return found;
+    }
+
+    /// <summary>The card's name in pci.ids (hwdata), "Navi 48 [Radeon RX 9070/9070 XT/9070 GRE]" shown as
+    /// "AMD Radeon RX 9070/9070 XT/9070 GRE (Navi 48)"; null when the file or the id is not there.</summary>
+    internal static string? PciName(uint vendor, uint device, string? file = null)
+    {
+        file ??= new[] { "/usr/share/hwdata/pci.ids", "/usr/share/misc/pci.ids", "/usr/share/pci.ids" }.FirstOrDefault(File.Exists);
+        if (file is null) return null;
+        try
+        {
+            var inVendor = false;
+            foreach (var line in File.ReadLines(file))
+            {
+                if (line.Length == 0 || line[0] == '#') continue;
+                if (line[0] != '\t')
+                {
+                    if (inVendor) return null;
+                    inVendor = line.StartsWith($"{vendor:x4} ", StringComparison.OrdinalIgnoreCase);
+                }
+                else if (inVendor && line.Length > 1 && line[1] != '\t'
+                         && line.AsSpan(1).StartsWith($"{device:x4} ", StringComparison.OrdinalIgnoreCase))
+                {
+                    var name = line[6..].Trim();
+                    var open = name.IndexOf('[');
+                    if (open > 0 && name.EndsWith(']')) name = $"{name[(open + 1)..^1]} ({name[..open].Trim()})";
+                    return vendor == AmdVendor ? "AMD " + name : name;
+                }
+            }
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+        return null;
+    }
+
+    /// <summary>Mesa's version, "Mesa 26.3.1-arch3.5", from whichever tool the system has: vulkaninfo, glxinfo,
+    /// or the package manager. Null when none answers.</summary>
+    private static string? MesaVersion()
+    {
+        string? Run(string exe, params string[] args)
+        {
+            try
+            {
+                using var p = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(exe, args)
+                    { RedirectStandardOutput = true, RedirectStandardError = true });
+                if (p is null) return null;
+                var output = p.StandardOutput.ReadToEndAsync();
+                if (!p.WaitForExit(4000)) { p.Kill(); return null; }
+                return p.ExitCode == 0 ? output.Result : null;
+            }
+            catch (Exception e) when (e is System.ComponentModel.Win32Exception or InvalidOperationException) { return null; }
+        }
+        static string? Find(string? text, string pattern) =>
+            text is null ? null : System.Text.RegularExpressions.Regex.Match(text, pattern) is { Success: true } m ? m.Groups[1].Value : null;
+
+        if (Find(Run("vulkaninfo", "--summary"), @"driverInfo\s*=\s*(Mesa [^\s]+)") is { } vk) return vk;
+        if (Find(Run("glxinfo", "-B"), @"OpenGL version string:.*?(Mesa [^\s]+)") is { } gl) return gl;
+        // Package versions: "vulkan-radeon 3:26.3.1-5" (Arch), "26.3.1-1ubuntu1" (dpkg), "26.3.1" (rpm).
+        var package = Find(Run("pacman", "-Q", "vulkan-radeon"), @"\s(?:\d+:)?([\d.]+\S*)")
+                      ?? Find(Run("pacman", "-Q", "mesa"), @"\s(?:\d+:)?([\d.]+\S*)")
+                      ?? Find(Run("dpkg-query", "-W", "-f=${Version}", "mesa-vulkan-drivers"), @"(?:\d+:)?([\d.]+\S*)")
+                      ?? Find(Run("rpm", "-q", "--qf", "%{VERSION}", "mesa-vulkan-drivers"), @"([\d.]+\S*)");
+        return package is null ? null : $"Mesa {package}";
     }
 
     [StructLayout(LayoutKind.Sequential)]

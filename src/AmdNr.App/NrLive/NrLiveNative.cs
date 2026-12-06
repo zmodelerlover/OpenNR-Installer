@@ -27,6 +27,7 @@ internal static class NrLiveNative
     public static IReadOnlyList<OpenWindow> Windows()
     {
         var found = new List<OpenWindow>();
+        if (!OperatingSystem.IsWindows()) return found;
         var self = (uint)Environment.ProcessId;
         EnumWindows((hwnd, _) =>
         {
@@ -56,7 +57,7 @@ internal static class NrLiveNative
     /// reaches a hotkey an elevated NRLive registered, though Windows keeps it from that process's windows.</summary>
     public static bool Press(string hotkey)
     {
-        if (!AmdNr.Core.NrLiveHotkey.TryParse(hotkey, out var mods, out var vk)) return false;
+        if (!OperatingSystem.IsWindows() || !AmdNr.Core.NrLiveHotkey.TryParse(hotkey, out var mods, out var vk)) return false;
         var keys = new List<ushort>();
         if ((mods & AmdNr.Core.NrLiveHotkey.Control) != 0) keys.Add(0x11);
         if ((mods & AmdNr.Core.NrLiveHotkey.Alt) != 0) keys.Add(0x12);
@@ -71,6 +72,7 @@ internal static class NrLiveNative
     /// (0, null) when there is none.</summary>
     public static (uint Pid, string? Exe) Foreground()
     {
+        if (!OperatingSystem.IsWindows()) return (0, null);
         var hwnd = GetForegroundWindow();
         if (hwnd == 0) return (0, null);
         GetWindowThreadProcessId(hwnd, out var pid);
@@ -81,6 +83,7 @@ internal static class NrLiveNative
     /// Windows grants even for a process that runs elevated, as games with anti-cheat do.</summary>
     public static string? ProcessPath(uint pid)
     {
+        if (!OperatingSystem.IsWindows()) return null;
         var process = OpenProcess(0x1000, false, pid); // PROCESS_QUERY_LIMITED_INFORMATION
         if (process == 0) return null;
         try
@@ -138,7 +141,6 @@ internal static class NrLiveNative
 /// when the combination changes or the page goes, which unregisters it.</summary>
 internal sealed class GlobalHotkey : IDisposable
 {
-    private readonly Thread _thread;
     private uint _threadId;
 
     /// <summary>False when Windows refused the combination: another app registered it first.</summary>
@@ -146,8 +148,9 @@ internal sealed class GlobalHotkey : IDisposable
 
     public GlobalHotkey(uint modifiers, uint vk, Action pressed)
     {
+        if (!OperatingSystem.IsWindows()) return; // RegisterHotKey is Windows' own: elsewhere it stays unregistered
         using var ready = new ManualResetEventSlim();
-        _thread = new Thread(() =>
+        var thread = new Thread(() =>
         {
             _threadId = GetCurrentThreadId();
             Registered = RegisterHotKey(0, 1, modifiers | 0x4000, vk); // MOD_NOREPEAT: held down, it fires once.
@@ -157,7 +160,7 @@ internal sealed class GlobalHotkey : IDisposable
                 if (msg.Message == 0x0312) pressed(); // WM_HOTKEY
             UnregisterHotKey(0, 1);
         }) { IsBackground = true, Name = "NRLive hotkey" };
-        _thread.Start();
+        thread.Start();
         ready.Wait();
     }
 

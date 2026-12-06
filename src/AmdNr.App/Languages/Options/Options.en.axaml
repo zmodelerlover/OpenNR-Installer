@@ -23,4 +23,6 @@
   <sys:String x:Key="Str.WrongGpuFetchNo">Nothing is downloaded</sys:String>
   <sys:String x:Key="Str.WrongGpuDeclined">WrongGPU was not installed: its model has to be converted on this PC first. Leave WrongGPU off to install without it.</sys:String>
   <sys:String x:Key="Str.WrongGpuFetchFailed">WrongGPU could not be downloaded</sys:String>
+  <sys:String x:Key="Str.DriverHintLinux">The graphics driver's Mesa (RADV) version, or the kernel's when Mesa cannot be read.</sys:String>
+  <sys:String x:Key="Str.HipNotNeeded">Not needed on Linux</sys:String>
 </ResourceDictionary>

@@ -22,4 +22,6 @@
   <sys:String x:Key="Str.WrongGpuFetchNo">Nothin' be hauled</sys:String>
   <sys:String x:Key="Str.WrongGpuDeclined">WrongGPU weren't installed: its model must be turned on this PC first. Leave WrongGPU stowed to install without it.</sys:String>
   <sys:String x:Key="Str.WrongGpuFetchFailed">WrongGPU couldn't be hauled</sys:String>
+  <sys:String x:Key="Str.DriverHintLinux">The graphics driver's Mesa (RADV) version, or the kernel's when Mesa can't be read, arr.</sys:String>
+  <sys:String x:Key="Str.HipNotNeeded">Not needed on Linux, matey</sys:String>
 </ResourceDictionary>

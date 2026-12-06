@@ -211,11 +211,7 @@ public static class SupportReport
         }
 
         if (!Reveal) return path;
-        try { Process.Start(new ProcessStartInfo("explorer.exe", $"/select,\"{path}\"") { UseShellExecute = true }); }
-        catch (Exception e) when (e is System.ComponentModel.Win32Exception or FileNotFoundException)
-        {
-            // The path is on screen either way.
-        }
+        AppUpdate.RevealFile(path); // the path is on screen either way
         return path;
     }
 

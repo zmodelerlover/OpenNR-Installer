@@ -51,7 +51,7 @@ internal static class Program
         {
             using (other)
             {
-                if (other.Id == me.Id || other.MainWindowHandle == IntPtr.Zero) continue;
+                if (other.Id == me.Id || !OperatingSystem.IsWindows() || other.MainWindowHandle == IntPtr.Zero) continue;
                 if (IsIconic(other.MainWindowHandle)) ShowWindow(other.MainWindowHandle, 9); // SW_RESTORE
                 SetForegroundWindow(other.MainWindowHandle);
             }

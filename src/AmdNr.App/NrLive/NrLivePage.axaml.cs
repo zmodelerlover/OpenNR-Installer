@@ -218,7 +218,7 @@ public partial class NrLivePage : UserControl
 
     private void OnSource(object? sender, RoutedEventArgs e) => Open(SourceUrl);
 
-    private void OnFolder(object? sender, RoutedEventArgs e) => Open(NrLivePackage.Folder);
+    private void OnFolder(object? sender, RoutedEventArgs e) => AppUpdate.OpenFolder(NrLivePackage.Folder, create: false);
 
     private static void Open(string target)
     {

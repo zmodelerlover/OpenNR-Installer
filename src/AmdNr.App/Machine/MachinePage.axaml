@@ -47,7 +47,7 @@
               <TextBlock Text="{DynamicResource Str.Driver}" Classes="caption" />
               <TextBlock x:Name="DriverText" Classes="subtitle" TextWrapping="Wrap" />
             </StackPanel>
-            <TextBlock Text="{DynamicResource Str.DriverHint}" Classes="muted" TextWrapping="Wrap" />
+            <TextBlock x:Name="DriverHint" Text="{DynamicResource Str.DriverHint}" Classes="muted" TextWrapping="Wrap" />
           </StackPanel>
         </Border>
         <Border Grid.Column="4" Classes="card">

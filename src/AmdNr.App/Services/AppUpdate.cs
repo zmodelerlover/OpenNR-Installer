@@ -198,12 +198,43 @@ public static class AppUpdate
         {
             if (create) Directory.CreateDirectory(path);
             else if (!Directory.Exists(path)) return;
-            Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
+            Process.Start(OperatingSystem.IsWindows()
+                ? new ProcessStartInfo(path) { UseShellExecute = true }
+                : new ProcessStartInfo("xdg-open", [path]))?.Dispose();
         }
         catch (Exception e) when (e is System.ComponentModel.Win32Exception or IOException
                                       or UnauthorizedAccessException or InvalidOperationException)
         {
             // No shell association for a folder is not something to interrupt anyone over.
         }
+    }
+
+    /// <summary>A file shown selected in its folder. On Linux the file manager is asked over D-Bus
+    /// (FileManager1, which Dolphin, Nautilus and Nemo answer); without it, the folder opens. There a
+    /// path handed to the shell that is not a program goes to xdg-open as a URL, and "explorer.exe"
+    /// opened the browser.</summary>
+    public static void RevealFile(string path)
+    {
+        if (OperatingSystem.IsWindows())
+        {
+            try { Process.Start(new ProcessStartInfo("explorer.exe", $"/select,\"{path}\"") { UseShellExecute = true })?.Dispose(); }
+            catch (Exception e) when (e is System.ComponentModel.Win32Exception or FileNotFoundException) { }
+            return;
+        }
+        var folder = Path.GetDirectoryName(path) ?? path;
+        _ = Task.Run(() =>
+        {
+            try
+            {
+                using var dbus = Process.Start(new ProcessStartInfo("dbus-send",
+                [
+                    "--session", "--print-reply", "--dest=org.freedesktop.FileManager1", "/org/freedesktop/FileManager1",
+                    "org.freedesktop.FileManager1.ShowItems", "array:string:" + new Uri(path).AbsoluteUri, "string:",
+                ]) { RedirectStandardOutput = true, RedirectStandardError = true });
+                if (dbus is not null && dbus.WaitForExit(5000) && dbus.ExitCode == 0) return;
+            }
+            catch (Exception e) when (e is System.ComponentModel.Win32Exception or InvalidOperationException) { }
+            OpenFolder(folder, create: false);
+        });
     }
 }

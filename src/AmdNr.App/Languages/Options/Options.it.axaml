@@ -22,4 +22,6 @@
   <sys:String x:Key="Str.WrongGpuFetchNo">Non viene scaricato nulla</sys:String>
   <sys:String x:Key="Str.WrongGpuDeclined">WrongGPU non è stato installato: prima il suo modello deve essere convertito su questo PC. Lascia WrongGPU disattivato per installare senza.</sys:String>
   <sys:String x:Key="Str.WrongGpuFetchFailed">Impossibile scaricare WrongGPU</sys:String>
+  <sys:String x:Key="Str.DriverHintLinux">La versione di Mesa (RADV) del driver grafico, o quella del kernel se Mesa non è leggibile.</sys:String>
+  <sys:String x:Key="Str.HipNotNeeded">Non serve su Linux</sys:String>
 </ResourceDictionary>

@@ -20,7 +20,7 @@ public static partial class Engine
     public static IReadOnlyList<(int Pid, DateTime Started, string Name)> ProcessesHolding(IEnumerable<string> paths)
     {
         var files = paths.Where(File.Exists).ToArray();
-        if (files.Length == 0 || RmStartSession(out var session, 0, Guid.NewGuid().ToString("N")) != 0) return [];
+        if (files.Length == 0 || !OperatingSystem.IsWindows() || RmStartSession(out var session, 0, Guid.NewGuid().ToString("N")) != 0) return [];
         try
         {
             if (RmRegisterResources(session, (uint)files.Length, files, 0, null, 0, null) != 0) return [];

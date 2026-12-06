@@ -39,6 +39,7 @@ public partial class SetupWindow : Window
     {
         InitializeComponent();
         Ui.PlatformNote(PlatformNote);
+        LinuxChrome.Apply(this, TitleBar);
 
         Payloads.Attach(_session, this);
         _session.BusyChanged += () => Busy(_session.Busy);
@@ -143,6 +144,14 @@ public partial class SetupWindow : Window
         Localize(GpuStatusText, state.LooksLikeRadeon ? "Str.GpuOk" : "Str.GpuBad");
         SetStatus(HipStatus, HipStatusIcon, state.Hip7);
         Localize(HipText, state.Hip7 ? "Str.Ready" : "Str.Missing");
+        if (!SystemState.HipApplies)
+        {
+            DriverText.Text = state.Driver;
+            HipStatus.Classes.Set("ok", false);
+            HipStatus.Classes.Set("err", false);
+            HipStatusIcon.Data = Vector("IconInfo");
+            Localize(HipText, "Str.HipNotNeeded");
+        }
 
         MachineVerdictTile.Classes.Set("ok", state.Ready);
         MachineVerdictTile.Classes.Set("err", !state.Ready);
@@ -150,7 +159,7 @@ public partial class SetupWindow : Window
         Localize(MachineVerdictText, state.Ready ? "Str.SetupMachineOk" : "Str.SetupMachineBad");
 
         // The specific reason, which is what someone actually needs to go and fix.
-        if (!state.Hip7) ShowMachineWarning(Text("Str.HipMissing"));
+        if (!state.Hip7 && SystemState.HipApplies) ShowMachineWarning(Text("Str.HipMissing"));
         else if (!state.LooksLikeRadeon) ShowMachineWarning(Text("Str.NotRadeon"));
         else MachineWarningBox.IsVisible = false;
     }

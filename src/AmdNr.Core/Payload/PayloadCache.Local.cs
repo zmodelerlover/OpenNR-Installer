@@ -235,7 +235,7 @@ public sealed partial class PayloadCache
     {
         try
         {
-            if (SHGetKnownFolderPath(new Guid("374DE290-123F-4565-9164-39C4925E467B"), 0, IntPtr.Zero, out var path) == 0
+            if (OperatingSystem.IsWindows() && SHGetKnownFolderPath(new Guid("374DE290-123F-4565-9164-39C4925E467B"), 0, IntPtr.Zero, out var path) == 0
                 && Directory.Exists(path))
                 return path;
         }

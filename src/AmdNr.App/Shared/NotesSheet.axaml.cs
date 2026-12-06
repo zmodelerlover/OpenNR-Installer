@@ -46,6 +46,7 @@ public partial class NotesSheet : UserControl
         NotesLoading.IsVisible = false;
         if (body is null || body.Trim().Length == 0)
         {
+            if (body is null) InstallLog.Append($"{DateTime.Now:s} release notes not read: {ReleaseNotes.LastFailure ?? "no reason given"}");
             NotesBody.Children.Add(Paragraph(Ui.Text(body is null ? "Str.WhatsNewFailed" : "Str.WhatsNewNone"), muted: true));
             return;
         }

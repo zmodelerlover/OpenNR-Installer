@@ -33,6 +33,7 @@ public partial class MainWindow : Window
         };
         InitializeComponent();
         Ui.PlatformNote(PlatformNote);
+        LinuxChrome.Apply(this, TitleBar);
         _lastTab = TabGames;
         if (NrLivePage.ComingSoon)
         {

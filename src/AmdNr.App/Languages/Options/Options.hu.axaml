@@ -22,4 +22,6 @@
   <sys:String x:Key="Str.WrongGpuFetchNo">Semmi sem töltődik le</sys:String>
   <sys:String x:Key="Str.WrongGpuDeclined">A WrongGPU nincs telepítve: előbb a modelljét át kell alakítani ezen a gépen. Hagyd kikapcsolva a WrongGPU-t, ha nélküle telepítenél.</sys:String>
   <sys:String x:Key="Str.WrongGpuFetchFailed">A WrongGPU nem tölthető le</sys:String>
+  <sys:String x:Key="Str.DriverHintLinux">A grafikus illesztőprogram Mesa (RADV) verziója, vagy a kernelé, ha a Mesa nem olvasható.</sys:String>
+  <sys:String x:Key="Str.HipNotNeeded">Linuxon nem kell</sys:String>
 </ResourceDictionary>

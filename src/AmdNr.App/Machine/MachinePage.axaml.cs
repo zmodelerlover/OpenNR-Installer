@@ -29,6 +29,13 @@ public partial class MachinePage : UserControl
         Ui.Localize(GpuStatusText, state.LooksLikeRadeon ? "Str.GpuOk" : "Str.GpuBad");
         SetStatus(HipStatus, HipStatusIcon, state.Hip7);
         Ui.Localize(HipText, state.Hip7 ? "Str.Ready" : "Str.Missing");
+        if (!SystemState.HipApplies)
+        {
+            Ui.SetLevel(HipStatus, null);
+            HipStatusIcon.Data = Ui.Icon("IconInfo");
+            Ui.Localize(HipText, "Str.HipNotNeeded");
+            Ui.Localize(DriverHint, "Str.DriverHintLinux");
+        }
 
         // One sentence on top that says whether anything on this page needs doing.
         Ui.SetLevel(Verdict, state.Ready ? Level.Ok : Level.Err);
@@ -36,7 +43,7 @@ public partial class MachinePage : UserControl
         VerdictIcon.Data = Ui.Icon(state.Ready ? "IconOk" : "IconErr");
         Ui.Localize(VerdictTitle, state.Ready ? "Str.SystemReady" : "Str.SystemNotReady");
 
-        Warning.Text = !state.Hip7 ? Ui.Text("Str.HipMissing") : !state.LooksLikeRadeon ? Ui.Text("Str.NotRadeon") : "";
+        Warning.Text = !state.Hip7 && SystemState.HipApplies ? Ui.Text("Str.HipMissing") : !state.LooksLikeRadeon ? Ui.Text("Str.NotRadeon") : "";
         Warning.IsVisible = Warning.Text.Length > 0;
     }
 

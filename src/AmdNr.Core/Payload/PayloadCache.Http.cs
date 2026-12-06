@@ -141,6 +141,7 @@ public sealed partial class PayloadCache
     /// Windows would not do it, so the caller can say so instead of pretending.</summary>
     public static bool FlushDns()
     {
+        if (!OperatingSystem.IsWindows()) return false;
         try { return DnsFlushResolverCache(); }
         catch (Exception e) when (e is DllNotFoundException or EntryPointNotFoundException)
         {

@@ -157,6 +157,7 @@ public static partial class Engine
     /// letter, threw on a share, and the room checks then said nothing at all.</summary>
     public static ulong? FreeBytes(string dir)
     {
+        if (!OperatingSystem.IsWindows()) return null;
         try
         {
             var folder = Absolute(dir);
@@ -205,6 +206,11 @@ public static partial class Engine
     /// journal only means anything if it is on the disk before the writes it describes.</summary>
     internal static void CommitRename(string from, string to)
     {
+        if (!OperatingSystem.IsWindows())
+        {
+            File.Move(from, to, overwrite: true);
+            return;
+        }
         var ok = MoveFileExW(Long(from), Long(to), MoveFileReplaceExisting | MoveFileWriteThrough);
         Require(ok, $"Manifest commit failed: {Marshal.GetLastPInvokeErrorMessage()}");
     }

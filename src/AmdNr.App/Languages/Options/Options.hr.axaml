@@ -22,4 +22,6 @@
   <sys:String x:Key="Str.WrongGpuFetchNo">Ništa se ne preuzima</sys:String>
   <sys:String x:Key="Str.WrongGpuDeclined">WrongGPU nije instaliran: njegov model prvo treba pretvoriti na ovom PC-u. Ostavi WrongGPU isključen za instalaciju bez njega.</sys:String>
   <sys:String x:Key="Str.WrongGpuFetchFailed">WrongGPU se nije mogao preuzeti</sys:String>
+  <sys:String x:Key="Str.DriverHintLinux">Verzija Mesa (RADV) grafičkog upravljačkog programa ili verzija jezgre kad se Mesa ne može pročitati.</sys:String>
+  <sys:String x:Key="Str.HipNotNeeded">Na Linuxu nije potreban</sys:String>
 </ResourceDictionary>
