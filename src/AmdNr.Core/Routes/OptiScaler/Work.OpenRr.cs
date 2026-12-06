@@ -62,7 +62,7 @@ public static partial class Work
 
     /// <summary>Whether OptiScaler runs on Vulkan in this game, where 310.9.1 goes in opennr-rr\.</summary>
     public static bool OpenRrVulkan(string dir, GraphicsApi? api) =>
-        (api ?? GraphicsDetector.Detect(dir).OptiApi(true)) == GraphicsApi.Vulkan;
+        (api ?? DetectedIn(dir).OptiApi(true)) == GraphicsApi.Vulkan;
 
     /// <summary>Where NVIDIA's 310.9.1 goes for OpenRR: beside OptiScaler in a D3D12 game, opennr-rr\ in a Vulkan one.</summary>
     private static string OpenRrDlssdTarget(string dir, GraphicsApi? api) => OpenRrVulkan(dir, api) ? DlssdOpenRr : DlssdName;
@@ -86,7 +86,7 @@ public static partial class Work
     {
         var dir = ResolveSource(gameDir);
         if (dir.Length == 0 || !Directory.Exists(dir)) return OpenRrBlock.Api;
-        var detected = GraphicsDetector.Detect(dir);
+        var detected = DetectedIn(dir);
         if (detected.Width == Route.X86) return OpenRrBlock.Width;
         return (api ?? detected.OptiApi(true)) == GraphicsApi.D3D12 ? OpenRrBlock.None : OpenRrBlock.Api;
     }

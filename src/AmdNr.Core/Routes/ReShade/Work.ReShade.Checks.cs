@@ -420,7 +420,7 @@ public static partial class Work
         if (wanted == GraphicsApi.Unknown) return;
 
         // Only the game's own files, never the database: the question is what this copy links.
-        var local = GraphicsDetector.Detect(dir);
+        var local = DetectedIn(dir);
         if (local.Api == GraphicsApi.Unknown || local.All.Count == 0 || local.Guessed) return;
         if (GraphicsDetection.Reachable(wanted, local.All)) return;
         // Vulkan is mostly loaded at run time, beside a D3D import kept for something else: only files that

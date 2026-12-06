@@ -51,8 +51,8 @@ public partial class GameSheet
         WrongGpuSection.IsChecked = WantsWrongGpu(card);
         WrongGpuSection.Chip(Ui.Text("Str.OffByDefault"), "off");
         WrongGpuSection.Line = Ui.Text("Str.WrongGpuLine");
-        WrongGpuRrSection.IsVisible = WrongGpuSection.IsVisible && OffersWrongGpuRr(card);
-        WrongGpuRrSection.IsChecked = WantsWrongGpuRr(card);
+        WrongGpuRrSection.IsVisible = WrongGpuSection.IsVisible && Looked(card) && OffersWrongGpuRr(card);
+        WrongGpuRrSection.IsChecked = Looked(card) && WantsWrongGpuRr(card);
         WrongGpuRrSection.Chip(Ui.Text("Str.OffByDefault"), "off");
         WrongGpuRrSection.Line = Ui.Text("Str.WrongGpuLine");
         _setting = false;

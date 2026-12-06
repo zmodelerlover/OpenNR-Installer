@@ -35,6 +35,7 @@ public static partial class Work
     public static Report Uninstall(string gameDir, Preset preset, bool removeConfig = false, IEnumerable<string>? pinned = null,
         GameTree? tree = null)
     {
+        Forget();
         var report = new Report();
         if (UninstallFolder(gameDir, preset, report) is not { } dir) return report;
         report.Info($"target: {dir}");
@@ -210,6 +211,8 @@ public static partial class Work
     /// in the way, or the folder cannot be found: the route says that itself.</summary>
     private static Report ClearTheWay(string gameDir, Preset preset, PayloadPins pins, GameTree? tree)
     {
+        // The install is about to change the folder: what the page saw of it goes (Work.Look.cs)
+        Forget();
         string[] pinned = [pins.ReShade64Sha, pins.ReShade32Sha, pins.D3d8To9Sha, .. pins.MochizukiFiles.Values];
         var report = new Report();
         ClearElsewhere(gameDir, preset, tree, pinned, report);

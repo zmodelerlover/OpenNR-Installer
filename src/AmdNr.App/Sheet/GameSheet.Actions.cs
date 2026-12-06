@@ -51,6 +51,7 @@ public partial class GameSheet
             Status("");
             return;
         }
+        if (WaitsForLook(card)) return;
         ShowHostFg();
         ShowReFramework();
         var pins = InstallPins(card);
@@ -118,6 +119,7 @@ public partial class GameSheet
         var switching = card.InstalledVia is { } via && via != card.Entry.Preset.Family();
         if (switching && !await AskSwitchAsync(card)) return;
         Busy(true, InstallButton);
+        await LookFirstAsync(card);
         await AskReShadeAsync(card);
         // What this install is, fixed now: the route, the hashes of the chosen version and the name
         // ReShade goes in as, as the sheet showed them when Install was pressed. Read again after a

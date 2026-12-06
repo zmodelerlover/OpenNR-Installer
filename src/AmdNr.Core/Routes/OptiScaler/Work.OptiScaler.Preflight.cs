@@ -34,10 +34,10 @@ public static partial class Work
                 report.Ok("Every OptiScaler file is there. Installing verifies the SHA-256 of each one.");
         }
         if (mochizuki) CheckMochizukiPayload(src, pins, report);
-        if (wrongGpu) CheckWrongGpu(dir, src, pins, Directory.Exists(dir) && GraphicsDetector.Detect(dir).Width == Route.X86, report);
-        CheckOpenRr(dir, src, pins, Directory.Exists(dir) && GraphicsDetector.Detect(dir).Width == Route.X86, api, report);
-        CheckOpenSrFg(dir, src, pins, Directory.Exists(dir) && GraphicsDetector.Detect(dir).Width == Route.X86, report);
-        CheckHexNeural(dir, src, pins, Directory.Exists(dir) && GraphicsDetector.Detect(dir).Width == Route.X86, report);
+        if (wrongGpu) CheckWrongGpu(dir, src, pins, Directory.Exists(dir) && DetectedIn(dir).Width == Route.X86, report);
+        CheckOpenRr(dir, src, pins, Directory.Exists(dir) && DetectedIn(dir).Width == Route.X86, api, report);
+        CheckOpenSrFg(dir, src, pins, Directory.Exists(dir) && DetectedIn(dir).Width == Route.X86, report);
+        CheckHexNeural(dir, src, pins, Directory.Exists(dir) && DetectedIn(dir).Width == Route.X86, report);
         if (daniel) CheckHostFg(dir, src, pins, api, report);
         if (daniel) CheckSupplied(ownRuntime, wantedRuntime, pins, Preset.OptiScaler, report);
         if (daniel && HostDlssReason(dir, VersionOf(pins.OptiRuntimeVersion)) is { } why)
@@ -60,7 +60,7 @@ public static partial class Work
                 "That folder cannot be written to. It is either read-only or somewhere that needs "
                 + "administrator rights. Run this installer as administrator, or move the game.");
 
-        var detected = GraphicsDetector.Detect(dir);
+        var detected = DetectedIn(dir);
         var x86 = detected.Width == Route.X86;
         if (x86 && X86Refused(detected, api, pins.OptiScalerVersion) is { } refused)
             report.Err(refused);
@@ -101,7 +101,7 @@ public static partial class Work
         CheckRtss(report);
         CheckRenamedStreamline(dir, report);
         CheckAuthorsRuntime(dir, pins, Preset.OptiScaler, report);
-        CheckUpscaler(dir, report, everywhere, GraphicsDetector.Detect(dir).Executable);
+        CheckUpscaler(dir, report, everywhere, DetectedIn(dir).Executable);
         CheckOptiRouteIsReachable(dir, report, everywhere, OptiRunsBridged(pins.OptiScalerVersion),
             OptiRunsX86Wide(pins.OptiScalerVersion));
         if (!mochizuki && manifest?.Entries.Any(e => e.Name == MochizukiRuntimeName && e.Owned) == true)

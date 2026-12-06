@@ -164,6 +164,7 @@ public static partial class GraphicsDetector
     ];
 
     private static readonly System.Collections.Concurrent.ConcurrentDictionary<(string, long, DateTime), string[]> MarkCache = new();
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<(string, long, DateTime), bool> D3D10Cache = new();
 
     /// <summary><see cref="Upscalers"/>, and what that misses: the upscaler files anywhere under the
     /// game's folder (a Unity game keeps them in <c>Game_Data\Plugins</c>, others in a subfolder), and an
@@ -383,13 +384,16 @@ public static partial class GraphicsDetector
 
     /// <summary>Whether an executable that imports D3D9 names d3d10.dll or d3d10_1.dll in its own
     /// bytes, the way a game that loads D3D10 at run time does (Just Cause 2). Said, never acted on:
-    /// a D3D9 game probing for D3D10 names it too. Executables past 128 MB are not read.</summary>
+    /// a D3D9 game probing for D3D10 names it too. Executables past 128 MB are not read. Read once per size and date:
+    /// RDR2.exe imports D3D9 and takes a quarter of a second to read through, once per detection.</summary>
     private static bool NamesD3D10(string exe)
     {
         try
         {
-            if (new FileInfo(exe).Length > 128L << 20) return false;
-            return Engine.ScanFile(exe, b => Contains(b, "d3d10.dll"u8) || Contains(b, "d3d10_1.dll"u8), 16);
+            var info = new FileInfo(exe);
+            if (info.Length > 128L << 20) return false;
+            return D3D10Cache.GetOrAdd((info.FullName, info.Length, info.LastWriteTimeUtc),
+                _ => Engine.ScanFile(exe, b => Contains(b, "d3d10.dll"u8) || Contains(b, "d3d10_1.dll"u8), 16));
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {

@@ -44,6 +44,12 @@ public partial class GameSheet
     private void ShowHostFg()
     {
         if (_card is not { } card) return;
+        if (!Looked(card))
+        {
+            HostFgSection.IsVisible = false;
+            ShowOpenSrFg();
+            return;
+        }
         var pins = Pins();
         var block = HostFgFor(card, pins);
         var on = block == HostFgBlock.None && WantsHostFg(card, pins);

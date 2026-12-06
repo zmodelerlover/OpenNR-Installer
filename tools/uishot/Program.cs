@@ -398,6 +398,7 @@ if (args.Length > 1 && args[1] == "routes")
 
 if (args.Length > 2 && args[1] == "options") { OptionsShots.Run(args[2], Until, (w, n) => Save(w, n)); return 0; }
 if (args.Length > 2 && args[1] == "srfg") { SrFgShots.Run(args[2], Until, (w, n) => Save(w, n)); return 0; }
+if (args.Length > 2 && args[1] == "pagetime") { PageTime.Run(outDir, args[2], args.Skip(3)); return 0; }
 if (args.Length > 1 && args[1] == "flows")
 {
     Flows();

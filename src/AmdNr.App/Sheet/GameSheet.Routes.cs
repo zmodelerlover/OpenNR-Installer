@@ -477,7 +477,7 @@ public partial class GameSheet
             _ => family == RouteFamily.OptiScaler ? "Str.SwitchToOpti" : "Str.SwitchToReShade",
         };
         if (!InstallSpin.IsVisible) Ui.Localize(InstallLabel, key);
-        InstallButton.IsEnabled = !Session.Busy && !RouteUndecided(card);
+        InstallButton.IsEnabled = !Session.Busy && !RouteUndecided(card) && Work.Remembers(TargetFor(card));
         UninstallButton.IsVisible = card.Installed || EarlierBox.IsVisible;
     }
 
