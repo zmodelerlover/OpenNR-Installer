@@ -376,7 +376,7 @@ public static partial class Engine
 
     /// <summary>The folders OpenSR's and OpenFG's files go in beside their runtimes, deepest last: every plain file in
     /// them is theirs (Work.OpenSrFg.cs).</summary>
-    public static readonly string[] OpenSrFgFolders = ["opensr", "opensr/aco", "opensr-gfx11", "openfg", "openfg/net", "openfg/net-gfx11"];
+    public static readonly string[] OpenSrFgFolders = ["opensr", "opensr/aco", "opensr-gfx11", "opensr-gfx103", "openfg", "openfg/net", "openfg/net-gfx11"];
 
     /// <summary>The folder of a 32-bit game's OptiScaler and its 64-bit host, with its slash.</summary>
     private const string OptiHostFolder = "OptiScaler64/";

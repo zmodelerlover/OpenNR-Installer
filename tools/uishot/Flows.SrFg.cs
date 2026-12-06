@@ -69,7 +69,7 @@ internal static class SrFgShots
                     until(() => false, 2);
                     var tag = $"srfg-{cardName}-{card.Name.Replace(' ', '-')}{(lang == "en" ? "" : "-" + lang)}";
                     Show(main, sheet, until, save, tag);
-                    if (card.Name is not ("D3D12 Game" or "32-bit Game") || cardName == "rx6000") continue;
+                    if (card.Name is not ("D3D12 Game" or "32-bit Game")) continue;
                     // Both ticked: lit, with the preset and the source menus in their title rows.
                     foreach (var tile in new[] { "OpenSrSection", "OpenFgSection" })
                     {

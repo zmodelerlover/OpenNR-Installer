@@ -14,11 +14,13 @@ public sealed partial class PayloadManifest
     /// <summary>This manifest without lmxxf's weights and RX 9060 kernels, for a card lmxxf does not run on: about
     /// 590 MB nobody there can use. Neither is downloaded, pinned or installed then, and nor are person protection,
     /// which only lmxxf and mochizuki run, and WrongGPU, OpenRR, OpenSR and OpenFG, which run on RX 9000 only (the last
-    /// three stay on an RX 7000, <paramref name="rx7000"/>, where they are experimental). NVIDIA's DLSS stays: danielblnc
+    /// three stay on an RX 7000, <paramref name="rx7000"/>, where they are experimental, and OpenSR with its RX 6000
+    /// kernels on an RX 6000 graphics card, <paramref name="rx6000"/>, preset K only). NVIDIA's DLSS stays: danielblnc
     /// 0.8.0 reads it on every card.</summary>
-    public PayloadManifest WithoutLmxxf(bool rx7000 = false) =>
+    public PayloadManifest WithoutLmxxf(bool rx7000 = false, bool rx6000 = false) =>
         Without([.. LmxxfComponents, PersonModelComponent, WrongGpuComponent,
-                 .. rx7000 ? Array.Empty<string>() : [OpenRrComponent, OpenRrDlssdComponent, OpenRrGfx11Component, .. OpenSrFgComponents]]);
+                 .. rx7000 ? Array.Empty<string>() : [OpenRrComponent, OpenRrDlssdComponent, OpenRrGfx11Component,
+                     .. OpenSrFgComponents.Where(c => !rx6000 || c is not (OpenSrComponent or OpenSrGfx103Component))]]);
 
     /// <summary>lmxxf's weights, its Small model, its RX 9060 kernels and its runtime: what leaving lmxxf out takes away.</summary>
     public static readonly string[] LmxxfComponents =

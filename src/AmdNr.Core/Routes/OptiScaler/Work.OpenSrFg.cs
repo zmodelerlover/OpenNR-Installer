@@ -1,6 +1,7 @@
 // OpenSR (DLSS Super Resolution K, L and M) and OpenFG (DLSS Frame Generation), this project's runtimes for RX 9000
-// (RX 7000 experimental), beside OptiScaler from 0.7.0 on, each only when ticked: OpenSrRuntime.dll with opensr\
-// (opensr\aco\, and opensr-gfx11\ on an RX 7000), OpenFgRuntime.dll with openfg\ (openfg\net\, and openfg\net-gfx11\).
+// (RX 7000 experimental; OpenSR on an RX 6000 too, preset K only, experimental), beside OptiScaler from 0.7.0 on, each
+// only when ticked: OpenSrRuntime.dll with opensr\ (opensr\aco\, opensr-gfx11\ on an RX 7000, opensr-gfx103\ on an
+// RX 6000), OpenFgRuntime.dll with openfg\ (openfg\net\, and openfg\net-gfx11\).
 // OpenSR builds its network from the game's own nvngx_dlss.dll (310.5 or newer for K, L and M; 310.2 to 310.4 have K
 // only) and OpenFG from the game's nvngx_dlssg.dll. A game without a DLSS 310.5 gets NVIDIA's nvngx_dlss.dll (host-dlss)
 // in opensr\ for OpenSR alone. A game without a DLSS-FG gets in OptiScaler\ the nvngx_dlssg.dll that
@@ -54,6 +55,13 @@ public static partial class Work
 
     public static readonly string[] OpenSrPresets = ["K", "L", "M"];
 
+    /// <summary>The presets offered on this card: K alone on an RX 6000, where L and M are too slow.</summary>
+    public static IReadOnlyList<string> OpenSrPresetsOn(bool rx6000) => rx6000 ? ["K"] : OpenSrPresets;
+
+    /// <summary>The preset installed: the one saved for the game (K when none), K on an RX 6000 whatever was saved,
+    /// which stays saved for another card.</summary>
+    public static string OpenSrPresetOn(string? saved, bool rx6000) => rx6000 ? "K" : saved ?? OpenSrPresets[0];
+
     /// <summary>The first DLSS with K, L and M inside, and the first with K.</summary>
     public static readonly Version OpenSrFloor = new(310, 5, 0), OpenSrKFloor = new(310, 2, 0);
 
@@ -66,7 +74,8 @@ public static partial class Work
             : null;
 
     private static bool IsOpenSrFile(string name) =>
-        name == OpenSrRuntimeName || name.StartsWith("opensr/", StringComparison.Ordinal) || name.StartsWith("opensr-gfx11/", StringComparison.Ordinal);
+        name == OpenSrRuntimeName || name.StartsWith("opensr/", StringComparison.Ordinal) || name.StartsWith("opensr-gfx11/", StringComparison.Ordinal)
+        || name.StartsWith("opensr-gfx103/", StringComparison.Ordinal);
 
     /// <summary>OpenFG's files, in a 32-bit game's OptiScaler64\ too, where the nvngx_dlssg.dll is OpenFG's alone.</summary>
     private static bool IsOpenFgFile(string name) =>
@@ -293,7 +302,7 @@ public static partial class Work
         if (!sr && recorded.Any(IsOpenSrFile))
         {
             RemoveFile(dir, OpenSrLog, report);
-            PruneEmpty(dir, ["opensr/aco", "opensr", "opensr-gfx11"], report);
+            PruneEmpty(dir, ["opensr/aco", "opensr", "opensr-gfx11", "opensr-gfx103"], report);
         }
         if (!fg && recorded.Any(IsOpenFgFile)) PruneEmpty(dir, ["openfg/net-gfx11", "openfg/net", "openfg"], report);
         if (pins.OpenSr is null && pins.OpenFg is null) return;
