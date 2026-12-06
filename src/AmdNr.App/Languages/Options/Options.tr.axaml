@@ -24,4 +24,11 @@
   <sys:String x:Key="Str.WrongGpuFetchFailed">WrongGPU indirilemedi</sys:String>
   <sys:String x:Key="Str.DriverHintLinux">Ekran kartı sürücüsünün Mesa (RADV) sürümü; Mesa okunamazsa çekirdeğin sürümü.</sys:String>
   <sys:String x:Key="Str.HipNotNeeded">Linux'ta gerekmez</sys:String>
+  <sys:String x:Key="Str.AppMenuTitle">Uygulama menüsü</sys:String>
+  <sys:String x:Key="Str.AppMenuHint">Yükleyiciyi ev klasörünüze kopyalar ve uygulama listesine ekler; böylece diğer programlar gibi menüden açılır. Seçilmezse taşınabilir kalır ve bulunduğu yerden çalışır.</sys:String>
+  <sys:String x:Key="Str.AppMenuAdd">Uygulama menüsüne ekle</sys:String>
+  <sys:String x:Key="Str.AppMenuRemove">Uygulama menüsünden kaldır</sys:String>
+  <sys:String x:Key="Str.AppMenuAdded">Eklendi: OpenNR Installer uygulama menüsünde</sys:String>
+  <sys:String x:Key="Str.AppMenuRemoved">Uygulama menüsünden kaldırıldı</sys:String>
+  <sys:String x:Key="Str.AppMenuFailed">Uygulama menüsü değiştirilemedi: {0}</sys:String>
 </ResourceDictionary>

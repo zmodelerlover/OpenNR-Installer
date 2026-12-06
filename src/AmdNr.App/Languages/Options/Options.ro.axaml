@@ -24,4 +24,11 @@
   <sys:String x:Key="Str.WrongGpuFetchFailed">WrongGPU nu a putut fi descărcat</sys:String>
   <sys:String x:Key="Str.DriverHintLinux">Versiunea Mesa (RADV) a driverului grafic sau a kernelului când Mesa nu poate fi citit.</sys:String>
   <sys:String x:Key="Str.HipNotNeeded">Nu e necesar pe Linux</sys:String>
+  <sys:String x:Key="Str.AppMenuTitle">Meniul de aplicații</sys:String>
+  <sys:String x:Key="Str.AppMenuHint">Copiază programul de instalare în folderul tău personal și îl adaugă în lista de aplicații, ca să se deschidă din meniu ca orice alt program. Altfel rămâne portabil și rulează de unde se află.</sys:String>
+  <sys:String x:Key="Str.AppMenuAdd">Adaugă în meniul de aplicații</sys:String>
+  <sys:String x:Key="Str.AppMenuRemove">Elimină din meniul de aplicații</sys:String>
+  <sys:String x:Key="Str.AppMenuAdded">Adăugat: OpenNR Installer este în meniul de aplicații</sys:String>
+  <sys:String x:Key="Str.AppMenuRemoved">Eliminat din meniul de aplicații</sys:String>
+  <sys:String x:Key="Str.AppMenuFailed">Meniul de aplicații nu a putut fi modificat: {0}</sys:String>
 </ResourceDictionary>

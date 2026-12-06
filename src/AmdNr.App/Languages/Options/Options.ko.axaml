@@ -24,4 +24,11 @@
   <sys:String x:Key="Str.WrongGpuFetchFailed">WrongGPU를 내려받지 못했습니다</sys:String>
   <sys:String x:Key="Str.DriverHintLinux">그래픽 드라이버의 Mesa(RADV) 버전입니다. Mesa를 읽을 수 없으면 커널 버전입니다.</sys:String>
   <sys:String x:Key="Str.HipNotNeeded">Linux에서는 필요 없음</sys:String>
+  <sys:String x:Key="Str.AppMenuTitle">애플리케이션 메뉴</sys:String>
+  <sys:String x:Key="Str.AppMenuHint">설치 프로그램을 홈 폴더에 복사하고 앱 목록에 추가해 다른 프로그램처럼 메뉴에서 열 수 있게 합니다. 추가하지 않으면 포터블로 남아 있는 위치에서 실행됩니다.</sys:String>
+  <sys:String x:Key="Str.AppMenuAdd">애플리케이션 메뉴에 추가</sys:String>
+  <sys:String x:Key="Str.AppMenuRemove">애플리케이션 메뉴에서 제거</sys:String>
+  <sys:String x:Key="Str.AppMenuAdded">추가됨: OpenNR Installer가 애플리케이션 메뉴에 있습니다</sys:String>
+  <sys:String x:Key="Str.AppMenuRemoved">애플리케이션 메뉴에서 제거됨</sys:String>
+  <sys:String x:Key="Str.AppMenuFailed">애플리케이션 메뉴를 변경할 수 없습니다: {0}</sys:String>
 </ResourceDictionary>

@@ -120,6 +120,14 @@
                          Foreground="{DynamicResource WarnText}" />
             </Grid>
           </Border>
+
+          <!-- Linux: portable unless ticked (AppMenu, done at the end of the wizard). -->
+          <Border x:Name="AppMenuCard" Classes="card" IsVisible="False">
+            <StackPanel Spacing="6">
+              <CheckBox x:Name="AppMenuBox" Content="{DynamicResource Str.AppMenuAdd}" />
+              <TextBlock Text="{DynamicResource Str.AppMenuHint}" Classes="muted" TextWrapping="Wrap" LineHeight="19" />
+            </StackPanel>
+          </Border>
         </StackPanel>
 
         <!-- 3. This machine -->

@@ -24,4 +24,11 @@
   <sys:String x:Key="Str.WrongGpuFetchFailed">Nepavyko atsisiųsti WrongGPU</sys:String>
   <sys:String x:Key="Str.DriverHintLinux">Vaizdo tvarkyklės Mesa (RADV) versija arba branduolio versija, jei Mesa nepavyko perskaityti.</sys:String>
   <sys:String x:Key="Str.HipNotNeeded">Linux sistemoje nereikia</sys:String>
+  <sys:String x:Key="Str.AppMenuTitle">Programų meniu</sys:String>
+  <sys:String x:Key="Str.AppMenuHint">Nukopijuoja diegimo programą į jūsų namų aplanką ir įtraukia į programų sąrašą, kad ji atsidarytų iš meniu kaip bet kuri kita programa. Kitaip ji lieka nešiojama ir paleidžiama iš ten, kur yra.</sys:String>
+  <sys:String x:Key="Str.AppMenuAdd">Pridėti į programų meniu</sys:String>
+  <sys:String x:Key="Str.AppMenuRemove">Pašalinti iš programų meniu</sys:String>
+  <sys:String x:Key="Str.AppMenuAdded">Pridėta: OpenNR Installer yra programų meniu</sys:String>
+  <sys:String x:Key="Str.AppMenuRemoved">Pašalinta iš programų meniu</sys:String>
+  <sys:String x:Key="Str.AppMenuFailed">Nepavyko pakeisti programų meniu: {0}</sys:String>
 </ResourceDictionary>

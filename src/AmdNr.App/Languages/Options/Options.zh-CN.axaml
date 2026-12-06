@@ -24,4 +24,11 @@
   <sys:String x:Key="Str.WrongGpuFetchFailed">无法下载 WrongGPU</sys:String>
   <sys:String x:Key="Str.DriverHintLinux">显卡驱动的 Mesa (RADV) 版本；读不到 Mesa 时为内核版本。</sys:String>
   <sys:String x:Key="Str.HipNotNeeded">Linux 上不需要</sys:String>
+  <sys:String x:Key="Str.AppMenuTitle">应用程序菜单</sys:String>
+  <sys:String x:Key="Str.AppMenuHint">将安装程序复制到你的主文件夹并加入应用列表，像其他程序一样从菜单打开。不选的话它保持便携，从所在位置运行。</sys:String>
+  <sys:String x:Key="Str.AppMenuAdd">添加到应用程序菜单</sys:String>
+  <sys:String x:Key="Str.AppMenuRemove">从应用程序菜单移除</sys:String>
+  <sys:String x:Key="Str.AppMenuAdded">已添加：OpenNR Installer 已在应用程序菜单中</sys:String>
+  <sys:String x:Key="Str.AppMenuRemoved">已从应用程序菜单移除</sys:String>
+  <sys:String x:Key="Str.AppMenuFailed">无法更改应用程序菜单：{0}</sys:String>
 </ResourceDictionary>

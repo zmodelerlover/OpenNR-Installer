@@ -24,4 +24,11 @@
   <sys:String x:Key="Str.WrongGpuFetchFailed">A WrongGPU nem tölthető le</sys:String>
   <sys:String x:Key="Str.DriverHintLinux">A grafikus illesztőprogram Mesa (RADV) verziója, vagy a kernelé, ha a Mesa nem olvasható.</sys:String>
   <sys:String x:Key="Str.HipNotNeeded">Linuxon nem kell</sys:String>
+  <sys:String x:Key="Str.AppMenuTitle">Alkalmazásmenü</sys:String>
+  <sys:String x:Key="Str.AppMenuHint">Átmásolja a telepítőt a saját mappádba, és felveszi az alkalmazások listájára, így bármely más programhoz hasonlóan a menüből indul. Enélkül hordozható marad, és onnan fut, ahol van.</sys:String>
+  <sys:String x:Key="Str.AppMenuAdd">Hozzáadás az alkalmazásmenühöz</sys:String>
+  <sys:String x:Key="Str.AppMenuRemove">Eltávolítás az alkalmazásmenüből</sys:String>
+  <sys:String x:Key="Str.AppMenuAdded">Hozzáadva: az OpenNR Installer az alkalmazásmenüben van</sys:String>
+  <sys:String x:Key="Str.AppMenuRemoved">Eltávolítva az alkalmazásmenüből</sys:String>
+  <sys:String x:Key="Str.AppMenuFailed">Az alkalmazásmenüt nem sikerült módosítani: {0}</sys:String>
 </ResourceDictionary>

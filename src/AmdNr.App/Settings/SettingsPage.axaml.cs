@@ -18,6 +18,9 @@ public partial class SettingsPage : UserControl
         DataFolderText.Text = AppPaths.Root;
         ToolTip.SetTip(DataFolderText, AppPaths.Root);
         DataDefaultButton.IsVisible = AppPaths.Root != AppPaths.Home;
+        AppMenuCard.IsVisible = AppMenu.Applies;
+        AppMenuPath.Text = AppMenu.Folder;
+        ShowAppMenu();
 
         _settingLanguage = true;
         LanguageBox.ItemsSource = App.Languages.Select(l => l.Name).ToList();
@@ -105,6 +108,30 @@ public partial class SettingsPage : UserControl
             return;
         }
         await _shell.Session.CheckForUpdateAsync();
+    });
+
+    private void ShowAppMenu() =>
+        Ui.Localize(AppMenuLabel, AppMenu.Installed ? "Str.AppMenuRemove" : "Str.AppMenuAdd");
+
+    private void OnAppMenu(object? sender, RoutedEventArgs e) => _shell.Run("app menu", async () =>
+    {
+        var remove = AppMenu.Installed;
+        AppMenuButton.IsEnabled = false;
+        try
+        {
+            await Task.Run(remove ? AppMenu.Remove : AppMenu.Add);
+            _shell.Toast(Ui.Text(remove ? "Str.AppMenuRemoved" : "Str.AppMenuAdded"), Level.Ok);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            InstallLog.Append($"{DateTime.Now:s} app menu  {ex.GetType().Name}: {ex.Message}");
+            _shell.Toast(Ui.Format("Str.AppMenuFailed", ex.Message), Level.Err);
+        }
+        finally
+        {
+            AppMenuButton.IsEnabled = true;
+            ShowAppMenu();
+        }
     });
 
     /// <summary>The notes of the release on offer, or of this one when there is nothing newer.</summary>

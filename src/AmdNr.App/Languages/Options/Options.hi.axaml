@@ -24,4 +24,11 @@
   <sys:String x:Key="Str.WrongGpuFetchFailed">WrongGPU डाउनलोड नहीं हो सका</sys:String>
   <sys:String x:Key="Str.DriverHintLinux">ग्राफ़िक्स ड्राइवर का Mesa (RADV) वर्ज़न, या Mesa न पढ़ा जा सके तो कर्नेल का।</sys:String>
   <sys:String x:Key="Str.HipNotNeeded">Linux पर ज़रूरी नहीं</sys:String>
+  <sys:String x:Key="Str.AppMenuTitle">ऐप्लिकेशन मेन्यू</sys:String>
+  <sys:String x:Key="Str.AppMenuHint">इंस्टॉलर को आपके होम फ़ोल्डर में कॉपी करता है और ऐप्स की सूची में जोड़ता है, ताकि वह दूसरे प्रोग्राम की तरह मेन्यू से खुले। ऐसा न करें तो वह पोर्टेबल रहता है और जहाँ रखा है वहीं से चलता है।</sys:String>
+  <sys:String x:Key="Str.AppMenuAdd">ऐप्लिकेशन मेन्यू में जोड़ें</sys:String>
+  <sys:String x:Key="Str.AppMenuRemove">ऐप्लिकेशन मेन्यू से हटाएँ</sys:String>
+  <sys:String x:Key="Str.AppMenuAdded">जोड़ दिया: OpenNR Installer ऐप्लिकेशन मेन्यू में है</sys:String>
+  <sys:String x:Key="Str.AppMenuRemoved">ऐप्लिकेशन मेन्यू से हटा दिया</sys:String>
+  <sys:String x:Key="Str.AppMenuFailed">ऐप्लिकेशन मेन्यू बदला नहीं जा सका: {0}</sys:String>
 </ResourceDictionary>

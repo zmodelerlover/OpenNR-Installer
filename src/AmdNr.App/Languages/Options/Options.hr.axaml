@@ -24,4 +24,11 @@
   <sys:String x:Key="Str.WrongGpuFetchFailed">WrongGPU se nije mogao preuzeti</sys:String>
   <sys:String x:Key="Str.DriverHintLinux">Verzija Mesa (RADV) grafičkog upravljačkog programa ili verzija jezgre kad se Mesa ne može pročitati.</sys:String>
   <sys:String x:Key="Str.HipNotNeeded">Na Linuxu nije potreban</sys:String>
+  <sys:String x:Key="Str.AppMenuTitle">Izbornik aplikacija</sys:String>
+  <sys:String x:Key="Str.AppMenuHint">Kopira instalacijski program u vašu osobnu mapu i dodaje ga na popis aplikacija, pa se otvara iz izbornika kao svaki drugi program. Bez toga ostaje prijenosan i pokreće se odande gdje se nalazi.</sys:String>
+  <sys:String x:Key="Str.AppMenuAdd">Dodaj u izbornik aplikacija</sys:String>
+  <sys:String x:Key="Str.AppMenuRemove">Ukloni iz izbornika aplikacija</sys:String>
+  <sys:String x:Key="Str.AppMenuAdded">Dodano: OpenNR Installer je u izborniku aplikacija</sys:String>
+  <sys:String x:Key="Str.AppMenuRemoved">Uklonjeno iz izbornika aplikacija</sys:String>
+  <sys:String x:Key="Str.AppMenuFailed">Izbornik aplikacija nije se mogao promijeniti: {0}</sys:String>
 </ResourceDictionary>

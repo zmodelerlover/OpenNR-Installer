@@ -36,11 +36,14 @@ internal static class Program
         finally { single.ReleaseMutex(); }
     }
 
-    public static AppBuilder BuildAvaloniaApp() =>
-        AppBuilder.Configure<App>()
+    public static AppBuilder BuildAvaloniaApp()
+    {
+        var builder = AppBuilder.Configure<App>()
             .UsePlatformDetect()
             .WithInterFont()
             .LogToTrace();
+        return OperatingSystem.IsWindows() ? builder : LinuxFrameRate.Configure(builder);
+    }
 
     /// <summary>The copy already running, to the front, and out of the taskbar if it was minimised.
     /// Found by process name, so one renamed "(1).exe" is not found, and this just exits.</summary>

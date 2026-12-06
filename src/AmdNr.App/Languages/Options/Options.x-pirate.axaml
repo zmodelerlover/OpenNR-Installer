@@ -24,4 +24,11 @@
   <sys:String x:Key="Str.WrongGpuFetchFailed">WrongGPU couldn't be hauled</sys:String>
   <sys:String x:Key="Str.DriverHintLinux">The graphics driver's Mesa (RADV) version, or the kernel's when Mesa can't be read, arr.</sys:String>
   <sys:String x:Key="Str.HipNotNeeded">Not needed on Linux, matey</sys:String>
+  <sys:String x:Key="Str.AppMenuTitle">Ship's list o' apps</sys:String>
+  <sys:String x:Key="Str.AppMenuHint">Stows the installer in yer home hold and nails it to the list o' apps, so it sails from the menu like any other program. Leave it be and it stays portable, runnin' from wherever it be moored.</sys:String>
+  <sys:String x:Key="Str.AppMenuAdd">Add to the applications menu, arr</sys:String>
+  <sys:String x:Key="Str.AppMenuRemove">Strike from the applications menu</sys:String>
+  <sys:String x:Key="Str.AppMenuAdded">Aye: OpenNR Installer be in the applications menu</sys:String>
+  <sys:String x:Key="Str.AppMenuRemoved">Struck from the applications menu</sys:String>
+  <sys:String x:Key="Str.AppMenuFailed">The applications menu wouldn't budge: {0}</sys:String>
 </ResourceDictionary>

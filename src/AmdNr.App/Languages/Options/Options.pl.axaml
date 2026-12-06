@@ -24,4 +24,11 @@
   <sys:String x:Key="Str.WrongGpuFetchFailed">Nie udało się pobrać WrongGPU</sys:String>
   <sys:String x:Key="Str.DriverHintLinux">Wersja Mesa (RADV) sterownika graficznego albo jądra, gdy Mesy nie da się odczytać.</sys:String>
   <sys:String x:Key="Str.HipNotNeeded">Niepotrzebne w Linuksie</sys:String>
+  <sys:String x:Key="Str.AppMenuTitle">Menu aplikacji</sys:String>
+  <sys:String x:Key="Str.AppMenuHint">Kopiuje instalator do folderu domowego i dodaje go do listy aplikacji, aby otwierał się z menu jak każdy inny program. Bez tego pozostaje przenośny i uruchamia się z miejsca, w którym jest.</sys:String>
+  <sys:String x:Key="Str.AppMenuAdd">Dodaj do menu aplikacji</sys:String>
+  <sys:String x:Key="Str.AppMenuRemove">Usuń z menu aplikacji</sys:String>
+  <sys:String x:Key="Str.AppMenuAdded">Dodano: OpenNR Installer jest w menu aplikacji</sys:String>
+  <sys:String x:Key="Str.AppMenuRemoved">Usunięto z menu aplikacji</sys:String>
+  <sys:String x:Key="Str.AppMenuFailed">Nie udało się zmienić menu aplikacji: {0}</sys:String>
 </ResourceDictionary>

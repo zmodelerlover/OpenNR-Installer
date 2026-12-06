@@ -24,4 +24,11 @@
   <sys:String x:Key="Str.WrongGpuFetchFailed">No se pudo descargar WrongGPU</sys:String>
   <sys:String x:Key="Str.DriverHintLinux">La versión de Mesa (RADV) del controlador gráfico, o la del kernel si no se pudo leer Mesa.</sys:String>
   <sys:String x:Key="Str.HipNotNeeded">No hace falta en Linux</sys:String>
+  <sys:String x:Key="Str.AppMenuTitle">Menú de aplicaciones</sys:String>
+  <sys:String x:Key="Str.AppMenuHint">Copia el instalador a tu carpeta personal y lo añade a la lista de aplicaciones, para abrirlo desde el menú como cualquier otro programa. Si no, sigue siendo portátil y se ejecuta desde donde esté.</sys:String>
+  <sys:String x:Key="Str.AppMenuAdd">Añadir al menú de aplicaciones</sys:String>
+  <sys:String x:Key="Str.AppMenuRemove">Quitar del menú de aplicaciones</sys:String>
+  <sys:String x:Key="Str.AppMenuAdded">Añadido: OpenNR Installer está en el menú de aplicaciones</sys:String>
+  <sys:String x:Key="Str.AppMenuRemoved">Quitado del menú de aplicaciones</sys:String>
+  <sys:String x:Key="Str.AppMenuFailed">No se pudo cambiar el menú de aplicaciones: {0}</sys:String>
 </ResourceDictionary>

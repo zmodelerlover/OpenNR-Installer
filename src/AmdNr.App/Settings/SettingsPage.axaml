@@ -79,6 +79,21 @@
         </StackPanel>
       </Border>
 
+      <!-- Linux: portable, or copied into the user's data folder and listed with the other apps (AppMenu). -->
+      <Border x:Name="AppMenuCard" Classes="card" IsVisible="False">
+        <Grid ColumnDefinitions="Auto,*,Auto">
+          <Border Classes="iconTile neutral" Margin="0,0,14,0" VerticalAlignment="Center"><PathIcon Data="{StaticResource IconViewGrid}" /></Border>
+          <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center" Margin="0,0,16,0">
+            <TextBlock Text="{DynamicResource Str.AppMenuTitle}" Classes="subtitle" />
+            <TextBlock Text="{DynamicResource Str.AppMenuHint}" Classes="muted" TextWrapping="Wrap" />
+            <TextBlock x:Name="AppMenuPath" Classes="muted path" FontSize="12" TextTrimming="PathSegmentEllipsis" />
+          </StackPanel>
+          <Button Grid.Column="2" x:Name="AppMenuButton" Classes="ghost" VerticalAlignment="Center" Click="OnAppMenu">
+            <TextBlock x:Name="AppMenuLabel" />
+          </Button>
+        </Grid>
+      </Border>
+
       <!-- Updates: whether this is the newest release, said either way. -->
       <Border Classes="card">
         <Grid ColumnDefinitions="Auto,*,Auto">

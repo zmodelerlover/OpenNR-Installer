@@ -24,4 +24,11 @@
   <sys:String x:Key="Str.WrongGpuFetchFailed">ดาวน์โหลด WrongGPU ไม่ได้</sys:String>
   <sys:String x:Key="Str.DriverHintLinux">เวอร์ชัน Mesa (RADV) ของไดรเวอร์กราฟิก หรือของเคอร์เนลเมื่ออ่าน Mesa ไม่ได้</sys:String>
   <sys:String x:Key="Str.HipNotNeeded">ไม่จำเป็นบน Linux</sys:String>
+  <sys:String x:Key="Str.AppMenuTitle">เมนูแอปพลิเคชัน</sys:String>
+  <sys:String x:Key="Str.AppMenuHint">คัดลอกตัวติดตั้งไปไว้ในโฟลเดอร์หลักของคุณและเพิ่มลงในรายการแอป เพื่อเปิดจากเมนูได้เหมือนโปรแกรมอื่น ถ้าไม่เลือก ตัวติดตั้งจะเป็นแบบพกพาและรันจากที่ที่มันอยู่</sys:String>
+  <sys:String x:Key="Str.AppMenuAdd">เพิ่มลงในเมนูแอปพลิเคชัน</sys:String>
+  <sys:String x:Key="Str.AppMenuRemove">นำออกจากเมนูแอปพลิเคชัน</sys:String>
+  <sys:String x:Key="Str.AppMenuAdded">เพิ่มแล้ว: OpenNR Installer อยู่ในเมนูแอปพลิเคชัน</sys:String>
+  <sys:String x:Key="Str.AppMenuRemoved">นำออกจากเมนูแอปพลิเคชันแล้ว</sys:String>
+  <sys:String x:Key="Str.AppMenuFailed">เปลี่ยนเมนูแอปพลิเคชันไม่ได้: {0}</sys:String>
 </ResourceDictionary>

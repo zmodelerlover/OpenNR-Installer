@@ -40,6 +40,7 @@ public partial class SetupWindow : Window
         InitializeComponent();
         Ui.PlatformNote(PlatformNote);
         LinuxChrome.Apply(this, TitleBar);
+        AppMenuCard.IsVisible = AppMenu.Applies && !AppMenu.Installed;
 
         Payloads.Attach(_session, this);
         _session.BusyChanged += () => Busy(_session.Busy);
@@ -108,8 +109,20 @@ public partial class SetupWindow : Window
         // list, which read as the wizard having done it anyway after being told not to.
         settings.ScanDeclined = !_scanned;
         settings.Save();
+        if (AppMenuBox.IsChecked == true) AddToMenu();
         Completed = true;
         Close();
+    }
+
+    /// <summary>Copied on the way out rather than when ticked, so unticking it again costs nothing. A failure is
+    /// logged and the wizard still ends: Settings has the same button to try again.</summary>
+    private static void AddToMenu()
+    {
+        try { AppMenu.Add(); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            InstallLog.Append($"{DateTime.Now:s} app menu  {ex.GetType().Name}: {ex.Message}");
+        }
     }
 
     // -- 1. Language -------------------------------------------------------------------------------

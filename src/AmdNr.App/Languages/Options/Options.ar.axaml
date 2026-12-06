@@ -24,4 +24,11 @@
   <sys:String x:Key="Str.WrongGpuFetchFailed">تعذّر تنزيل WrongGPU</sys:String>
   <sys:String x:Key="Str.DriverHintLinux">إصدار Mesa (RADV) لبرنامج تشغيل الرسوميات، أو إصدار النواة إذا تعذّرت قراءة Mesa.</sys:String>
   <sys:String x:Key="Str.HipNotNeeded">غير مطلوب على Linux</sys:String>
+  <sys:String x:Key="Str.AppMenuTitle">قائمة التطبيقات</sys:String>
+  <sys:String x:Key="Str.AppMenuHint">ينسخ المثبّت إلى مجلدك الرئيسي ويضيفه إلى قائمة التطبيقات، ليُفتح من القائمة مثل أي برنامج آخر. وإن لم تختر ذلك يبقى محمولًا ويعمل من مكانه.</sys:String>
+  <sys:String x:Key="Str.AppMenuAdd">إضافة إلى قائمة التطبيقات</sys:String>
+  <sys:String x:Key="Str.AppMenuRemove">إزالة من قائمة التطبيقات</sys:String>
+  <sys:String x:Key="Str.AppMenuAdded">تمت الإضافة: OpenNR Installer موجود في قائمة التطبيقات</sys:String>
+  <sys:String x:Key="Str.AppMenuRemoved">تمت الإزالة من قائمة التطبيقات</sys:String>
+  <sys:String x:Key="Str.AppMenuFailed">تعذّر تغيير قائمة التطبيقات: {0}</sys:String>
 </ResourceDictionary>
