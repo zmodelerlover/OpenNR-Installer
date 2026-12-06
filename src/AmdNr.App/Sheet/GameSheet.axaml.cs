@@ -90,6 +90,8 @@ public partial class GameSheet : UserControl
     {
         if (_card is not null && _card != card) _card.IsSelected = false;
         _card = card;
+        // A fresh look at the folder each time the page opens (GameSheet.Look.cs)
+        Work.Forget();
         ForgetAddonPick();
         card.IsSelected = true;
         DrawerHeader.DataContext = card;
@@ -257,7 +259,7 @@ public partial class GameSheet : UserControl
                                && ((card.Entry.Platform == GamePlatform.Steam && card.Entry.AppId is { Length: > 0 })
                                    || (card.Graphics?.Executable is { } exe && File.Exists(exe)));
         ReportButton.IsEnabled = !busy;
-        InstallButton.IsEnabled = !busy && !(_card is { } open && RouteUndecided(open));
+        InstallButton.IsEnabled = !busy && !(_card is { } open && (RouteUndecided(open) || !Work.Remembers(TargetFor(open))));
         UninstallButton.IsEnabled = !busy;
         if (!busy) Progress.IsVisible = false;
     }

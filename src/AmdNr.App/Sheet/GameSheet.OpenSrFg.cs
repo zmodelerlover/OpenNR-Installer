@@ -58,6 +58,11 @@ public partial class GameSheet
     private void ShowOpenSrFg()
     {
         if (_card is not { } card) return;
+        if (!Looked(card))
+        {
+            ShowChecking(card);
+            return;
+        }
         var target = TargetFor(card);
         var multiplier = OpenFgMultiplier(card);
         _setting = true;

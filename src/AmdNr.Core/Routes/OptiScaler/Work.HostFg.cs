@@ -47,7 +47,7 @@ public static partial class Work
     {
         if (!ServesHostFeatures(runtime)) return HostFgBlock.Runtime;
         if (dir.Length == 0 || !Directory.Exists(dir)) return HostFgBlock.Width;
-        var detected = GraphicsDetector.Detect(dir);
+        var detected = DetectedIn(dir);
         if (detected.Width == Route.X86) return HostFgBlock.Width;
         if ((api ?? detected.OptiApi(true)) != GraphicsApi.D3D12) return HostFgBlock.Api;
         string[] fg = ["nvngx_dlssg.dll", "sl.dlss_g.dll"];
@@ -76,16 +76,7 @@ public static partial class Work
     private static IEnumerable<string> GamesOwn(string dir, string[] names)
     {
         var wanted = new HashSet<string>(names, StringComparer.OrdinalIgnoreCase);
-        List<string> dlls;
-        try
-        {
-            dlls = Directory.EnumerateFiles(dir, "*.dll", new EnumerationOptions
-            {
-                RecurseSubdirectories = true, MaxRecursionDepth = 8, IgnoreInaccessible = true,
-            }).Take(20_000).ToList();
-        }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return []; }
-        return dlls.Where(f => wanted.Contains(Path.GetFileName(f))).Select(f => Path.GetRelativePath(dir, f))
+        return Dlls(dir).Where(f => wanted.Contains(Path.GetFileName(f))).Select(f => Path.GetRelativePath(dir, f))
             .Where(GamesOwnFile);
     }
 

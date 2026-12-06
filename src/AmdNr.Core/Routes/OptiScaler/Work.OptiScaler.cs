@@ -240,7 +240,7 @@ public static partial class Work
 
         // A 32-bit game: everything goes in OptiScaler64\ for the 64-bit host, which goes there too, and the
         // 32-bit proxy for the game's API goes beside the game, under the 32-bit route's record.
-        var detected = GraphicsDetector.Detect(dir);
+        var detected = DetectedIn(dir);
         var x86 = detected.Width == Route.X86;
         if (x86 && X86Refused(detected, api, pins.OptiScalerVersion) is { } refused)
         {
@@ -281,7 +281,7 @@ public static partial class Work
         // that runs on danielblnc's runtime only: lmxxf is the default only where the game has an upscaler. From 0.5.2
         // on mochizuki runs there too, the fastest of the three on an RX 9000 (the card mochizuki goes in on), so a
         // fresh ini runs it there with or without an upscaler; other cards keep danielblnc.
-        IReadOnlyList<string> upscalers = everywhere ? GraphicsDetector.UpscalersDeep(dir, null, GraphicsDetector.Detect(dir).Executable) : [];
+        IReadOnlyList<string> upscalers = everywhere ? GraphicsDetector.UpscalersDeep(dir, null, DetectedIn(dir).Executable) : [];
         var runsMochizuki = mochizuki && OptiRunsBridged(pins.OptiScalerVersion);
         var lmxxf = !runsMochizuki && (mochizuki || lmxxfCard) && LmxxfEverywhere(pins) && LmxxfWeighted(pins) && (!everywhere || upscalers.Count > 0);
         // Without danielblnc's runtime (closed source, left out in Settings) a fresh ini names one that is here, or none.

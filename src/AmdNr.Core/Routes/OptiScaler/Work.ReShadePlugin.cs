@@ -24,7 +24,7 @@ public static partial class Work
     public static string? ReShadeToMove(string gameDir)
     {
         var dir = ResolveSource(gameDir);
-        if (dir.Length == 0 || !Directory.Exists(dir) || GraphicsDetector.Detect(dir).Width == Route.X86) return null;
+        if (dir.Length == 0 || !Directory.Exists(dir) || DetectedIn(dir).Width == Route.X86) return null;
         var m = InstalledManifest(dir);
         return ProxyChoicesFor(Preset.OptiScaler).Concat(["d3d11.dll", "dinput8.dll"]).Distinct(StringComparer.OrdinalIgnoreCase)
             .FirstOrDefault(n => File.Exists(Path.Combine(dir, n))

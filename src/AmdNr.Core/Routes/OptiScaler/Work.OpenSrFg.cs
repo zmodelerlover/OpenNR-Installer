@@ -96,7 +96,7 @@ public static partial class Work
     {
         var dir = ResolveSource(gameDir);
         if (dir.Length == 0 || !Directory.Exists(dir)) return SrFgBlock.Api;
-        var detected = GraphicsDetector.Detect(dir);
+        var detected = DetectedIn(dir);
         if (detected.Width == Route.X86) return SrFgBlock.Width;
         return (api ?? detected.OptiApi(true)) is { } a && runs.Contains(a) ? SrFgBlock.None : SrFgBlock.Api;
     }
@@ -104,7 +104,7 @@ public static partial class Work
     /// <summary>Whether OpenFG runs 2X to 6X only here: OptiScaler on D3D11 takes its frames from the upscaler, a 32-bit
     /// game's host from the finished frame.</summary>
     public static bool OpenFgMultiplied(string gameDir, GraphicsApi? api = null) =>
-        ResolveSource(gameDir) is { Length: > 0 } dir && Directory.Exists(dir) && GraphicsDetector.Detect(dir) is var detected
+        ResolveSource(gameDir) is { Length: > 0 } dir && Directory.Exists(dir) && DetectedIn(dir) is var detected
         && (detected.Width == Route.X86 || (api ?? detected.OptiApi(true)) == GraphicsApi.D3D11);
 
     /// <summary>The game's own copies of an NVIDIA DLL, newest first (any depth, OptiScaler\ and backups left out), from
@@ -168,7 +168,7 @@ public static partial class Work
 
     /// <summary>A 32-bit game: OpenFG runs there in the x64 host, experimental.</summary>
     public static bool IsX86(string gameDir) =>
-        ResolveSource(gameDir) is { Length: > 0 } dir && Directory.Exists(dir) && GraphicsDetector.Detect(dir).Width == Route.X86;
+        ResolveSource(gameDir) is { Length: > 0 } dir && Directory.Exists(dir) && DetectedIn(dir).Width == Route.X86;
 
     private static void NoteOpenFg(string dir, PayloadPins pins, bool x86, Report report)
     {

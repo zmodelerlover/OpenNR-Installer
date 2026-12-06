@@ -54,6 +54,11 @@ public partial class GameSheet
     private void ShowOpenRr()
     {
         if (_card is not { } card) return;
+        if (!Looked(card))
+        {
+            ShowChecking(card);
+            return;
+        }
         var shown = OpenRrCardFor(card);
         var offered = shown == OpenRrCard.Offered;
         var listed = ListedRr(card);

@@ -33,7 +33,7 @@ public static partial class Work
     private static string? HostDlssReason(string dir, Version? runtime)
     {
         if (!ServesHostFeatures(runtime) || dir.Length == 0 || !Directory.Exists(dir)
-            || GraphicsDetector.Detect(dir).Width == Route.X86) return null;
+            || DetectedIn(dir).Width == Route.X86) return null;
         var game = Path.Combine(dir, DlssName);
         var version = DlssVersion(game);
         if (version >= HostDlssFloor) return null;
