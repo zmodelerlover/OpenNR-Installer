@@ -55,6 +55,7 @@ internal static class UpdateFlow
         }
         check(Seen("0.9.9", "v1.0.0") == UpdateState.Available, "v0.9.9 is offered v1.0.0");
         check(Seen("1.0.0", "v1.0.1") == UpdateState.Available, "v1.0.0 is offered v1.0.1");
+        check(Seen("1.0.1", "v1.0.2") == UpdateState.Available, "v1.0.1 is offered v1.0.2");
         check(Seen("1.0.0", "v1.0.0") == UpdateState.UpToDate && Seen("1.0.0", "v0.9.9") == UpdateState.UpToDate,
             "v1.0.0 is up to date against v1.0.0 and v0.9.9");
     }
