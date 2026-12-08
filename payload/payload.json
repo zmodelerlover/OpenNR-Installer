@@ -237,8 +237,8 @@
             "files": [
               {
                 "name": "OptiScaler-0.7.2-opennr.zip",
-                "size": 159125870,
-                "sha256": "310bce3174eed51097c5bfaf052f366ffdf2b83d8d41b112401097fbe9fae0be",
+                "size": 159131838,
+                "sha256": "8cad2b6685e1fd96697574dbcf8e5a957ce12feac93b3ebc3971ce56ee571981",
                 "url": "https://github.com/MatheusFerreiraS/OpenNR-OptiScaler/releases/download/v0.7.2-opennr/OptiScaler-0.7.2-opennr.zip"
               }
             ],
@@ -534,8 +534,8 @@
               {
                 "name": "OptiScaler.dll",
                 "path": "OptiScaler.dll",
-                "size": 34644992,
-                "sha256": "9c5cf9851c692c0f7d245031286985bcd0efabb77018782b0083ad4d0bbf318d"
+                "size": 34646016,
+                "sha256": "203d28f930e5e79d22e0fa272d9d8e29aa681d18d76f6b51a05a6cb4cd97c16b"
               },
               {
                 "name": "OptiScaler.ini",
@@ -955,8 +955,8 @@
             "files": [
               {
                 "name": "optiscaler-x86-0.7.2-opennr.zip",
-                "size": 416414,
-                "sha256": "4460d302061c43d0131a25936c89012b7d17bed90dedbbbbec8ddfa879d5cfac",
+                "size": 416415,
+                "sha256": "11c34d26e4831bd40025f3ad21ef4bad25ab2a9bf652d97fbb4f42556b67617e",
                 "url": "https://huggingface.co/datasets/zmodelerlover/amd-nr/resolve/main/optiscaler-x86/0.7.2-opennr/optiscaler-x86-0.7.2-opennr.zip"
               }
             ],
@@ -965,25 +965,25 @@
                 "name": "d3d9.dll",
                 "path": "x86/d3d9.dll",
                 "size": 186368,
-                "sha256": "68f330ac2344fe9a948947a80633407a98ce45a43ea2fdd331ad34ffb43083d1"
+                "sha256": "20c3a71d0bbd135e645a54ff2627c211714b02442d9c7b67ae866a8597e250a0"
               },
               {
                 "name": "dxgi.dll",
                 "path": "x86/dxgi.dll",
                 "size": 189952,
-                "sha256": "4757b211554f2272c0c5384dd4a6bc207d2ecb76ae7afd7ff310c97b34edab58"
+                "sha256": "dd64635d7e93872fcd1cb6fe9becd8a9c9c9ebbd974368afb3353625117d5550"
               },
               {
                 "name": "opengl32.dll",
                 "path": "x86/opengl32.dll",
                 "size": 209408,
-                "sha256": "b07994639917455a43b5148e3c1ac16bc329d9b0fda69bd36b7db4df8bdb289d"
+                "sha256": "5e100f974b2470254e7a2df92049acef32e9f62f2db47fc142e82046060d2aa1"
               },
               {
                 "name": "OptiScalerDx9Host.exe",
                 "path": "x86/OptiScalerDx9Host.exe",
                 "size": 182272,
-                "sha256": "8e69c2db8b761a97999010fadd59f2918d6050b0872713ccfb58f0fb18ce153b"
+                "sha256": "ff3409f2d8119d5f67f6269f8459c0705f0f6dab90bd3605f1085b07c5aad99b"
               }
             ]
           },
@@ -1355,8 +1355,8 @@
             "files": [
               {
                 "name": "optiscaler-lean-0.7.2-opennr.zip",
-                "size": 147227728,
-                "sha256": "5d2c01d2c108810aeb6a3ea2a2f6e847da77477d224154a310b5884d59ebe5db",
+                "size": 147227943,
+                "sha256": "712b321e84aa9a82b333facb5f31e81ff9d38ea145bf1641d6cd53944c38c300",
                 "url": "https://huggingface.co/datasets/zmodelerlover/amd-nr/resolve/main/optiscaler-lean/0.7.2-opennr/optiscaler-lean-0.7.2-opennr.zip"
               }
             ],
@@ -1382,8 +1382,8 @@
               {
                 "name": "OptiScaler.dll",
                 "path": "OptiScaler.dll",
-                "size": 34644992,
-                "sha256": "9c5cf9851c692c0f7d245031286985bcd0efabb77018782b0083ad4d0bbf318d"
+                "size": 34646016,
+                "sha256": "203d28f930e5e79d22e0fa272d9d8e29aa681d18d76f6b51a05a6cb4cd97c16b"
               },
               {
                 "name": "OptiScaler.ini",
