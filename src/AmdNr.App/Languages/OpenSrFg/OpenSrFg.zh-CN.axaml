@@ -8,8 +8,6 @@
   <sys:String x:Key="Str.OpenSrToggleRx7000">OpenSR (DLSS Super Resolution, RX 7000, 实验性)</sys:String>
   <sys:String x:Key="Str.OpenSrNote">不勾选则关闭。OpenSR 是我们自己的 DLSS Super Resolution 运行时（预设 K、L 和 M），放在 OptiScaler 旁边（OpenSrRuntime.dll 和 opensr\）。它用游戏自带的 nvngx_dlss.dll 构建网络：310.5 或更新版本有 K、L 和 M，310.2 到 310.4 只有 K。不会从 NVIDIA 下载任何东西。在游戏中选择 DLSS Super Resolution；OptiScaler 的菜单（Insert）会在它的放大器列表中列出 OpenSR。标题中的菜单用来选预设：K 最轻，L 和 M 更新也更重。不勾选则不安装。</sys:String>
   <sys:String x:Key="Str.OpenSrNoteRx7000">不勾选则关闭。在 RX 7000 和 RDNA3 / RDNA 3.5 显卡上为实验性：OpenSR 运行为这些 GPU 编写的 kernel（opensr-gfx11\），比 RX 9000 慢，而且还没有在这类显卡的游戏中试过。它用游戏自带的 nvngx_dlss.dll 构建网络（K、L 和 M 需要 310.5 或更新版本）。如果无法启动，游戏旁边的 opensr.log 会说明原因，游戏则保持使用 FSR。</sys:String>
-  <sys:String x:Key="Str.OpenSrToggleRx6000">OpenSR (DLSS Super Resolution, RX 6000: 预设 K, 实验性)</sys:String>
-  <sys:String x:Key="Str.OpenSrNoteRx6000">不勾选则关闭。在 RX 6000 显卡上为实验性：仅预设 K，使用为这些 GPU 编写的 kernel（opensr-gfx103\）。L 和 M 在这些显卡上太慢。它用游戏自带的 nvngx_dlss.dll 构建网络（K 需要 310.2 或更新版本）。如果无法启动，游戏旁边的 opensr.log 会说明原因，游戏则保持使用 FSR。</sys:String>
   <sys:String x:Key="Str.OpenSrPresetTip">OpenSR 预设：K 最轻，L 和 M 更新也更重</sys:String>
   <sys:String x:Key="Str.OpenSrApiLine">OpenSR 只在 D3D12 游戏中运行。</sys:String>
   <sys:String x:Key="Str.OpenSrFoundChip">nvngx_dlss.dll {0}</sys:String>

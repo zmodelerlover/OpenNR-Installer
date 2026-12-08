@@ -8,8 +8,6 @@
   <sys:String x:Key="Str.OpenSrToggleRx7000">OpenSR (DLSS Super Resolution, RX 7000, 실험적)</sys:String>
   <sys:String x:Key="Str.OpenSrNote">체크하기 전에는 꺼져 있습니다. 자체 DLSS Super Resolution 런타임인 OpenSR(프리셋 K, L, M)은 OptiScaler 옆에 들어갑니다(OpenSrRuntime.dll과 opensr\). 네트워크는 게임 자체의 nvngx_dlss.dll로 만듭니다. 310.5 이상은 K, L, M을 지원하고 310.2~310.4는 K만 지원합니다. NVIDIA에서는 아무것도 다운로드하지 않습니다. 게임에서 DLSS Super Resolution을 고르세요. OptiScaler 메뉴(Insert)의 업스케일러 목록에 OpenSR이 나옵니다. 타이틀의 메뉴에서 프리셋을 고릅니다. K는 가장 가볍고, L과 M은 더 새롭고 무겁습니다. 체크하지 않으면 들어가지 않습니다.</sys:String>
   <sys:String x:Key="Str.OpenSrNoteRx7000">체크하기 전에는 꺼져 있습니다. RX 7000과 RDNA3 / RDNA 3.5 그래픽에서는 실험적: OpenSR은 이 GPU용으로 만든 커널(opensr-gfx11\)을 실행하며 RX 9000보다 느리고, 이런 카드에서는 아직 게임에서 시험해 보지 않았습니다. 네트워크는 게임 자체의 nvngx_dlss.dll로 만듭니다(K, L, M은 310.5 이상). 시작되지 않으면 게임 옆의 opensr.log에 이유가 나오고, 게임은 FSR로 남습니다.</sys:String>
-  <sys:String x:Key="Str.OpenSrToggleRx6000">OpenSR (DLSS Super Resolution, RX 6000: 프리셋 K, 실험적)</sys:String>
-  <sys:String x:Key="Str.OpenSrNoteRx6000">체크하기 전에는 꺼져 있습니다. RX 6000 카드에서는 실험적: 프리셋 K만, 이 GPU용으로 만든 커널(opensr-gfx103\)로 실행합니다. L과 M은 이 카드에서 너무 느립니다. 네트워크는 게임 자체의 nvngx_dlss.dll로 만듭니다(K는 310.2 이상). 시작되지 않으면 게임 옆의 opensr.log에 이유가 나오고, 게임은 FSR로 남습니다.</sys:String>
   <sys:String x:Key="Str.OpenSrPresetTip">OpenSR 프리셋: K는 가장 가볍고, L과 M은 더 새롭고 무겁습니다</sys:String>
   <sys:String x:Key="Str.OpenSrApiLine">OpenSR은 D3D12 게임에서만 작동합니다.</sys:String>
   <sys:String x:Key="Str.OpenSrFoundChip">nvngx_dlss.dll {0}</sys:String>

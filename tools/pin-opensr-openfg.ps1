@@ -10,7 +10,6 @@
       OpenSrRuntime.dll
       opensr\*.spv, opensr\aco\*             RX 9000 (and the RX 7000 probe)
       opensr-gfx11\*                         RX 7000 kernels and rdna3.txt
-      opensr-gfx103\*                        RX 6000 kernels (preset K only) and rdna2.txt, when there
       OpenFgRuntime.dll
       openfg\*.spv, openfg\net\*.spv         RX 9000
       openfg\net-gfx11\*.spv                 RX 7000 networks
@@ -19,9 +18,9 @@
   is two levels deep at most, so a folder below opensr\ or openfg\ is spelled with a dot (opensr.aco/x for
   opensr\aco\x, Work.OpenSrFgDestination). What this does:
 
-    1. writes <Out>\opensr-<version>.zip, opensr-gfx11-<version>.zip (opensr-gfx103-<version>.zip), openfg-<version>.zip and openfg-gfx11-<version>.zip,
+    1. writes <Out>\opensr-<version>.zip, opensr-gfx11-<version>.zip, openfg-<version>.zip and openfg-gfx11-<version>.zip,
        in ordinal order and with a fixed timestamp, so the same files always make the same archives;
-    2. writes releases.optiscaler[<release>].components.opensr, opensr-gfx11, opensr-gfx103, openfg and openfg-gfx11 (each archive and
+    2. writes releases.optiscaler[<release>].components.opensr, opensr-gfx11, openfg and openfg-gfx11 (each archive and
        every file in it), which the installers already out there never ask for;
     3. refuses an NVIDIA file anywhere in -From's runtime folders (nvngx_*.dll): none is ever published;
     4. prints the upload commands. Nothing is uploaded here.
@@ -109,9 +108,6 @@ $c = $target.components
 $c | Add-Member -NotePropertyName opensr -NotePropertyValue (Pack 'opensr' $SrVersion (
     @(Runtime 'OpenSrRuntime.dll') + @(Folder 'opensr' 'opensr') + @(Folder 'opensr\aco' 'opensr.aco'))) -Force
 $c | Add-Member -NotePropertyName 'opensr-gfx11' -NotePropertyValue (Pack 'opensr-gfx11' $SrVersion (Folder 'opensr-gfx11' 'opensr-gfx11')) -Force
-if (Test-Path -LiteralPath (Join-Path $From 'opensr-gfx103') -PathType Container) {
-    $c | Add-Member -NotePropertyName 'opensr-gfx103' -NotePropertyValue (Pack 'opensr-gfx103' $SrVersion (Folder 'opensr-gfx103' 'opensr-gfx103')) -Force
-}
 $c | Add-Member -NotePropertyName openfg -NotePropertyValue (Pack 'openfg' $FgVersion (
     @(Runtime 'OpenFgRuntime.dll') + @(Folder 'openfg' 'openfg') + @(Folder 'openfg\net' 'openfg.net'))) -Force
 $c | Add-Member -NotePropertyName 'openfg-gfx11' -NotePropertyValue (Pack 'openfg-gfx11' $FgVersion (Folder 'openfg\net-gfx11' 'openfg.net-gfx11')) -Force

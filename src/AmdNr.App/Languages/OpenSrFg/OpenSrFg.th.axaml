@@ -8,8 +8,6 @@
   <sys:String x:Key="Str.OpenSrToggleRx7000">OpenSR (DLSS Super Resolution, RX 7000, ทดลอง)</sys:String>
   <sys:String x:Key="Str.OpenSrNote">ปิดอยู่จนกว่าจะติ๊ก OpenSR ซึ่งเป็นรันไทม์ DLSS Super Resolution ของเราเอง (พรีเซ็ต K, L และ M) จะอยู่ข้าง OptiScaler (OpenSrRuntime.dll และ opensr\) สร้างเครือข่ายจาก nvngx_dlss.dll ของตัวเกมเอง: 310.5 ขึ้นไปมี K, L และ M ส่วน 310.2 ถึง 310.4 มีแค่ K ไม่มีการดาวน์โหลดอะไรจาก NVIDIA ในเกมให้เลือก DLSS Super Resolution เมนูของ OptiScaler (Insert) จะแสดง OpenSR ในรายการอัปสเกลเลอร์ เมนูในชื่อเรื่องใช้เลือกพรีเซ็ต: K เบาที่สุด ส่วน L และ M ใหม่กว่าและหนักกว่า ถ้าไม่ติ๊กก็จะไม่ถูกติดตั้ง</sys:String>
   <sys:String x:Key="Str.OpenSrNoteRx7000">ปิดอยู่จนกว่าจะติ๊ก ทดลองบน RX 7000 และกราฟิก RDNA3 / RDNA 3.5: OpenSR ใช้เคอร์เนลที่สร้างมาสำหรับ GPU เหล่านี้ (opensr-gfx11\) ช้ากว่าบน RX 9000 และยังไม่เคยทดลองในเกมบนการ์ดแบบนี้ สร้างเครือข่ายจาก nvngx_dlss.dll ของตัวเกมเอง (310.5 ขึ้นไปสำหรับ K, L และ M) ถ้าไม่เริ่มทำงาน opensr.log ข้างเกมจะบอกสาเหตุ และเกมจะอยู่ที่ FSR</sys:String>
-  <sys:String x:Key="Str.OpenSrToggleRx6000">OpenSR (DLSS Super Resolution, RX 6000: พรีเซ็ต K, ทดลอง)</sys:String>
-  <sys:String x:Key="Str.OpenSrNoteRx6000">ปิดอยู่จนกว่าจะติ๊ก ทดลองบนการ์ด RX 6000: เฉพาะพรีเซ็ต K ด้วยเคอร์เนลที่สร้างมาสำหรับ GPU เหล่านี้ (opensr-gfx103\) L และ M ช้าเกินไปบนการ์ดเหล่านี้ สร้างเครือข่ายจาก nvngx_dlss.dll ของตัวเกมเอง (310.2 ขึ้นไปสำหรับ K) ถ้าไม่เริ่มทำงาน opensr.log ข้างเกมจะบอกสาเหตุ และเกมจะอยู่ที่ FSR</sys:String>
   <sys:String x:Key="Str.OpenSrPresetTip">พรีเซ็ต OpenSR: K เบาที่สุด ส่วน L และ M ใหม่กว่าและหนักกว่า</sys:String>
   <sys:String x:Key="Str.OpenSrApiLine">OpenSR ทำงานเฉพาะในเกม D3D12</sys:String>
   <sys:String x:Key="Str.OpenSrFoundChip">nvngx_dlss.dll {0}</sys:String>

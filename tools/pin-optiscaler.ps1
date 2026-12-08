@@ -137,7 +137,7 @@ try {
         if ($full -like 'Licenses/*') { continue }
         if ($full -notmatch '/' -and ($full -eq 'README.md' -or $full -like 'Setup*' -or $full -like 'Uninstall*' -or $full -eq 'SHA256SUMS.txt')) { continue }
         # OpenSR and OpenFG are components of their own (tools/pin-opensr-openfg.ps1), which the published installers never ask for.
-        if ($full -cin 'OpenSrRuntime.dll', 'OpenFgRuntime.dll' -or $full -cmatch '^(opensr|opensr-gfx11|opensr-gfx103|openfg)/') { $srfg++; continue }
+        if ($full -cin 'OpenSrRuntime.dll', 'OpenFgRuntime.dll' -or $full -cmatch '^(opensr|opensr-gfx11|openfg)/') { $srfg++; continue }
 
         $path = if ($full -eq 'OptiScaler/D3D12_OptiScaler/D3D12Core.dll') { 'D3D12_OptiScaler/D3D12Core.dll' } else { $full }
         $segments = $path.Split('/')

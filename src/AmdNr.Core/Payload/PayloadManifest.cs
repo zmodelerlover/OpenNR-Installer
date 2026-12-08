@@ -179,7 +179,7 @@ public sealed partial class PayloadManifest
         {
             OptiScalerComponent, OptiRuntimeComponent, LmxxfWeightsComponent, LmxxfSmallWeightsComponent, LmxxfGfx1200Component,
             OptiX86Component, MochizukiComponent, MochizukiModelComponent, MochizukiSmallModelComponent, MochizukiRdna3Component, MochizukiRdna2Component,
-            PersonModelComponent, WrongGpuComponent, HostDlssComponent, NrLiveComponent, StreamlineComponent, DlssgComponent, OpenSrComponent, OpenSrGfx11Component, OpenSrGfx103Component,
+            PersonModelComponent, WrongGpuComponent, HostDlssComponent, NrLiveComponent, StreamlineComponent, DlssgComponent, OpenSrComponent, OpenSrGfx11Component,
             LmxxfRuntimeComponent, OptiScalerLeanComponent, OpenRrComponent, OpenRrDlssdComponent, OpenRrGfx11Component, NrLiveInt4Component, HexNeuralComponent, OpenFgComponent, OpenFgGfx11Component,
         };
 
