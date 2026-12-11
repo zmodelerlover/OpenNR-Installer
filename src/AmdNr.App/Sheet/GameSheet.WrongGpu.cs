@@ -10,6 +10,11 @@ namespace AmdNr.App;
 
 public partial class GameSheet
 {
+    /// <summary>Off for now: WrongGPU-RR.asi breaks on OptiScaler's plugin API v3. Back to true once WrongGPU ships a
+    /// build for it. While off the box never shows, and the next install of a game that has WrongGPU takes it out
+    /// and puts OptiScaler.ini's keys back to auto (Work.InstallOptiScaler).</summary>
+    private static readonly bool WrongGpuOffered = false;
+
     /// <summary>Whether this OptiScaler version brings WrongGPU's kit.</summary>
     private static bool CarriesWrongGpu(ComponentRelease opti) =>
         opti.Components.TryGetValue(PayloadManifest.WrongGpuComponent, out var wg) && Work.IsWrongGpuKit(wg);
@@ -17,7 +22,7 @@ public partial class GameSheet
     /// <summary>Whether the box is offered here: the OptiScaler route at a version that carries WrongGPU, an RX 9000
     /// card (WrongGPU runs on RDNA4 only), and a 64-bit game.</summary>
     private bool OffersWrongGpu(GameCard card) =>
-        card.Entry.Preset.IsOptiScaler() && _version?.Opti is { } opti && CarriesWrongGpu(opti) && Rdna4
+        WrongGpuOffered && card.Entry.Preset.IsOptiScaler() && _version?.Opti is { } opti && CarriesWrongGpu(opti) && Rdna4
         && (card.Graphics ?? GraphicsDetector.Detect(card.Path)).Width != Route.X86;
 
     /// <summary>Whether an install from this sheet brings WrongGPU: ticked, or with nothing said on this machine, what

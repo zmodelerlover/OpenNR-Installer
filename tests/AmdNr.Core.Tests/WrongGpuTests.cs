@@ -209,6 +209,32 @@ public class WrongGpuTests
         Assert.False(File.Exists(Path.Combine(game, "plugins", "WrongGPU-RR.asi")));
     }
 
+    /// <summary>With WrongGPU taken off the app, a game that has it with its RR updates to a version without the kit:
+    /// all of it comes out and OptiScaler.ini no longer names it.</summary>
+    [Fact]
+    public void AnUpdateWithoutTheKitTakesWrongGpuAndItsRrOut()
+    {
+        var game = Game("wg-gone", rr: true);
+        var (src, pins) = Payloads("wg-gone");
+        FakeLauncher("gone", model: true);
+        pins.WrongGpuRr = true;
+        pins.OpenRr = false;
+        Assert.False(Work.Install(game, src, Preset.OptiScaler, pins, wrongGpu: true).Failed);
+        Assert.True(Work.HasWrongGpuRr(game));
+
+        var (next, nextPins) = OptiScalerRouteTests.Payloads("wg-gone-next", "0.6.7-opennr");
+        Assert.True(Fixture.HasAny(Work.Preflight(game, next, Preset.OptiScaler, nextPins), "WrongGPU is installed here"));
+        var report = Work.Install(game, next, Preset.OptiScaler, nextPins);
+        Assert.False(report.Failed, report.ToLog("update"));
+        foreach (var name in new[] { Work.WrongGpuFfx, "wronggpu_runtime.dll", "wronggpu-notices.txt", Path.Combine("plugins", "WrongGPU-RR.asi") })
+            Assert.False(File.Exists(Path.Combine(game, name)), name);
+        Assert.False(Directory.Exists(Path.Combine(game, "plugins")));
+        Assert.Equal("auto", Key(game, "Libraries", "FfxDx12SRPath"));
+        Assert.Equal("auto", Key(game, "Upscalers", "Dx12Upscaler"));
+        Assert.Equal("auto", Key(game, "Plugins", "LoadAsiPlugins"));
+        Assert.False(Work.HasWrongGpu(game));
+    }
+
     [Fact]
     public void AVersionWithoutTheKitA32BitGameOrAnUnrealOneIsRefused()
     {
