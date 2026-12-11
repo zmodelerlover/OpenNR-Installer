@@ -389,7 +389,8 @@ public partial class GameSheet
         var pick = addon && OffersAddonPick(card);
         MochizukiSection.IsVisible = _runtimeChoices.Count > 0 || WantsMochizuki(card) || pick;
         _setting = true;
-        DanielVersionRow.IsVisible = _runtimeChoices.Count > 0;
+        // Only while danielblnc is the runtime picked: with mochizuki picked it is not what runs.
+        DanielVersionRow.IsVisible = _runtimeChoices.Count > 0 && !(pick && AddonRuns(card) == MochizukiRuntime);
         DanielVersionBox.ItemTemplate ??= RuntimeOption.Template;
         DanielVersionBox.ItemsSource = _runtimeChoices.Select(r => new RuntimeOption(r.Version, Work.BadgeFor(r.Version, Rdna4)))
             .ToList();
