@@ -57,11 +57,25 @@ public static partial class SessionLog
     /// <summary>Two logs written this far apart belong to different sessions.</summary>
     private static readonly TimeSpan SameSession = TimeSpan.FromMinutes(2);
 
-    /// <summary>The newest write of any of the logs in these folders, or null when there are none.</summary>
+    /// <summary>These folders and the ones OptiScaler writes under them: a 32-bit game's OptiScaler and its runtimes
+    /// run from OptiScaler64\, and danielblnc 0.8.0 on writes its log in dlssnr_amd_host\ beside OptiScaler.</summary>
+    internal static IEnumerable<string> Around(IEnumerable<string> folders) =>
+        folders.SelectMany(f => new[]
+        {
+            f, Path.Combine(f, Work.OptiHostFolder), Path.Combine(f, "dlssnr_amd_host"),
+            Path.Combine(f, Work.OptiHostFolder, "dlssnr_amd_host"),
+        });
+
+    /// <summary>The newest session in these folders and the ones OptiScaler writes under them.</summary>
+    public static SessionResult? Last(IEnumerable<string> folders) =>
+        Around(folders).Select(Read).OfType<SessionResult>().OrderByDescending(r => r.When).FirstOrDefault();
+
+    /// <summary>The newest write of any of the logs in these folders and the ones OptiScaler writes under them,
+    /// or null when there are none.</summary>
     public static DateTime? LastWrite(IEnumerable<string> folders)
     {
         DateTime? newest = null;
-        foreach (var folder in folders)
+        foreach (var folder in Around(folders))
             foreach (var name in Logs)
                 if (Written(Path.Combine(folder, name)) is { } when && (newest is null || when > newest))
                     newest = when;

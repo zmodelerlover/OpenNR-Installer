@@ -34,8 +34,7 @@ public partial class GameSheet
     {
         var read = ++_sessionReads;
         var folders = card.Folders;
-        var result = await Task.Run(() => folders.Select(SessionLog.Read).OfType<SessionResult>()
-            .OrderByDescending(r => r.When).FirstOrDefault());
+        var result = await Task.Run(() => SessionLog.Last(folders));
         if (read != _sessionReads || _card != card) return;
 
         LastSession.IsVisible = true;

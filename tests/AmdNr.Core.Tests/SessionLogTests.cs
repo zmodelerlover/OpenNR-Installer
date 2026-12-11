@@ -160,6 +160,39 @@ public class SessionLogTests
             Directory.Delete(dir, recursive: true);
         }
     }
+
+    /// <summary>A 32-bit game's OptiScaler and mochizuki write in OptiScaler64\, danielblnc 0.8.0 on in
+    /// dlssnr_amd_host\ beside OptiScaler: both are sessions of the game.</summary>
+    [Fact]
+    public void TheLogsOptiScalerWritesInItsSubfoldersAreSessionsToo()
+    {
+        var dir = Directory.CreateTempSubdirectory("amdnr-session").FullName;
+        try
+        {
+            Assert.Null(SessionLog.Last([dir]));
+            Assert.Null(SessionLog.LastWrite([dir]));
+
+            var mochizuki = Path.Combine(Directory.CreateDirectory(Path.Combine(dir, "OptiScaler64")).FullName, SessionLog.MochizukiLog);
+            File.WriteAllText(mochizuki, "[mochizuki] Vulkan device AMD Radeon RX 9070 XT\n[mochizuki] network ready\n");
+            File.SetLastWriteTime(mochizuki, When);
+            var r = SessionLog.Last([dir])!;
+            Assert.Equal(SessionOutcome.Ran, r.Outcome);
+            Assert.Equal("mochizuki", r.Runtime);
+            Assert.Equal(When, SessionLog.LastWrite([dir]));
+
+            var runtime = Path.Combine(Directory.CreateDirectory(Path.Combine(dir, "dlssnr_amd_host")).FullName, SessionLog.RuntimeLog);
+            File.WriteAllText(runtime, "dlssnr_amd v0.9.0 (build 1e06c609) loaded into G.exe as version.dll\nnetwork job 300 done in 9 ms\n");
+            File.SetLastWriteTime(runtime, When.AddHours(1));
+            r = SessionLog.Last([dir])!;
+            Assert.Equal("0.9.0", r.Runtime);
+            Assert.Equal(300, r.Frames);
+            Assert.Equal(When.AddHours(1), SessionLog.LastWrite([dir]));
+        }
+        finally
+        {
+            Directory.Delete(dir, recursive: true);
+        }
+    }
 }
 
 public class ReleaseNotesTests
@@ -212,6 +245,29 @@ public class SettingsTransferTests
         finally
         {
             Directory.Delete(root, recursive: true);
+        }
+    }
+
+    /// <summary>A 32-bit game's OptiScaler.ini is in OptiScaler64\: export and import go there.</summary>
+    [Fact]
+    public void A32BitGamesOptiScalerSettingsAreInOptiScaler64()
+    {
+        var game = Directory.CreateTempSubdirectory("amdnr-transfer").FullName;
+        try
+        {
+            Assert.Equal(game, SettingsTransfer.Folder(game, RouteFamily.OptiScaler));
+            var host = Directory.CreateDirectory(Path.Combine(game, "OptiScaler64")).FullName;
+            File.WriteAllText(Path.Combine(host, Work.OptiScalerIni), "[DlssNr]\nEnabled = true\n");
+            Assert.Equal(host, SettingsTransfer.Folder(game, RouteFamily.OptiScaler));
+            Assert.Equal(game, SettingsTransfer.Folder(game, RouteFamily.ReShade));
+
+            var zip = Path.Combine(game, "x" + SettingsTransfer.Extension);
+            Assert.False(SettingsTransfer.Export(game, RouteFamily.OptiScaler, "G", "1.0.2", zip));
+            Assert.True(SettingsTransfer.Export(SettingsTransfer.Folder(game, RouteFamily.OptiScaler), RouteFamily.OptiScaler, "G", "1.0.2", zip));
+        }
+        finally
+        {
+            Directory.Delete(game, recursive: true);
         }
     }
 

@@ -29,6 +29,12 @@ public static class SettingsTransfer
     /// <summary>The fork's sections of OptiScaler.ini: the network, its lighting and look passes, and FSR-RR.</summary>
     public static readonly string[] OptiSections = ["DlssNr", "AmdRtgi", "AmdLook", "FSR-RR"];
 
+    /// <summary>Where the settings are, given the folder the install went into: a 32-bit game's OptiScaler keeps
+    /// its ini in OptiScaler64\.</summary>
+    public static string Folder(string folder, RouteFamily route) =>
+        route == RouteFamily.OptiScaler && File.Exists(Path.Combine(folder, Work.OptiHostFolder, Work.OptiScalerIni))
+            ? Path.Combine(folder, Work.OptiHostFolder) : folder;
+
     /// <summary>Writes this folder's settings to <paramref name="zipPath"/>. Returns false, writing nothing,
     /// when there are none yet: the add-on and OptiScaler write theirs the first time the game runs.</summary>
     public static bool Export(string folder, RouteFamily route, string game, string appVersion, string zipPath)

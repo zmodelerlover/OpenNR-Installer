@@ -11,11 +11,11 @@ public partial class GameSheet
 {
     private static readonly FilePickerFileType TransferFiles = new("OpenNR") { Patterns = ["*" + SettingsTransfer.Extension, "*.zip"] };
 
-    /// <summary>Where the settings are: beside the executable the install went next to.</summary>
-    private static string SettingsFolder(GameCard card)
+    /// <summary>Where the settings are: beside the executable the install went next to, or in its OptiScaler64\.</summary>
+    private static string SettingsFolder(GameCard card, RouteFamily route)
     {
         var target = TargetFor(card);
-        return File.Exists(target) ? Path.GetDirectoryName(target)! : target;
+        return SettingsTransfer.Folder(File.Exists(target) ? Path.GetDirectoryName(target)! : target, route);
     }
 
     internal void OnExportSettings(object? sender, RoutedEventArgs e) => _shell.Run("export settings", async () =>
@@ -29,7 +29,7 @@ public partial class GameSheet
         });
         if (picked?.TryGetLocalPath() is not { Length: > 0 } path) return;
 
-        var folder = SettingsFolder(card);
+        var folder = SettingsFolder(card, route);
         var written = await Task.Run(() =>
         {
             try { return SettingsTransfer.Export(folder, route, card.Name, App.Version, path) ? "" : null; }
@@ -60,7 +60,7 @@ public partial class GameSheet
         });
         if (picked.Count == 0 || picked[0].TryGetLocalPath() is not { Length: > 0 } path) return;
 
-        var folder = SettingsFolder(card);
+        var folder = SettingsFolder(card, route);
         var backup = Path.Combine(AppPaths.Root, "backups", "settings", Safe(card.Name) + $"-{DateTime.Now:yyyyMMdd-HHmmss}");
         var (level, message) = await Task.Run<(Level, string)>(() =>
         {
