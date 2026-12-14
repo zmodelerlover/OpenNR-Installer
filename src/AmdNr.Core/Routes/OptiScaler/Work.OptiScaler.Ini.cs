@@ -62,6 +62,14 @@ public static partial class Work
         return System.Text.Encoding.UTF8.GetBytes(Engine.SetIni(text, "ProcessFilter", "TargetProcessName", l.Game));
     }
 
+    /// <summary>On Linux only mochizuki runs and lmxxf and danielblnc are not installed: a kept ini that names another says so.</summary>
+    private static void WarnKeptNrOnLinux(string dir, bool iniWritten, Report report)
+    {
+        if (!OperatingSystem.IsLinux() || iniWritten || KeptIniNames(dir) is not { } named || named is "off" or MochizukiBackend) return;
+        report.Warn($"The {OptiScalerIni} kept here names {(named.Length > 0 ? named : "auto")} as the NR runtime, which does not run on Linux "
+                    + $"and is not installed: pick mochizuki under NR runtime in OptiScaler's Neural tab, or delete {OptiScalerIni} and install again.");
+    }
+
     /// <summary>The NR runtime the OptiScaler.ini kept here names, or null. Read after the install has committed, so a
     /// file that cannot be read now is only not said about, never a failed install.</summary>
     private static string? KeptIniNames(string dir)

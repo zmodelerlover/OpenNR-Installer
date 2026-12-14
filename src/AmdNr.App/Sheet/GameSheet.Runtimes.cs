@@ -26,7 +26,11 @@ public partial class GameSheet
 
     /// <summary>Whether this game's OptiScaler install leaves the runtime out. The ReShade routes take what they need.</summary>
     private static bool Skips(GameCard? card, string runtime) =>
-        card is not null && card.Entry.Preset.IsOptiScaler() && card.Entry.SkippedRuntimes?.Contains(runtime) == true;
+        LinuxOnlyMochizuki(runtime) || card is not null && card.Entry.Preset.IsOptiScaler() && card.Entry.SkippedRuntimes?.Contains(runtime) == true;
+
+    /// <summary>On Linux mochizuki is the only NR runtime that works, so lmxxf and danielblnc are always left out there,
+    /// whatever a saved setting says: not offered, not downloaded, not installed.</summary>
+    private static bool LinuxOnlyMochizuki(string runtime) => OperatingSystem.IsLinux() && runtime is LmxxfRuntime or DanielRuntime;
 
     /// <summary>The runtime's name, and its download's size at the right edge; screen readers get both.</summary>
     private static void Label(CheckBox box, string name, string size)
@@ -109,7 +113,8 @@ public partial class GameSheet
         var rx6000 = OffersMochizukiRdna2(card);
         var fp16 = rx7000 || rx6000;
         var hexNeural = OffersHexNeural(card);
-        var offered = new[] { Rdna4, Rdna4 && OffersMochizuki(card) || fp16, true, hexNeural };
+        var linux = OperatingSystem.IsLinux();
+var offered = new[] { Rdna4 && !linux, Rdna4 && OffersMochizuki(card) || fp16, !linux, hexNeural };
         for (var i = 0; i < offered.Length; i++)
         {
             _runtimeRow!.Children[i].IsVisible = offered[i];
@@ -141,9 +146,9 @@ public partial class GameSheet
         if (_setting || _card is not { } card || _lmxxfBox is null || _mochizukiBox is null || _danielBox is null
             || _hexNeuralBox is null) return;
         var skipped = new List<string>();
-        if (Rdna4 && _lmxxfBox.IsChecked != true) skipped.Add(LmxxfRuntime);
+        if (Rdna4 && !OperatingSystem.IsLinux() && _lmxxfBox.IsChecked != true) skipped.Add(LmxxfRuntime);
         if (Rdna4 && _mochizukiBox.IsChecked != true) skipped.Add(MochizukiRuntime);
-        if (_danielBox.IsChecked != true) skipped.Add(DanielRuntime);
+        if (!OperatingSystem.IsLinux() && _danielBox.IsChecked != true) skipped.Add(DanielRuntime);
         card.Entry.SkippedRuntimes = skipped.Count > 0 ? skipped : null;
         if (OffersMochizukiRdna3(card)) card.Entry.MochizukiRdna3 = _mochizukiBox.IsChecked == true;
         if (OffersMochizukiRdna2(card)) card.Entry.MochizukiRdna2 = _mochizukiBox.IsChecked == true;

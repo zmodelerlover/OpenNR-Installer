@@ -24,7 +24,7 @@ public partial class GameSheet
     /// <summary>Whether an install from this sheet brings it: ticked, or with nothing said on this machine, what the
     /// folder holds -- so a game added again does not lose it on the next update.</summary>
     private bool WantsMochizukiRdna3(GameCard card) =>
-        OffersMochizukiRdna3(card) && (card.Entry.MochizukiRdna3 ?? Work.HasMochizukiRdna3(TargetFor(card)));
+        OffersMochizukiRdna3(card) && (card.Entry.MochizukiRdna3 ?? (OperatingSystem.IsLinux() || Work.HasMochizukiRdna3(TargetFor(card))));
 
     /// <summary>Whether this OptiScaler version brings the RX 6000 network beside mochizuki.</summary>
     private static bool CarriesMochizukiRdna2(ComponentRelease opti) =>
@@ -47,7 +47,7 @@ public partial class GameSheet
 
     /// <summary>As <see cref="WantsMochizukiRdna3"/>, for the RX 6000 network.</summary>
     private bool WantsMochizukiRdna2(GameCard card) =>
-        OffersMochizukiRdna2(card) && (card.Entry.MochizukiRdna2 ?? Work.HasMochizukiRdna2(TargetFor(card)));
+        OffersMochizukiRdna2(card) && (card.Entry.MochizukiRdna2 ?? (OperatingSystem.IsLinux() || Work.HasMochizukiRdna2(TargetFor(card))));
 
     /// <summary>A Radeon read as neither RX 9000 nor RX 7000: RX 6000 and older, where danielblnc 0.8.0 is not offered
     /// (Work.RuntimeOffer). Unknown counts as not.</summary>

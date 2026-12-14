@@ -395,7 +395,7 @@ public static partial class Work
         PointIniAtOpenRr(dir, pins, x86, recorded, report);
         PointIniAtOpenSrFg(dir, pins, x86, recorded, report);
         if (files.ContainsKey(ReShadePlugin) || manifest?.Entries.Any(e => e.Name == ReShadePlugin) == true) PointIniAtReShade(dir, true, report);
-        PointIniAtHexNeural(dir, pins, x86, recorded, report);
+        PointIniAtHexNeural(dir, pins, x86, recorded, report); WarnKeptNrOnLinux(homeDir, iniWritten, report);
         if (WritesHostFg(files.Keys) || recorded.Any(IsHostFgFile)) PointIniAtHostFg(dir, WritesHostFg(files.Keys), report);
         if (!WritesHostFg(files.Keys) && recorded.Any(IsHostFgFile)) PruneEmpty(dir, ["OptiScaler/streamline"], report);
         if (!x86 && recorded.Any(LmxxfOnly))
