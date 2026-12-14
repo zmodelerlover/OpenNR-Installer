@@ -1,0 +1,9 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- The Discord presence card in Settings. The same keys as Presence.en.axaml, in its order. -->
+
+  <sys:String x:Key="Str.PresenceTitle">Discord पर दिखाएँ</sys:String>
+  <sys:String x:Key="Str.PresenceHint">आपकी Discord प्रोफ़ाइल पर दिखाता है कि आप इंस्टॉलर इस्तेमाल कर रहे हैं और किस गेम पर हैं। यह केवल आपके अपने Discord ऐप से बात करता है; कहीं और कुछ नहीं भेजा जाता।</sys:String>
+</ResourceDictionary>

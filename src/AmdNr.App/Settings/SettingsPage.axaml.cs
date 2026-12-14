@@ -44,6 +44,16 @@ public partial class SettingsPage : UserControl
         IgnoredEmpty.IsVisible = ignored.Count == 0;
     }
 
+    private void OnPresenceChanged(object? sender, RoutedEventArgs e)
+    {
+        var on = PresenceSwitch.IsChecked == true;
+        var settings = Settings.Load();
+        if (settings.PresenceOff == !on) return;
+        settings.PresenceOff = !on;
+        settings.Save();
+        _shell?.Presence.Enabled = on;
+    }
+
     private void OnRestoreIgnored(object? sender, RoutedEventArgs e)
     {
         if (sender is not Button { Tag: IgnoredGame game }) return;

@@ -21,6 +21,7 @@ public partial class MainWindow : Window
 
     public Session Session { get; } = new();
     public Library Library { get; }
+    public DiscordPresence Presence { get; } = new(!Settings.Load().PresenceOff);
 
     private readonly DispatcherTimer _toastTimer = new() { Interval = TimeSpan.FromSeconds(5) };
     private DateTime _lastPrune = DateTime.MinValue;
@@ -67,6 +68,13 @@ public partial class MainWindow : Window
         Sheet.Attach(this);
         Session.UpdateChanged += ShowUpdate;
         Activated += (_, _) => OnBack();
+
+        // Said to Discord only when it changes; the pipe work is on its own task.
+        var presenceTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(3) };
+        presenceTimer.Tick += (_, _) => Presence.Set(Sheet.Card is { } game && (Session.Busy || Sheet.IsOpen)
+            ? (Session.Busy ? "Installing on " : "Configuring ") + game.Name
+            : "Browsing the library");
+        presenceTimer.Start();
 
         Run("startup", StartAsync);
     }
@@ -303,7 +311,7 @@ public partial class MainWindow : Window
             e.Cancel = true;
             Toast(Ui.Text("Str.CloseWhileBusy"), Level.Warn);
         }
-        else LivePage.Shutdown();
+        else { LivePage.Shutdown(); Presence.Dispose(); }
         base.OnClosing(e);
     }
 

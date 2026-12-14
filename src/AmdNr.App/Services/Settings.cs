@@ -38,6 +38,9 @@ public sealed class Settings
     /// Null is on; false keeps one list.</summary>
     public bool? LibraryPinnedFirst { get; set; }
 
+    /// <summary>True when the person turned the Discord presence off in Settings; it is on until then.</summary>
+    public bool PresenceOff { get; set; }
+
     /// <summary>Games the person took out of the list. A scan passes over them, so a game removed on
     /// purpose stays removed; Settings lists them, each with the way back.</summary>
     public List<IgnoredGame> Ignored { get; set; } = [];

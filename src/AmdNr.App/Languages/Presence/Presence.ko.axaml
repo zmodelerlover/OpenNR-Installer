@@ -1,0 +1,9 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- The Discord presence card in Settings. The same keys as Presence.en.axaml, in its order. -->
+
+  <sys:String x:Key="Str.PresenceTitle">Discord에 표시</sys:String>
+  <sys:String x:Key="Str.PresenceHint">설치 프로그램을 사용 중이라는 것과 어떤 게임을 보고 있는지를 Discord 프로필에 표시합니다. 내 PC의 Discord 앱과만 통신하며 다른 곳으로는 아무것도 전송되지 않습니다.</sys:String>
+</ResourceDictionary>

@@ -1,0 +1,9 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- The Discord presence card in Settings. The same keys as Presence.en.axaml, in its order. -->
+
+  <sys:String x:Key="Str.PresenceTitle">Rodyti Discord</sys:String>
+  <sys:String x:Key="Str.PresenceHint">Rodo tavo Discord profilyje, kad naudoji diegimo programą ir prie kurio žaidimo esi. Ji bendrauja tik su tavo Discord programa; niekur kitur nieko nesiunčiama.</sys:String>
+</ResourceDictionary>
