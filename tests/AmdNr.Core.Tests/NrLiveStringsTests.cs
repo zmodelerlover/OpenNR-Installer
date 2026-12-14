@@ -28,6 +28,7 @@ public partial class NrLiveStringsTests
     [InlineData("ReFramework")]
     [InlineData("Options")]
     [InlineData("DataFolder")]
+    [InlineData("Presence")]
     public void EveryLanguageHasEveryKeyInTheSameOrderAndMergesIt(string part)
     {
         var languages = Languages();
