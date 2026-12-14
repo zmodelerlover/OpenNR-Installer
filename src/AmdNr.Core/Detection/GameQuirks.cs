@@ -19,7 +19,8 @@ public static class GameQuirks
             + "with D3D10 and nothing else."),
         new("Red Dead Redemption 2", "RDR2.exe", null, GraphicsApi.Vulkan, false,
             "RDR2.exe imports only d3d9.dll and picks its renderer when it starts: Vulkan by default, DX12 if the game "
-            + "is set to it. The Vulkan route is the one the game opens with."),
+            + "is set to it. The Vulkan route is the one the game opens with; if you play it on DX12, switch the route "
+            + "here by hand."),
         // Half-Life, Opposing Force, Blue Shift and the rest of GoldSrc share hl.exe. hw.dll is the
         // OpenGL renderer; a folder with only sw.dll is the software one, which has nothing to reach.
         new("GoldSrc (Half-Life and its expansions)", "hl.exe", "hw.dll", GraphicsApi.OpenGL, true,
