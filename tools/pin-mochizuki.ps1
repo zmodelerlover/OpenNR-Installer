@@ -19,6 +19,9 @@
       dlssnr-amd\shaders-rdna3\...           the RX 7000 network (optional), one level of folders under it
       dlssnr-amd\aco-gfx11\...               its ACO code (optional, with shaders-rdna3): records\ and shaders\, in the
                                              RX 7000 archive
+      dlssnr-amd\aco-rdna3\...               upstream's RDNA3 network, the one the runtime takes on RX 7000 with ACO
+                                             (optional, with shaders-rdna3, its fallback): records\ and
+                                             shaders\temporal\, in the RX 7000 archive
       dlssnr-amd\shaders-rdna2\...           the RX 6000 network (optional), one level of folders under it
       dlssnr-amd\shaders-rdna2-int8\...      its INT8 form (optional, with shaders-rdna2), in the RX 6000 archive
       dlssnr-amd\prewarm\manifest-rdna3.txt  the RX 7000 network's prewarm list (optional, with shaders-rdna3)
@@ -118,7 +121,7 @@ function Written($name) { $name -eq 'pipeline.cache' -or $name -like '*.tmp' -or
 
 $top = Get-ChildItem -LiteralPath $data -Force
 foreach ($item in $top) {
-    $ok = ($item.PSIsContainer -and $item.Name -in 'prewarm', 'shaders', 'shaders-rdna3', 'aco-gfx11', 'shaders-rdna2', 'shaders-rdna2-int8', 'aco', 'int4', 'int4-performance', 'int4-ultra') -or
+    $ok = ($item.PSIsContainer -and $item.Name -in 'prewarm', 'shaders', 'shaders-rdna3', 'aco-gfx11', 'aco-rdna3', 'shaders-rdna2', 'shaders-rdna2-int8', 'aco', 'int4', 'int4-performance', 'int4-ultra') -or
           (-not $item.PSIsContainer -and $item.Name -in 'dlssnr.bin', 'dlssnr-small.bin')
     # mochizuki 0.0.8.3 on makes the int4 weights at first use (aco-cache\dlssnr-optimized-int4.nrb).
     if ($item.Name -eq 'dlssnr-int4.bin') { Fail "dlssnr-amd\dlssnr-int4.bin no longer ships: the runtime makes the int4 weights itself. Leave it out of -From" }
@@ -171,6 +174,12 @@ if (Test-Path -LiteralPath $acoGfx11) {
     if (-not (Test-Path -LiteralPath (Join-Path $data 'shaders-rdna3'))) { Fail "dlssnr-amd\aco-gfx11 without dlssnr-amd\shaders-rdna3" }
     AddTree $acoGfx11 'dlssnr-amd.aco-gfx11' 1
 }
+# Upstream's RDNA3 network (records\ and shaders\temporal\), in the RX 7000 archive; ours (shaders-rdna3) is its fallback.
+$acoRdna3 = Join-Path $data 'aco-rdna3'
+if (Test-Path -LiteralPath $acoRdna3) {
+    if (-not (Test-Path -LiteralPath (Join-Path $data 'shaders-rdna3'))) { Fail "dlssnr-amd\aco-rdna3 without dlssnr-amd\shaders-rdna3" }
+    AddTree $acoRdna3 'dlssnr-amd.aco-rdna3' 2
+}
 # The optimized network's int4 levels (MochizukiOptimizedLayers): tables, settings and shaders in int4\,
 # int4-performance\ and int4-ultra\ (two levels: vit\, swin\, shaders\temporal\). The runtime makes the int4 weights
 # from dlssnr.bin with int4-ultra's tables, so aco\optimized\ is no use without int4-ultra\.
@@ -201,7 +210,8 @@ foreach ($f in $files) { if ($f.Path.Length -gt 128) { Fail "payload path over 1
 $files.Sort([Comparison[object]] { param($a, $b) [string]::CompareOrdinal($a.Path, $b.Path) })
 function OfNetwork($path, $tag) {
     $path.StartsWith("dlssnr-amd.shaders-$tag", [StringComparison]::Ordinal) -or $path.StartsWith("dlssnr-amd.prewarm/manifest-$tag", [StringComparison]::Ordinal) -or
-        ($tag -eq 'rdna3' -and $path.StartsWith('dlssnr-amd.aco-gfx11', [StringComparison]::Ordinal))
+        ($tag -eq 'rdna3' -and ($path.StartsWith('dlssnr-amd.aco-gfx11', [StringComparison]::Ordinal) -or
+                                $path.StartsWith('dlssnr-amd.aco-rdna3', [StringComparison]::Ordinal)))
 }
 $rdna3Files = @($files | Where-Object { OfNetwork $_.Path 'rdna3' })
 $rdna2Files = @($files | Where-Object { OfNetwork $_.Path 'rdna2' })
