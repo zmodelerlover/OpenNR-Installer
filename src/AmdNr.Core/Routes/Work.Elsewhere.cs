@@ -66,6 +66,32 @@ public static partial class Work
         Manifests(dir, migrate: false).Any(m => m.Preset != Preset.FiveM.ManifestPreset()
             && m.Entries.Any(e => e.Owned && !e.Configuration && File.Exists(Path.Combine(dir, e.Name))));
 
+    /// <summary>The OptiScaler.ini of an earlier install, copied to where this one goes when nothing is there yet: the
+    /// settings the player made follow the game. The earlier folder keeps its own.</summary>
+    private static void MigrateIni(string from, string gameDir, Preset preset, Report report)
+    {
+        string? here;
+        try { here = InstallFolder(gameDir, preset); }
+        catch (InstallException) { return; }
+        if (here is null) return;
+        foreach (var sub in new[] { "", OptiHostFolder })
+        {
+            var source = Path.Combine(from, sub, OptiScalerIni);
+            var target = Path.Combine(here, sub, OptiScalerIni);
+            if (!File.Exists(source) || File.Exists(target)) continue;
+            try
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+                File.Copy(source, target);
+                report.Info($"{OptiScalerIni} from {from} is copied to {Path.GetDirectoryName(target)}.");
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            {
+                report.Warn($"{source} could not be copied: {e.Message}");
+            }
+        }
+    }
+
     /// <summary>What the pre-flight and the install say about one of <see cref="InstalledElsewhere"/>.</summary>
     public static string EarlierInstall(string folder) =>
         $"An earlier install is in {folder}, which is not where this game installs now. Install and Uninstall both "
@@ -75,12 +101,13 @@ public static partial class Work
     /// the settings, and says so in <paramref name="report"/>. Returns how many there were. Nothing is touched
     /// while a program runs from one of those folders or holds a recorded file open: half an install taken out is
     /// worse than a whole one left, so the report fails instead and says what to close.</summary>
-    private static int ClearElsewhere(string gameDir, Preset preset, GameTree? tree, IEnumerable<string>? pinned, Report report)
+    private static int ClearElsewhere(string gameDir, Preset preset, GameTree? tree, IEnumerable<string>? pinned, Report report,
+        bool migrate = false)
     {
         var all = Elsewhere(gameDir, preset, tree);
         foreach (var (folder, _) in all.Where(e => e.Twin))
-            report.Info($"{folder} has an install too. It holds its own {NameOf(ResolveTarget(gameDir))}, so it is "
-                        + "another build of the game and is left as it is.");
+            report.Warn($"{folder} has an install too. It holds its own {NameOf(ResolveTarget(gameDir))}, so it is "
+                        + "another build of the game and is left as it is: Uninstall it there if you do not want both.");
         var folders = all.Where(e => !e.Twin).Select(e => e.Folder).ToList();
         foreach (var folder in folders) report.Info(EarlierInstall(folder));
 
@@ -99,6 +126,7 @@ public static partial class Work
             return folders.Count;
         }
 
+        if (migrate && preset.IsOptiScaler()) foreach (var folder in folders) MigrateIni(folder, gameDir, preset, report);
         foreach (var folder in folders)
         {
             // Whichever route the record names: Uninstall undoes every record in the folder.
