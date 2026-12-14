@@ -124,6 +124,7 @@
         <!-- "What's new": over everything on the page, the game's sheet included. -->
         <local:NotesSheet x:Name="Notes" />
         <local:SupportSheet x:Name="Support" />
+        <local:TourSheet x:Name="Tour" />
       </Panel>
     </Grid>
     </Border>

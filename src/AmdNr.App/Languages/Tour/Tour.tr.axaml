@@ -1,0 +1,25 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Turkish. The first-run tour and its replay in Settings; the same keys as Tour.en.axaml, in its order. -->
+
+  <sys:String x:Key="Str.TourStepOf">Adım {0} / {1}</sys:String>
+  <sys:String x:Key="Str.TourNext">İleri</sys:String>
+  <sys:String x:Key="Str.TourBack">Geri</sys:String>
+  <sys:String x:Key="Str.TourDone">Bitti</sys:String>
+  <sys:String x:Key="Str.TourSkip">Turu atla</sys:String>
+  <sys:String x:Key="Str.TourReplayTitle">İlk açılış turu</sys:String>
+  <sys:String x:Key="Str.TourReplayHint">Kütüphane, bir oyunun sayfası, modüller ve sorun bildirme yeri üzerine kısa bir gezinti.</sys:String>
+  <sys:String x:Key="Str.TourReplay">Turu göster</sys:String>
+  <sys:String x:Key="Str.TourLibraryTitle">Oyunların</sys:String>
+  <sys:String x:Key="Str.TourLibraryBody">Yükleyicinin bulduğu her oyun burada listelenir. Oyunları tara yenilerini bulur, bir kapağa tıklamak oyunun sayfasını açar.</sys:String>
+  <sys:String x:Key="Str.TourGameTitle">Bir oyunun sayfası</sys:String>
+  <sys:String x:Key="Str.TourGameBody">Bir yol seç ve yükle. Önerilen OptiScaler'dır: oyunun kendi yükseltici ölçekleyicisinin içinde çalışır. ReShade + eklenti, OptiScaler'ın uymadığı oyunları kapsar. Güncelleme ve kaldırma aynı sayfadadır.</sys:String>
+  <sys:String x:Key="Str.TourModulesTitle">Modüller</sys:String>
+  <sys:String x:Key="Str.TourModulesBody">NR çalışma zamanları (danielblnc, lmxxf, mochizuki) sinirsel işleyiciyi çalıştırır. OpenRR, DLSS ışın yeniden yapılandırmasının, OpenSR DLSS ölçeklemesinin, OpenFG DLSS kare üretiminin yerini alır. Oyun sayfası kartına uyanları sunar.</sys:String>
+  <sys:String x:Key="Str.TourReportTitle">Bir şey çalışmıyor mu?</sys:String>
+  <sys:String x:Key="Str.TourReportBody">Bir oyunun sayfasındaki sorun bildirme, günlükleri bilgisayarında bir .zip dosyasına toplar. Hiçbir şey gönderilmez; yardım istediğin yere ekle.</sys:String>
+  <sys:String x:Key="Str.TourSettingsTitle">Ayarlar</sys:String>
+  <sys:String x:Key="Str.TourSettingsBody">Dil, veri klasörü, güncellemeler ve teşekkürler burada. Bu turu aynı sayfadan yeniden izleyebilirsin.</sys:String>
+</ResourceDictionary>

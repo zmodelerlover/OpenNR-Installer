@@ -1,0 +1,25 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Russian. The first-run tour and its replay in Settings; the same keys as Tour.en.axaml, in its order. -->
+
+  <sys:String x:Key="Str.TourStepOf">Шаг {0} из {1}</sys:String>
+  <sys:String x:Key="Str.TourNext">Далее</sys:String>
+  <sys:String x:Key="Str.TourBack">Назад</sys:String>
+  <sys:String x:Key="Str.TourDone">Готово</sys:String>
+  <sys:String x:Key="Str.TourSkip">Пропустить обзор</sys:String>
+  <sys:String x:Key="Str.TourReplayTitle">Обзор при первом запуске</sys:String>
+  <sys:String x:Key="Str.TourReplayHint">Короткий обзор библиотеки, страницы игры, модулей и того, где сообщить о проблеме.</sys:String>
+  <sys:String x:Key="Str.TourReplay">Показать обзор</sys:String>
+  <sys:String x:Key="Str.TourLibraryTitle">Ваши игры</sys:String>
+  <sys:String x:Key="Str.TourLibraryBody">Здесь перечислены все игры, найденные установщиком. «Поиск игр» находит новые, а щелчок по обложке открывает страницу игры.</sys:String>
+  <sys:String x:Key="Str.TourGameTitle">Страница игры</sys:String>
+  <sys:String x:Key="Str.TourGameBody">Выберите способ и установите. Рекомендуется OptiScaler: он работает внутри апскейлера самой игры. ReShade + add-on подходит для игр, к которым OptiScaler не подходит. Обновление и удаление находятся на той же странице.</sys:String>
+  <sys:String x:Key="Str.TourModulesTitle">Модули</sys:String>
+  <sys:String x:Key="Str.TourModulesBody">Среды NR (danielblnc, lmxxf, mochizuki) запускают нейронный рендер. OpenRR заменяет реконструкцию лучей DLSS, OpenSR — апскейлинг DLSS, OpenFG — генерацию кадров DLSS. Страница игры предлагает те, что подходят вашей видеокарте.</sys:String>
+  <sys:String x:Key="Str.TourReportTitle">Что-то не работает?</sys:String>
+  <sys:String x:Key="Str.TourReportBody">Кнопка сообщения о проблеме на странице игры собирает журналы в .zip на вашем ПК. Ничего не отправляется; приложите файл там, где просите помощи.</sys:String>
+  <sys:String x:Key="Str.TourSettingsTitle">Настройки</sys:String>
+  <sys:String x:Key="Str.TourSettingsBody">Здесь язык, папка данных, обновления и благодарности. Обзор можно повторить на этой же странице.</sys:String>
+</ResourceDictionary>

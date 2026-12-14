@@ -1,0 +1,25 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Korean. The first-run tour and its replay in Settings; the same keys as Tour.en.axaml, in its order. -->
+
+  <sys:String x:Key="Str.TourStepOf">{0}/{1}단계</sys:String>
+  <sys:String x:Key="Str.TourNext">다음</sys:String>
+  <sys:String x:Key="Str.TourBack">뒤로</sys:String>
+  <sys:String x:Key="Str.TourDone">완료</sys:String>
+  <sys:String x:Key="Str.TourSkip">둘러보기 건너뛰기</sys:String>
+  <sys:String x:Key="Str.TourReplayTitle">첫 실행 둘러보기</sys:String>
+  <sys:String x:Key="Str.TourReplayHint">라이브러리, 게임 페이지, 모듈, 문제를 신고하는 곳을 짧게 둘러봅니다.</sys:String>
+  <sys:String x:Key="Str.TourReplay">둘러보기 보기</sys:String>
+  <sys:String x:Key="Str.TourLibraryTitle">내 게임</sys:String>
+  <sys:String x:Key="Str.TourLibraryBody">설치 프로그램이 찾은 모든 게임이 여기에 표시됩니다. 게임 검색은 새 게임을 찾고, 표지를 클릭하면 그 게임의 페이지가 열립니다.</sys:String>
+  <sys:String x:Key="Str.TourGameTitle">게임 페이지</sys:String>
+  <sys:String x:Key="Str.TourGameBody">방식을 고르고 설치하세요. 권장은 OptiScaler로, 게임 자체의 업스케일러 안에서 동작합니다. OptiScaler가 맞지 않는 게임은 ReShade + 애드온이 맡습니다. 업데이트와 제거도 같은 페이지에 있습니다.</sys:String>
+  <sys:String x:Key="Str.TourModulesTitle">모듈</sys:String>
+  <sys:String x:Key="Str.TourModulesBody">NR 런타임(danielblnc, lmxxf, mochizuki)이 뉴럴 렌더러를 실행합니다. OpenRR은 DLSS 레이 재구성, OpenSR은 DLSS 업스케일링, OpenFG는 DLSS 프레임 생성을 대신합니다. 게임 페이지에는 내 그래픽 카드에 맞는 것이 표시됩니다.</sys:String>
+  <sys:String x:Key="Str.TourReportTitle">뭔가 안 되나요?</sys:String>
+  <sys:String x:Key="Str.TourReportBody">게임 페이지의 문제 신고는 로그를 PC의 .zip으로 묶습니다. 아무것도 전송되지 않으며, 도움을 청하는 곳에 첨부하세요.</sys:String>
+  <sys:String x:Key="Str.TourSettingsTitle">설정</sys:String>
+  <sys:String x:Key="Str.TourSettingsBody">언어, 데이터 폴더, 업데이트, 크레딧이 여기에 있습니다. 같은 페이지에서 이 둘러보기를 다시 볼 수 있습니다.</sys:String>
+</ResourceDictionary>

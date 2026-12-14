@@ -1,0 +1,25 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Thai. The first-run tour and its replay in Settings; the same keys as Tour.en.axaml, in its order. -->
+
+  <sys:String x:Key="Str.TourStepOf">ขั้นที่ {0} จาก {1}</sys:String>
+  <sys:String x:Key="Str.TourNext">ถัดไป</sys:String>
+  <sys:String x:Key="Str.TourBack">ย้อนกลับ</sys:String>
+  <sys:String x:Key="Str.TourDone">เสร็จสิ้น</sys:String>
+  <sys:String x:Key="Str.TourSkip">ข้ามทัวร์</sys:String>
+  <sys:String x:Key="Str.TourReplayTitle">ทัวร์ครั้งแรก</sys:String>
+  <sys:String x:Key="Str.TourReplayHint">เดินดูคลังเกม หน้าของเกม โมดูล และที่รายงานปัญหาแบบสั้น ๆ</sys:String>
+  <sys:String x:Key="Str.TourReplay">แสดงทัวร์</sys:String>
+  <sys:String x:Key="Str.TourLibraryTitle">เกมของคุณ</sys:String>
+  <sys:String x:Key="Str.TourLibraryBody">เกมทุกเกมที่ตัวติดตั้งพบจะแสดงอยู่ที่นี่ สแกนเกมจะหาเกมใหม่ และการคลิกที่ปกจะเปิดหน้าของเกมนั้น</sys:String>
+  <sys:String x:Key="Str.TourGameTitle">หน้าของเกม</sys:String>
+  <sys:String x:Key="Str.TourGameBody">เลือกเส้นทางแล้วติดตั้ง OptiScaler เป็นตัวที่แนะนำ: ทำงานภายในตัวอัปสเกลของเกมเอง ส่วน ReShade + แอดออนรองรับเกมที่ OptiScaler ใช้ไม่ได้ การอัปเดตและถอนการติดตั้งอยู่ในหน้าเดียวกัน</sys:String>
+  <sys:String x:Key="Str.TourModulesTitle">โมดูล</sys:String>
+  <sys:String x:Key="Str.TourModulesBody">รันไทม์ NR (danielblnc, lmxxf, mochizuki) รันตัวเรนเดอร์แบบนิวรัล OpenRR ใช้แทนการสร้างรังสีใหม่ของ DLSS, OpenSR แทนการอัปสเกลของ DLSS และ OpenFG แทนการสร้างเฟรมของ DLSS หน้าของเกมจะเสนอตัวที่เข้ากับการ์ดของคุณ</sys:String>
+  <sys:String x:Key="Str.TourReportTitle">มีอะไรไม่ทำงานไหม</sys:String>
+  <sys:String x:Key="Str.TourReportBody">ปุ่มรายงานปัญหาในหน้าของเกมจะรวมล็อกเป็นไฟล์ .zip บนเครื่องของคุณ ไม่มีอะไรถูกส่งออกไป ให้แนบไฟล์ในที่ที่คุณขอความช่วยเหลือ</sys:String>
+  <sys:String x:Key="Str.TourSettingsTitle">การตั้งค่า</sys:String>
+  <sys:String x:Key="Str.TourSettingsBody">ภาษา โฟลเดอร์ข้อมูล การอัปเดต และเครดิตอยู่ที่นี่ คุณดูทัวร์นี้ซ้ำได้จากหน้าเดียวกัน</sys:String>
+</ResourceDictionary>

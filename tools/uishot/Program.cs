@@ -22,7 +22,7 @@ using AmdNr.Core;
 using static Seed;
 
 var outDir = args.Length > 0 ? args[0] : ".";
-MainWindow.WhatsNewOnUpdate = false;
+MainWindow.WhatsNewOnUpdate = MainWindow.TourOnFirstRun = false;
 NrLivePage.GlobalHotkeys = false;
 NrLivePage.ComingSoon = false;
 Directory.CreateDirectory(outDir);
@@ -308,7 +308,7 @@ void Flows()
     Until(() => !fresh.Session.Busy);
     fresh.Close();
     LeftoversFlow.Run(Check, Until, Click, (w, n) => Save(w, n));
-    ElsewhereFlow.Run(Check, Until, Click, (w, n) => Save(w, n));
+    ElsewhereFlow.Run(Check, Until, Click, (w, n) => Save(w, n)); TourFlow.Run(Check, Until, Click, (w, n) => Save(w, n));
 }
 
 // `uishot <out> perf`: how long a big library takes to open, from the window being built to every

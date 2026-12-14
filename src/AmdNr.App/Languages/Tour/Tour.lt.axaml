@@ -1,0 +1,25 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Lithuanian. The first-run tour and its replay in Settings; the same keys as Tour.en.axaml, in its order. -->
+
+  <sys:String x:Key="Str.TourStepOf">{0} žingsnis iš {1}</sys:String>
+  <sys:String x:Key="Str.TourNext">Toliau</sys:String>
+  <sys:String x:Key="Str.TourBack">Atgal</sys:String>
+  <sys:String x:Key="Str.TourDone">Baigta</sys:String>
+  <sys:String x:Key="Str.TourSkip">Praleisti apžvalgą</sys:String>
+  <sys:String x:Key="Str.TourReplayTitle">Pirmojo paleidimo apžvalga</sys:String>
+  <sys:String x:Key="Str.TourReplayHint">Trumpa apžvalga: biblioteka, žaidimo puslapis, moduliai ir kur pranešti apie problemą.</sys:String>
+  <sys:String x:Key="Str.TourReplay">Rodyti apžvalgą</sys:String>
+  <sys:String x:Key="Str.TourLibraryTitle">Jūsų žaidimai</sys:String>
+  <sys:String x:Key="Str.TourLibraryBody">Čia matomas kiekvienas diegimo programos rastas žaidimas. „Ieškoti žaidimų“ suranda naujus, o spustelėjus viršelį atsidaro žaidimo puslapis.</sys:String>
+  <sys:String x:Key="Str.TourGameTitle">Žaidimo puslapis</sys:String>
+  <sys:String x:Key="Str.TourGameBody">Pasirinkite kelią ir įdiekite. Rekomenduojamas OptiScaler: jis veikia paties žaidimo didintuvo viduje. ReShade + priedas apima žaidimus, kuriems OptiScaler netinka. Atnaujinimas ir pašalinimas yra tame pačiame puslapyje.</sys:String>
+  <sys:String x:Key="Str.TourModulesTitle">Moduliai</sys:String>
+  <sys:String x:Key="Str.TourModulesBody">NR vykdymo aplinkos (danielblnc, lmxxf, mochizuki) paleidžia neuroninį atvaizduotoją. OpenRR pakeičia DLSS spindulių rekonstrukciją, OpenSR – DLSS didinimą, OpenFG – DLSS kadrų generavimą. Žaidimo puslapyje rodomi jūsų kortai tinkami.</sys:String>
+  <sys:String x:Key="Str.TourReportTitle">Kas nors neveikia?</sys:String>
+  <sys:String x:Key="Str.TourReportBody">Pranešimas apie problemą žaidimo puslapyje sudeda žurnalus į .zip jūsų kompiuteryje. Nieko nesiunčiama; pridėkite jį ten, kur prašote pagalbos.</sys:String>
+  <sys:String x:Key="Str.TourSettingsTitle">Nustatymai</sys:String>
+  <sys:String x:Key="Str.TourSettingsBody">Čia kalba, duomenų aplankas, naujinimai ir padėkos. Šią apžvalgą galite pakartoti tame pačiame puslapyje.</sys:String>
+</ResourceDictionary>

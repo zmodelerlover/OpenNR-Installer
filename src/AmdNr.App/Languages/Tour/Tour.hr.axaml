@@ -1,0 +1,25 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Croatian. The first-run tour and its replay in Settings; the same keys as Tour.en.axaml, in its order. -->
+
+  <sys:String x:Key="Str.TourStepOf">Korak {0} od {1}</sys:String>
+  <sys:String x:Key="Str.TourNext">Dalje</sys:String>
+  <sys:String x:Key="Str.TourBack">Natrag</sys:String>
+  <sys:String x:Key="Str.TourDone">Gotovo</sys:String>
+  <sys:String x:Key="Str.TourSkip">Preskoči obilazak</sys:String>
+  <sys:String x:Key="Str.TourReplayTitle">Obilazak pri prvom pokretanju</sys:String>
+  <sys:String x:Key="Str.TourReplayHint">Kratak obilazak biblioteke, stranice igre, modula i mjesta za prijavu problema.</sys:String>
+  <sys:String x:Key="Str.TourReplay">Prikaži obilazak</sys:String>
+  <sys:String x:Key="Str.TourLibraryTitle">Tvoje igre</sys:String>
+  <sys:String x:Key="Str.TourLibraryBody">Svaka igra koju instalater pronađe navedena je ovdje. Traži igre pronalazi nove, a klik na naslovnicu otvara stranicu igre.</sys:String>
+  <sys:String x:Key="Str.TourGameTitle">Stranica igre</sys:String>
+  <sys:String x:Key="Str.TourGameBody">Odaberi put i instaliraj. Preporučen je OptiScaler: radi unutar skalera same igre. ReShade + dodatak pokriva igre za koje OptiScaler ne odgovara. Ažuriranje i deinstalacija su na istoj stranici.</sys:String>
+  <sys:String x:Key="Str.TourModulesTitle">Moduli</sys:String>
+  <sys:String x:Key="Str.TourModulesBody">NR runtimei (danielblnc, lmxxf, mochizuki) pokreću neuronski renderer. OpenRR zamjenjuje DLSS rekonstrukciju zraka, OpenSR DLSS skaliranje, a OpenFG DLSS generiranje sličica. Stranica igre nudi one koji odgovaraju tvojoj kartici.</sys:String>
+  <sys:String x:Key="Str.TourReportTitle">Nešto ne radi?</sys:String>
+  <sys:String x:Key="Str.TourReportBody">Prijava problema na stranici igre pakira zapise u .zip na tvom računalu. Ništa se ne šalje; priloži ga tamo gdje tražiš pomoć.</sys:String>
+  <sys:String x:Key="Str.TourSettingsTitle">Postavke</sys:String>
+  <sys:String x:Key="Str.TourSettingsBody">Jezik, mapa podataka, ažuriranja i zahvale su ovdje. Ovaj obilazak možeš ponoviti na istoj stranici.</sys:String>
+</ResourceDictionary>

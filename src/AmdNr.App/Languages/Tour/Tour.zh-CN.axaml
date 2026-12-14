@@ -1,0 +1,25 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Simplified Chinese. The first-run tour and its replay in Settings; the same keys as Tour.en.axaml, in its order. -->
+
+  <sys:String x:Key="Str.TourStepOf">第 {0} 步，共 {1} 步</sys:String>
+  <sys:String x:Key="Str.TourNext">下一步</sys:String>
+  <sys:String x:Key="Str.TourBack">上一步</sys:String>
+  <sys:String x:Key="Str.TourDone">完成</sys:String>
+  <sys:String x:Key="Str.TourSkip">跳过导览</sys:String>
+  <sys:String x:Key="Str.TourReplayTitle">首次运行导览</sys:String>
+  <sys:String x:Key="Str.TourReplayHint">快速看一遍游戏库、游戏页面、模块,以及在哪里报告问题。</sys:String>
+  <sys:String x:Key="Str.TourReplay">显示导览</sys:String>
+  <sys:String x:Key="Str.TourLibraryTitle">你的游戏</sys:String>
+  <sys:String x:Key="Str.TourLibraryBody">安装器找到的每个游戏都列在这里。“扫描游戏”会查找新游戏,点击封面会打开该游戏的页面。</sys:String>
+  <sys:String x:Key="Str.TourGameTitle">游戏页面</sys:String>
+  <sys:String x:Key="Str.TourGameBody">选择一种方式并安装。推荐 OptiScaler:它在游戏自带的放大器内运行。OptiScaler 不适用的游戏由 ReShade + 插件覆盖。更新和卸载在同一页面。</sys:String>
+  <sys:String x:Key="Str.TourModulesTitle">模块</sys:String>
+  <sys:String x:Key="Str.TourModulesBody">NR 运行时(danielblnc、lmxxf、mochizuki)运行神经渲染器。OpenRR 替代 DLSS 光线重建,OpenSR 替代 DLSS 放大,OpenFG 替代 DLSS 帧生成。游戏页面会列出适合你显卡的模块。</sys:String>
+  <sys:String x:Key="Str.TourReportTitle">有东西不能用?</sys:String>
+  <sys:String x:Key="Str.TourReportBody">游戏页面上的“报告问题”会把日志打包成你电脑上的 .zip。不会发送任何内容;请在求助的地方附上它。</sys:String>
+  <sys:String x:Key="Str.TourSettingsTitle">设置</sys:String>
+  <sys:String x:Key="Str.TourSettingsBody">语言、数据文件夹、更新和致谢都在这里。你可以在同一页面重新观看此导览。</sys:String>
+</ResourceDictionary>

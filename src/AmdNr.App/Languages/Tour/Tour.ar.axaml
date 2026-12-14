@@ -1,0 +1,25 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Arabic. The first-run tour and its replay in Settings; the same keys as Tour.en.axaml, in its order. -->
+
+  <sys:String x:Key="Str.TourStepOf">الخطوة {0} من {1}</sys:String>
+  <sys:String x:Key="Str.TourNext">التالي</sys:String>
+  <sys:String x:Key="Str.TourBack">رجوع</sys:String>
+  <sys:String x:Key="Str.TourDone">تم</sys:String>
+  <sys:String x:Key="Str.TourSkip">تخطي الجولة</sys:String>
+  <sys:String x:Key="Str.TourReplayTitle">جولة التشغيل الأول</sys:String>
+  <sys:String x:Key="Str.TourReplayHint">جولة قصيرة في المكتبة وصفحة اللعبة والوحدات ومكان الإبلاغ عن مشكلة.</sys:String>
+  <sys:String x:Key="Str.TourReplay">عرض الجولة</sys:String>
+  <sys:String x:Key="Str.TourLibraryTitle">ألعابك</sys:String>
+  <sys:String x:Key="Str.TourLibraryBody">كل لعبة يجدها المثبّت تظهر هنا. البحث عن الألعاب يجد الجديدة، والنقر على الغلاف يفتح صفحة اللعبة.</sys:String>
+  <sys:String x:Key="Str.TourGameTitle">صفحة اللعبة</sys:String>
+  <sys:String x:Key="Str.TourGameBody">اختر مسارًا وثبّت. المسار الموصى به هو OptiScaler: يعمل داخل مكبّر اللعبة نفسها. ReShade + الإضافة يغطي الألعاب التي لا يناسبها OptiScaler. التحديث وإلغاء التثبيت في الصفحة نفسها.</sys:String>
+  <sys:String x:Key="Str.TourModulesTitle">الوحدات</sys:String>
+  <sys:String x:Key="Str.TourModulesBody">بيئات NR (danielblnc وlmxxf وmochizuki) تشغّل المُصيّر العصبي. OpenRR يحل محل إعادة بناء الأشعة في DLSS، وOpenSR محل التكبير، وOpenFG محل توليد الإطارات. تعرض صفحة اللعبة ما يناسب بطاقتك.</sys:String>
+  <sys:String x:Key="Str.TourReportTitle">شيء لا يعمل؟</sys:String>
+  <sys:String x:Key="Str.TourReportBody">زر الإبلاغ عن مشكلة في صفحة اللعبة يجمع السجلات في ملف .zip على جهازك. لا يُرسل شيء؛ أرفقه حيث تطلب المساعدة.</sys:String>
+  <sys:String x:Key="Str.TourSettingsTitle">الإعدادات</sys:String>
+  <sys:String x:Key="Str.TourSettingsBody">اللغة ومجلد البيانات والتحديثات والشكر هنا. يمكنك إعادة هذه الجولة من الصفحة نفسها.</sys:String>
+</ResourceDictionary>
