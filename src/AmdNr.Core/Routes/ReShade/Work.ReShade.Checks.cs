@@ -405,6 +405,21 @@ public static partial class Work
     /// This does not refuse -- a renderer can be picked in a launcher, a config file or a launch
     /// option, and none of that is visible here. It says what the files show, which is the piece of
     /// evidence nobody has when an install that "worked" does nothing.</summary>
+    /// <summary>The Vulkan route registers ReShade as a layer every Vulkan program on the PC loads, and a ReShade.ini
+    /// beside the executable switches it on there. A game whose files link D3D12 or D3D11 and no Vulkan gets neither: an
+    /// overlay that makes a Vulkan instance inside a DX12 game would otherwise load ReShade into it (The Last of Us Part II).</summary>
+    private static void CheckNotOnlyDirect3D(string dir, Preset preset, Report report)
+    {
+        if (!preset.IsVulkan()) return;
+        var local = DetectedIn(dir);
+        if (local.Api == GraphicsApi.Unknown || local.Guessed || local.All.Contains(GraphicsApi.Vulkan)
+            || !local.All.Any(a => a is GraphicsApi.D3D12 or GraphicsApi.D3D11)) return;
+        report.Err(
+            $"The files here link {string.Join(", ", local.All.Select(GraphicsDetection.Short))} and no Vulkan, so the Vulkan "
+            + "route is not installed: its ReShade layer would load into a game that does not render with Vulkan. Pick the "
+            + "DX12 or DX11 route instead.");
+    }
+
     private static void CheckRouteIsReachable(string dir, Preset preset, Report report)
     {
         var wanted = preset switch

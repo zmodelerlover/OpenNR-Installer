@@ -68,6 +68,7 @@ public static partial class Work
         CheckExe(dir, preset, report);
         CheckLauncher(dir, report);
         CheckRouteIsReachable(dir, preset, report);
+        CheckNotOnlyDirect3D(dir, preset, report);
 
         // The 32-bit route installs the pinned ReShade build itself when the payload carries it, so
         // "no ReShade here" is not a problem to report there -- it is the state before installing.
@@ -185,6 +186,7 @@ public static partial class Work
         report.Info($"preset: {preset.Label()}");
 
         CheckExe(dir, preset, report);
+        CheckNotOnlyDirect3D(dir, preset, report);
         CheckLauncher(dir, report);
         if (src.Length == 0 || !File.Exists(Path.Combine(PayloadDir(src), "ReShade64.dll")) || preset.IsVulkan())
             CheckReShade(dir, preset, report);
