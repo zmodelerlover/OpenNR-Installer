@@ -255,7 +255,7 @@ public static partial class Work
         var everywhere = OptiRunsEverywhere(pins.OptiScalerVersion);
         var proxyName = x86 ? OptiX86Proxy(X86Api(detected, api, pins.OptiScalerVersion))
             : OptiProxyFor(proxy, manifest, suggestedProxy, everywhere ? api : null);
-        CheckOptiInTheWay(dir, proxyName, manifest, report, moving: pins.MoveReShade);
+        CheckOptiInTheWay(dir, proxyName, manifest, report, moving: pins.MoveReShade, x86: x86);
         CheckStrayOptiScaler(dir, manifest, proxyName, report);
         var foreign = ForeignNrMod(dir, manifest);
         CheckForeignMod(dir, manifest, report);
