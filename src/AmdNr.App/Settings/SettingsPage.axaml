@@ -23,6 +23,19 @@
         </Grid>
       </Border>
 
+      <!-- The first-run tour again. -->
+      <Border Classes="card">
+        <Grid ColumnDefinitions="Auto,*,Auto">
+          <Border Classes="iconTile neutral" Margin="0,0,14,0" VerticalAlignment="Center"><PathIcon Data="{StaticResource IconPlay}" /></Border>
+          <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center" Margin="0,0,16,0">
+            <TextBlock Text="{DynamicResource Str.TourReplayTitle}" Classes="subtitle" />
+            <TextBlock Text="{DynamicResource Str.TourReplayHint}" Classes="muted" TextWrapping="Wrap" />
+          </StackPanel>
+          <Button Grid.Column="2" Classes="ghost" VerticalAlignment="Center" Click="OnTour"
+                  Content="{DynamicResource Str.TourReplay}" />
+        </Grid>
+      </Border>
+
       <!-- Games taken out of the list: a scan passes over them, and each can come back from here. -->
       <Border Classes="card">
         <StackPanel Spacing="12">

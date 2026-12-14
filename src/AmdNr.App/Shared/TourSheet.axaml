@@ -1,0 +1,45 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AmdNr.App.TourSheet"
+             IsVisible="False">
+
+  <!-- The first-run tour, in the "What's new" card: the names are the notes' own, so Sheet.axaml's
+       NotesDrawer styles give it the same backdrop, card and entrance. One step at a time. -->
+  <Panel x:Name="NotesDrawer">
+    <Border x:Name="NotesBackdrop" Background="#C2080505" />
+    <Border x:Name="NotesPanel" Background="{DynamicResource Surface}" BorderThickness="1" ClipToBounds="True" MaxWidth="560">
+      <Panel>
+        <Border Height="180" VerticalAlignment="Top" IsHitTestVisible="False" Background="{DynamicResource NotesGlow}" />
+        <Grid RowDefinitions="Auto,Auto,Auto" Margin="28,24,28,22">
+          <Grid ColumnDefinitions="Auto,*,Auto">
+            <Border Classes="iconTile" Margin="0,0,14,0" VerticalAlignment="Center">
+              <PathIcon x:Name="TourIcon" Width="20" Height="20" />
+            </Border>
+            <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+              <TextBlock x:Name="TourStep" Classes="section" />
+              <TextBlock x:Name="TourTitle" FontSize="22" FontWeight="SemiBold" TextWrapping="Wrap" />
+            </StackPanel>
+            <Button Grid.Column="2" Classes="ghost icon" Click="OnClose" VerticalAlignment="Top"
+                    Margin="12,0,0,0" AutomationProperties.Name="{DynamicResource Str.TourSkip}"
+                    ToolTip.Tip="{DynamicResource Str.CloseHint}">
+              <PathIcon Data="{StaticResource IconClose}" />
+            </Button>
+          </Grid>
+
+          <TextBlock Grid.Row="1" x:Name="TourBody" Margin="0,22,0,0" TextWrapping="Wrap" LineHeight="21"
+                     MinHeight="126" Foreground="{DynamicResource TextSoft}" />
+
+          <Border Grid.Row="2" BorderBrush="{DynamicResource Border}" BorderThickness="0,1,0,0" Padding="0,16,0,0" Margin="0,14,0,0">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <StackPanel x:Name="TourPips" Orientation="Horizontal" Spacing="7" VerticalAlignment="Center" />
+              <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
+                <Button x:Name="TourBack" Classes="ghost large" Click="OnBack" Content="{DynamicResource Str.TourBack}" />
+                <Button x:Name="TourNext" Classes="primary large" Click="OnNext" MinWidth="120" HorizontalContentAlignment="Center" />
+              </StackPanel>
+            </Grid>
+          </Border>
+        </Grid>
+      </Panel>
+    </Border>
+  </Panel>
+</UserControl>

@@ -1,0 +1,25 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Pirate. The first-run tour and its replay in Settings; the same keys as Tour.en.axaml, in its order. -->
+
+  <sys:String x:Key="Str.TourStepOf">Step {0} o' {1}</sys:String>
+  <sys:String x:Key="Str.TourNext">Aye, onward</sys:String>
+  <sys:String x:Key="Str.TourBack">Back, matey</sys:String>
+  <sys:String x:Key="Str.TourDone">Done, arr</sys:String>
+  <sys:String x:Key="Str.TourSkip">Skip the tour</sys:String>
+  <sys:String x:Key="Str.TourReplayTitle">First-voyage tour</sys:String>
+  <sys:String x:Key="Str.TourReplayHint">A quick walk 'round the library, a game's page, the modules an' where to report a leak.</sys:String>
+  <sys:String x:Key="Str.TourReplay">Show the tour</sys:String>
+  <sys:String x:Key="Str.TourLibraryTitle">Yer games</sys:String>
+  <sys:String x:Key="Str.TourLibraryBody">Every game the installer finds be listed here. Scan games hunts fer new ones, an' a click on a cover opens that game's page.</sys:String>
+  <sys:String x:Key="Str.TourGameTitle">A game's page</sys:String>
+  <sys:String x:Key="Str.TourGameBody">Pick a route an' install. OptiScaler be the one we recommend: it sails inside the game's own upscaler. ReShade + add-on covers games OptiScaler can't. Update an' uninstall be on the same page.</sys:String>
+  <sys:String x:Key="Str.TourModulesTitle">The modules</sys:String>
+  <sys:String x:Key="Str.TourModulesBody">NR runtimes (danielblnc, lmxxf, mochizuki) run the neural renderer. OpenRR stands in fer DLSS ray reconstruction, OpenSR fer DLSS upscalin' an' OpenFG fer DLSS frame generation. A game's page offers the ones that suit yer card.</sys:String>
+  <sys:String x:Key="Str.TourReportTitle">Somethin' not workin'?</sys:String>
+  <sys:String x:Key="Str.TourReportBody">Report a problem, on a game's page, packs the logs into a .zip on yer PC. Nothin' be sent; hand it over where ye ask fer help.</sys:String>
+  <sys:String x:Key="Str.TourSettingsTitle">Settings</sys:String>
+  <sys:String x:Key="Str.TourSettingsBody">Language, the data folder, updates an' credits be here. Ye can replay this tour from the same page.</sys:String>
+</ResourceDictionary>

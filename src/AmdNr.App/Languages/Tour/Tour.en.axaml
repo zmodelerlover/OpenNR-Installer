@@ -1,0 +1,25 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- English. The first-run tour and its replay in Settings; the same keys as Tour.en.axaml, in its order. -->
+
+  <sys:String x:Key="Str.TourStepOf">Step {0} of {1}</sys:String>
+  <sys:String x:Key="Str.TourNext">Next</sys:String>
+  <sys:String x:Key="Str.TourBack">Back</sys:String>
+  <sys:String x:Key="Str.TourDone">Done</sys:String>
+  <sys:String x:Key="Str.TourSkip">Skip tour</sys:String>
+  <sys:String x:Key="Str.TourReplayTitle">First-run tour</sys:String>
+  <sys:String x:Key="Str.TourReplayHint">A short walk through the library, a game's page, the modules and where to report a problem.</sys:String>
+  <sys:String x:Key="Str.TourReplay">Show the tour</sys:String>
+  <sys:String x:Key="Str.TourLibraryTitle">Your games</sys:String>
+  <sys:String x:Key="Str.TourLibraryBody">Every game the installer finds is listed here. Scan games looks for new ones, and clicking a cover opens that game's page.</sys:String>
+  <sys:String x:Key="Str.TourGameTitle">A game's page</sys:String>
+  <sys:String x:Key="Str.TourGameBody">Pick a route and install. OptiScaler is the recommended one: it runs inside the game's own upscaler. ReShade + add-on covers games OptiScaler does not fit. Update and uninstall are on the same page.</sys:String>
+  <sys:String x:Key="Str.TourModulesTitle">The modules</sys:String>
+  <sys:String x:Key="Str.TourModulesBody">NR runtimes (danielblnc, lmxxf, mochizuki) run the neural renderer. OpenRR stands in for DLSS ray reconstruction, OpenSR for DLSS upscaling and OpenFG for DLSS frame generation. A game's page offers the ones that fit your card.</sys:String>
+  <sys:String x:Key="Str.TourReportTitle">Something not working?</sys:String>
+  <sys:String x:Key="Str.TourReportBody">Report a problem, on a game's page, packs the logs into a .zip on your PC. Nothing is sent; attach it where you ask for help.</sys:String>
+  <sys:String x:Key="Str.TourSettingsTitle">Settings</sys:String>
+  <sys:String x:Key="Str.TourSettingsBody">Language, the data folder, updates and credits are here. You can replay this tour from the same page.</sys:String>
+</ResourceDictionary>

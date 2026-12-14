@@ -1,0 +1,25 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Japanese. The first-run tour and its replay in Settings; the same keys as Tour.en.axaml, in its order. -->
+
+  <sys:String x:Key="Str.TourStepOf">ステップ {0} / {1}</sys:String>
+  <sys:String x:Key="Str.TourNext">次へ</sys:String>
+  <sys:String x:Key="Str.TourBack">戻る</sys:String>
+  <sys:String x:Key="Str.TourDone">完了</sys:String>
+  <sys:String x:Key="Str.TourSkip">ツアーをスキップ</sys:String>
+  <sys:String x:Key="Str.TourReplayTitle">初回ツアー</sys:String>
+  <sys:String x:Key="Str.TourReplayHint">ライブラリ、ゲームのページ、モジュール、問題の報告先をさっと見て回ります。</sys:String>
+  <sys:String x:Key="Str.TourReplay">ツアーを表示</sys:String>
+  <sys:String x:Key="Str.TourLibraryTitle">あなたのゲーム</sys:String>
+  <sys:String x:Key="Str.TourLibraryBody">インストーラーが見つけたゲームがここに並びます。「ゲームを検索」で新しいゲームを探し、カバーをクリックするとゲームのページが開きます。</sys:String>
+  <sys:String x:Key="Str.TourGameTitle">ゲームのページ</sys:String>
+  <sys:String x:Key="Str.TourGameBody">ルートを選んでインストールします。おすすめは OptiScaler で、ゲーム自身のアップスケーラー内で動きます。OptiScaler が合わないゲームは ReShade + アドオンで対応します。更新とアンインストールも同じページにあります。</sys:String>
+  <sys:String x:Key="Str.TourModulesTitle">モジュール</sys:String>
+  <sys:String x:Key="Str.TourModulesBody">NR ランタイム (danielblnc、lmxxf、mochizuki) がニューラルレンダラーを動かします。OpenRR は DLSS のレイ再構築、OpenSR は DLSS のアップスケール、OpenFG は DLSS のフレーム生成の代わりになります。ゲームのページには、お使いのカードに合うものが表示されます。</sys:String>
+  <sys:String x:Key="Str.TourReportTitle">うまく動かない?</sys:String>
+  <sys:String x:Key="Str.TourReportBody">ゲームのページの「問題を報告」は、ログを PC 上の .zip にまとめます。何も送信されません。助けを求める場所に添付してください。</sys:String>
+  <sys:String x:Key="Str.TourSettingsTitle">設定</sys:String>
+  <sys:String x:Key="Str.TourSettingsBody">言語、データフォルダー、更新、クレジットはここにあります。このツアーは同じページからもう一度見られます。</sys:String>
+</ResourceDictionary>

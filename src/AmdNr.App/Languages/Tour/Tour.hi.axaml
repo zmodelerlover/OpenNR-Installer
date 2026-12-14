@@ -1,0 +1,25 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Hindi. The first-run tour and its replay in Settings; the same keys as Tour.en.axaml, in its order. -->
+
+  <sys:String x:Key="Str.TourStepOf">चरण {0} / {1}</sys:String>
+  <sys:String x:Key="Str.TourNext">आगे</sys:String>
+  <sys:String x:Key="Str.TourBack">पीछे</sys:String>
+  <sys:String x:Key="Str.TourDone">पूरा</sys:String>
+  <sys:String x:Key="Str.TourSkip">टूर छोड़ें</sys:String>
+  <sys:String x:Key="Str.TourReplayTitle">पहली बार चलाने का टूर</sys:String>
+  <sys:String x:Key="Str.TourReplayHint">लाइब्रेरी, गेम के पेज, मॉड्यूल और समस्या बताने की जगह का एक छोटा सा दौरा।</sys:String>
+  <sys:String x:Key="Str.TourReplay">टूर दिखाएँ</sys:String>
+  <sys:String x:Key="Str.TourLibraryTitle">आपके गेम</sys:String>
+  <sys:String x:Key="Str.TourLibraryBody">इंस्टॉलर को मिला हर गेम यहाँ दिखता है। गेम खोजें नए गेम ढूँढता है, और कवर पर क्लिक करने से उस गेम का पेज खुलता है।</sys:String>
+  <sys:String x:Key="Str.TourGameTitle">गेम का पेज</sys:String>
+  <sys:String x:Key="Str.TourGameBody">एक रूट चुनें और इंस्टॉल करें। OptiScaler सुझाया गया है: यह गेम के अपने अपस्केलर के अंदर चलता है। जिन गेम में OptiScaler नहीं बैठता, उन्हें ReShade + ऐड-ऑन संभालता है। अपडेट और अनइंस्टॉल उसी पेज पर हैं।</sys:String>
+  <sys:String x:Key="Str.TourModulesTitle">मॉड्यूल</sys:String>
+  <sys:String x:Key="Str.TourModulesBody">NR रनटाइम (danielblnc, lmxxf, mochizuki) न्यूरल रेंडरर चलाते हैं। OpenRR, DLSS रे रीकंस्ट्रक्शन की जगह, OpenSR अपस्केलिंग की जगह और OpenFG फ्रेम जनरेशन की जगह लेता है। गेम का पेज वही दिखाता है जो आपके कार्ड पर चलते हैं।</sys:String>
+  <sys:String x:Key="Str.TourReportTitle">कुछ काम नहीं कर रहा?</sys:String>
+  <sys:String x:Key="Str.TourReportBody">गेम के पेज पर समस्या बताएँ लॉग को आपके PC पर एक .zip में बाँध देता है। कुछ भेजा नहीं जाता; मदद माँगने की जगह इसे जोड़ दें।</sys:String>
+  <sys:String x:Key="Str.TourSettingsTitle">सेटिंग्स</sys:String>
+  <sys:String x:Key="Str.TourSettingsBody">भाषा, डेटा फ़ोल्डर, अपडेट और क्रेडिट यहाँ हैं। आप इसी पेज से यह टूर दोबारा देख सकते हैं।</sys:String>
+</ResourceDictionary>

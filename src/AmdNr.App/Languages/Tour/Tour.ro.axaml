@@ -1,0 +1,25 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Romanian. The first-run tour and its replay in Settings; the same keys as Tour.en.axaml, in its order. -->
+
+  <sys:String x:Key="Str.TourStepOf">Pasul {0} din {1}</sys:String>
+  <sys:String x:Key="Str.TourNext">Înainte</sys:String>
+  <sys:String x:Key="Str.TourBack">Înapoi</sys:String>
+  <sys:String x:Key="Str.TourDone">Gata</sys:String>
+  <sys:String x:Key="Str.TourSkip">Sari peste tur</sys:String>
+  <sys:String x:Key="Str.TourReplayTitle">Turul primei rulări</sys:String>
+  <sys:String x:Key="Str.TourReplayHint">O plimbare scurtă prin bibliotecă, pagina unui joc, module și locul unde raportezi o problemă.</sys:String>
+  <sys:String x:Key="Str.TourReplay">Arată turul</sys:String>
+  <sys:String x:Key="Str.TourLibraryTitle">Jocurile tale</sys:String>
+  <sys:String x:Key="Str.TourLibraryBody">Fiecare joc găsit de instalator apare aici. Caută jocuri le găsește pe cele noi, iar un clic pe copertă deschide pagina jocului.</sys:String>
+  <sys:String x:Key="Str.TourGameTitle">Pagina unui joc</sys:String>
+  <sys:String x:Key="Str.TourGameBody">Alege o rută și instalează. OptiScaler e cea recomandată: rulează în upscaler-ul jocului însuși. ReShade + add-on acoperă jocurile la care OptiScaler nu se potrivește. Actualizarea și dezinstalarea sunt pe aceeași pagină.</sys:String>
+  <sys:String x:Key="Str.TourModulesTitle">Modulele</sys:String>
+  <sys:String x:Key="Str.TourModulesBody">Runtime-urile NR (danielblnc, lmxxf, mochizuki) rulează randerul neural. OpenRR ține locul reconstrucției razelor DLSS, OpenSR al upscaling-ului DLSS, iar OpenFG al generării de cadre DLSS. Pagina jocului le oferă pe cele potrivite plăcii tale.</sys:String>
+  <sys:String x:Key="Str.TourReportTitle">Ceva nu merge?</sys:String>
+  <sys:String x:Key="Str.TourReportBody">Raportează o problemă, pe pagina unui joc, strânge jurnalele într-un .zip pe PC-ul tău. Nu se trimite nimic; atașează-l unde ceri ajutor.</sys:String>
+  <sys:String x:Key="Str.TourSettingsTitle">Setări</sys:String>
+  <sys:String x:Key="Str.TourSettingsBody">Limba, folderul de date, actualizările și mulțumirile sunt aici. Poți revedea acest tur din aceeași pagină.</sys:String>
+</ResourceDictionary>

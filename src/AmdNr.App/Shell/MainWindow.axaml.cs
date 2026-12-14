@@ -119,6 +119,8 @@ public partial class MainWindow : Window
     /// release's name.</summary>
     public void ShowNotes(string title, Task<string?> notes, string? url) => Notes.Show(title, notes, url);
 
+    public void ShowTour() => Tour.Show();
+
     private void OnSupport(object? sender, RoutedEventArgs e) => Support.Show();
 
     // https only, as the credits' links: the address comes from config.json, which can be edited.
@@ -146,10 +148,16 @@ public partial class MainWindow : Window
         var settings = Settings.Load();
         if (settings.SeenVersion == App.Version) return;
         var updated = settings.SetupDone;
+        var tour = TourOnFirstRun && FirstRunTour.Due(settings.TourDone, settings.SeenVersion);
         settings.SeenVersion = App.Version;
+        if (tour) settings.TourDone = true;
         settings.Save();
-        if (updated && WhatsNewOnUpdate) ShowWhatsNew(App.Version);
+        if (tour) Tour.Show();
+        else if (updated && WhatsNewOnUpdate) ShowWhatsNew(App.Version);
     }
+
+    /// <summary>Off in the headless renders, where a tour nobody closes would sit over every capture.</summary>
+    public static bool TourOnFirstRun { get; set; } = true;
 
     /// <summary>Off in the headless renders, where notes nobody closes would sit over every capture.</summary>
     public static bool WhatsNewOnUpdate { get; set; } = true;
@@ -218,6 +226,7 @@ public partial class MainWindow : Window
         // The notes belong to the moment they were opened in, not to a page: any switch closes them.
         if (Notes.IsOpen) Notes.Close();
         if (Support.IsOpen) Support.Close();
+        if (Tour.IsOpen) Tour.Close();
         if (sender == TabSystem) Run("files", SystemPage.RefreshAsync);
     }
 
@@ -264,6 +273,13 @@ public partial class MainWindow : Window
 
     protected override void OnKeyDown(KeyEventArgs e)
     {
+        if (Tour.IsOpen)
+        {
+            if (e.Key == Key.Escape) Tour.Close();
+            else if (!Tour.Key(e.Key)) { base.OnKeyDown(e); return; }
+            e.Handled = true;
+            return;
+        }
         if (e.Key == Key.Escape && Notes.IsOpen)
         {
             Notes.Close();

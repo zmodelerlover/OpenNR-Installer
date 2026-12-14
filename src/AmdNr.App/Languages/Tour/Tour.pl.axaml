@@ -1,0 +1,25 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Polish. The first-run tour and its replay in Settings; the same keys as Tour.en.axaml, in its order. -->
+
+  <sys:String x:Key="Str.TourStepOf">Krok {0} z {1}</sys:String>
+  <sys:String x:Key="Str.TourNext">Dalej</sys:String>
+  <sys:String x:Key="Str.TourBack">Wstecz</sys:String>
+  <sys:String x:Key="Str.TourDone">Gotowe</sys:String>
+  <sys:String x:Key="Str.TourSkip">Pomiń wycieczkę</sys:String>
+  <sys:String x:Key="Str.TourReplayTitle">Wycieczka po pierwszym uruchomieniu</sys:String>
+  <sys:String x:Key="Str.TourReplayHint">Krótki spacer po bibliotece, stronie gry, modułach i miejscu zgłaszania problemów.</sys:String>
+  <sys:String x:Key="Str.TourReplay">Pokaż wycieczkę</sys:String>
+  <sys:String x:Key="Str.TourLibraryTitle">Twoje gry</sys:String>
+  <sys:String x:Key="Str.TourLibraryBody">Tu widać każdą grę znalezioną przez instalator. Wyszukaj gry znajduje nowe, a kliknięcie okładki otwiera stronę gry.</sys:String>
+  <sys:String x:Key="Str.TourGameTitle">Strona gry</sys:String>
+  <sys:String x:Key="Str.TourGameBody">Wybierz drogę i zainstaluj. Zalecany jest OptiScaler: działa wewnątrz skalera samej gry. ReShade + dodatek obejmuje gry, do których OptiScaler nie pasuje. Aktualizacja i odinstalowanie są na tej samej stronie.</sys:String>
+  <sys:String x:Key="Str.TourModulesTitle">Moduły</sys:String>
+  <sys:String x:Key="Str.TourModulesBody">Środowiska NR (danielblnc, lmxxf, mochizuki) uruchamiają renderer neuronowy. OpenRR zastępuje rekonstrukcję promieni DLSS, OpenSR skalowanie DLSS, a OpenFG generowanie klatek DLSS. Strona gry oferuje te, które pasują do twojej karty.</sys:String>
+  <sys:String x:Key="Str.TourReportTitle">Coś nie działa?</sys:String>
+  <sys:String x:Key="Str.TourReportBody">Zgłoszenie problemu na stronie gry pakuje logi do pliku .zip na twoim komputerze. Nic nie jest wysyłane; dołącz go tam, gdzie prosisz o pomoc.</sys:String>
+  <sys:String x:Key="Str.TourSettingsTitle">Ustawienia</sys:String>
+  <sys:String x:Key="Str.TourSettingsBody">Tu są język, folder danych, aktualizacje i podziękowania. Wycieczkę możesz powtórzyć na tej samej stronie.</sys:String>
+</ResourceDictionary>

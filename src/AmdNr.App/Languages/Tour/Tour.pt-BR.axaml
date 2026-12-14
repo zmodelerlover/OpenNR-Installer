@@ -1,0 +1,25 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Brazilian Portuguese. The first-run tour and its replay in Settings; the same keys as Tour.en.axaml, in its order. -->
+
+  <sys:String x:Key="Str.TourStepOf">Passo {0} de {1}</sys:String>
+  <sys:String x:Key="Str.TourNext">Avançar</sys:String>
+  <sys:String x:Key="Str.TourBack">Voltar</sys:String>
+  <sys:String x:Key="Str.TourDone">Concluir</sys:String>
+  <sys:String x:Key="Str.TourSkip">Pular tour</sys:String>
+  <sys:String x:Key="Str.TourReplayTitle">Tour da primeira execução</sys:String>
+  <sys:String x:Key="Str.TourReplayHint">Um passeio curto pela biblioteca, pela página de um jogo, pelos módulos e por onde reportar um problema.</sys:String>
+  <sys:String x:Key="Str.TourReplay">Mostrar o tour</sys:String>
+  <sys:String x:Key="Str.TourLibraryTitle">Seus jogos</sys:String>
+  <sys:String x:Key="Str.TourLibraryBody">Todo jogo que o instalador encontra aparece aqui. Procurar jogos acha os novos, e clicar numa capa abre a página do jogo.</sys:String>
+  <sys:String x:Key="Str.TourGameTitle">A página de um jogo</sys:String>
+  <sys:String x:Key="Str.TourGameBody">Escolha uma rota e instale. O OptiScaler é o recomendado: roda dentro do upscaler do próprio jogo. ReShade + add-on cobre os jogos em que o OptiScaler não serve. Atualizar e desinstalar ficam na mesma página.</sys:String>
+  <sys:String x:Key="Str.TourModulesTitle">Os módulos</sys:String>
+  <sys:String x:Key="Str.TourModulesBody">Os runtimes de NR (danielblnc, lmxxf, mochizuki) rodam o renderizador neural. O OpenRR substitui a reconstrução de raios do DLSS, o OpenSR o upscaling do DLSS e o OpenFG a geração de quadros do DLSS. A página do jogo oferece os que servem para a sua placa.</sys:String>
+  <sys:String x:Key="Str.TourReportTitle">Algo não funciona?</sys:String>
+  <sys:String x:Key="Str.TourReportBody">Reportar um problema, na página de um jogo, junta os logs num .zip no seu PC. Nada é enviado; anexe onde você pedir ajuda.</sys:String>
+  <sys:String x:Key="Str.TourSettingsTitle">Configurações</sys:String>
+  <sys:String x:Key="Str.TourSettingsBody">Idioma, pasta de dados, atualizações e créditos ficam aqui. Você pode rever este tour na mesma página.</sys:String>
+</ResourceDictionary>

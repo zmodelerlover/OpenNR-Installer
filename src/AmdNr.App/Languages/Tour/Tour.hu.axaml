@@ -1,0 +1,25 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Hungarian. The first-run tour and its replay in Settings; the same keys as Tour.en.axaml, in its order. -->
+
+  <sys:String x:Key="Str.TourStepOf">{0}. lépés / {1}</sys:String>
+  <sys:String x:Key="Str.TourNext">Tovább</sys:String>
+  <sys:String x:Key="Str.TourBack">Vissza</sys:String>
+  <sys:String x:Key="Str.TourDone">Kész</sys:String>
+  <sys:String x:Key="Str.TourSkip">Bemutató kihagyása</sys:String>
+  <sys:String x:Key="Str.TourReplayTitle">Első indítási bemutató</sys:String>
+  <sys:String x:Key="Str.TourReplayHint">Rövid séta a könyvtáron, egy játék oldalán, a modulokon és a hibabejelentés helyén.</sys:String>
+  <sys:String x:Key="Str.TourReplay">Bemutató megjelenítése</sys:String>
+  <sys:String x:Key="Str.TourLibraryTitle">A játékaid</sys:String>
+  <sys:String x:Key="Str.TourLibraryBody">Itt látszik minden játék, amit a telepítő talál. A Játékok keresése megkeresi az újakat, a borítóra kattintva megnyílik a játék oldala.</sys:String>
+  <sys:String x:Key="Str.TourGameTitle">A játék oldala</sys:String>
+  <sys:String x:Key="Str.TourGameBody">Válassz utat, és telepíts. Az OptiScaler az ajánlott: a játék saját felskálázóján belül fut. A ReShade + bővítmény azokat a játékokat fedi le, amelyekhez az OptiScaler nem illik. A frissítés és az eltávolítás ugyanazon az oldalon van.</sys:String>
+  <sys:String x:Key="Str.TourModulesTitle">A modulok</sys:String>
+  <sys:String x:Key="Str.TourModulesBody">Az NR futtatókörnyezetek (danielblnc, lmxxf, mochizuki) futtatják az idegi renderert. Az OpenRR a DLSS sugárrekonstrukcióját, az OpenSR a DLSS felskálázását, az OpenFG a DLSS képkockagenerálását váltja ki. A játék oldala a kártyádhoz illőket kínálja.</sys:String>
+  <sys:String x:Key="Str.TourReportTitle">Valami nem működik?</sys:String>
+  <sys:String x:Key="Str.TourReportBody">A játék oldalán a Hiba bejelentése a naplókat egy .zip fájlba csomagolja a gépeden. Semmi nem megy el; csatold ott, ahol segítséget kérsz.</sys:String>
+  <sys:String x:Key="Str.TourSettingsTitle">Beállítások</sys:String>
+  <sys:String x:Key="Str.TourSettingsBody">A nyelv, az adatmappa, a frissítések és a köszönetnyilvánítás itt van. A bemutatót ugyanezen az oldalon újra megnézheted.</sys:String>
+</ResourceDictionary>

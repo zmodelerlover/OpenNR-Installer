@@ -44,6 +44,8 @@ public partial class SettingsPage : UserControl
         IgnoredEmpty.IsVisible = ignored.Count == 0;
     }
 
+    private void OnTour(object? sender, RoutedEventArgs e) => _shell.ShowTour();
+
     private void OnRestoreIgnored(object? sender, RoutedEventArgs e)
     {
         if (sender is not Button { Tag: IgnoredGame game }) return;

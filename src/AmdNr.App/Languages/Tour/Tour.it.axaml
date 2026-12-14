@@ -1,0 +1,25 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Italian. The first-run tour and its replay in Settings; the same keys as Tour.en.axaml, in its order. -->
+
+  <sys:String x:Key="Str.TourStepOf">Passo {0} di {1}</sys:String>
+  <sys:String x:Key="Str.TourNext">Avanti</sys:String>
+  <sys:String x:Key="Str.TourBack">Indietro</sys:String>
+  <sys:String x:Key="Str.TourDone">Fatto</sys:String>
+  <sys:String x:Key="Str.TourSkip">Salta il tour</sys:String>
+  <sys:String x:Key="Str.TourReplayTitle">Tour del primo avvio</sys:String>
+  <sys:String x:Key="Str.TourReplayHint">Un breve giro nella libreria, nella pagina di un gioco, nei moduli e dove segnalare un problema.</sys:String>
+  <sys:String x:Key="Str.TourReplay">Mostra il tour</sys:String>
+  <sys:String x:Key="Str.TourLibraryTitle">I tuoi giochi</sys:String>
+  <sys:String x:Key="Str.TourLibraryBody">Ogni gioco trovato dall'installer è elencato qui. Cerca giochi trova i nuovi, e un clic su una copertina apre la pagina del gioco.</sys:String>
+  <sys:String x:Key="Str.TourGameTitle">La pagina di un gioco</sys:String>
+  <sys:String x:Key="Str.TourGameBody">Scegli una via e installa. OptiScaler è quella consigliata: funziona dentro l'upscaler del gioco stesso. ReShade + add-on copre i giochi che OptiScaler non supporta. Aggiorna e disinstalla sono nella stessa pagina.</sys:String>
+  <sys:String x:Key="Str.TourModulesTitle">I moduli</sys:String>
+  <sys:String x:Key="Str.TourModulesBody">I runtime NR (danielblnc, lmxxf, mochizuki) eseguono il renderer neurale. OpenRR sostituisce la ricostruzione dei raggi DLSS, OpenSR l'upscaling DLSS e OpenFG la generazione di fotogrammi DLSS. La pagina del gioco offre quelli adatti alla tua scheda.</sys:String>
+  <sys:String x:Key="Str.TourReportTitle">Qualcosa non va?</sys:String>
+  <sys:String x:Key="Str.TourReportBody">Segnala un problema, nella pagina di un gioco, raccoglie i log in uno .zip sul tuo PC. Non viene inviato nulla; allegalo dove chiedi aiuto.</sys:String>
+  <sys:String x:Key="Str.TourSettingsTitle">Impostazioni</sys:String>
+  <sys:String x:Key="Str.TourSettingsBody">Qui trovi lingua, cartella dei dati, aggiornamenti e crediti. Puoi rivedere questo tour dalla stessa pagina.</sys:String>
+</ResourceDictionary>

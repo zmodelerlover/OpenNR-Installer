@@ -15,6 +15,10 @@ public sealed class Settings
     /// the X leaves it false, so the wizard asks again rather than silently never running.</summary>
     public bool SetupDone { get; set; }
 
+    /// <summary>True once the first-run tour was shown, whether it was finished or skipped; it is
+    /// set when it opens, so closing the app halfway does not bring it back. Settings replays it.</summary>
+    public bool TourDone { get; set; }
+
     /// <summary>The version of this app that last ran, so the one after an update shows what it brought.</summary>
     public string? SeenVersion { get; set; }
 
