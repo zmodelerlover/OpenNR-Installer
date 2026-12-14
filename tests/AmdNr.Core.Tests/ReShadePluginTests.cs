@@ -129,5 +129,9 @@ public class ReShadePluginTests
         File.WriteAllBytes(Path.Combine(game, "Game.exe"), Fixture.PeWithImports(false, ["d3d9.dll"]));
         Versioned.Write(Path.Combine(game, "d3d9.dll"), "ReShade", "6.3.3.1958");
         Assert.Null(Work.ReShadeToMove(game));
+        var (src, pins) = OptiScalerRouteTests.Payloads("rsp-x86", "0.7.0-opennr");
+        var report = Work.Preflight(game, src, Preset.OptiScaler, pins);
+        Assert.True(Fixture.HasAny(report, "is ReShade"), report.ToLog("x86"));
+        Assert.False(Fixture.HasAny(report, Work.ReShadePlugin));
     }
 }

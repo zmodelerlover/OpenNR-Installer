@@ -215,7 +215,7 @@ public static partial class Work
         Forget();
         string[] pinned = [pins.ReShade64Sha, pins.ReShade32Sha, pins.D3d8To9Sha, .. pins.MochizukiFiles.Values];
         var report = new Report();
-        ClearElsewhere(gameDir, preset, tree, pinned, report);
+        ClearElsewhere(gameDir, preset, tree, pinned, report, migrate: true);
         if (report.Failed) return report;
         string? dir;
         try { dir = InstallFolder(gameDir, preset); }

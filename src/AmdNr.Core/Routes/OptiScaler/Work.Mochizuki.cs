@@ -198,10 +198,10 @@ public static partial class Work
         + MochizukiLog + ".";
 
     private const string MochizukiRdna3Installed =
-        "The RX 7000 network went in too (dlssnr-amd\\shaders-rdna3, experimental): the same network on FP16 matrices, "
-        + "slower than on an RX 9000 and about 2 GB more VRAM at 1080p. Before its first build the runtime checks the "
-        + "card's matrix layout and compiles every pipeline once apart from the game; if either fails NR stays off and "
-        + "OptiScaler's mochizuki page says why.";
+        "The RX 7000 network went in too (dlssnr-amd\\shaders-rdna3, experimental): mochizuki's own RDNA3 network, "
+        + "imported precompiled when ACO is on (the default), slower than on an RX 9000. If it cannot be imported the "
+        + "runtime falls back to the earlier FP16 port and says why in its log; if the card check fails NR stays off "
+        + "and OptiScaler's mochizuki page says why.";
 
     private const string MochizukiRdna2Installed =
         "The RX 6000 network went in too (dlssnr-amd\\shaders-rdna2 and shaders-rdna2-int8, experimental): mochizuki's "

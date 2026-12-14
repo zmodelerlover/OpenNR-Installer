@@ -43,4 +43,17 @@ public class ForeignLayerTests
             foreach (var (name, value) in before) key.SetValue(name, value, RegistryValueKind.DWord);
         }
     }
+
+    /// <summary>A DX12 game gets no Vulkan layer: ReShade would otherwise load wherever an overlay makes a Vulkan instance.</summary>
+    [Fact]
+    public void ADirect3DOnlyGameIsRefusedTheVulkanRoute()
+    {
+        var game = Fixture.Temp("vulkan-d3d12");
+        File.WriteAllBytes(Path.Combine(game, "Game.exe"), Fixture.PeWithImports(true, ["d3d12.dll"]));
+        var (src, pins) = Fixture.Payloads("vulkan-d3d12");
+        var report = Work.Install(game, src, Preset.Vulkan, pins);
+        Assert.True(report.Failed && Fixture.HasAny(report, "does not render with Vulkan"), report.ToLog("install"));
+        Assert.False(File.Exists(Path.Combine(game, "ReShade.ini")));
+        Assert.False(File.Exists(Path.Combine(game, Work.AddonName)));
+    }
 }

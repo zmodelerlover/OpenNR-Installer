@@ -195,6 +195,47 @@ public class SessionLogTests
     }
 }
 
+public class SessionFallbackTests
+{
+    /// <summary>OptiScaler.log alone says the game ran; a runtime log, even in a subfolder, says more and wins.</summary>
+    [Fact]
+    public void OptiScalerLogIsASessionWhenNoRuntimeLogExists()
+    {
+        var dir = Directory.CreateTempSubdirectory("amdnr-session").FullName;
+        try
+        {
+            var log = Path.Combine(dir, SessionLog.OptiScalerLog);
+            File.WriteAllText(log, "OptiScaler started\n");
+            var r = SessionLog.Last([dir])!;
+            Assert.Equal(SessionOutcome.NoFrames, r.Outcome);
+            Assert.NotNull(SessionLog.LastWrite([dir]));
+
+            var runtime = Path.Combine(Directory.CreateDirectory(Path.Combine(dir, "dlssnr_amd_host")).FullName, SessionLog.RuntimeLog);
+            File.WriteAllText(runtime, "dlssnr_amd v0.9.0 (build 1) loaded into G.exe as version.dll\nnetwork job 5 done in 9 ms\n");
+            File.SetLastWriteTime(runtime, DateTime.Now.AddHours(-1));
+            Assert.Equal(SessionOutcome.Ran, SessionLog.Last([dir])!.Outcome);
+        }
+        finally { Directory.Delete(dir, recursive: true); }
+    }
+
+    [Fact]
+    public void TheHostRuntimeIniTravelsWithTheOptiScalerSettings()
+    {
+        var game = Directory.CreateTempSubdirectory("amdnr-xfer").FullName;
+        var other = Directory.CreateTempSubdirectory("amdnr-xfer").FullName;
+        try
+        {
+            Directory.CreateDirectory(Path.Combine(game, "dlssnr_amd_host"));
+            File.WriteAllText(Path.Combine(game, "dlssnr_amd_host", "dlssnr_on_amd.ini"), "[a]\nb=1\n");
+            var zip = Path.Combine(game, "x" + SettingsTransfer.Extension);
+            Assert.True(SettingsTransfer.Export(game, RouteFamily.OptiScaler, "G", "1", zip));
+            SettingsTransfer.Import(zip, other, RouteFamily.OptiScaler, Path.Combine(other, "bak"));
+            Assert.Equal("[a]\nb=1\n", File.ReadAllText(Path.Combine(other, "dlssnr_amd_host", "dlssnr_on_amd.ini")).Replace("\r\n", "\n"));
+        }
+        finally { Directory.Delete(game, true); Directory.Delete(other, true); }
+    }
+}
+
 public class ReleaseNotesTests
 {
     [Fact]

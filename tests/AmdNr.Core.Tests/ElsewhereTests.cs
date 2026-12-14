@@ -35,6 +35,7 @@ public class ElsewhereTests
             [Work.Addon32Name] = Fixture.Pe(false),
         }, []);
 
+        File.AppendAllText(Path.Combine(oldDir, Work.OptiScalerIni), "\n; from the old folder\n");
         var tree = new GameTree(root, []);
         Assert.Equal([root, oldDir], Work.InstalledElsewhere(game, Preset.OptiScaler, tree));
         // Nothing is looked for without the game's folder, which is every caller before this.
@@ -54,6 +55,7 @@ public class ElsewhereTests
 
         Assert.Equal("stand-in OptiScaler.dll", File.ReadAllText(Path.Combine(newDir, "dxgi.dll")));
         Assert.Equal(RouteFamily.OptiScaler, GameScanner.InstalledAs(newDir));
+        Assert.Contains("from the old folder", File.ReadAllText(Path.Combine(newDir, Work.OptiScalerIni)));
         Assert.Empty(Work.InstalledElsewhere(game, Preset.OptiScaler, tree));
     }
 

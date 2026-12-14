@@ -24,7 +24,7 @@ public static class SettingsTransfer
     private static readonly string[] ReShadeFiles = ["amd-nr.ini", "dlssnr_on_amd.ini"];
 
     /// <summary>The runtime's own file travels with the OptiScaler route too.</summary>
-    private static readonly string[] OptiFiles = ["dlssnr_on_amd.ini"];
+    private static readonly string[] OptiFiles = ["dlssnr_on_amd.ini", "dlssnr_amd_host/dlssnr_on_amd.ini"];
 
     /// <summary>The fork's sections of OptiScaler.ini: the network, its lighting and look passes, and FSR-RR.</summary>
     public static readonly string[] OptiSections = ["DlssNr", "AmdRtgi", "AmdLook", "FSR-RR"];
@@ -108,10 +108,17 @@ public static class SettingsTransfer
         foreach (var name in writes.Keys)
         {
             var current = Path.Combine(folder, name);
-            if (File.Exists(current)) File.Copy(current, Path.Combine(backup, name), overwrite: true);
+            if (!File.Exists(current)) continue;
+            var saved = Path.Combine(backup, name);
+            Directory.CreateDirectory(Path.GetDirectoryName(saved)!);
+            File.Copy(current, saved, overwrite: true);
         }
         foreach (var (name, text) in writes)
-            File.WriteAllText(Path.Combine(folder, name), text, new UTF8Encoding(false));
+        {
+            var path = Path.Combine(folder, name);
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            File.WriteAllText(path, text, new UTF8Encoding(false));
+        }
         return [.. writes.Keys];
     }
 

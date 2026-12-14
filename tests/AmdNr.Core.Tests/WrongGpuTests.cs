@@ -229,6 +229,9 @@ public class WrongGpuTests
         foreach (var name in new[] { Work.WrongGpuFfx, "wronggpu_runtime.dll", "wronggpu-notices.txt", Path.Combine("plugins", "WrongGPU-RR.asi") })
             Assert.False(File.Exists(Path.Combine(game, name)), name);
         Assert.False(Directory.Exists(Path.Combine(game, "plugins")));
+        Assert.False(Directory.Exists(Path.Combine(game, "WrongGPU")));
+        Assert.False(File.Exists(Path.Combine(game, "wronggpu.ini")));
+        Assert.True(Fixture.HasAny(report, "tick OpenRR"));
         Assert.Equal("auto", Key(game, "Libraries", "FfxDx12SRPath"));
         Assert.Equal("auto", Key(game, "Upscalers", "Dx12Upscaler"));
         Assert.Equal("auto", Key(game, "Plugins", "LoadAsiPlugins"));

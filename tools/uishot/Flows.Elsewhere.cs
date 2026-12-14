@@ -20,7 +20,7 @@ internal static class ElsewhereFlow
         File.WriteAllBytes(tool, [.. Seed.Pe64(), .. new byte[64_000]]);
         File.WriteAllBytes(Path.Combine(steam, "PBZ.exe"), Seed.PeImporting(true, "d3d12.dll"));
         var entries = GameStore.Load();
-        entries.Add(new GameEntry { Path = game, Name = "Phantom Blade Zero", Preset = Preset.OptiScaler, PresetChosen = true, Executable = tool });
+        entries.Add(new GameEntry { Path = game, Name = "Phantom Blade Zero", Platform = GamePlatform.Steam, Preset = Preset.OptiScaler, PresetChosen = true, Executable = tool });
         GameStore.Save(entries);
 
         var main = new MainWindow { Width = 1240, Height = 820 };

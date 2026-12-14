@@ -316,19 +316,29 @@ public static partial class Work
     /// OptiScaler.ini names WrongGPU's front end as its FFX upscaler, Model M first in its list, and loads the RR plugin
     /// while it is here; once WrongGPU is gone, those keys go back to OptiScaler's own choice. Every other setting stays
     /// as it was. The logs WrongGPU wrote go with it.</summary>
-    private static void PointIniAtWrongGpu(string dir, bool on, Report report)
+    private static void PointIniAtWrongGpu(string dir, bool on, Report report, IEnumerable<string>? recorded = null)
     {
         var ini = Path.Combine(dir, OptiScalerIni);
         var ffx = Path.Combine(dir, WrongGpuFfx);
         var here = on && File.Exists(ffx);
         var rr = here && File.Exists(Path.Combine(dir, WrongGpuAsi));
         if (!on && File.Exists(ffx)) return;
+        if (!on && recorded?.Contains(WrongGpuAsi) == true)
+            report.Info("WrongGPU's Ray Reconstruction is out. To keep Ray Reconstruction on this card, tick OpenRR and install again.");
         try
         {
             foreach (var log in WrongGpuLogs.Where(l => !here || !rr && l.StartsWith("wronggpu-rr", StringComparison.Ordinal))
                          .Select(l => Path.Combine(dir, l))
                          .Concat(here ? [] : Directory.EnumerateFiles(dir, "wronggpu-diagnostics-*.jsonl")))
                 if (File.Exists(log)) File.Delete(log);
+            if (!here)
+            {
+                // Its settings are only read by WrongGPU, which this app no longer installs; a launcher-made folder is left alone.
+                foreach (var cfg in new[] { WrongGpuIni, WrongGpuRrIni })
+                    if (Path.Combine(dir, cfg.Replace('/', Path.DirectorySeparatorChar)) is var f && File.Exists(f)) File.Delete(f);
+                var folder = Path.Combine(dir, "WrongGPU");
+                if (Directory.Exists(folder) && !Directory.EnumerateFileSystemEntries(folder).Any()) Directory.Delete(folder);
+            }
             var plugins = Path.Combine(dir, "plugins");
             if (!rr && Directory.Exists(plugins) && !Directory.EnumerateFileSystemEntries(plugins).Any()) Directory.Delete(plugins);
             if (!File.Exists(ini)) return;

@@ -208,8 +208,10 @@ public partial class GameSheet : UserControl
     }
 
     /// <summary>This game's folder and every other game's, for an install left in another folder of this one
-    /// (Work.InstalledElsewhere). Read here, on the thread the list changes on.</summary>
-    private GameTree TreeFor(GameCard card) => new(card.Path, Library.FoldersBut(card));
+    /// (Work.InstalledElsewhere). Read here, on the thread the list changes on. None for a game added by hand: its
+    /// folder can hold several games, and an install of another one would read as this game's.</summary>
+    private GameTree? TreeFor(GameCard card) =>
+        card.Entry.Platform == GamePlatform.Manual ? null : new(card.Path, Library.FoldersBut(card));
 
     /// <summary>The folders the pre-flight found an earlier install in: a line each in the report, and the callout
     /// under the detection, which also brings Uninstall up for a game with nothing where it installs now.</summary>

@@ -11,7 +11,7 @@ public static partial class Work
     /// <param name="moving">The player said yes to handing a ReShade here to OptiScaler (Work.ReShadePlugin.cs), which
     /// then says what happens to it.</param>
     private static void CheckOptiInTheWay(string dir, string proxyName, Manifest? m, Report report, bool preflight = false,
-        bool moving = false)
+        bool moving = false, bool x86 = false)
     {
         if (OtherRouteInstalled(m, dir))
         {
@@ -32,6 +32,11 @@ public static partial class Work
         var named = product is null ? "a file with no version information" : $"{product}{(version is null ? "" : $" {version}")}";
         if (product?.Contains("OptiScaler", StringComparison.OrdinalIgnoreCase) == true)
             report.Info($"{proxyName} here is already {named}. It is backed up and replaced, and uninstall puts it back.");
+        else if (isReShade && x86)
+            report.Warn(
+                $"{proxyName} here is ReShade. OptiScaler takes that name, so this ReShade is backed up and stops "
+                + "loading until you uninstall. OptiScaler loads a ReShade of its own only in 64-bit games, so there is no "
+                + "way to keep both in this 32-bit one.");
         else if (isReShade && !moving)
             report.Warn(
                 $"{proxyName} here is ReShade. OptiScaler takes that name, so this ReShade is backed up and stops "

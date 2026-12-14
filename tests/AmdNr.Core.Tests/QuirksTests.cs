@@ -27,6 +27,15 @@ public class QuirksTests
         Assert.Equal(Preset.X86Dx11, wiki.Preset);
     }
 
+    [Fact]
+    public void RedDead2IsNotReadAsD3D9()
+    {
+        var root = Folder("quirk-rdr2", ("RDR2.exe", Fixture.PeWithImports(true, ["d3d9.dll"])));
+        var d = GraphicsDetector.Detect(root);
+        Assert.Equal(GraphicsApi.Vulkan, d.Api);
+        Assert.NotNull(d.Quirk);
+    }
+
     /// <summary>GoldSrc: hl.exe with hw.dll is OpenGL, the servers beside it are not the game, and
     /// opengl32.dll goes in read-only, which reinstall and uninstall both get past.</summary>
     [Fact]
