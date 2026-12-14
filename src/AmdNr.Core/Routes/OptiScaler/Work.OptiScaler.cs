@@ -392,6 +392,8 @@ public static partial class Work
         }
 
         if (!x86 && (wrongGpu || recorded.Any(WrongGpuNames.Contains))) PointIniAtWrongGpu(dir, wrongGpu, report);
+        if (!wrongGpu && recorded.Contains(WrongGpuAsi))
+            report.Info("WrongGPU's Ray Reconstruction is out. To keep Ray Reconstruction on this card, tick OpenRR and install again.");
         PointIniAtOpenRr(dir, pins, x86, recorded, report);
         PointIniAtOpenSrFg(dir, pins, x86, recorded, report);
         if (files.ContainsKey(ReShadePlugin) || manifest?.Entries.Any(e => e.Name == ReShadePlugin) == true) PointIniAtReShade(dir, true, report);

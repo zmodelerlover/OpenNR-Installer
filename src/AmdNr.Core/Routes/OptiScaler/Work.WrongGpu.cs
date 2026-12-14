@@ -329,6 +329,14 @@ public static partial class Work
                          .Select(l => Path.Combine(dir, l))
                          .Concat(here ? [] : Directory.EnumerateFiles(dir, "wronggpu-diagnostics-*.jsonl")))
                 if (File.Exists(log)) File.Delete(log);
+            if (!here)
+            {
+                // Its settings are only read by WrongGPU, which this app no longer installs; a launcher-made folder is left alone.
+                foreach (var cfg in new[] { WrongGpuIni, WrongGpuRrIni })
+                    if (Path.Combine(dir, cfg.Replace('/', Path.DirectorySeparatorChar)) is var f && File.Exists(f)) File.Delete(f);
+                var folder = Path.Combine(dir, "WrongGPU");
+                if (Directory.Exists(folder) && !Directory.EnumerateFileSystemEntries(folder).Any()) Directory.Delete(folder);
+            }
             var plugins = Path.Combine(dir, "plugins");
             if (!rr && Directory.Exists(plugins) && !Directory.EnumerateFileSystemEntries(plugins).Any()) Directory.Delete(plugins);
             if (!File.Exists(ini)) return;
