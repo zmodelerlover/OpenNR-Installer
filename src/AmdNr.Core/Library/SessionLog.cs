@@ -45,10 +45,11 @@ public static partial class SessionLog
     public const string RuntimeLog = "dlssnr_on_amd.log";
     public const string MochizukiLog = "mochizuki_nr.log";
     public const string ReShadeLog = "ReShade.log";
+    public const string OptiScalerLog = "OptiScaler.log";
 
     /// <summary>Every log this reads. Their newest write is when the game last ran with the mod in it,
     /// however it was started.</summary>
-    public static readonly string[] Logs = [AddonLog, AddonLog32, RuntimeLog, MochizukiLog];
+    public static readonly string[] Logs = [AddonLog, AddonLog32, RuntimeLog, MochizukiLog, OptiScalerLog];
 
     /// <summary>How much of the end of a log is read. The runtime's grows by every session and never
     /// starts again; a session that wrote more than this is read from wherever this starts.</summary>
@@ -67,8 +68,14 @@ public static partial class SessionLog
         });
 
     /// <summary>The newest session in these folders and the ones OptiScaler writes under them.</summary>
-    public static SessionResult? Last(IEnumerable<string> folders) =>
-        Around(folders).Select(Read).OfType<SessionResult>().OrderByDescending(r => r.When).FirstOrDefault();
+    public static SessionResult? Last(IEnumerable<string> folders)
+    {
+        var all = Around(folders).Select(Read).OfType<SessionResult>().ToList();
+        // OptiScaler.log sits beside OptiScaler, a runtime's own log may sit one folder down: a bare "it ran" does
+        // not hide what the runtime said.
+        var said = all.Where(r => r.Frames is not null || r.Runtime is not null || r.Line is not null).ToList();
+        return (said.Count > 0 ? said : all).OrderByDescending(r => r.When).FirstOrDefault();
+    }
 
     /// <summary>The newest write of any of the logs in these folders and the ones OptiScaler writes under them,
     /// or null when there are none.</summary>
@@ -108,7 +115,11 @@ public static partial class SessionLog
             if (File.Exists(Path.Combine(folder, Work.AddonName)) || File.Exists(Path.Combine(folder, Work.Addon32Name)))
                 return new SessionResult(SessionOutcome.NotLoaded, started, null, null, null, NotLoadedWhy(reshade));
         }
-        if (newest is null) return null;
+        // OptiScaler's own log is all there is when no runtime wrote one: the game ran, and nothing says the network did.
+        if (newest is null)
+            return Written(Path.Combine(folder, OptiScalerLog)) is { } optiWhen
+                ? new SessionResult(SessionOutcome.NoFrames, optiWhen, null, null, null, null)
+                : null;
 
         // mochizuki replaces danielblnc's runtime for a whole session, so whichever of the two logs is
         // current says which one ran.
