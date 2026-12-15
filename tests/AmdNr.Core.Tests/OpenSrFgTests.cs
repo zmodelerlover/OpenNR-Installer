@@ -196,8 +196,10 @@ public class OpenSrFgTests
 
         var old = Game("sf-dlss-old", dlss: "3.7.10.0");
         Assert.True(Work.OpenSrBringsDlss(old, pins));
+        Assert.False(Work.OpenSrDlssCopied(old));
         var report = Work.Install(old, src, Preset.OptiScaler, pins);
         Assert.False(report.Failed, report.ToLog("install"));
+        Assert.True(Work.OpenSrDlssCopied(old));
         Assert.True(Fixture.HasAny(report, "NVIDIA's goes in opensr"), report.ToLog("install"));
         Assert.Equal("stand-in nvngx_dlss.dll", File.ReadAllText(Path.Combine(old, brought)));
         pins.OpenSr = false;

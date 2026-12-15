@@ -149,6 +149,9 @@ public static partial class Work
     /// <summary>NVIDIA's nvngx_dlss.dll for OpenSR alone, in opensr\ under a name OptiScaler's own lookup never takes.</summary>
     private const string OpenSrDlssCopy = "opensr/nvngx_dlss_nvidia.dll";
 
+    /// <summary>Whether an earlier install already put that copy here.</summary>
+    public static bool OpenSrDlssCopied(string gameDir) => File.Exists(Path.Combine(gameDir, OpenSrDlssCopy));
+
     /// <summary>Whether OpenSR brings NVIDIA's nvngx_dlss.dll (the payload's host-dlss) here: the game has no DLSS 310.5
     /// or newer, which the runtime would take before the copy in opensr\ anyway.</summary>
     public static bool OpenSrBringsDlss(string gameDir, PayloadPins pins) =>

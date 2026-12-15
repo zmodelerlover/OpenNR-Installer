@@ -106,6 +106,7 @@ public partial class GameSheet
         var best = Work.OpenSrDlss(target).FirstOrDefault();
         var chip = best is null ? Ui.Text("Str.OpenSrMissingChip") : Ui.Format("Str.OpenSrFoundChip", best.Version?.ToString() ?? "?");
         if (best?.Version >= Work.OpenSrFloor) return (chip, "ok", Ui.Text("Str.OpenSrFoundLine"), Ui.Text("Str.ModuleReady"));
+        if (fetch && Work.OpenSrDlssCopied(target)) return (chip, "ok", Ui.Text("Str.OpenSrFetchLine"), Ui.Text("Str.ModuleReady"));
         if (fetch) return (chip, "warn", Ui.Text("Str.OpenSrFetchLine"), Ui.Text("Str.ModuleFetched"));
         if (best is null) return (chip, "warn", Ui.Text("Str.OpenSrMissingLine"), "");
         var version = best.Version?.ToString() ?? "?";
