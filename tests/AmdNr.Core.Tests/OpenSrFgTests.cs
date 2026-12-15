@@ -8,7 +8,7 @@ namespace AmdNr.Core.Tests;
 public class OpenSrFgTests
 {
     private static readonly string[] SrFiles =
-        [Work.OpenSrRuntimeName, "opensr/osr_pack.spv", "opensr.aco/aco.txt", "opensr.aco/hl_input_v.osra", "opensr-gfx11/rdna3.txt"];
+        [Work.OpenSrRuntimeName, "opensr/osr_pack.spv", "opensr.aco/aco.txt", "opensr.aco/hl_input_v.osra", "opensr-gfx11/rdna3.txt", "opensr-gfx103/rdna2.txt"];
 
     private static readonly string[] FgFiles =
         [Work.OpenFgRuntimeName, "openfg/fused.spv", "openfg.net/cf_r1.spv", "openfg.net-gfx11/cf_r1.spv"];
@@ -78,7 +78,7 @@ public class OpenSrFgTests
         Assert.True(Fixture.HasAny(check, "OpenSR 0.1.0 is there"), check.ToLog("preflight"));
         var report = Work.Install(game, src, Preset.OptiScaler, pins);
         Assert.False(report.Failed, report.ToLog("install"));
-        foreach (var file in new[] { Work.OpenSrRuntimeName, "opensr/osr_pack.spv", "opensr/aco/hl_input_v.osra", "opensr-gfx11/rdna3.txt",
+        foreach (var file in new[] { Work.OpenSrRuntimeName, "opensr/osr_pack.spv", "opensr/aco/hl_input_v.osra", "opensr-gfx11/rdna3.txt", "opensr-gfx103/rdna2.txt",
                      Work.OpenFgRuntimeName, "openfg/fused.spv", "openfg/net/cf_r1.spv", "openfg/net-gfx11/cf_r1.spv" })
             Assert.True(File.Exists(Path.Combine(game, file)), file);
         Assert.Equal("true", Key(game, "OpenSR", "Enabled"));
@@ -99,7 +99,7 @@ public class OpenSrFgTests
         Assert.False(off.Failed, off.ToLog("off"));
         foreach (var gone in new[] { Work.OpenSrRuntimeName, Work.OpenFgRuntimeName, "opensr.log" })
             Assert.False(File.Exists(Path.Combine(game, gone)), gone);
-        foreach (var gone in new[] { "opensr", "opensr-gfx11", "openfg" })
+        foreach (var gone in new[] { "opensr", "opensr-gfx11", "opensr-gfx103", "openfg" })
             Assert.False(Directory.Exists(Path.Combine(game, gone)), gone);
         // The package's own ini again, as it ships.
         Assert.Equal("", Key(game, "OpenSR", "Enabled"));
@@ -349,13 +349,13 @@ public class OpenSrFgTests
         foreach (var rx7000 in new[] { false, true })
         {
             var tag = rx7000 ? "sf-real-7000" : "sf-real-9000";
-            var real = rx7000 ? manifest.Pins()
-                : manifest.Without(PayloadManifest.OpenSrGfx11Component, PayloadManifest.OpenFgGfx11Component).Pins();
+            var real = rx7000 ? manifest.Without(PayloadManifest.OpenSrGfx103Component).Pins()
+                : manifest.Without(PayloadManifest.OpenSrGfx11Component, PayloadManifest.OpenSrGfx103Component, PayloadManifest.OpenFgGfx11Component).Pins();
             var (src, pins) = OptiScalerRouteTests.Payloads(tag, "0.6.10-opennr");
             var game = Game(tag, dlss: "310.9.16.0", dlssg: "310.9.16.0");
             Assert.False(Work.Install(game, src, Preset.OptiScaler, pins).Failed);
 
-            foreach (var c in PayloadManifest.OpenSrFgComponents.Where(c => rx7000 || !c.EndsWith("gfx11")))
+            foreach (var c in PayloadManifest.OpenSrFgComponents.Where(c => (rx7000 || !c.EndsWith("gfx11")) && c != PayloadManifest.OpenSrGfx103Component))
             {
                 var component = manifest.Component(c);
                 using var zip = System.IO.Compression.ZipFile.OpenRead(Path.Combine(from, "files", component.Files[0].Name));

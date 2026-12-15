@@ -8,6 +8,8 @@
   <sys:String x:Key="Str.OpenSrToggleRx7000">OpenSR (DLSS Super Resolution, RX 7000, 実験的)</sys:String>
   <sys:String x:Key="Str.OpenSrNote">チェックするまでオフ。OpenSR は私たち独自の DLSS Super Resolution ランタイム（プリセット K、L、M）で、OptiScaler の隣に入ります（OpenSrRuntime.dll と opensr\）。ネットワークはゲーム自身の nvngx_dlss.dll から作られます。310.5 以降なら K、L、M が使え、310.2 から 310.4 は K のみです。NVIDIA からは何もダウンロードしません。ゲーム内で DLSS Super Resolution を選んでください。OptiScaler のメニュー（Insert）のアップスケーラー一覧に OpenSR が出ます。タイトルのメニューでプリセットを選びます。K は最も軽く、L と M は新しく重めです。チェックしなければ入りません。</sys:String>
   <sys:String x:Key="Str.OpenSrNoteRx7000">チェックするまでオフ。RX 7000 と RDNA3 / RDNA 3.5 のグラフィックスでは実験的：OpenSR はこれらの GPU 向けに作ったカーネル（opensr-gfx11\）を動かします。RX 9000 より遅く、これらのカードでのゲーム内テストはまだです。ネットワークはゲーム自身の nvngx_dlss.dll から作られます（K、L、M には 310.5 以降）。起動しない場合は、ゲームの隣の opensr.log に理由が出て、ゲームは FSR のままになります。</sys:String>
+  <sys:String x:Key="Str.OpenSrToggleRx6000">OpenSR (DLSS Super Resolution, RX 6000: プリセット K, 実験的)</sys:String>
+  <sys:String x:Key="Str.OpenSrNoteRx6000">チェックするまでオフ。RX 6000 カードでは実験的：プリセット K のみで、これらの GPU 向けに作ったカーネル（opensr-gfx103\）を使います。L と M はこれらのカードでは遅すぎます。ネットワークはゲーム自身の nvngx_dlss.dll から作られます（K には 310.2 以降）。起動しない場合は、ゲームの隣の opensr.log に理由が出て、ゲームは FSR のままになります。</sys:String>
   <sys:String x:Key="Str.OpenSrPresetTip">OpenSR のプリセット：K は最も軽く、L と M は新しく重め</sys:String>
   <sys:String x:Key="Str.OpenSrApiLine">OpenSR は D3D12 のゲームでのみ動きます。</sys:String>
   <sys:String x:Key="Str.OpenSrFoundChip">nvngx_dlss.dll {0}</sys:String>

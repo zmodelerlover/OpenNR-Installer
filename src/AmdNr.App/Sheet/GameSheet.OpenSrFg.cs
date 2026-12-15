@@ -1,6 +1,7 @@
 // OpenSR and OpenFG on the OptiScaler route: two tiles side by side, off unless ticked, where the OptiScaler version
 // chosen carries them, in a 64-bit game (OpenFG in a 32-bit one too, 2X-6X on the finished frame). An RX 9000 card gets them; an RX 7000 or RDNA3 / RDNA 3.5 graphics too, marked
-// experimental, with their gfx11 kernels; any other card none at all, as OpenRR. A game on an API they do not run on
+// experimental, with their gfx11 kernels; an RX 6000 graphics card OpenSR alone, preset K only, experimental, with its
+// gfx103 kernels, where the OptiScaler version carries them; any other card none at all, as OpenRR. A game on an API they do not run on
 // sees them greyed with the reason. The line under each says what the game's nvngx_dlss.dll or nvngx_dlssg.dll means
 // for it, and the menu in the title row picks OpenSR's preset, or where OpenFG takes its frames: the game's DLSS-FG, or 2X-6X from the upscaler
 // (the only way in a D3D11 game and a 32-bit one). What they install is Work.OpenSrFg.cs.
@@ -16,11 +17,15 @@ public partial class GameSheet
 
     private bool SrFgRx7000 => !Rdna4 && Rx7000;
 
+    /// <summary>An RX 6000 graphics card (not an RDNA2 APU, which OpenSR refuses): OpenSR there, K only, no OpenFG.</summary>
+    private bool SrFgRx6000 => !Rdna4 && !Rx7000 && Session.Machine?.Rx6000Card == true;
+
     /// <summary>Whether the tile shows for this game (never on a card they do not run on) and what keeps its box greyed.</summary>
     private (bool Shown, SrFgBlock Block) SrFgFor(GameCard card, bool sr)
     {
-        var component = sr ? PayloadManifest.OpenSrComponent : PayloadManifest.OpenFgComponent;
-        if (!SrFgCard || !card.Entry.Preset.IsOptiScaler() || RouteUndecided(card) || _version?.Opti is not { } opti
+        var component = !sr ? PayloadManifest.OpenFgComponent
+            : SrFgRx6000 ? PayloadManifest.OpenSrGfx103Component : PayloadManifest.OpenSrComponent;
+        if (!(SrFgCard || sr && SrFgRx6000) || !card.Entry.Preset.IsOptiScaler() || RouteUndecided(card) || _version?.Opti is not { } opti
             || !opti.Components.ContainsKey(component)) return (false, SrFgBlock.None);
         var block = sr ? Work.OpenSrBlocked(TargetFor(card), OptiApi(card)) : Work.OpenFgBlocked(TargetFor(card), OptiApi(card));
         return (block != SrFgBlock.Width, block);
@@ -36,17 +41,18 @@ public partial class GameSheet
     private void SrFgPins(GameCard card, PayloadPins pins)
     {
         pins.OpenSr = OffersSrFg(card, true) ? card.Entry.OpenSr == true : null;
-        pins.OpenSrPreset = card.Entry.OpenSrPreset ?? Work.OpenSrPresets[0];
+        pins.OpenSrPreset = Work.OpenSrPresetOn(card.Entry.OpenSrPreset, SrFgRx6000);
         pins.OpenFg = OffersSrFg(card, false) ? card.Entry.OpenFg == true : null;
         pins.OpenFgMultiplier = OpenFgMultiplier(card);
     }
 
-    /// <summary>Their downloads when ticked, the RX 7000 kernels on such a card, and danielblnc's DLSS-FG download of
+    /// <summary>Their downloads when ticked, the RX 7000 or RX 6000 kernels on such a card, and danielblnc's DLSS-FG download of
     /// nvngx_dlssg.dll for OpenFG in a game without one.</summary>
     private string[] SrFgComponents(GameCard card, PayloadPins pins) =>
     [
         .. pins.OpenSr == true ? [PayloadManifest.OpenSrComponent] : Array.Empty<string>(),
         .. pins.OpenSr == true && SrFgRx7000 ? [PayloadManifest.OpenSrGfx11Component] : Array.Empty<string>(),
+        .. pins.OpenSr == true && SrFgRx6000 ? [PayloadManifest.OpenSrGfx103Component] : Array.Empty<string>(),
         .. pins.OpenFg == true ? [PayloadManifest.OpenFgComponent] : Array.Empty<string>(),
         .. pins.OpenFg == true && SrFgRx7000 ? [PayloadManifest.OpenFgGfx11Component] : Array.Empty<string>(),
         .. pins.OpenFg == true && Work.OpenFgBringsDlssg(TargetFor(card), pins) ? [PayloadManifest.DlssgComponent] : Array.Empty<string>(),
@@ -72,19 +78,20 @@ public partial class GameSheet
             var (shown, block) = SrFgFor(card, sr);
             var offered = shown && block == SrFgBlock.None;
             var name = sr ? "OpenSr" : "OpenFg";
+            var gpu = SrFgRx7000 ? "Rx7000" : sr && SrFgRx6000 ? "Rx6000" : "";
             tile.IsVisible = shown;
             tile.BoxEnabled = offered;
             tile.IsChecked = offered && (sr ? card.Entry.OpenSr : card.Entry.OpenFg) == true;
-            tile.Title = Ui.Text(!sr && Work.IsX86(target) ? "Str.OpenFgToggleX86"
-                : SrFgRx7000 ? $"Str.{name}ToggleRx7000" : $"Str.{name}Toggle");
-            tile.Note = Ui.Text(SrFgRx7000 ? $"Str.{name}NoteRx7000" : $"Str.{name}Note");
+            tile.Title = Ui.Text(!sr && Work.IsX86(target) ? "Str.OpenFgToggleX86" : $"Str.{name}Toggle{gpu}");
+            tile.Note = Ui.Text($"Str.{name}Note{gpu}");
             var (chip, kind, line, status) = block != SrFgBlock.None ? (Ui.Text("Str.SrFgApiChip"), "err", Ui.Text($"Str.{name}ApiLine"), "")
                 : sr ? OpenSrLine(target, _version?.Opti?.Components.ContainsKey(PayloadManifest.HostDlssComponent) == true)
                 : OpenFgLine(target, multiplier);
             tile.Chip(chip, kind, status: status);
             tile.Line = line;
         }
-        OpenSrSection.Versions(OpenSrSection.IsChecked == true ? Work.OpenSrPresets : [], card.Entry.OpenSrPreset ?? Work.OpenSrPresets[0],
+        OpenSrSection.Versions(OpenSrSection.IsChecked == true ? Work.OpenSrPresetsOn(SrFgRx6000) : [],
+            Work.OpenSrPresetOn(card.Entry.OpenSrPreset, SrFgRx6000),
             Ui.Text("Str.OpenSrPresetTip"), OnOpenSrPreset);
         var modes = (Work.OpenFgMultiplied(target, OptiApi(card)) ? [] : new[] { 0 }).Concat(Enumerable.Range(2, 5)).Select(FgModeName).ToList();
         OpenFgSection.Versions(OpenFgSection.IsChecked == true ? modes : [], FgModeName(multiplier), Ui.Text("Str.OpenFgModeTip"), OnOpenFgMode);
@@ -131,7 +138,8 @@ public partial class GameSheet
 
     private void OnOpenSrPreset(string preset)
     {
-        if (_card is not { } card) return;
+        // K is all an RX 6000 offers: the preset saved for another card stays.
+        if (_card is not { } card || SrFgRx6000) return;
         card.Entry.OpenSrPreset = preset == Work.OpenSrPresets[0] ? null : preset;
         SrFgChanged();
     }

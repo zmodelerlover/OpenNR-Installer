@@ -1,4 +1,4 @@
-// OpenSR and OpenFG in the payload list (Work.OpenSrFg.cs): each runtime with its kernels, and their RX 7000 kernels apart.
+// OpenSR and OpenFG in the payload list (Work.OpenSrFg.cs): each runtime with its kernels, and their RX 7000 and RX 6000 kernels apart.
 
 namespace AmdNr.Core;
 
@@ -13,6 +13,10 @@ public sealed partial class PayloadManifest
     /// <see cref="LmxxfGfx1200Component"/>'s reason and downloaded only on such a card.</summary>
     public const string OpenSrGfx11Component = "opensr-gfx11";
 
+    /// <summary>OpenSR's kernels for RX 6000 graphics cards, preset K only (experimental), in opensr-gfx103/,
+    /// downloaded only on such a card.</summary>
+    public const string OpenSrGfx103Component = "opensr-gfx103";
+
     /// <summary>OpenFG, this project's DLSS Frame Generation runtime: OpenFgRuntime.dll, its kernels in openfg/ and
     /// its networks in openfg.net/ (openfg\net\ in the game). It reads the game's own nvngx_dlssg.dll.</summary>
     public const string OpenFgComponent = "openfg";
@@ -20,19 +24,19 @@ public sealed partial class PayloadManifest
     /// <summary>OpenFG's networks for RX 7000 and RDNA3 / RDNA 3.5 graphics, openfg.net-gfx11/ (openfg\net-gfx11\).</summary>
     public const string OpenFgGfx11Component = "openfg-gfx11";
 
-    public static readonly string[] OpenSrFgComponents = [OpenSrComponent, OpenSrGfx11Component, OpenFgComponent, OpenFgGfx11Component];
+    public static readonly string[] OpenSrFgComponents = [OpenSrComponent, OpenSrGfx11Component, OpenSrGfx103Component, OpenFgComponent, OpenFgGfx11Component];
 
     private PayloadPins WithOpenSrFg(PayloadPins pins)
     {
-        (pins.OpenSrFiles, pins.OpenSrVersion) = Runtime(OpenSrComponent, OpenSrGfx11Component);
+        (pins.OpenSrFiles, pins.OpenSrVersion) = Runtime(OpenSrComponent, OpenSrGfx11Component, OpenSrGfx103Component);
         (pins.OpenFgFiles, pins.OpenFgVersion) = Runtime(OpenFgComponent, OpenFgGfx11Component);
         return pins;
     }
 
-    private (IReadOnlyDictionary<string, string>, string) Runtime(string name, string gfx11)
+    private (IReadOnlyDictionary<string, string>, string) Runtime(string name, params string[] kernels)
     {
         if (!Components.TryGetValue(name, out var c)) return (new Dictionary<string, string>(), string.Empty);
-        var more = Components.TryGetValue(gfx11, out var g) ? g.Installed : [];
+        var more = kernels.SelectMany(k => Components.TryGetValue(k, out var g) ? g.Installed : []);
         return (c.Installed.Concat(more).ToDictionary(f => f.RelativePath, f => Engine.Lower(f.Sha256), StringComparer.Ordinal), c.Version);
     }
 }
