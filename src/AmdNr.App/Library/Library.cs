@@ -262,7 +262,9 @@ public sealed class Library(Session session)
     public void Apply(GameCard card, GraphicsDetection detection)
     {
         card.Graphics = detection;
-        if (!card.Entry.PresetChosen && detection.PresetFor(OptiEverywhere(card), OptiBridges(card), OptiX86Wide(card)) is { } preset) card.Entry.Preset = preset;
+        // The ReShade route is Windows only: on Linux every game is on OptiScaler, whatever was detected or saved.
+        if (OperatingSystem.IsLinux()) (card.Entry.Preset, card.Entry.PresetChosen) = (Preset.OptiScaler, true);
+        else if (!card.Entry.PresetChosen && detection.PresetFor(OptiEverywhere(card), OptiBridges(card), OptiX86Wide(card)) is { } preset) card.Entry.Preset = preset;
         // Nothing recommends a route and nobody chose one: the route installed there is the game's.
         else if (!card.Entry.PresetChosen && card.InstalledVia == RouteFamily.OptiScaler) card.Entry.Preset = Preset.OptiScaler;
     }

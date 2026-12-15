@@ -12,8 +12,7 @@ public sealed record AppRelease(string Version, string Notes, string Url,
     /// <summary>Whether this release publishes both the executable and the sums that pin it.
     /// Without the pin there is nothing to check the download against, and an update that runs
     /// unverified bytes is worse than one the person fetches by hand.</summary>
-    public bool CanSelfUpdate => OperatingSystem.IsWindows() && // the release is a Windows exe: elsewhere, the page
-        Assets.ContainsKey(AppUpdate.ExeAsset) && Assets.ContainsKey(AppUpdate.SumsAsset) &&
+    public bool CanSelfUpdate => Assets.ContainsKey(AppUpdate.ExeAsset) && Assets.ContainsKey(AppUpdate.SumsAsset) &&
         Assets.ContainsKey(AppUpdate.SigAsset);
 
     /// <summary>The button says what pressing it does: download and install here, or send the
@@ -96,7 +95,8 @@ public static class AppUpdate
         }
     }
 
-    public const string ExeAsset = "OpenNR-Installer.exe";
+    /// <summary>This system's executable in a release. The Linux one is the bare file, not the archive people download.</summary>
+    public static readonly string ExeAsset = OperatingSystem.IsWindows() ? "OpenNR-Installer.exe" : "OpenNR-Installer-linux-x64";
     public const string SumsAsset = "SHA256SUMS.txt";
     public const string SigAsset = "SHA256SUMS.txt.sig";
 
@@ -153,6 +153,7 @@ public static class AppUpdate
 
         var staged = Path.Combine(AppPaths.Root, "update.exe");
         await File.WriteAllBytesAsync(staged, bytes, cancel);
+        if (!OperatingSystem.IsWindows()) File.SetUnixFileMode(staged, (UnixFileMode)0b111_101_101); // 0755
         return staged;
     }
 

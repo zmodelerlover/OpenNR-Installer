@@ -33,6 +33,13 @@ public partial class GameSheet
     {
         _lastReShade = card.Entry.Preset.IsOptiScaler() ? graphics.ReShadeRoute : card.Entry.Preset;
 
+        // Linux has one route (Library.Apply): its card takes the row.
+        if (OperatingSystem.IsLinux())
+        {
+            RouteReShade.IsVisible = false;
+            Grid.SetColumn(RouteOpti, 0);
+            Grid.SetColumnSpan(RouteOpti, 3);
+        }
         // Neither card is checked while the route is the person's to pick.
         var undecided = RouteUndecided(card);
         _setting = true;
