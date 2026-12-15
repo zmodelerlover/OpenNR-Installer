@@ -138,8 +138,9 @@ public partial class GameSheet : UserControl
     {
         if (_card != card) return;
         // Opened before the background detection got to it: read here, the same way it would have
-        // been, route included, so the sheet and what Install does are one answer.
-        if (card.Graphics is null) Library.Apply(card, Library.Detect(card));
+        // been, route included, so the sheet and what Install does are one answer. Again while no executable was
+        // found: a game read while Steam was still downloading it kept that answer, and went in its root folder.
+        if (card.Graphics?.Executable is null) Library.Apply(card, Library.Detect(card));
         var graphics = card.Graphics!;
 
         ApiTag.Text = graphics.All.Count == 0 ? Ui.Text("Str.UnknownApi") : graphics.Tag;

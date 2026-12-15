@@ -265,7 +265,7 @@ public partial class LibraryPage : UserControl
     {
         e.Handled = true;
         if (Session.Busy || sender is not Button { Tag: GameCard card }) return;
-        if (card.Graphics is null) Library.Apply(card, Library.Detect(card));
+        if (card.Graphics?.Executable is null) Library.Apply(card, Library.Detect(card));
         GameSheet.Play(card, _shell);
     }
 

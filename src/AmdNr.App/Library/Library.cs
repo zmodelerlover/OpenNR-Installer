@@ -199,7 +199,7 @@ public sealed class Library(Session session)
     /// library of a few hundred games takes seconds, and it works offline.</summary>
     public async Task DetectAsync()
     {
-        var pending = _cards.Where(c => c.Graphics is null).ToList();
+        var pending = _cards.Where(c => c.Graphics?.Executable is null).ToList();
         if (pending.Count == 0) return;
         using var gate = new SemaphoreSlim(4);
         await Task.WhenAll(pending.Select(async card =>
@@ -211,7 +211,7 @@ public sealed class Library(Session session)
                 // A sheet opened meanwhile read it already, and shows the route that came of it: a
                 // second answer landing under it changed the route the Install button would use
                 // while the sheet still showed the first.
-                if (card.Graphics is null) Apply(card, detection);
+                if (card.Graphics?.Executable is null) Apply(card, detection);
             }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException)
             {

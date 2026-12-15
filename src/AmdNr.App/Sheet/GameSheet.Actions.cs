@@ -95,6 +95,8 @@ public partial class GameSheet
 
         NoteRuntime(report, wanted, runtime);
         if (preset.IsOptiScaler() && Work.UnstableOnRdna4(pins.OptiRuntimeVersion, Rdna4) is { } unstable) report.Warn(unstable);
+        if (card.Graphics?.Executable is null)
+            report.Warn("No game executable was found in this folder, so the files go in its root, where the game may never load them. If the game is still downloading, wait for it and open this page again.");
         ShowEarlier(card, earlier, report);
         Show(report);
         card.RefreshInstalled();
