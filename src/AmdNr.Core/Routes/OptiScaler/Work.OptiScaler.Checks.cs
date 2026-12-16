@@ -141,9 +141,12 @@ public static partial class Work
     /// neuralhub_stub.log beside the game, under whatever name it went in as (version.dll; winmm.dll in Metro 2033 and
     /// dbghelp.dll in Wuthering Waves, 2026-10-25). It takes over the game's DLSS/FSR and the swapchain as OptiScaler
     /// does, and with both a game went to a black screen (God of War Ragnarök, 2026-10-24) or crashed (Metro 2033);
-    /// OptiScaler's danielblnc then stays off as well. The loader's name, "its loader" when none is found, or null.</summary>
+    /// OptiScaler's danielblnc then stays off as well. The loader's name, "its loader" when none is found, or null.
+    /// Those two files come with the game's first start, so before it the loader is known by its own text (CONTROL
+    /// Resonant, 2026-12-15: installed without a word, and the game's DLSS never reached OptiScaler).</summary>
     internal static string? NeuralHubStub(string dir)
     {
+        if (NeuralHubStubNames.FirstOrDefault(n => IsNeuralHubStub(Path.Combine(dir, n))) is { } stub) return stub;
         if (!File.Exists(Path.Combine(dir, "neuralhub.ini")) && !File.Exists(Path.Combine(dir, "neuralhub_stub.log")))
             return null;
         return NeuralHubStubNames.FirstOrDefault(n => File.Exists(Path.Combine(dir, n))
@@ -153,14 +156,27 @@ public static partial class Work
                ?? "its loader";
     }
 
+    /// <summary>A small DLL that names neuralhub_stub, the log it writes, in ASCII or UTF-16.</summary>
+    private static bool IsNeuralHubStub(string file)
+    {
+        try
+        {
+            if (new FileInfo(file) is not { Exists: true, Length: < 2 * 1024 * 1024 }) return false;
+            var bytes = File.ReadAllBytes(file).AsSpan();
+            return bytes.IndexOf("neuralhub_stub"u8) >= 0
+                   || bytes.IndexOf(System.Text.Encoding.Unicode.GetBytes("neuralhub_stub")) >= 0;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return false; }
+    }
+
     internal static bool HasNeuralHubStub(string dir) => NeuralHubStub(dir) is not null;
 
     private static void CheckNeuralHubStub(string dir, Report report)
     {
         if (NeuralHubStub(dir) is not { } stub) return;
         report.Warn($"danielblnc's NeuralHub is installed in this game ({stub}, with its neuralhub files). It takes over the "
-                    + "game's DLSS/FSR and the screen as OptiScaler does, and with both a game can stay on a black screen or "
-                    + "crash. Remove the game from NeuralHub with NeuralHub first, or keep NeuralHub alone and leave this off.");
+                    + "game's DLSS/FSR and the screen as OptiScaler does: with both, the game's DLSS never reaches OptiScaler, "
+                    + "and the game can stay on a black screen or crash. Remove the game from NeuralHub with NeuralHub first, or keep NeuralHub alone and leave this off.");
     }
 
     /// <summary>A renamed copy of one of Streamline's own DLLs: Streamline loads every sl.*.dll beside it as a plugin,

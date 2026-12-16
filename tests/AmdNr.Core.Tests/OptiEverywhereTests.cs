@@ -207,6 +207,17 @@ public class OptiEverywhereTests
         Assert.Equal("its loader", Work.NeuralHubStub(game));
     }
 
+    /// <summary>Before the game's first start there is no neuralhub.ini and no log: the loader is known by its own text.</summary>
+    [Fact]
+    public void NeuralHubsLoaderIsFoundBeforeTheGameEverRan()
+    {
+        var game = Fixture.Temp("everywhere-neuralhub-fresh");
+        File.WriteAllText(Path.Combine(game, "version.dll"), "MZ .. neuralhub_stub.log ..");
+        Assert.Equal("version.dll", Work.NeuralHubStub(game));
+        File.WriteAllText(Path.Combine(game, "version.dll"), "MZ .. neuralhub_stub.log ..", System.Text.Encoding.Unicode);
+        Assert.Equal("version.dll", Work.NeuralHubStub(game));
+    }
+
     [Fact]
     public void AnOpenNrOptiScalerLeftUnderAnotherNameStopsTheInstall()
     {
