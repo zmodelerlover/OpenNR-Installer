@@ -380,7 +380,7 @@ public static partial class Work
     {
         try
         {
-            return Directory.GetFiles(dir, "*.dll")
+            return Disk.Files(dir, "*.dll")
                 .Where(p => Path.GetExtension(p).Equals(".dll", StringComparison.OrdinalIgnoreCase));
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException)

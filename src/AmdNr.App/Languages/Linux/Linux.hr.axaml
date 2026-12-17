@@ -1,0 +1,22 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Linux only: the launch options card on a game's page (LaunchCard) and the tour's Linux steps. Every
+       Linux.*.axaml has these keys, in this order. -->
+
+  <sys:String x:Key="Str.LaunchDoneTitle">U pokretaču nema ništa za postaviti</sys:String>
+  <sys:String x:Key="Str.LaunchDoneBody">Igra već učitava OptiScaler iz svoje mape. Samo ako se OptiScalerov izbornik (Insert) nikad ne otvori, upotrijebi i ovaj redak:</sys:String>
+  <sys:String x:Key="Str.LaunchStepTitle">Još jedan korak: opcije pokretanja</sys:String>
+  <sys:String x:Key="Str.LaunchStepBody">Bez ovog retka igra se pokreće bez OptiScalera. Kopiraj ga i stavi u svoj pokretač:</sys:String>
+  <sys:String x:Key="Str.LaunchCopy">Kopiraj</sys:String>
+  <sys:String x:Key="Str.LaunchCopied">Kopirano</sys:String>
+  <sys:String x:Key="Str.LaunchSteam">Steam: desni klik na igru, Svojstva, Općenito, i zalijepi ga u Opcije pokretanja.</sys:String>
+  <sys:String x:Key="Str.LaunchHeroic">Heroic: u postavkama igre, Napredno, dodaj varijablu okruženja WINEDLLOVERRIDES s vrijednošću {0}</sys:String>
+  <sys:String x:Key="Str.LaunchLutris">Lutris: desni klik na igru, Konfiguriraj, Opcije runnera, i pod DLL zamjene dodaj {0}</sys:String>
+  <sys:String x:Key="Str.LaunchBottles">Bottles: u postavkama boce, pod DLL zamjene, dodaj {0}</sys:String>
+  <sys:String x:Key="Str.LaunchOther">Drugi pokretač: pokreni igru s varijablom okruženja WINEDLLOVERRIDES postavljenom na {0}</sys:String>
+  <sys:String x:Key="Str.TourLinuxGameBody">Pritisni Instaliraj. OptiScaler ide u mapu igre i radi unutar upscalera same igre. Ažuriranje i deinstalacija su na istoj stranici.</sys:String>
+  <sys:String x:Key="Str.TourLinuxTitle">Igranje na Linuxu</sys:String>
+  <sys:String x:Key="Str.TourLinuxBody">Odaberi Proton Experimental ili GE-Proton 11 za igru i pokreni je jednom. Instalacija postavlja ostalo. Ako je opcija pokretanja i dalje potrebna, stranica igre pokazuje redak za kopiranje.</sys:String>
+</ResourceDictionary>

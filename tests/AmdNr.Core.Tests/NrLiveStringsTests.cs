@@ -29,6 +29,7 @@ public partial class NrLiveStringsTests
     [InlineData("Options")]
     [InlineData("DataFolder")]
     [InlineData("Presence")]
+    [InlineData("Linux")]
     public void EveryLanguageHasEveryKeyInTheSameOrderAndMergesIt(string part)
     {
         var languages = Languages();

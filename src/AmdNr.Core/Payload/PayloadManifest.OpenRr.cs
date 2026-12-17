@@ -18,6 +18,13 @@ public sealed partial class PayloadManifest
     /// A component of its own for <see cref="LmxxfGfx1200Component"/>'s reason, downloaded only on such a card.</summary>
     public const string OpenRrGfx11Component = "openrr-gfx11";
 
+    /// <summary>OpenRR's kernels for Mesa's RADV on an RX 9000 (OpenRR 0.2.1 on), in opennr-rr.shaders-radv/ in the payload
+    /// and opennr-rr\shaders-radv\ in the game: Linux only, where the runtime is faster with them and runs without.</summary>
+    public const string OpenRrRadvComponent = "openrr-radv";
+
+    /// <summary>What only an RX 9000 on Linux downloads.</summary>
+    public static readonly string[] RadvComponents = [OpenRrRadvComponent, OpenSrRadvComponent];
+
     /// <summary>The OpenRR versions a player can pick, newest first: the ones the OptiScaler releases carry.</summary>
     public IReadOnlyList<PayloadComponent> OpenRrVersions() =>
         (Releases?.GetValueOrDefault(OptiScalerComponent) ?? [])
@@ -43,8 +50,8 @@ public sealed partial class PayloadManifest
     {
         if (Components.TryGetValue(OpenRrComponent, out var rr))
         {
-            var gfx11 = Components.TryGetValue(OpenRrGfx11Component, out var g) ? g.Installed : [];
-            pins.OpenRrFiles = rr.Installed.Concat(gfx11).ToDictionary(f => f.RelativePath, f => Engine.Lower(f.Sha256), StringComparer.Ordinal);
+            var more = new[] { OpenRrGfx11Component, OpenRrRadvComponent }.SelectMany(k => Components.TryGetValue(k, out var g) ? g.Installed : []);
+            pins.OpenRrFiles = rr.Installed.Concat(more).ToDictionary(f => f.RelativePath, f => Engine.Lower(f.Sha256), StringComparer.Ordinal);
             pins.OpenRrVersion = rr.Version;
         }
         if (Components.TryGetValue(OpenRrDlssdComponent, out var dlssd) && dlssd.Installed.FirstOrDefault() is { } file)

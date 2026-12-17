@@ -6,8 +6,6 @@
 // It is recorded like every other file, so uninstall takes it, and so does an install that no longer needs it.
 // nvngx_dlssd.dll (ray reconstruction) is left to the game: the payload has no 310 one.
 
-using System.Diagnostics;
-
 namespace AmdNr.Core;
 
 public static partial class Work
@@ -22,8 +20,7 @@ public static partial class Work
         if (!File.Exists(path)) return null;
         try
         {
-            var v = FileVersionInfo.GetVersionInfo(path);
-            return v.FileMajorPart == 0 && v.FileMinorPart == 0 ? null : new Version(v.FileMajorPart, v.FileMinorPart, v.FileBuildPart);
+            return PeVersion.Of(path).File;
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return null; }
     }

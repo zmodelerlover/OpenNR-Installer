@@ -25,7 +25,11 @@ public partial class GameSheet
     /// says the game needs it and it does not play online.</summary>
     private bool WantsReFramework(GameCard card) =>
         card.Entry.ReFramework ?? (Work.HasReFramework(TargetFor(card))
-                                   || ListedReFramework(card) is { Needed: true, Risky: false });
+                                   || NeedsReFramework(card));
+
+    /// <summary>OptiScaler does not run in the game without it, and nothing in the list warns against it.</summary>
+    private bool NeedsReFramework(GameCard card) =>
+        card.Entry.Preset.IsOptiScaler() && ListedReFramework(card) is { Needed: true, Risky: false };
 
     /// <summary>The manifest with this game's REFramework build in it, when the list names one.</summary>
     private PayloadManifest WithReFramework(PayloadManifest manifest) =>
@@ -51,7 +55,7 @@ public partial class GameSheet
         var line = here ? Ui.Text("Str.ReFwInstalled")
             : version is null ? Ui.Format("Str.ReFwNoBuild", listed?.Title ?? card.Name)
             : blocked is not null ? Ui.Text("Str.ReFwBlocked")
-            : listed is { Needed: true } ? Ui.Format("Str.ReFwNeeded", listed.Title)
+            : listed is not null && NeedsReFramework(card) ? Ui.Format("Str.ReFwNeeded", listed.Title)
             : ""; // the build's chip says it fits
         _setting = true;
         ReFrameworkPanel.Show(WantsReFramework(card), version is not null || here, version,

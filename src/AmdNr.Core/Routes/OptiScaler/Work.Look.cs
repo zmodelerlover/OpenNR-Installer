@@ -46,7 +46,7 @@ public static partial class Work
     {
         try
         {
-            return Directory.EnumerateFiles(dir, "*.dll", new EnumerationOptions
+            return Disk.Files(dir, "*.dll", new EnumerationOptions
             {
                 RecurseSubdirectories = true, MaxRecursionDepth = 8, IgnoreInaccessible = true,
             }).Take(20_000).ToList();

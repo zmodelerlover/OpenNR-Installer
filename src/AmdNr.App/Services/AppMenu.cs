@@ -45,7 +45,9 @@ internal static class AppMenu
         }
         if (!OperatingSystem.IsWindows()) File.SetUnixFileMode(target, (UnixFileMode)0b111_101_101); // 0755
 
-        WriteIcons();
+        // An entry without its picture is still an entry.
+        try { WriteIcons(); }
+        catch (Exception) { }
         Directory.CreateDirectory(Path.GetDirectoryName(Entry)!);
         File.WriteAllText(Entry, string.Join('\n',
             "[Desktop Entry]",
@@ -66,7 +68,7 @@ internal static class AppMenu
     public static void Remove()
     {
         var copied = Beside.Append(Path.GetFileName(Environment.ProcessPath ?? "OpenNR-Installer")).Append("OpenNR-Installer")
-            .Select(name => Path.Combine(Folder, name));
+            .SelectMany(name => new[] { name, name + AppUpdater.OldSuffix, name + ".new" }).Select(name => Path.Combine(Folder, name));
         foreach (var file in Sizes.Select(Icon).Append(Entry).Concat(copied))
             if (File.Exists(file)) File.Delete(file);
         if (Directory.Exists(Folder) && !Directory.EnumerateFileSystemEntries(Folder).Any()) Directory.Delete(Folder);

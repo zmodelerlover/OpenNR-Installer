@@ -161,6 +161,7 @@ public partial class GameSheet : UserControl
         ShowRoutes(card, graphics);
         ShowSession(card);
         ShowAntiCheat(card);
+        LaunchBox.IsVisible = false;
         _ = RefreshAsync();
     }
 

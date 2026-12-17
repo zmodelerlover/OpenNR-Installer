@@ -35,7 +35,7 @@ public static partial class Work
         // A 32-bit game's, after what is inside it (Work.Mochizuki takes dlssnr-amd).
         "OptiScaler64/OptiScaler/D3D12_OptiScaler", "OptiScaler64/OptiScaler", "OptiScaler64/experimental_lighting", "OptiScaler64/dlssnr-amd", "OptiScaler64/person-model", "OptiScaler64",
         // Person protection, WrongGPU's plugin and settings folders, OpenRR's kernels, OpenSR's and OpenFG's (deepest first).
-        "person-model", "plugins", "WrongGPU", .. Engine.OpenRrAcoFolders, "opennr-rr/shaders", "opennr-rr/shaders-gfx11", "opennr-rr/shaders-aco", "opennr-rr", .. Engine.OpenSrFgFolders.Reverse(),
+        "person-model", "plugins", "WrongGPU", .. Engine.OpenRrAcoFolders, "opennr-rr/shaders", "opennr-rr/shaders-gfx11", "opennr-rr/shaders-aco", "opennr-rr/shaders-radv", "opennr-rr", .. Engine.OpenSrFgFolders.Reverse(),
     ];
 
     /// <summary>Person protection's folder beside OptiScaler (0.5.4 on), with its slash.</summary>
@@ -422,7 +422,7 @@ public static partial class Work
                         + "Where the game's DLSS, FSR or XeSS is on, the network runs inside it instead.");
         if (iniWritten && runsMochizuki && pins.HexNeural != true)
             report.Info($"{OptiScalerIni} runs mochizuki (NrBackend=mochizuki), with ACO on. "
-                        + "danielblnc and lmxxf are beside it: pick another under NR runtime in OptiScaler's Neural tab.");
+                        + (Host.Linux ? "It is the one that runs on Linux." : "danielblnc and lmxxf are beside it: pick another under NR runtime in OptiScaler's Neural tab."));
         else if (iniWritten && lmxxf && pins.HexNeural != true)
             report.Info($"{OptiScalerIni} runs lmxxf (NrBackend=lmxxf). danielblnc and "
                         + "mochizuki are beside it: pick another under NR runtime in OptiScaler's Neural tab.");
@@ -442,7 +442,7 @@ public static partial class Work
                 + "to use it, pick lmxxf under NR runtime in OptiScaler's Neural tab and restart the game.");
         if (mochizuki)
         {
-            report.Info(MochizukiInstalled
+            report.Info((Host.Linux ? MochizukiInstalled.Replace(", AMD driver 25.10 or newer", "") : MochizukiInstalled)
                         + (iniWritten && (lmxxf || runsMochizuki)
                             ? ""
                             : $" {OptiScalerIni} keeps the NR runtime it names: to use mochizuki, pick it under NR runtime in "

@@ -1,0 +1,22 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Linux only: the launch options card on a game's page (LaunchCard) and the tour's Linux steps. Every
+       Linux.*.axaml has these keys, in this order. -->
+
+  <sys:String x:Key="Str.LaunchDoneTitle">لا شيء لضبطه في المشغّل</sys:String>
+  <sys:String x:Key="Str.LaunchDoneBody">اللعبة تحمّل OptiScaler من مجلدها بالفعل. فقط إذا لم تُفتح قائمة OptiScaler ‏(Insert) أبدًا، استخدم هذا السطر أيضًا:</sys:String>
+  <sys:String x:Key="Str.LaunchStepTitle">بقيت خطوة واحدة: خيارات التشغيل</sys:String>
+  <sys:String x:Key="Str.LaunchStepBody">بدون هذا السطر تبدأ اللعبة من دون OptiScaler. انسخه وضعه في المشغّل لديك:</sys:String>
+  <sys:String x:Key="Str.LaunchCopy">نسخ</sys:String>
+  <sys:String x:Key="Str.LaunchCopied">تم النسخ</sys:String>
+  <sys:String x:Key="Str.LaunchSteam">Steam: انقر بالزر الأيمن على اللعبة، خصائص، عام، ثم الصقه في خيارات التشغيل.</sys:String>
+  <sys:String x:Key="Str.LaunchHeroic">Heroic: في إعدادات اللعبة، قسم متقدم، أضف متغير البيئة WINEDLLOVERRIDES بالقيمة {0}</sys:String>
+  <sys:String x:Key="Str.LaunchLutris">Lutris: انقر بالزر الأيمن على اللعبة، تهيئة، خيارات المشغّل، وفي تجاوزات DLL أضف {0}</sys:String>
+  <sys:String x:Key="Str.LaunchBottles">Bottles: في إعدادات الزجاجة، ضمن تجاوزات DLL، أضف {0}</sys:String>
+  <sys:String x:Key="Str.LaunchOther">مشغّل آخر: شغّل اللعبة مع ضبط متغير البيئة WINEDLLOVERRIDES على {0}</sys:String>
+  <sys:String x:Key="Str.TourLinuxGameBody">اضغط تثبيت. يذهب OptiScaler إلى مجلد اللعبة ويعمل داخل أداة رفع الدقة الخاصة باللعبة. التحديث وإلغاء التثبيت في الصفحة نفسها.</sys:String>
+  <sys:String x:Key="Str.TourLinuxTitle">اللعب على Linux</sys:String>
+  <sys:String x:Key="Str.TourLinuxBody">اختر Proton Experimental أو GE-Proton 11 للعبة وشغّلها مرة واحدة. التثبيت يضبط الباقي. إذا بقيت حاجة إلى خيار تشغيل، تعرض صفحة اللعبة السطر المطلوب نسخه.</sys:String>
+</ResourceDictionary>

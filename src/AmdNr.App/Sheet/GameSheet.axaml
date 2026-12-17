@@ -243,6 +243,7 @@
                   </Grid>
                   <!-- An anti-cheat in the folder (GameSheet.AntiCheat.cs). -->
                   <local:AntiCheatCard x:Name="AntiCheatWarning" IsVisible="False" />
+                  <local:LaunchCard x:Name="LaunchBox" IsVisible="False" />
                   <!-- The two ways in. They are alternatives, so the choice is two cards, not one list. -->
                   <StackPanel Spacing="8">
                     <TextBlock Text="{DynamicResource Str.InstallWith}" Classes="section" />

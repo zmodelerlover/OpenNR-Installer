@@ -1,0 +1,22 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Linux only: the launch options card on a game's page (LaunchCard) and the tour's Linux steps. Every
+       Linux.*.axaml has these keys, in this order. -->
+
+  <sys:String x:Key="Str.LaunchDoneTitle">Paleidyklėje nieko nustatyti nereikia</sys:String>
+  <sys:String x:Key="Str.LaunchDoneBody">Žaidimas jau įkelia OptiScaler iš savo aplanko. Tik jei OptiScaler meniu (Insert) niekada neatsidaro, naudok ir šią eilutę:</sys:String>
+  <sys:String x:Key="Str.LaunchStepTitle">Liko vienas žingsnis: paleidimo parinktys</sys:String>
+  <sys:String x:Key="Str.LaunchStepBody">Be šios eilutės žaidimas pasileis be OptiScaler. Nukopijuok ją ir įrašyk savo paleidyklėje:</sys:String>
+  <sys:String x:Key="Str.LaunchCopy">Kopijuoti</sys:String>
+  <sys:String x:Key="Str.LaunchCopied">Nukopijuota</sys:String>
+  <sys:String x:Key="Str.LaunchSteam">Steam: dešiniuoju spustelėk žaidimą, Savybės, Bendra, ir įklijuok į Paleidimo parinktis.</sys:String>
+  <sys:String x:Key="Str.LaunchHeroic">Heroic: žaidimo nustatymuose, Išplėstiniai, pridėk aplinkos kintamąjį WINEDLLOVERRIDES su reikšme {0}</sys:String>
+  <sys:String x:Key="Str.LaunchLutris">Lutris: dešiniuoju spustelėk žaidimą, Konfigūruoti, Vykdyklės parinktys, ir prie DLL pakeitimų pridėk {0}</sys:String>
+  <sys:String x:Key="Str.LaunchBottles">Bottles: butelio nustatymuose, prie DLL pakeitimų, pridėk {0}</sys:String>
+  <sys:String x:Key="Str.LaunchOther">Kita paleidyklė: paleisk žaidimą su aplinkos kintamuoju WINEDLLOVERRIDES, kurio reikšmė {0}</sys:String>
+  <sys:String x:Key="Str.TourLinuxGameBody">Spausk Įdiegti. OptiScaler patenka į žaidimo aplanką ir veikia paties žaidimo didintuve. Atnaujinimas ir pašalinimas yra tame pačiame puslapyje.</sys:String>
+  <sys:String x:Key="Str.TourLinuxTitle">Žaidimas Linux sistemoje</sys:String>
+  <sys:String x:Key="Str.TourLinuxBody">Pasirink žaidimui Proton Experimental arba GE-Proton 11 ir paleisk jį vieną kartą. Visa kita nustato diegimas. Jei paleidimo parinkties vis dar reikia, žaidimo puslapis parodo eilutę kopijavimui.</sys:String>
+</ResourceDictionary>

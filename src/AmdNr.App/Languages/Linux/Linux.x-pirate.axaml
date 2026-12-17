@@ -1,0 +1,22 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Linux only: the launch options card on a game's page (LaunchCard) and the tour's Linux steps. Every
+       Linux.*.axaml has these keys, in this order. -->
+
+  <sys:String x:Key="Str.LaunchDoneTitle">Naught to rig in yer launcher</sys:String>
+  <sys:String x:Key="Str.LaunchDoneBody">The game be haulin' OptiScaler from its own hold already. Only if OptiScaler's menu (Insert) never shows its face, hoist this line too:</sys:String>
+  <sys:String x:Key="Str.LaunchStepTitle">One knot left to tie: the launch options</sys:String>
+  <sys:String x:Key="Str.LaunchStepBody">Without this line the game sets sail with no OptiScaler aboard. Copy it an' stow it in yer launcher:</sys:String>
+  <sys:String x:Key="Str.LaunchCopy">Copy</sys:String>
+  <sys:String x:Key="Str.LaunchCopied">Copied, arr</sys:String>
+  <sys:String x:Key="Str.LaunchSteam">Steam: right-click the game, Properties, General, an' paste it in Launch Options.</sys:String>
+  <sys:String x:Key="Str.LaunchHeroic">Heroic: in the game's settings, Advanced, add the environment variable WINEDLLOVERRIDES with the value {0}</sys:String>
+  <sys:String x:Key="Str.LaunchLutris">Lutris: right-click the game, Configure, Runner options, an' under DLL overrides add {0}</sys:String>
+  <sys:String x:Key="Str.LaunchBottles">Bottles: in the bottle's settings, under DLL Overrides, add {0}</sys:String>
+  <sys:String x:Key="Str.LaunchOther">Another launcher: set sail with the environment variable WINEDLLOVERRIDES at {0}</sys:String>
+  <sys:String x:Key="Str.TourLinuxGameBody">Press Install. OptiScaler goes in the game's hold an' runs inside the game's own upscaler. Updatin' an' uninstallin' be on the same page.</sys:String>
+  <sys:String x:Key="Str.TourLinuxTitle">Sailin' on Linux</sys:String>
+  <sys:String x:Key="Str.TourLinuxBody">Pick Proton Experimental or GE-Proton 11 for the game an' launch it once. The install rigs the rest. If a launch option still be needed, the game's page shows the line to copy.</sys:String>
+</ResourceDictionary>

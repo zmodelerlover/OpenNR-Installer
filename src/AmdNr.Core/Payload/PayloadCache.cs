@@ -400,8 +400,11 @@ public sealed partial class PayloadCache(HttpClient http, IReadOnlyList<string>?
 
     internal static bool TryHardLink(string source, string target)
     {
-        if (!OperatingSystem.IsWindows()) return false; // copied instead
-        try { return CreateHardLinkW(target, source, IntPtr.Zero); }
-        catch (EntryPointNotFoundException) { return false; }
+        try { return OperatingSystem.IsWindows() ? CreateHardLinkW(target, source, IntPtr.Zero) : link(source, target) == 0; }
+        catch (Exception e) when (e is EntryPointNotFoundException or DllNotFoundException) { return false; } // copied instead
     }
+
+    [System.Runtime.InteropServices.DllImport("libc", SetLastError = true)]
+    private static extern int link([System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.LPUTF8Str)] string existing,
+        [System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.LPUTF8Str)] string link);
 }

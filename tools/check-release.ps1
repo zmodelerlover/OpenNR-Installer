@@ -84,8 +84,20 @@ if (-not $latest) {
                 if ($got -eq $want) { Ok "$name on the release is the exe that was built" }
                 else { Bad "$name on the release is NOT the exe that was built; a stale upload is live" }
             }
+            # From v1.0.3 the Linux files too (tools/pack-linux.ps1): the app there updates from the bare one, by its sum.
+            if ([version]$declared -ge [version]'1.0.3') {
+                gh release download $latest --repo $Repo --pattern 'SHA256SUMS.txt' --dir $dir --clobber 2>$null
+                foreach ($name in 'OpenNR-Installer-linux-x64', 'OpenNR-Installer-linux.tar.gz') {
+                    gh release download $latest --repo $Repo --pattern $name --dir $dir 2>$null
+                    $file = Join-Path $dir $name
+                    if (-not (Test-Path $file)) { Bad "the release has no $name"; continue }
+                    $got = (Get-FileHash $file -Algorithm SHA256).Hash.ToLower()
+                    if ((Get-Content (Join-Path $dir 'SHA256SUMS.txt') -Raw) -match "$got\s+\*?$([regex]::Escape($name))") { Ok "$name is in SHA256SUMS.txt" }
+                    else { Bad "$name does not match SHA256SUMS.txt, so Linux could not update itself" }
+                }
+            }
             # From v1.0.2 the installer updates itself only from sums signed with the key in AppUpdater.SumsKey.
-            gh release download $latest --repo $Repo --pattern 'SHA256SUMS.txt*' --dir $dir 2>$null
+            gh release download $latest --repo $Repo --pattern 'SHA256SUMS.txt*' --dir $dir --clobber 2>$null
             $sums = Join-Path $dir 'SHA256SUMS.txt'
             if (-not (Test-Path "$sums.sig")) { Bad "the release has no SHA256SUMS.txt.sig (tools/sign-sums.ps1)" }
             elseif ($PSVersionTable.PSVersion.Major -lt 7) { Bad 'run this with pwsh 7 to check SHA256SUMS.txt.sig' }

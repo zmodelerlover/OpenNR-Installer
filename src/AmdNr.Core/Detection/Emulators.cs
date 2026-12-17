@@ -198,7 +198,7 @@ public static class Emulators
         {
             if (!Directory.Exists(folder)) return null;
             present = new HashSet<string>(
-                Directory.EnumerateFiles(folder, "*.exe").Select(Path.GetFileName)!,
+                Disk.Files(folder, "*.exe").Select(Path.GetFileName)!,
                 StringComparer.OrdinalIgnoreCase);
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
@@ -219,7 +219,7 @@ public static class Emulators
         var found = new List<string>(LauncherBuilds(folder, emulator));
         try
         {
-            found.AddRange(Directory.EnumerateFiles(folder, "*.exe",
+            found.AddRange(Disk.Files(folder, "*.exe",
                     new EnumerationOptions { RecurseSubdirectories = true, MaxRecursionDepth = 3, IgnoreInaccessible = true })
                 .Where(p => names.Contains(Path.GetFileName(p))));
         }

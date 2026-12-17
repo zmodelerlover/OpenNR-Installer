@@ -20,6 +20,8 @@ public static partial class Engine
     public static IReadOnlyList<(int Pid, DateTime Started, string Name)> ProcessesHolding(IEnumerable<string> paths)
     {
         var files = paths.Where(File.Exists).ToArray();
+        if (Host.Linux) LinuxProcesses.Forget();
+        if (Host.Linux) return LinuxProcesses.Using(files).Select(p => (p.Pid, StartOf(p.Pid), $"{p.Name} (PID {p.Pid})")).ToList();
         if (files.Length == 0 || !OperatingSystem.IsWindows() || RmStartSession(out var session, 0, Guid.NewGuid().ToString("N")) != 0) return [];
         try
         {
@@ -53,7 +55,24 @@ public static partial class Engine
         return who.Count == 0
             ? $"{names} open by another program. The game or emulator is almost certainly still running -- close it and this line goes away."
             : $"{names} open in {string.Join(", ", who)}. A game that crashed or froze can stay running with no window: "
-              + "end it in Task Manager (Details tab), or restart the PC, and this line goes away.";
+              + $"{EndIt}, or restart the PC, and this line goes away.";
+    }
+
+    internal static string EndIt => Host.Linux ? "end it in the System Monitor" : "end it in Task Manager (Details tab)";
+
+    /// <summary>When a process started (UTC), or the beginning of time when it is gone or not ours to ask.</summary>
+    private static DateTime StartOf(int pid)
+    {
+        try
+        {
+            using var process = Process.GetProcessById(pid);
+            return process.StartTime.ToUniversalTime();
+        }
+        catch (Exception e) when (e is ArgumentException or InvalidOperationException or NotSupportedException
+                                      or System.ComponentModel.Win32Exception)
+        {
+            return DateTime.MinValue;
+        }
     }
 
     private static string Named(int pid, string appName)

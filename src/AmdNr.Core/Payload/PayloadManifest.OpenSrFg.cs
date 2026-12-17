@@ -17,6 +17,10 @@ public sealed partial class PayloadManifest
     /// downloaded only on such a card.</summary>
     public const string OpenSrGfx103Component = "opensr-gfx103";
 
+    /// <summary>OpenSR's kernels for Mesa's RADV on an RX 9000 (OpenSR 0.1.3 on), opensr.radv/ (opensr\radv\ in the game):
+    /// Linux only, as <see cref="OpenRrRadvComponent"/>.</summary>
+    public const string OpenSrRadvComponent = "opensr-radv";
+
     /// <summary>OpenFG, this project's DLSS Frame Generation runtime: OpenFgRuntime.dll, its kernels in openfg/ and
     /// its networks in openfg.net/ (openfg\net\ in the game). It reads the game's own nvngx_dlssg.dll.</summary>
     public const string OpenFgComponent = "openfg";
@@ -24,11 +28,11 @@ public sealed partial class PayloadManifest
     /// <summary>OpenFG's networks for RX 7000 and RDNA3 / RDNA 3.5 graphics, openfg.net-gfx11/ (openfg\net-gfx11\).</summary>
     public const string OpenFgGfx11Component = "openfg-gfx11";
 
-    public static readonly string[] OpenSrFgComponents = [OpenSrComponent, OpenSrGfx11Component, OpenSrGfx103Component, OpenFgComponent, OpenFgGfx11Component];
+    public static readonly string[] OpenSrFgComponents = [OpenSrComponent, OpenSrGfx11Component, OpenSrGfx103Component, OpenSrRadvComponent, OpenFgComponent, OpenFgGfx11Component];
 
     private PayloadPins WithOpenSrFg(PayloadPins pins)
     {
-        (pins.OpenSrFiles, pins.OpenSrVersion) = Runtime(OpenSrComponent, OpenSrGfx11Component, OpenSrGfx103Component);
+        (pins.OpenSrFiles, pins.OpenSrVersion) = Runtime(OpenSrComponent, OpenSrGfx11Component, OpenSrGfx103Component, OpenSrRadvComponent);
         (pins.OpenFgFiles, pins.OpenFgVersion) = Runtime(OpenFgComponent, OpenFgGfx11Component);
         return pins;
     }

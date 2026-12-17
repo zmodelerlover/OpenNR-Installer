@@ -1,0 +1,22 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Linux only: the launch options card on a game's page (LaunchCard) and the tour's Linux steps. Every
+       Linux.*.axaml has these keys, in this order. -->
+
+  <sys:String x:Key="Str.LaunchDoneTitle">ไม่ต้องตั้งค่าอะไรในลอนเชอร์</sys:String>
+  <sys:String x:Key="Str.LaunchDoneBody">เกมโหลด OptiScaler จากโฟลเดอร์ของเกมอยู่แล้ว ใช้บรรทัดนี้เพิ่มเฉพาะเมื่อเมนู OptiScaler (Insert) ไม่เปิดเลย:</sys:String>
+  <sys:String x:Key="Str.LaunchStepTitle">เหลืออีกขั้นเดียว: ตัวเลือกการเปิดเกม</sys:String>
+  <sys:String x:Key="Str.LaunchStepBody">ถ้าไม่มีบรรทัดนี้ เกมจะเปิดโดยไม่มี OptiScaler คัดลอกแล้วใส่ในลอนเชอร์ของคุณ:</sys:String>
+  <sys:String x:Key="Str.LaunchCopy">คัดลอก</sys:String>
+  <sys:String x:Key="Str.LaunchCopied">คัดลอกแล้ว</sys:String>
+  <sys:String x:Key="Str.LaunchSteam">Steam: คลิกขวาที่เกม Properties, General แล้ววางใน Launch Options</sys:String>
+  <sys:String x:Key="Str.LaunchHeroic">Heroic: ในการตั้งค่าเกม ส่วน Advanced เพิ่มตัวแปรสภาพแวดล้อม WINEDLLOVERRIDES ค่า {0}</sys:String>
+  <sys:String x:Key="Str.LaunchLutris">Lutris: คลิกขวาที่เกม Configure, Runner options แล้วเพิ่ม {0} ใน DLL overrides</sys:String>
+  <sys:String x:Key="Str.LaunchBottles">Bottles: ในการตั้งค่าของขวด ที่ DLL Overrides เพิ่ม {0}</sys:String>
+  <sys:String x:Key="Str.LaunchOther">ลอนเชอร์อื่น: เปิดเกมโดยตั้งตัวแปรสภาพแวดล้อม WINEDLLOVERRIDES เป็น {0}</sys:String>
+  <sys:String x:Key="Str.TourLinuxGameBody">กดติดตั้ง OptiScaler จะเข้าไปในโฟลเดอร์เกมและทำงานภายในตัวอัปสเกลของเกมเอง การอัปเดตและถอนการติดตั้งอยู่ในหน้าเดียวกัน</sys:String>
+  <sys:String x:Key="Str.TourLinuxTitle">เล่นบน Linux</sys:String>
+  <sys:String x:Key="Str.TourLinuxBody">เลือก Proton Experimental หรือ GE-Proton 11 ให้เกมแล้วเปิดเกมหนึ่งครั้ง การติดตั้งจะตั้งค่าส่วนที่เหลือ ถ้ายังต้องใช้ตัวเลือกการเปิดเกม หน้าของเกมจะแสดงบรรทัดให้คัดลอก</sys:String>
+</ResourceDictionary>

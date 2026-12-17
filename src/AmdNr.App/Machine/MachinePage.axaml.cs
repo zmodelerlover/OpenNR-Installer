@@ -17,6 +17,7 @@ public partial class MachinePage : UserControl
     {
         _shell = shell;
         Payloads.Attach(shell.Session, shell);
+        Payloads.IsVisible = !Host.Linux; // what it fetches ahead is the ReShade route's
     }
 
     public Task RefreshAsync() => Payloads.RefreshAsync();

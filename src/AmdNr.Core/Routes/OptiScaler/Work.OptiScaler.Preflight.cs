@@ -56,7 +56,7 @@ public static partial class Work
             return report;
         }
         if (!Engine.FolderIsWritable(dir))
-            report.Err(
+            report.Err(Host.Linux ? Engine.CannotWrite(dir) :
                 "That folder cannot be written to. It is either read-only or somewhere that needs "
                 + "administrator rights. Run this installer as administrator, or move the game.");
 

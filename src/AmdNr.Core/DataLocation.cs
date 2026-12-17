@@ -63,16 +63,16 @@ public static class DataLocation
     }
 
     internal static bool Same(string a, string b) =>
-        string.Equals(Normal(a), Normal(b), StringComparison.OrdinalIgnoreCase);
+        string.Equals(Normal(a), Normal(b), Engine.PathCase);
 
     /// <summary>Whether <paramref name="path"/> is <paramref name="folder"/> or somewhere under it.</summary>
     internal static bool Inside(string path, string folder)
     {
         var p = Normal(path);
         var f = Normal(folder);
-        return p.Equals(f, StringComparison.OrdinalIgnoreCase)
-               || p.StartsWith(f.EndsWith('\\') ? f : f + '\\', StringComparison.OrdinalIgnoreCase);
+        return p.Equals(f, Engine.PathCase)
+               || p.StartsWith(Path.EndsInDirectorySeparator(f) ? f : f + Path.DirectorySeparatorChar, Engine.PathCase);
     }
 
-    private static string Normal(string path) => Path.TrimEndingDirectorySeparator(Path.GetFullPath(path));
+    private static string Normal(string path) => Path.TrimEndingDirectorySeparator(Disk.Real(Path.GetFullPath(path)));
 }

@@ -10,10 +10,12 @@ namespace AmdNr.App;
 
 public partial class TourSheet : UserControl
 {
-    private static readonly (string Key, string Icon)[] Steps =
+    /// <summary>On Linux a game's page has one route, and starting a game there takes a step of its own.</summary>
+    private readonly (string Title, string Body, string Icon)[] Steps =
     [
-        ("Library", "IconGames"), ("Game", "IconTune"), ("Modules", "IconLayers"),
-        ("Report", "IconReport"), ("Settings", "IconSettings"),
+        ("Library", "Library", "IconGames"), ("Game", AmdNr.Core.Host.Linux ? "LinuxGame" : "Game", "IconTune"), ("Modules", "Modules", "IconLayers"),
+        .. AmdNr.Core.Host.Linux ? [("Linux", "Linux", "IconPlay")] : Array.Empty<(string, string, string)>(),
+        ("Report", "Report", "IconReport"), ("Settings", "Settings", "IconSettings"),
     ];
 
     private int _step;
@@ -65,11 +67,11 @@ public partial class TourSheet : UserControl
 
     private void Draw()
     {
-        var (key, icon) = Steps[_step];
+        var (title, body, icon) = Steps[_step];
         TourIcon.Data = Ui.Icon(icon);
         TourStep.Text = Ui.Format("Str.TourStepOf", _step + 1, Steps.Length);
-        TourTitle.Text = Ui.Text($"Str.Tour{key}Title");
-        TourBody.Text = Ui.Text($"Str.Tour{key}Body");
+        TourTitle.Text = Ui.Text($"Str.Tour{title}Title");
+        TourBody.Text = Ui.Text($"Str.Tour{body}Body");
         TourBack.IsVisible = _step > 0;
         TourNext.Content = Ui.Text(_step == Steps.Length - 1 ? "Str.TourDone" : "Str.TourNext");
         for (var i = 0; i < TourPips.Children.Count; i++)

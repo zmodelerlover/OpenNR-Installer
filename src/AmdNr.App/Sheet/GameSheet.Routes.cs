@@ -34,7 +34,7 @@ public partial class GameSheet
         _lastReShade = card.Entry.Preset.IsOptiScaler() ? graphics.ReShadeRoute : card.Entry.Preset;
 
         // Linux has one route (Library.Apply): its card takes the row.
-        if (OperatingSystem.IsLinux())
+        if (Host.Linux)
         {
             RouteReShade.IsVisible = false;
             Grid.SetColumn(RouteOpti, 0);

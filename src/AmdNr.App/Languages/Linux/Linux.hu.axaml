@@ -1,0 +1,22 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Linux only: the launch options card on a game's page (LaunchCard) and the tour's Linux steps. Every
+       Linux.*.axaml has these keys, in this order. -->
+
+  <sys:String x:Key="Str.LaunchDoneTitle">Az indítóban nincs mit beállítani</sys:String>
+  <sys:String x:Key="Str.LaunchDoneBody">A játék már betölti az OptiScalert a saját mappájából. Csak akkor használd ezt a sort is, ha az OptiScaler menüje (Insert) soha nem nyílik meg:</sys:String>
+  <sys:String x:Key="Str.LaunchStepTitle">Még egy lépés: az indítási beállítások</sys:String>
+  <sys:String x:Key="Str.LaunchStepBody">E sor nélkül a játék OptiScaler nélkül indul. Másold ki, és tedd be az indítódba:</sys:String>
+  <sys:String x:Key="Str.LaunchCopy">Másolás</sys:String>
+  <sys:String x:Key="Str.LaunchCopied">Másolva</sys:String>
+  <sys:String x:Key="Str.LaunchSteam">Steam: jobb kattintás a játékra, Tulajdonságok, Általános, és illeszd be az Indítási beállításokhoz.</sys:String>
+  <sys:String x:Key="Str.LaunchHeroic">Heroic: a játék beállításaiban, a Speciális részen add hozzá a WINEDLLOVERRIDES környezeti változót ezzel az értékkel: {0}</sys:String>
+  <sys:String x:Key="Str.LaunchLutris">Lutris: jobb kattintás a játékra, Konfigurálás, Futtató beállításai, és a DLL-felülbírálásoknál add hozzá: {0}</sys:String>
+  <sys:String x:Key="Str.LaunchBottles">Bottles: a palack beállításaiban, a DLL-felülbírálásoknál add hozzá: {0}</sys:String>
+  <sys:String x:Key="Str.LaunchOther">Más indító: indítsd a játékot úgy, hogy a WINEDLLOVERRIDES környezeti változó értéke {0}</sys:String>
+  <sys:String x:Key="Str.TourLinuxGameBody">Nyomd meg a Telepítést. Az OptiScaler a játék mappájába kerül, és a játék saját felskálázójában fut. A frissítés és az eltávolítás ugyanezen az oldalon van.</sys:String>
+  <sys:String x:Key="Str.TourLinuxTitle">Játék Linuxon</sys:String>
+  <sys:String x:Key="Str.TourLinuxBody">Válaszd a Proton Experimentalt vagy a GE-Proton 11-et a játékhoz, és indítsd el egyszer. A többit a telepítés beállítja. Ha mégis kell indítási beállítás, a játék oldala mutatja a másolandó sort.</sys:String>
+</ResourceDictionary>

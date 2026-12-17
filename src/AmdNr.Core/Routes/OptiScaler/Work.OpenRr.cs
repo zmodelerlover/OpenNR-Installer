@@ -75,7 +75,8 @@ public static partial class Work
     /// <summary>The pins an install of OpenRR is compared against, by its path in the game.</summary>
     private static IEnumerable<(string Name, string Sha)> OpenRrPins(PayloadManifest payload) =>
         payload.Has(PayloadManifest.OpenRrComponent)
-            ? payload.Component(PayloadManifest.OpenRrComponent).Installed
+            ? new[] { PayloadManifest.OpenRrComponent, PayloadManifest.OpenRrRadvComponent }.Where(payload.Has)
+                .SelectMany(c => payload.Component(c).Installed)
                 .Select(f => (OpenRrDestination(f.RelativePath), Engine.Lower(f.Sha256)))
                 .Where(p => p.Item1 is not null).Select(p => (p.Item1!, p.Item2))
             : [];
@@ -224,7 +225,7 @@ public static partial class Work
         {
             RemoveFile(dir, OpenRrLog, report);
             PruneEmpty(dir, [.. Engine.OpenRrAcoFolders, Engine.OpenRrShaders.TrimEnd('/'), Engine.OpenRrShadersGfx11.TrimEnd('/'),
-                Engine.OpenRrShadersAco.TrimEnd('/'), "opennr-rr"], report);
+                Engine.OpenRrShadersAco.TrimEnd('/'), Engine.OpenRrShadersRadv.TrimEnd('/'), "opennr-rr"], report);
         }
         if (pins.OpenRr is not { } on) return;
         var ini = Path.Combine(dir, OptiScalerIni);

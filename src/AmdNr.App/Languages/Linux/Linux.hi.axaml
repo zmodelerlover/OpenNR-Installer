@@ -1,0 +1,22 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Linux only: the launch options card on a game's page (LaunchCard) and the tour's Linux steps. Every
+       Linux.*.axaml has these keys, in this order. -->
+
+  <sys:String x:Key="Str.LaunchDoneTitle">लॉन्चर में कुछ सेट नहीं करना है</sys:String>
+  <sys:String x:Key="Str.LaunchDoneBody">गेम पहले से OptiScaler को अपने फ़ोल्डर से लोड करता है। केवल तभी यह लाइन भी इस्तेमाल करें जब OptiScaler का मेनू (Insert) कभी न खुले:</sys:String>
+  <sys:String x:Key="Str.LaunchStepTitle">एक कदम बाकी: लॉन्च विकल्प</sys:String>
+  <sys:String x:Key="Str.LaunchStepBody">इस लाइन के बिना गेम OptiScaler के बिना शुरू होता है। इसे कॉपी करके अपने लॉन्चर में डालें:</sys:String>
+  <sys:String x:Key="Str.LaunchCopy">कॉपी करें</sys:String>
+  <sys:String x:Key="Str.LaunchCopied">कॉपी हो गया</sys:String>
+  <sys:String x:Key="Str.LaunchSteam">Steam: गेम पर राइट-क्लिक करें, Properties, General, और इसे Launch Options में पेस्ट करें।</sys:String>
+  <sys:String x:Key="Str.LaunchHeroic">Heroic: गेम की सेटिंग्स में, Advanced में, WINEDLLOVERRIDES एनवायरनमेंट वेरिएबल {0} मान के साथ जोड़ें</sys:String>
+  <sys:String x:Key="Str.LaunchLutris">Lutris: गेम पर राइट-क्लिक करें, Configure, Runner options, और DLL overrides में {0} जोड़ें</sys:String>
+  <sys:String x:Key="Str.LaunchBottles">Bottles: बॉटल की सेटिंग्स में, DLL Overrides में {0} जोड़ें</sys:String>
+  <sys:String x:Key="Str.LaunchOther">दूसरा लॉन्चर: गेम को WINEDLLOVERRIDES एनवायरनमेंट वेरिएबल {0} पर सेट करके शुरू करें</sys:String>
+  <sys:String x:Key="Str.TourLinuxGameBody">इंस्टॉल दबाएँ। OptiScaler गेम के फ़ोल्डर में जाता है और गेम के अपने अपस्केलर के अंदर चलता है। अपडेट और अनइंस्टॉल उसी पेज पर हैं।</sys:String>
+  <sys:String x:Key="Str.TourLinuxTitle">Linux पर खेलना</sys:String>
+  <sys:String x:Key="Str.TourLinuxBody">गेम के लिए Proton Experimental या GE-Proton 11 चुनें और उसे एक बार शुरू करें। बाकी इंस्टॉल खुद सेट करता है। अगर फिर भी लॉन्च विकल्प चाहिए, तो गेम का पेज कॉपी करने की लाइन दिखाता है।</sys:String>
+</ResourceDictionary>

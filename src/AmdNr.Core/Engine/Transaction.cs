@@ -8,10 +8,6 @@ namespace AmdNr.Core;
 
 public static partial class Transaction
 {
-    /// <summary>Why nothing is written into a game outside Windows: the Linux build only shows the app for now.</summary>
-    public const string NotOnThisSystem =
-        "Installing into games is only supported on Windows for now. This build shows the app; nothing was changed.";
-
     /// <summary>Everything about the folder that would make the transaction fail halfway, checked
     /// before the journal is written so a refusal costs nothing and says why.
     ///
@@ -21,11 +17,8 @@ public static partial class Transaction
     /// inside a copy.</summary>
     public static void Guard(string dir, SortedDictionary<string, Blob> desired, IEnumerable<string>? displace = null)
     {
-        Engine.Require(OperatingSystem.IsWindows(), NotOnThisSystem);
         Engine.Require(Directory.Exists(dir), $"{dir} is not a folder.");
-        Engine.Require(Engine.FolderIsWritable(dir),
-            "That folder cannot be written to. It is either read-only or somewhere that needs "
-            + "administrator rights -- run this installer as administrator, or move the game.");
+        Engine.Require(Engine.FolderIsWritable(dir), Engine.CannotWrite(dir));
 
         var held = desired.Keys.Concat(displace ?? []).Where(n => Engine.IsLocked(Path.Combine(dir, n))).ToList();
         if (held.Count > 0) throw new InstallException(Engine.OpenElsewhere(dir, held));
@@ -50,6 +43,21 @@ public static partial class Transaction
                 $"Not enough room: {available / 1_048_576} MB free, and this needs {need / 1_048_576} MB "
                 + "including the backup of what it replaces.");
         }
+    }
+
+    /// <summary>Linux: the game's own DLLs under a name this install writes in another case (DXGI.dll beside our dxgi.dll).
+    /// They go to the backup and come back under the name they had, like anything else that is displaced.</summary>
+    private static IEnumerable<string> OtherCase(string dir, IEnumerable<string> names)
+    {
+        try
+        {
+            var here = Directory.EnumerateFiles(dir).Select(f => Path.GetFileName(f)).ToHashSet(StringComparer.Ordinal);
+            // On a disk that does not tell them apart (exFAT, a casefolded folder) the two names are one file, and the
+            // write itself backs it up.
+            var apart = names.Where(n => !n.Contains('/') && (here.Contains(n) || !File.Exists(Path.Combine(dir, n))));
+            return Disk.OtherSpellings(here, apart).Where(Engine.IsPlainDll).ToList();
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return []; }
     }
 
     private sealed class Change
@@ -103,6 +111,8 @@ public static partial class Transaction
         IEnumerable<string>? displace = null, string? reShade = null, string? manifestName = null,
         IEnumerable<string>? created = null)
     {
+        dir = Disk.Real(dir);
+        if (Host.Linux) displace = [.. displace ?? [], .. OtherCase(dir, desired.Keys)];
         Guard(dir, desired, displace);
         if (manifestName is null) MigrateLegacyManifest(dir, route);
         var manifestPath = Path.Combine(dir, manifestName ?? route.ManifestFileName());
@@ -290,6 +300,7 @@ public static partial class Transaction
         // older version replaces hundreds of MB.
         var aside = Path.Combine(dir, Engine.BackupDir, stamp + ".rollback");
         InstallException? failure = null;
+        var made = new List<string>();
         foreach (var c in changes)
         {
             try
@@ -299,6 +310,7 @@ public static partial class Transaction
                 var dst = Path.Combine(dir, c.Name);
                 if (c.Existed && File.Exists(dst)) c.Aside = MoveAside(dst, Path.Combine(aside, c.Name));
                 if (c.After is null) continue;
+                for (var p = Path.GetDirectoryName(dst); Host.Linux && p is not null && !Directory.Exists(p); p = Path.GetDirectoryName(p)) made.Add(p);
                 Engine.MakeParent(dst);
                 c.After.WriteTo(dst);
             }
@@ -325,6 +337,7 @@ public static partial class Transaction
             return;
         }
 
+        var whole = true;
         for (var i = changes.Count - 1; i >= 0; i--)
         {
             var c = changes[i];
@@ -336,7 +349,7 @@ public static partial class Transaction
                     Engine.Writable(dst);
                     File.Move(was, dst, overwrite: true);
                 }
-                else if (!c.Existed)
+                else if (!c.Existed && File.Exists(dst))
                 {
                     Engine.Writable(dst);
                     File.Delete(dst);
@@ -346,6 +359,7 @@ public static partial class Transaction
             {
                 // Rollback is best effort by design: one file that cannot be put back must not stop
                 // the rest from being put back.
+                whole = false;
             }
         }
         try
@@ -358,6 +372,7 @@ public static partial class Transaction
             // Same: the failure that matters is the one being rethrown.
         }
         DropAside(dir, aside);
+        if (Host.Linux && whole) ForgetAttempt(dir, stamp, made);
         throw failure;
     }
 }

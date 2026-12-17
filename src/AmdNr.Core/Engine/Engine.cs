@@ -310,7 +310,7 @@ public static partial class Engine
             var plain = name[(cut + 1)..];
             return plain.Length is > 0 and <= 96 && plain is not ("." or "..") && plain.IndexOfAny(Path.GetInvalidFileNameChars()) < 0;
         }
-        if (new[] { OpenRrShaders, OpenRrShadersGfx11, OpenRrShadersAco }.FirstOrDefault(f => name.StartsWith(f, StringComparison.Ordinal)) is { } kernels)
+        if (new[] { OpenRrShaders, OpenRrShadersGfx11, OpenRrShadersAco, OpenRrShadersRadv }.FirstOrDefault(f => name.StartsWith(f, StringComparison.Ordinal)) is { } kernels)
         {
             var spv = name[kernels.Length..];
             return spv.Length is > 4 and <= 96 && spv.EndsWith(".spv", StringComparison.Ordinal)
@@ -369,6 +369,9 @@ public static partial class Engine
     /// <summary>Where OpenRR's ACO kernel set goes (OpenRR 0.1.8 on), with its slash.</summary>
     public const string OpenRrShadersAco = "opennr-rr/shaders-aco/";
 
+    /// <summary>Where OpenRR's kernels for Mesa's RADV go (Linux, RX 9000, OpenRR 0.2.1 on), with its slash.</summary>
+    public const string OpenRrShadersRadv = "opennr-rr/shaders-radv/";
+
     /// <summary>The folders of the ACO records that go with <see cref="OpenRrShadersAco"/> (TheAutomatic's, under his
     /// written grant beside them), deepest first: every plain file in them is OpenRR's.</summary>
     public static readonly string[] OpenRrAcoFolders =
@@ -376,7 +379,7 @@ public static partial class Engine
 
     /// <summary>The folders OpenSR's and OpenFG's files go in beside their runtimes, deepest last: every plain file in
     /// them is theirs (Work.OpenSrFg.cs).</summary>
-    public static readonly string[] OpenSrFgFolders = ["opensr", "opensr/aco", "opensr-gfx11", "opensr-gfx103", "openfg", "openfg/net", "openfg/net-gfx11"];
+    public static readonly string[] OpenSrFgFolders = ["opensr", "opensr/aco", "opensr/radv", "opensr-gfx11", "opensr-gfx103", "openfg", "openfg/net", "openfg/net-gfx11"];
 
     /// <summary>The folder of a 32-bit game's OptiScaler and its 64-bit host, with its slash.</summary>
     private const string OptiHostFolder = "OptiScaler64/";

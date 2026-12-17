@@ -1,0 +1,22 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Linux only: the launch options card on a game's page (LaunchCard) and the tour's Linux steps. Every
+       Linux.*.axaml has these keys, in this order. -->
+
+  <sys:String x:Key="Str.LaunchDoneTitle">Nimic de setat în launcher</sys:String>
+  <sys:String x:Key="Str.LaunchDoneBody">Jocul încarcă deja OptiScaler din folderul lui. Doar dacă meniul OptiScaler (Insert) nu se deschide niciodată, folosește și această linie:</sys:String>
+  <sys:String x:Key="Str.LaunchStepTitle">A mai rămas un pas: opțiunile de lansare</sys:String>
+  <sys:String x:Key="Str.LaunchStepBody">Fără această linie jocul pornește fără OptiScaler. Copiaz-o și pune-o în launcherul tău:</sys:String>
+  <sys:String x:Key="Str.LaunchCopy">Copiază</sys:String>
+  <sys:String x:Key="Str.LaunchCopied">Copiat</sys:String>
+  <sys:String x:Key="Str.LaunchSteam">Steam: clic dreapta pe joc, Proprietăți, General, și lipește-o la Opțiuni de lansare.</sys:String>
+  <sys:String x:Key="Str.LaunchHeroic">Heroic: în setările jocului, Avansat, adaugă variabila de mediu WINEDLLOVERRIDES cu valoarea {0}</sys:String>
+  <sys:String x:Key="Str.LaunchLutris">Lutris: clic dreapta pe joc, Configurare, Opțiuni runner, și la Suprascrieri DLL adaugă {0}</sys:String>
+  <sys:String x:Key="Str.LaunchBottles">Bottles: în setările sticlei, la Suprascrieri DLL, adaugă {0}</sys:String>
+  <sys:String x:Key="Str.LaunchOther">Alt launcher: pornește jocul cu variabila de mediu WINEDLLOVERRIDES setată la {0}</sys:String>
+  <sys:String x:Key="Str.TourLinuxGameBody">Apasă Instalează. OptiScaler merge în folderul jocului și rulează în upscalerul jocului. Actualizarea și dezinstalarea sunt pe aceeași pagină.</sys:String>
+  <sys:String x:Key="Str.TourLinuxTitle">Jocuri pe Linux</sys:String>
+  <sys:String x:Key="Str.TourLinuxBody">Alege Proton Experimental sau GE-Proton 11 pentru joc și pornește-l o dată. Instalarea setează restul. Dacă mai e nevoie de o opțiune de lansare, pagina jocului arată linia de copiat.</sys:String>
+</ResourceDictionary>

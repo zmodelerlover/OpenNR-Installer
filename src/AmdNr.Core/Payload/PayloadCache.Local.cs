@@ -243,8 +243,24 @@ public sealed partial class PayloadCache
         {
             // Fall back to the usual place below.
         }
+        if (Host.Linux && XdgDownloads() is { } xdg && Directory.Exists(xdg)) return xdg;
         var usual = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads");
         return Directory.Exists(usual) ? usual : null;
+    }
+
+    /// <summary>Linux names the folder in the person's language and says where it is in user-dirs.dirs:
+    /// XDG_DOWNLOAD_DIR="$HOME/TransferÃªncias".</summary>
+    internal static string? XdgDownloads()
+    {
+        try
+        {
+            var config = Environment.GetEnvironmentVariable("XDG_CONFIG_HOME") is { Length: > 0 } set && Host.Home == Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)
+                ? set : Path.Combine(Host.Home, ".config");
+            return File.ReadLines(Path.Combine(config, "user-dirs.dirs")).Select(l => l.Trim())
+                .Where(l => l.StartsWith("XDG_DOWNLOAD_DIR=", StringComparison.Ordinal))
+                .Select(l => l[17..].Trim('"').Replace("$HOME", Host.Home)).LastOrDefault();
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return null; }
     }
 
     [DllImport("shell32.dll", CharSet = CharSet.Unicode)]

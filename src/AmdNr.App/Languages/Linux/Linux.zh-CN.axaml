@@ -1,0 +1,22 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Linux only: the launch options card on a game's page (LaunchCard) and the tour's Linux steps. Every
+       Linux.*.axaml has these keys, in this order. -->
+
+  <sys:String x:Key="Str.LaunchDoneTitle">启动器里无需设置</sys:String>
+  <sys:String x:Key="Str.LaunchDoneBody">游戏已经会从自己的文件夹加载 OptiScaler。只有当 OptiScaler 菜单(Insert)始终打不开时,才需要再加上这一行:</sys:String>
+  <sys:String x:Key="Str.LaunchStepTitle">还差一步:启动选项</sys:String>
+  <sys:String x:Key="Str.LaunchStepBody">没有这一行,游戏启动时不会加载 OptiScaler。请复制并填入你的启动器:</sys:String>
+  <sys:String x:Key="Str.LaunchCopy">复制</sys:String>
+  <sys:String x:Key="Str.LaunchCopied">已复制</sys:String>
+  <sys:String x:Key="Str.LaunchSteam">Steam:右键点击游戏,选择属性、通用,粘贴到启动选项。</sys:String>
+  <sys:String x:Key="Str.LaunchHeroic">Heroic:在游戏设置的高级中添加环境变量 WINEDLLOVERRIDES,值为 {0}</sys:String>
+  <sys:String x:Key="Str.LaunchLutris">Lutris:右键点击游戏,选择配置、运行器选项,在 DLL 覆盖中添加 {0}</sys:String>
+  <sys:String x:Key="Str.LaunchBottles">Bottles:在容器设置的 DLL 覆盖中添加 {0}</sys:String>
+  <sys:String x:Key="Str.LaunchOther">其他启动器:将环境变量 WINEDLLOVERRIDES 设为 {0} 后启动游戏</sys:String>
+  <sys:String x:Key="Str.TourLinuxGameBody">点击安装。OptiScaler 会放入游戏文件夹,并在游戏自带的超分辨率中运行。更新和卸载也在同一页面。</sys:String>
+  <sys:String x:Key="Str.TourLinuxTitle">在 Linux 上游玩</sys:String>
+  <sys:String x:Key="Str.TourLinuxBody">为游戏选择 Proton Experimental 或 GE-Proton 11,并启动一次。其余由安装程序设置。如果仍需要启动选项,游戏页面会显示要复制的那一行。</sys:String>
+</ResourceDictionary>

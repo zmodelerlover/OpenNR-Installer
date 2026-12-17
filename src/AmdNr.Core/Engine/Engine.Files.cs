@@ -24,7 +24,8 @@ public static partial class Engine
             try { attributes = File.GetAttributes(walk); }
             catch { continue; } // Does not exist yet: nothing to impersonate.
             Require(!IsLink(attributes.HasFlag(FileAttributes.Directory) ? new DirectoryInfo(walk) : new FileInfo(walk)),
-                $"Reparse path refused: {walk}");
+                Host.Linux ? $"{walk} is a symbolic link, and nothing is written or removed through one. Put the real file or folder there."
+                    : $"Reparse path refused: {walk}");
         }
     }
 
@@ -62,23 +63,26 @@ public static partial class Engine
     /// which is what the filesystem itself does on Windows, so the fold buys nothing.</summary>
     public static string WeaklyCanonical(string p)
     {
-        var full = Path.GetFullPath(Absolute(p));
+        var full = Disk.Real(Path.GetFullPath(Absolute(p)));
         return full.Length > 3 ? full.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar) : full;
     }
+
+    /// <summary>How paths compare: as the disk does.</summary>
+    internal static StringComparison PathCase => Host.Linux ? StringComparison.Ordinal : StringComparison.OrdinalIgnoreCase;
 
     /// <summary>Component-aware containment: C:\game must not contain C:\gameX.</summary>
     public static bool IsInside(string root, string candidate)
     {
         var r = root.TrimEnd(Path.DirectorySeparatorChar);
         return candidate.Length > r.Length
-               && candidate.StartsWith(r, StringComparison.OrdinalIgnoreCase)
+               && candidate.StartsWith(r, PathCase)
                && (candidate[r.Length] == Path.DirectorySeparatorChar
                    || candidate[r.Length] == Path.AltDirectorySeparatorChar);
     }
 
     public static bool SamePath(string a, string b) =>
         string.Equals(a.TrimEnd(Path.DirectorySeparatorChar), b.TrimEnd(Path.DirectorySeparatorChar),
-            StringComparison.OrdinalIgnoreCase);
+            PathCase);
 
     /// <summary>Where the add-on actually goes. ReShade's [INSTALL] BasePath is honoured, but only
     /// when it resolves inside the selected game directory -- Half-Life 2 loads its proxy from bin,
@@ -132,12 +136,25 @@ public static partial class Engine
         }
     }
 
+    /// <summary>Why a folder that does not take writes does not, and what to do about it.</summary>
+    public static string CannotWrite(string dir) => !Host.Linux
+        ? "That folder cannot be written to. It is either read-only or somewhere that needs "
+          + "administrator rights -- run this installer as administrator, or move the game."
+        : Mounts.Of(Disk.Real(dir)) is { ReadOnly: true } mount
+            ? $"{mount.Point} is mounted read-only, so nothing can be installed there."
+              + (mount.Ntfs ? " Linux does that to a Windows disk that was not shut down fully: turn Fast Startup off in Windows, "
+                              + "restart it from there, and mount the disk again." : "")
+            : "That folder cannot be written to: it belongs to another user or is marked read-only. Give your user write "
+              + "permission on it, or move the game to a folder of yours. Do not run this app as root.";
+
     /// <summary>A file that exists but cannot be opened for writing is held by something -- on
     /// Windows that is nearly always the game still running, which is the single most common way
     /// an install fails.</summary>
     public static bool IsLocked(string path)
     {
         if (!File.Exists(path)) return false;
+        // Linux lets an open file be replaced: what matters is a game that has it loaded.
+        if (Host.Linux) return LinuxProcesses.Using([path]).Count > 0;
         try
         {
             // Read-only is a flag on the file, not a program holding it -- an old CD install marks
@@ -157,11 +174,12 @@ public static partial class Engine
     /// letter, threw on a share, and the room checks then said nothing at all.</summary>
     public static ulong? FreeBytes(string dir)
     {
-        if (!OperatingSystem.IsWindows()) return null;
         try
         {
             var folder = Absolute(dir);
             while (!Directory.Exists(folder) && Path.GetDirectoryName(folder) is { } parent) folder = parent;
+            // There DriveInfo takes any folder and asks the disk it is on.
+            if (!OperatingSystem.IsWindows()) return (ulong)new DriveInfo(folder).AvailableFreeSpace;
             return GetDiskFreeSpaceExW(folder.EndsWith('\\') ? folder : folder + '\\', out var available, out _, out _)
                 ? available
                 : null;
@@ -208,7 +226,15 @@ public static partial class Engine
     {
         if (!OperatingSystem.IsWindows())
         {
-            File.Move(from, to, overwrite: true);
+            try
+            {
+                using (var file = new FileStream(from, FileMode.Open, FileAccess.ReadWrite)) file.Flush(flushToDisk: true);
+                File.Move(from, to, overwrite: true);
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            {
+                throw new InstallException($"Manifest commit failed: {e.Message}");
+            }
             return;
         }
         var ok = MoveFileExW(Long(from), Long(to), MoveFileReplaceExisting | MoveFileWriteThrough);
