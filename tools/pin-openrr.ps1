@@ -10,6 +10,7 @@
       OpenNrRrRuntime.dll
       opennr-rr\shaders\*.spv
       opennr-rr\shaders-gfx11\*.spv   (RX 7000 kernels, OpenRR 0.1.6 on; optional)
+      opennr-rr\shaders-radv\*.spv    (RX 9000 on Linux, for Mesa's RADV, OpenRR 0.2.1 on; optional)
       opennr-rr\shaders-aco\*.spv     (the ACO set, OpenRR 0.1.8 on; optional, with what follows)
       opennr-rr\aco\gfx1200\openrr-d3d12-v1\*, opennr-rr\aco\gfx1201\openrr-d3d12-v1\*   (its records)
       opennr-rr\aco\*                 (plain files beside them: the records' grant)
@@ -21,7 +22,8 @@
        deep at most), in ordinal order and with a fixed timestamp, so the same files always make the same archive;
     2. writes releases.optiscaler[<release>].components.openrr (the archive and every file in it);
        with shaders-gfx11\, <Out>\openrr-gfx11-<version>.zip (opennr-rr.shaders-gfx11/x.spv) as the openrr-gfx11 component,
-       which the installers already out there never ask for;
+       which the installers already out there never ask for; with shaders-radv\, the same as openrr-radv-<version>.zip
+       and the openrr-radv component, for Linux alone;
     3. with -Dlssd, checks it is nvngx_dlssd.dll 310.9.1, copies it into <Out> and pins it loose as openrr-dlssd at
        openrr-dlssd/310.9.1/nvngx_dlssd.dll in the dataset;
     4. prints the upload commands. Nothing is uploaded here.
@@ -125,6 +127,12 @@ if (Test-Path -LiteralPath $gfx11) {
     $target.components | Add-Member -NotePropertyName 'openrr-gfx11' -NotePropertyValue (Pack "openrr-gfx11-$Version.zip" (
         Kernels $gfx11 'opennr-rr.shaders-gfx11')) -Force
 }
+# Linux alone: the ACO set's kernels for RADV, which has no offline records
+$radv = Join-Path $From 'opennr-rr\shaders-radv'
+if (Test-Path -LiteralPath $radv) {
+    $target.components | Add-Member -NotePropertyName 'openrr-radv' -NotePropertyValue (Pack "openrr-radv-$Version.zip" (
+        Kernels $radv 'opennr-rr.shaders-radv')) -Force
+}
 
 if ($Dlssd) {
     if (-not (Test-Path -LiteralPath $Dlssd -PathType Leaf)) { Fail "$Dlssd is missing" }
@@ -137,7 +145,7 @@ if ($Dlssd) {
                     sha256 = (Sha256File $Dlssd); url = "$base/openrr-dlssd/$DlssdVersion/nvngx_dlssd.dll" }) }) -Force
 }
 [IO.File]::WriteAllText($Manifest, ($m | ConvertTo-Json -Depth 20), [Text.UTF8Encoding]::new($false))
-Good "$Manifest  (openrr $Version in $Release$(if (Test-Path -LiteralPath $gfx11) { ', openrr-gfx11' })$(if ($Dlssd) { ", openrr-dlssd $DlssdVersion" }))"
+Good "$Manifest  (openrr $Version in $Release$(if (Test-Path -LiteralPath $gfx11) { ', openrr-gfx11' })$(if (Test-Path -LiteralPath $radv) { ', openrr-radv' })$(if ($Dlssd) { ", openrr-dlssd $DlssdVersion" }))"
 
 Write-Host "`nUpload, before payload.json (each needs the owner's go-ahead; nvngx_dlssd.dll is NVIDIA's):" -ForegroundColor Cyan
 foreach ($z in $uploads) {
