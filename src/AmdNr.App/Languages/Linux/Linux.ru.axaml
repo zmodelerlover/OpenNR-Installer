@@ -1,0 +1,22 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Linux only: the launch options card on a game's page (LaunchCard) and the tour's Linux steps. Every
+       Linux.*.axaml has these keys, in this order. -->
+
+  <sys:String x:Key="Str.LaunchDoneTitle">В лаунчере ничего настраивать не нужно</sys:String>
+  <sys:String x:Key="Str.LaunchDoneBody">Игра уже загружает OptiScaler из своей папки. Только если меню OptiScaler (Insert) ни разу не открылось, добавьте и эту строку:</sys:String>
+  <sys:String x:Key="Str.LaunchStepTitle">Остался один шаг: параметры запуска</sys:String>
+  <sys:String x:Key="Str.LaunchStepBody">Без этой строки игра запустится без OptiScaler. Скопируйте её и вставьте в своём лаунчере:</sys:String>
+  <sys:String x:Key="Str.LaunchCopy">Копировать</sys:String>
+  <sys:String x:Key="Str.LaunchCopied">Скопировано</sys:String>
+  <sys:String x:Key="Str.LaunchSteam">Steam: правый клик по игре, Свойства, Общие, и вставьте её в Параметры запуска.</sys:String>
+  <sys:String x:Key="Str.LaunchHeroic">Heroic: в настройках игры, раздел «Дополнительно», добавьте переменную окружения WINEDLLOVERRIDES со значением {0}</sys:String>
+  <sys:String x:Key="Str.LaunchLutris">Lutris: правый клик по игре, Настроить, Параметры раннера, и в переопределениях DLL добавьте {0}</sys:String>
+  <sys:String x:Key="Str.LaunchBottles">Bottles: в настройках бутылки, в переопределениях DLL, добавьте {0}</sys:String>
+  <sys:String x:Key="Str.LaunchOther">Другой лаунчер: запустите игру с переменной окружения WINEDLLOVERRIDES, равной {0}</sys:String>
+  <sys:String x:Key="Str.TourLinuxGameBody">Нажмите «Установить». OptiScaler попадёт в папку игры и будет работать внутри её собственного апскейлера. Обновление и удаление на той же странице.</sys:String>
+  <sys:String x:Key="Str.TourLinuxTitle">Игра на Linux</sys:String>
+  <sys:String x:Key="Str.TourLinuxBody">Выберите для игры Proton Experimental или GE-Proton 11 и запустите её один раз. Остальное настроит установка. Если параметр запуска всё же нужен, страница игры покажет строку для копирования.</sys:String>
+</ResourceDictionary>

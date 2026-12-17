@@ -8,8 +8,8 @@
 //
 //   dotnet run --project tools\uishot -- <output folder>
 //
-// Point AMDNR_HOME at an empty folder first: the library page is filled with a made-up list of
-// games written there, so it never reads -- or writes -- the real one.
+// Point AMDNR_HOME at an empty folder first: the library page is filled with a made-up list of games
+// written there, so it never reads -- or writes -- the real one.
 //
 // The project has to be self-contained like the app it renders, which is why the csproj pins win-x64.
 using Avalonia;
@@ -27,7 +27,6 @@ NrLivePage.GlobalHotkeys = false;
 NrLivePage.ComingSoon = false;
 Directory.CreateDirectory(outDir);
 var failures = 0;
-
 AppBuilder.Configure<App>()
     .UseSkia()
     .WithInterFont()
@@ -399,9 +398,10 @@ if (args.Length > 1 && args[1] == "routes")
 if (args.Length > 2 && args[1] == "options") { OptionsShots.Run(args[2], Until, (w, n) => Save(w, n)); return 0; }
 if (args.Length > 2 && args[1] == "srfg") { SrFgShots.Run(args[2], Until, (w, n) => Save(w, n)); return 0; }
 if (args.Length > 2 && args[1] == "pagetime") { PageTime.Run(outDir, args[2], args.Skip(3)); return 0; }
+if (args.Length > 1 && args[1] == "linux") { LinuxFlow.Run(Check, Until, Click, (w, n) => Save(w, n)); return failures == 0 ? 0 : 1; }
 if (args.Length > 1 && args[1] == "flows")
 {
-    Flows();
+    Flows(); LinuxFlow.Run(Check, Until, Click, (w, n) => Save(w, n));
     Console.WriteLine(failures == 0 ? "every flow did what it says" : $"{failures} flow check(s) failed");
     return failures == 0 ? 0 : 1;
 }

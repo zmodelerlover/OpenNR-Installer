@@ -22,10 +22,10 @@ public partial class GameSheet
     /// <summary>Starts a game, from the sheet or from its tile; says so in the corner when it cannot.</summary>
     internal static void Play(GameCard card, MainWindow shell)
     {
-        var what = card.Entry.Platform == GamePlatform.Steam && card.Entry.AppId is { Length: > 0 } id
+        var what = Host.Linux ? LauncherLink(card) : card.Entry.Platform == GamePlatform.Steam && card.Entry.AppId is { Length: > 0 } id
             ? $"steam://rungameid/{id}"
             : card.Graphics?.Executable;
-        if (what is null || (!what.StartsWith("steam://", StringComparison.Ordinal) && !File.Exists(what)))
+        if (what is null || (!Host.Linux && !what.StartsWith("steam://", StringComparison.Ordinal) && !File.Exists(what)))
         {
             shell.Toast(Ui.Text("Str.PlayFailed"), Level.Warn);
             return;

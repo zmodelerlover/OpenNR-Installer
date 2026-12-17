@@ -1,0 +1,22 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Linux only: the launch options card on a game's page (LaunchCard) and the tour's Linux steps. Every
+       Linux.*.axaml has these keys, in this order. -->
+
+  <sys:String x:Key="Str.LaunchDoneTitle">У лаунчері нічого налаштовувати не треба</sys:String>
+  <sys:String x:Key="Str.LaunchDoneBody">Гра вже завантажує OptiScaler зі своєї теки. Лише якщо меню OptiScaler (Insert) жодного разу не відкрилося, додайте й цей рядок:</sys:String>
+  <sys:String x:Key="Str.LaunchStepTitle">Лишився один крок: параметри запуску</sys:String>
+  <sys:String x:Key="Str.LaunchStepBody">Без цього рядка гра запуститься без OptiScaler. Скопіюйте його та вставте у своєму лаунчері:</sys:String>
+  <sys:String x:Key="Str.LaunchCopy">Копіювати</sys:String>
+  <sys:String x:Key="Str.LaunchCopied">Скопійовано</sys:String>
+  <sys:String x:Key="Str.LaunchSteam">Steam: правий клік на грі, Властивості, Загальні, і вставте його в Параметри запуску.</sys:String>
+  <sys:String x:Key="Str.LaunchHeroic">Heroic: у налаштуваннях гри, розділ «Додатково», додайте змінну середовища WINEDLLOVERRIDES зі значенням {0}</sys:String>
+  <sys:String x:Key="Str.LaunchLutris">Lutris: правий клік на грі, Налаштувати, Параметри раннера, і в перевизначеннях DLL додайте {0}</sys:String>
+  <sys:String x:Key="Str.LaunchBottles">Bottles: у налаштуваннях пляшки, у перевизначеннях DLL, додайте {0}</sys:String>
+  <sys:String x:Key="Str.LaunchOther">Інший лаунчер: запустіть гру зі змінною середовища WINEDLLOVERRIDES, що дорівнює {0}</sys:String>
+  <sys:String x:Key="Str.TourLinuxGameBody">Натисніть «Встановити». OptiScaler потрапить у теку гри й працюватиме всередині її власного апскейлера. Оновлення та видалення на тій самій сторінці.</sys:String>
+  <sys:String x:Key="Str.TourLinuxTitle">Гра на Linux</sys:String>
+  <sys:String x:Key="Str.TourLinuxBody">Виберіть для гри Proton Experimental або GE-Proton 11 і запустіть її один раз. Решту налаштує встановлення. Якщо параметр запуску все ж потрібен, сторінка гри покаже рядок для копіювання.</sys:String>
+</ResourceDictionary>

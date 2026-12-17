@@ -1,0 +1,22 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Linux only: the launch options card on a game's page (LaunchCard) and the tour's Linux steps. Every
+       Linux.*.axaml has these keys, in this order. -->
+
+  <sys:String x:Key="Str.LaunchDoneTitle">Başlatıcıda ayarlanacak bir şey yok</sys:String>
+  <sys:String x:Key="Str.LaunchDoneBody">Oyun OptiScaler'ı zaten kendi klasöründen yüklüyor. Yalnızca OptiScaler menüsü (Insert) hiç açılmıyorsa bu satırı da kullan:</sys:String>
+  <sys:String x:Key="Str.LaunchStepTitle">Bir adım kaldı: başlatma seçenekleri</sys:String>
+  <sys:String x:Key="Str.LaunchStepBody">Bu satır olmadan oyun OptiScaler'sız açılır. Kopyala ve başlatıcına ekle:</sys:String>
+  <sys:String x:Key="Str.LaunchCopy">Kopyala</sys:String>
+  <sys:String x:Key="Str.LaunchCopied">Kopyalandı</sys:String>
+  <sys:String x:Key="Str.LaunchSteam">Steam: oyuna sağ tıkla, Özellikler, Genel, ve Başlatma Seçenekleri'ne yapıştır.</sys:String>
+  <sys:String x:Key="Str.LaunchHeroic">Heroic: oyunun ayarlarında, Gelişmiş bölümünde, WINEDLLOVERRIDES ortam değişkenini {0} değeriyle ekle</sys:String>
+  <sys:String x:Key="Str.LaunchLutris">Lutris: oyuna sağ tıkla, Yapılandır, Çalıştırıcı seçenekleri, ve DLL geçersiz kılmalarına {0} ekle</sys:String>
+  <sys:String x:Key="Str.LaunchBottles">Bottles: şişenin ayarlarında, DLL geçersiz kılmalarına {0} ekle</sys:String>
+  <sys:String x:Key="Str.LaunchOther">Başka bir başlatıcı: oyunu WINEDLLOVERRIDES ortam değişkeni {0} olacak şekilde başlat</sys:String>
+  <sys:String x:Key="Str.TourLinuxGameBody">Yükle'ye bas. OptiScaler oyunun klasörüne girer ve oyunun kendi yükselticisinin içinde çalışır. Güncelleme ve kaldırma aynı sayfadadır.</sys:String>
+  <sys:String x:Key="Str.TourLinuxTitle">Linux'ta oynamak</sys:String>
+  <sys:String x:Key="Str.TourLinuxBody">Oyun için Proton Experimental veya GE-Proton 11'i seç ve oyunu bir kez başlat. Gerisini yükleme ayarlar. Yine de bir başlatma seçeneği gerekirse oyunun sayfası kopyalanacak satırı gösterir.</sys:String>
+</ResourceDictionary>

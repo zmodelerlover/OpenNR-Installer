@@ -33,7 +33,6 @@ public partial class MainWindow : Window
             CoverWidth = (int)Math.Ceiling(LibraryPage.WidestTile * Screens.All.Select(s => s.Scaling).DefaultIfEmpty(1).Max()),
         };
         InitializeComponent();
-        Ui.PlatformNote(PlatformNote);
         LinuxChrome.Apply(this, TitleBar);
         _lastTab = TabGames;
         if (NrLivePage.ComingSoon)
@@ -92,6 +91,7 @@ public partial class MainWindow : Window
 
         var machine = await Session.ReadMachineAsync();
         GameCard.Rdna4 = machine.Rdna4 == true;
+        Work.Machine = (machine.Driver, machine.Gpu == "unknown" ? null : machine.LooksLikeRadeon);
         GameCard.BeforeRdna3 = machine is { LooksLikeRadeon: true, Rdna4: false, Rx7000: false };
         GamesPage.ShowMachine(machine);
         LivePage.ShowMachine(machine);

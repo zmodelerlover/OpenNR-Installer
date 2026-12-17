@@ -165,8 +165,8 @@ public static class InstallLog
             {
                 try
                 {
-                    var info = System.Diagnostics.FileVersionInfo.GetVersionInfo(path);
-                    var product = string.IsNullOrWhiteSpace(info.ProductName) ? info.FileDescription : info.ProductName;
+                    var info = PeVersion.Of(path);
+                    var product = string.IsNullOrWhiteSpace(info.Product) ? info.Description : info.Product;
                     if (!string.IsNullOrWhiteSpace(product)) what = $"  [{product.Trim()} {info.ProductVersion?.Trim()}]";
                 }
                 catch (Exception e) when (e is IOException or UnauthorizedAccessException)

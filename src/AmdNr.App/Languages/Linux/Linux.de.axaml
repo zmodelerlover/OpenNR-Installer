@@ -1,0 +1,22 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Linux only: the launch options card on a game's page (LaunchCard) and the tour's Linux steps. Every
+       Linux.*.axaml has these keys, in this order. -->
+
+  <sys:String x:Key="Str.LaunchDoneTitle">Im Launcher ist nichts einzustellen</sys:String>
+  <sys:String x:Key="Str.LaunchDoneBody">Das Spiel lädt OptiScaler bereits aus seinem Ordner. Nur wenn sich das OptiScaler-Menü (Einfg) nie öffnet, verwende zusätzlich diese Zeile:</sys:String>
+  <sys:String x:Key="Str.LaunchStepTitle">Noch ein Schritt: die Startoptionen</sys:String>
+  <sys:String x:Key="Str.LaunchStepBody">Ohne diese Zeile startet das Spiel ohne OptiScaler. Kopiere sie und trage sie in deinem Launcher ein:</sys:String>
+  <sys:String x:Key="Str.LaunchCopy">Kopieren</sys:String>
+  <sys:String x:Key="Str.LaunchCopied">Kopiert</sys:String>
+  <sys:String x:Key="Str.LaunchSteam">Steam: Rechtsklick auf das Spiel, Eigenschaften, Allgemein, und unter Startoptionen einfügen.</sys:String>
+  <sys:String x:Key="Str.LaunchHeroic">Heroic: in den Spieleinstellungen unter Erweitert die Umgebungsvariable WINEDLLOVERRIDES mit dem Wert {0} hinzufügen</sys:String>
+  <sys:String x:Key="Str.LaunchLutris">Lutris: Rechtsklick auf das Spiel, Konfigurieren, Runner-Optionen, und unter DLL-Überschreibungen {0} hinzufügen</sys:String>
+  <sys:String x:Key="Str.LaunchBottles">Bottles: in den Einstellungen der Flasche unter DLL-Überschreibungen {0} hinzufügen</sys:String>
+  <sys:String x:Key="Str.LaunchOther">Anderer Launcher: das Spiel mit der Umgebungsvariable WINEDLLOVERRIDES und dem Wert {0} starten</sys:String>
+  <sys:String x:Key="Str.TourLinuxGameBody">Klicke auf Installieren. OptiScaler kommt in den Spielordner und läuft im Upscaler des Spiels selbst. Aktualisieren und Deinstallieren sind auf derselben Seite.</sys:String>
+  <sys:String x:Key="Str.TourLinuxTitle">Spielen unter Linux</sys:String>
+  <sys:String x:Key="Str.TourLinuxBody">Wähle Proton Experimental oder GE-Proton 11 für das Spiel und starte es einmal. Die Installation richtet den Rest ein. Wird noch eine Startoption gebraucht, zeigt die Seite des Spiels die Zeile zum Kopieren.</sys:String>
+</ResourceDictionary>

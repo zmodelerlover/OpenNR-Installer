@@ -47,9 +47,10 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Tmds.DBus.Protocol is a Linux-only transitive dependency of Avalonia. It is never loaded on
-         Windows, which is the only platform this ships for. -->
-    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-xrw6-gwf8-vvr9" />
+    <!-- Tmds.DBus.Protocol is a transitive dependency of Avalonia that only Linux loads: the fixed version there,
+         and on Windows, where it is never loaded, the one Avalonia asks for. -->
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-xrw6-gwf8-vvr9" Condition="'$(OpenNrLinux)' != 'true'" />
+    <PackageReference Include="Tmds.DBus.Protocol" Version="0.21.3" Condition="'$(OpenNrLinux)' == 'true'" />
   </ItemGroup>
 
   <ItemGroup>

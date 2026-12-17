@@ -94,7 +94,7 @@ public partial class GameSheet
         if (check != _checks || _card != card || Session.Busy) return;
 
         NoteRuntime(report, wanted, runtime);
-        if (preset.IsOptiScaler() && Work.UnstableOnRdna4(pins.OptiRuntimeVersion, Rdna4) is { } unstable) report.Warn(unstable);
+        if (preset.IsOptiScaler() && !Host.Linux && Work.UnstableOnRdna4(pins.OptiRuntimeVersion, Rdna4) is { } unstable) report.Warn(unstable);
         if (card.Graphics?.Executable is null)
             report.Warn("No game executable was found in this folder, so the files go in its root, where the game may never load them. If the game is still downloading, wait for it and open this page again.");
         ShowEarlier(card, earlier, report);
@@ -183,7 +183,7 @@ public partial class GameSheet
                 // worse answer than a line saying so.
                 report = Failure(ex);
             }
-            if (preset.IsOptiScaler() && Work.UnstableOnRdna4(pins.OptiRuntimeVersion, Rdna4) is { } unstable) report.Warn(unstable);
+            if (preset.IsOptiScaler() && !Host.Linux && Work.UnstableOnRdna4(pins.OptiRuntimeVersion, Rdna4) is { } unstable) report.Warn(unstable);
             Show(report);
             WriteLog(report, $"install {preset.Label()} -> {card.Path}");
             InstallLog.Write("install", card, target, report, Selected(), pins, folder);
@@ -455,6 +455,7 @@ public partial class GameSheet
         // OpenRR's, OpenSR's and OpenFG's RX 7000 kernels only on such a card, OpenSR's RX 6000 ones likewise
         if (!rx7000) picked = picked.Without(PayloadManifest.OpenRrGfx11Component, PayloadManifest.OpenSrGfx11Component, PayloadManifest.OpenFgGfx11Component);
         if (!rx6000) picked = picked.Without(PayloadManifest.OpenSrGfx103Component);
+        if (!Radv) picked = picked.Without(PayloadManifest.RadvComponents);
         // A runtime left out of this game is neither downloaded nor installed; person protection goes with the last of the two.
         if (Skips(_card, LmxxfRuntime)) picked = picked.Without(PayloadManifest.LmxxfComponents);
         // The RX 7000 and RX 6000 networks go nowhere they were not ticked, nor without mochizuki; HexNeural nowhere unticked.

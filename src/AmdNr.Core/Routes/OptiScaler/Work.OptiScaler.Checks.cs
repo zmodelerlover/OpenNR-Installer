@@ -216,7 +216,7 @@ public static partial class Work
                   + "own depth and motion, once that upscaler is switched on in the game's settings. With it off, the "
                   + "network runs on the finished frame instead (NR without upscaling)."
                 : "No DLSS, FSR or XeSS found in the game's files, so OptiScaler runs the network on the finished frame "
-                  + "(NR without upscaling), with danielblnc's runtime. A game that does have one runs it inside that "
+                  + $"(NR without upscaling), with {(Host.Linux ? "mochizuki" : "danielblnc's runtime")}. A game that does have one runs it inside that "
                   + "upscaler as soon as it is switched on.");
             return;
         }

@@ -16,6 +16,12 @@ internal static class Program
     [STAThread]
     public static void Main(string[] args)
     {
+        // Linux, from a terminal: the version an update is tried with, and the self-test.
+        if (!OperatingSystem.IsWindows() && SelfTestRun.Handles(args))
+        {
+            Environment.ExitCode = SelfTestRun.Run(args);
+            return;
+        }
         // One copy per data folder. Two write the same games.json -- the last to save wins, and the
         // other's games are gone -- and the same cache and game folders, each with its own idea of
         // what is busy. Double-clicking twice is all it takes; the second one brings the first to

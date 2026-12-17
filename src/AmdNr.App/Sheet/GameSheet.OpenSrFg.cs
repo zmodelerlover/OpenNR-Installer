@@ -53,6 +53,7 @@ public partial class GameSheet
         .. pins.OpenSr == true ? [PayloadManifest.OpenSrComponent] : Array.Empty<string>(),
         .. pins.OpenSr == true && SrFgRx7000 ? [PayloadManifest.OpenSrGfx11Component] : Array.Empty<string>(),
         .. pins.OpenSr == true && SrFgRx6000 ? [PayloadManifest.OpenSrGfx103Component] : Array.Empty<string>(),
+        .. pins.OpenSr == true && Radv ? [PayloadManifest.OpenSrRadvComponent] : Array.Empty<string>(),
         .. pins.OpenFg == true ? [PayloadManifest.OpenFgComponent] : Array.Empty<string>(),
         .. pins.OpenFg == true && SrFgRx7000 ? [PayloadManifest.OpenFgGfx11Component] : Array.Empty<string>(),
         .. pins.OpenFg == true && Work.OpenFgBringsDlssg(TargetFor(card), pins) ? [PayloadManifest.DlssgComponent] : Array.Empty<string>(),

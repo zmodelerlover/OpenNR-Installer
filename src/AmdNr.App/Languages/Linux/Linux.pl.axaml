@@ -1,0 +1,22 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Linux only: the launch options card on a game's page (LaunchCard) and the tour's Linux steps. Every
+       Linux.*.axaml has these keys, in this order. -->
+
+  <sys:String x:Key="Str.LaunchDoneTitle">Nic do ustawienia w launcherze</sys:String>
+  <sys:String x:Key="Str.LaunchDoneBody">Gra już wczytuje OptiScaler ze swojego folderu. Tylko jeśli menu OptiScalera (Insert) nigdy się nie otwiera, użyj też tej linii:</sys:String>
+  <sys:String x:Key="Str.LaunchStepTitle">Został jeden krok: opcje uruchamiania</sys:String>
+  <sys:String x:Key="Str.LaunchStepBody">Bez tej linii gra uruchomi się bez OptiScalera. Skopiuj ją i wstaw w swoim launcherze:</sys:String>
+  <sys:String x:Key="Str.LaunchCopy">Kopiuj</sys:String>
+  <sys:String x:Key="Str.LaunchCopied">Skopiowano</sys:String>
+  <sys:String x:Key="Str.LaunchSteam">Steam: kliknij grę prawym przyciskiem, Właściwości, Ogólne, i wklej ją w Opcjach uruchamiania.</sys:String>
+  <sys:String x:Key="Str.LaunchHeroic">Heroic: w ustawieniach gry, Zaawansowane, dodaj zmienną środowiskową WINEDLLOVERRIDES z wartością {0}</sys:String>
+  <sys:String x:Key="Str.LaunchLutris">Lutris: kliknij grę prawym przyciskiem, Konfiguruj, Opcje runnera, i w Nadpisaniach DLL dodaj {0}</sys:String>
+  <sys:String x:Key="Str.LaunchBottles">Bottles: w ustawieniach butelki, w Nadpisaniach DLL, dodaj {0}</sys:String>
+  <sys:String x:Key="Str.LaunchOther">Inny launcher: uruchom grę ze zmienną środowiskową WINEDLLOVERRIDES ustawioną na {0}</sys:String>
+  <sys:String x:Key="Str.TourLinuxGameBody">Naciśnij Zainstaluj. OptiScaler trafia do folderu gry i działa wewnątrz jej własnego upscalera. Aktualizacja i odinstalowanie są na tej samej stronie.</sys:String>
+  <sys:String x:Key="Str.TourLinuxTitle">Granie na Linuksie</sys:String>
+  <sys:String x:Key="Str.TourLinuxBody">Wybierz dla gry Proton Experimental lub GE-Proton 11 i uruchom ją raz. Resztę ustawi instalacja. Jeśli nadal potrzebna jest opcja uruchamiania, strona gry pokaże linię do skopiowania.</sys:String>
+</ResourceDictionary>

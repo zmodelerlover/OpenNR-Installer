@@ -30,7 +30,7 @@ public partial class GameSheet
 
     /// <summary>On Linux mochizuki is the only NR runtime that works, so lmxxf and danielblnc are always left out there,
     /// whatever a saved setting says: not offered, not downloaded, not installed.</summary>
-    private static bool LinuxOnlyMochizuki(string runtime) => OperatingSystem.IsLinux() && runtime is LmxxfRuntime or DanielRuntime;
+    private static bool LinuxOnlyMochizuki(string runtime) => Host.Linux && runtime is LmxxfRuntime or DanielRuntime;
 
     /// <summary>The runtime's name, and its download's size at the right edge; screen readers get both.</summary>
     private static void Label(CheckBox box, string name, string size)
@@ -113,7 +113,7 @@ public partial class GameSheet
         var rx6000 = OffersMochizukiRdna2(card);
         var fp16 = rx7000 || rx6000;
         var hexNeural = OffersHexNeural(card);
-        var linux = OperatingSystem.IsLinux();
+        var linux = Host.Linux;
 var offered = new[] { Rdna4 && !linux, Rdna4 && OffersMochizuki(card) || fp16, !linux, hexNeural };
         for (var i = 0; i < offered.Length; i++)
         {
@@ -146,9 +146,9 @@ var offered = new[] { Rdna4 && !linux, Rdna4 && OffersMochizuki(card) || fp16, !
         if (_setting || _card is not { } card || _lmxxfBox is null || _mochizukiBox is null || _danielBox is null
             || _hexNeuralBox is null) return;
         var skipped = new List<string>();
-        if (Rdna4 && !OperatingSystem.IsLinux() && _lmxxfBox.IsChecked != true) skipped.Add(LmxxfRuntime);
+        if (Rdna4 && !Host.Linux && _lmxxfBox.IsChecked != true) skipped.Add(LmxxfRuntime);
         if (Rdna4 && _mochizukiBox.IsChecked != true) skipped.Add(MochizukiRuntime);
-        if (!OperatingSystem.IsLinux() && _danielBox.IsChecked != true) skipped.Add(DanielRuntime);
+        if (!Host.Linux && _danielBox.IsChecked != true) skipped.Add(DanielRuntime);
         card.Entry.SkippedRuntimes = skipped.Count > 0 ? skipped : null;
         if (OffersMochizukiRdna3(card)) card.Entry.MochizukiRdna3 = _mochizukiBox.IsChecked == true;
         if (OffersMochizukiRdna2(card)) card.Entry.MochizukiRdna2 = _mochizukiBox.IsChecked == true;

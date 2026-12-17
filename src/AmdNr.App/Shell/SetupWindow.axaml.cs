@@ -38,7 +38,6 @@ public partial class SetupWindow : Window
     public SetupWindow()
     {
         InitializeComponent();
-        Ui.PlatformNote(PlatformNote);
         LinuxChrome.Apply(this, TitleBar);
         AppMenuCard.IsVisible = AppMenu.Applies && !AppMenu.Installed;
 
@@ -136,7 +135,6 @@ public partial class SetupWindow : Window
         if (code == App.CurrentLanguage) return;
 
         App.ChangeLanguage(code);
-        Ui.PlatformNote(PlatformNote);
         var settings = Settings.Load();
         settings.Language = code;
         settings.Save();

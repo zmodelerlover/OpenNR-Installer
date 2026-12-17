@@ -16,7 +16,7 @@ using AmdNr.Core;
 
 namespace AmdNr.App;
 
-public static class SupportReport
+public static partial class SupportReport
 {
     public static string Folder => Directory.CreateDirectory(Path.Combine(AppPaths.Root, "reports")).FullName;
 
@@ -64,6 +64,7 @@ public static class SupportReport
         var state = GpuService.Read();
         Text(zip, "report.txt", Summary(card, installFolder, payload, state));
         Text(zip, "system.txt", Machine(state));
+        if (Host.Linux) Linux(zip, card, installFolder);
 
         // Every per-action log, newest first, plus the rolling one. These carry the route, who chose
         // it, the detection evidence and the payload hashes.
@@ -292,6 +293,7 @@ public static class SupportReport
         o.AppendLine("What is in here");
         o.AppendLine("  report.txt      this file");
         o.AppendLine("  system.txt      the machine, and whether it can run the add-on at all");
+        if (Host.Linux) o.AppendLine("  linux.txt       the drivers, the disks, the game's launcher and Proton, and the Proton log");
         o.AppendLine("  logs/           one file per install, uninstall or download, plus the rolling log");
         o.AppendLine("  config/         what the app is configured with and what it downloaded");
         o.AppendLine("  game/           the game folder's listing, and what ReShade and the add-on");
@@ -350,8 +352,8 @@ public static class SupportReport
                 {
                     try
                     {
-                        var info = FileVersionInfo.GetVersionInfo(f.FullName);
-                        var product = string.IsNullOrWhiteSpace(info.ProductName) ? info.FileDescription : info.ProductName;
+                        var info = PeVersion.Of(f.FullName);
+                        var product = string.IsNullOrWhiteSpace(info.Product) ? info.Description : info.Product;
                         if (!string.IsNullOrWhiteSpace(product)) what = $"  [{product.Trim()} {info.ProductVersion?.Trim()}]";
                     }
                     catch (Exception e) when (e is IOException or UnauthorizedAccessException)

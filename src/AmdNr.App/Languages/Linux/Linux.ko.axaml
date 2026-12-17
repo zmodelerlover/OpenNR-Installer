@@ -1,0 +1,22 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Linux only: the launch options card on a game's page (LaunchCard) and the tour's Linux steps. Every
+       Linux.*.axaml has these keys, in this order. -->
+
+  <sys:String x:Key="Str.LaunchDoneTitle">런처에서 설정할 것이 없습니다</sys:String>
+  <sys:String x:Key="Str.LaunchDoneBody">게임이 이미 자기 폴더에서 OptiScaler를 불러옵니다. OptiScaler 메뉴(Insert)가 전혀 열리지 않을 때만 이 줄도 사용하세요:</sys:String>
+  <sys:String x:Key="Str.LaunchStepTitle">한 단계 남음: 시작 옵션</sys:String>
+  <sys:String x:Key="Str.LaunchStepBody">이 줄이 없으면 게임이 OptiScaler 없이 시작됩니다. 복사해서 런처에 넣으세요:</sys:String>
+  <sys:String x:Key="Str.LaunchCopy">복사</sys:String>
+  <sys:String x:Key="Str.LaunchCopied">복사됨</sys:String>
+  <sys:String x:Key="Str.LaunchSteam">Steam: 게임을 마우스 오른쪽 버튼으로 클릭하고 속성, 일반에서 시작 옵션에 붙여넣으세요.</sys:String>
+  <sys:String x:Key="Str.LaunchHeroic">Heroic: 게임 설정의 고급에서 환경 변수 WINEDLLOVERRIDES를 값 {0}(으)로 추가하세요</sys:String>
+  <sys:String x:Key="Str.LaunchLutris">Lutris: 게임을 마우스 오른쪽 버튼으로 클릭하고 구성, 러너 옵션의 DLL 재정의에 {0}을(를) 추가하세요</sys:String>
+  <sys:String x:Key="Str.LaunchBottles">Bottles: 보틀 설정의 DLL 재정의에 {0}을(를) 추가하세요</sys:String>
+  <sys:String x:Key="Str.LaunchOther">다른 런처: 환경 변수 WINEDLLOVERRIDES를 {0}(으)로 설정하고 게임을 시작하세요</sys:String>
+  <sys:String x:Key="Str.TourLinuxGameBody">설치를 누르세요. OptiScaler가 게임 폴더에 들어가 게임 자체 업스케일러 안에서 실행됩니다. 업데이트와 제거도 같은 페이지에 있습니다.</sys:String>
+  <sys:String x:Key="Str.TourLinuxTitle">Linux에서 플레이</sys:String>
+  <sys:String x:Key="Str.TourLinuxBody">게임에 Proton Experimental 또는 GE-Proton 11을 선택하고 한 번 실행하세요. 나머지는 설치가 설정합니다. 시작 옵션이 여전히 필요하면 게임 페이지에 복사할 줄이 표시됩니다.</sys:String>
+</ResourceDictionary>

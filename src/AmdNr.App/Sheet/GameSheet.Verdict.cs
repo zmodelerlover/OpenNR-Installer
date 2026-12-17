@@ -20,6 +20,7 @@ public partial class GameSheet
         foreach (var (level, text) in report.Lines)
             _report.Add(new ReportLine(Ui.Glyph(level), text, Ui.LevelBrush(level)));
         ReportScroll.ScrollToHome();
+        if (_card is { } card) ShowLaunch(card);
     }
 
     /// <summary>An unforeseen exception as a report, so every caller can carry on treating the

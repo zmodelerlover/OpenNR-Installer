@@ -49,7 +49,8 @@ public partial class GameSheet
         pins.OpenRr != true ? []
         : [PayloadManifest.OpenRrComponent,
            .. Work.OpenRrNeedsDlssd(TargetFor(card), OptiApi(card)) ? [PayloadManifest.OpenRrDlssdComponent] : Array.Empty<string>(),
-           .. OpenRrRx7000 ? [PayloadManifest.OpenRrGfx11Component] : Array.Empty<string>()];
+           .. OpenRrRx7000 ? [PayloadManifest.OpenRrGfx11Component] : Array.Empty<string>(),
+           .. Radv ? [PayloadManifest.OpenRrRadvComponent] : Array.Empty<string>()];
 
     private void ShowOpenRr()
     {
