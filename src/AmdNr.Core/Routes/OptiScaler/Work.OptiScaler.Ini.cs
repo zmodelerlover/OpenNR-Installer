@@ -65,7 +65,7 @@ public static partial class Work
     /// <summary>On Linux only mochizuki runs and lmxxf and danielblnc are not installed: a kept ini that names another says so.</summary>
     private static void WarnKeptNrOnLinux(string dir, bool iniWritten, Report report)
     {
-        if (!OperatingSystem.IsLinux() || iniWritten || KeptIniNames(dir) is not { } named || named is "off" or MochizukiBackend) return;
+        if (!Host.Linux || iniWritten || KeptIniNames(dir) is not { } named || named is "off" or MochizukiBackend) return;
         report.Warn($"The {OptiScalerIni} kept here names {(named.Length > 0 ? named : "auto")} as the NR runtime, which does not run on Linux "
                     + $"and is not installed: pick mochizuki under NR runtime in OptiScaler's Neural tab, or delete {OptiScalerIni} and install again.");
     }

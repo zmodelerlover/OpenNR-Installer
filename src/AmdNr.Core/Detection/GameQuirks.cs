@@ -35,7 +35,7 @@ public static class GameQuirks
         var name = Path.GetFileName(exe);
         var dir = Path.GetDirectoryName(exe) ?? "";
         return Known.FirstOrDefault(q => string.Equals(q.Executable, name, StringComparison.OrdinalIgnoreCase)
-                                         && (q.Beside is null || File.Exists(Path.Combine(dir, q.Beside))));
+                                         && (q.Beside is null || Disk.HasFile(dir, q.Beside)));
     }
 
     /// <summary>Marks the proxy just installed read-only where the game would delete it. The line to

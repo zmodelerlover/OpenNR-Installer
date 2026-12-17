@@ -56,7 +56,7 @@ public static partial class GraphicsDetector
 
         // Source ships one shaderapi per backend. The Vulkan one is DXVK, which is D3D9 underneath,
         // so every backend this engine offers reaches the network through the same D3D9 route.
-        var vulkan = File.Exists(Path.Combine(folder, "shaderapivk.dll"));
+        var vulkan = Disk.HasFile(folder, "shaderapivk.dll");
         var relative = Path.GetRelativePath(root, renderer);
 
         return new GraphicsDetection(exe, width, GraphicsApi.D3D9, false,
@@ -77,7 +77,7 @@ public static partial class GraphicsDetector
     {
         foreach (var relative in new[] { @"bin\x64\shaderapidx9.dll", @"bin\shaderapidx9.dll" })
         {
-            var path = Path.Combine(root, relative);
+            var path = Disk.At(root, relative);
             if (File.Exists(path)) return path;
         }
         return null;
@@ -130,7 +130,7 @@ public static partial class GraphicsDetector
         var found = new SortedSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var dir in new[] { folder, root }.OfType<string>().Distinct(StringComparer.OrdinalIgnoreCase))
             foreach (var name in Work.UpscalerFiles)
-                if (File.Exists(Path.Combine(dir, name))) found.Add(name);
+                if (Disk.HasFile(dir, name)) found.Add(name);
 
         // One walk per plugin tree, not one per name: this runs for every game when the app opens.
         var names = new HashSet<string>(Work.UpscalerFiles, StringComparer.OrdinalIgnoreCase);
@@ -138,7 +138,7 @@ public static partial class GraphicsDetector
         {
             try
             {
-                foreach (var dll in Directory.EnumerateFiles(plugins, "*.dll", SearchOption.AllDirectories))
+                foreach (var dll in Disk.Files(plugins, "*.dll", SearchOption.AllDirectories))
                     if (names.Contains(Path.GetFileName(dll))) found.Add(Path.GetFileName(dll).ToLowerInvariant());
             }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException)
@@ -180,7 +180,7 @@ public static partial class GraphicsDetector
             var seen = 0;
             try
             {
-                foreach (var dll in Directory.EnumerateFiles(dir, "*.dll", new EnumerationOptions
+                foreach (var dll in Disk.Files(dir, "*.dll", new EnumerationOptions
                          {
                              RecurseSubdirectories = true, MaxRecursionDepth = 4, IgnoreInaccessible = true,
                          }))
@@ -257,9 +257,9 @@ public static partial class GraphicsDetector
             || bin.Parent is not { } project)
             yield break;
 
-        var candidates = new List<string> { Path.Combine(project.FullName, "Plugins") };
-        if (project.Parent is { } gameRoot) candidates.Add(Path.Combine(gameRoot.FullName, "Engine", "Plugins"));
-        if (root is not null) candidates.Add(Path.Combine(root, "Engine", "Plugins"));
+        var candidates = new List<string> { Disk.At(project.FullName, "Plugins") };
+        if (project.Parent is { } gameRoot) candidates.Add(Disk.At(gameRoot.FullName, @"Engine\Plugins"));
+        if (root is not null) candidates.Add(Disk.At(root, @"Engine\Plugins"));
         foreach (var dir in candidates.Distinct(StringComparer.OrdinalIgnoreCase))
             if (Directory.Exists(dir)) yield return dir;
     }
@@ -305,7 +305,7 @@ public static partial class GraphicsDetector
         // 5.x, which is the honest answer when nothing more specific is linked.
         if (IsUnity(exe) && fromExe is null or { Api: GraphicsApi.OpenGL })
         {
-            var player = Path.Combine(folder, "UnityPlayer.dll");
+            var player = Disk.At(folder, "UnityPlayer.dll");
             var fromPlayer = File.Exists(player) ? Decide(PeImports.Read(player)) : null;
             if (fromPlayer is { Api: not GraphicsApi.OpenGL })
                 return new GraphicsDetection(exe, width, fromPlayer.Api, false,
@@ -341,7 +341,7 @@ public static partial class GraphicsDetector
         // 2. The engine module beside it.
         foreach (var module in EngineModules)
         {
-            var path = Path.Combine(folder, module);
+            var path = Disk.At(folder, module);
             if (!File.Exists(path)) continue;
             if (Decide(PeImports.Read(path)) is { } fromEngine)
                 return new GraphicsDetection(exe, width, fromEngine.Api, fromEngine.Both,
@@ -356,7 +356,7 @@ public static partial class GraphicsDetector
         //    render anything. Weakest signal, so it is last.
         try
         {
-            foreach (var dll in Directory.EnumerateFiles(folder, "*.dll"))
+            foreach (var dll in Disk.Files(folder, "*.dll"))
             {
                 var name = Path.GetFileName(dll).ToLowerInvariant();
                 if (NotTheRenderer.Any(name.StartsWith)) continue;
@@ -447,7 +447,7 @@ public static partial class GraphicsDetector
     private static string? OnlyD3D12Loads(string root, string exeFolder)
     {
         bool Any(params string[] relative) =>
-            relative.Any(r => File.Exists(Path.Combine(exeFolder, r)) || File.Exists(Path.Combine(root, r)));
+            relative.Any(r => Disk.HasFile(exeFolder, r) || Disk.HasFile(root, r));
         if (Any(@"D3D12\D3D12Core.dll", "D3D12Core.dll")) return "the D3D12 Agility SDK (D3D12Core.dll)";
         if (Any("dstorage.dll", "dstoragecore.dll")) return "DirectStorage (dstorage.dll)";
         return null;
@@ -456,7 +456,7 @@ public static partial class GraphicsDetector
     private static Decision? Fingerprint(string root, string exeFolder)
     {
         bool Any(params string[] relative) =>
-            relative.Any(r => File.Exists(Path.Combine(exeFolder, r)) || File.Exists(Path.Combine(root, r)));
+            relative.Any(r => Disk.HasFile(exeFolder, r) || Disk.HasFile(root, r));
 
         if (Any(@"D3D12\D3D12Core.dll", "D3D12Core.dll"))
             return new Decision(GraphicsApi.D3D12, false, "ships the D3D12 Agility SDK (D3D12Core.dll).");

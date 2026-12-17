@@ -120,6 +120,7 @@ public static partial class Engine
                 }
             }
             got = Convert.ToHexStringLower(sha.GetHashAndReset());
+            Disk.CopyMode(from, to);
         }
         finally
         {

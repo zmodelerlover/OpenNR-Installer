@@ -25,7 +25,7 @@ public static partial class Work
             return;
         }
 
-        var existing = Path.Combine(dir, proxyName);
+        var existing = Disk.At(dir, proxyName);
         if (!File.Exists(existing) || m?.Entries.Any(e => e.Name == proxyName && e.Owned) == true) return;
 
         var (isReShade, product, version) = Identify(existing);
@@ -185,11 +185,11 @@ public static partial class Work
     /// launch. The Last of Us Part I with sl.common.dll renamed to sl.common.bak.dll (2026-10-12).</summary>
     internal static void CheckRenamedStreamline(string dir, Report report)
     {
-        if (!File.Exists(Path.Combine(dir, "sl.interposer.dll"))) return;
+        if (!Disk.HasFile(dir, "sl.interposer.dll")) return;
         string[] renamed;
         try
         {
-            renamed = Directory.EnumerateFiles(dir, "sl.*.dll")
+            renamed = Disk.Files(dir, "sl.*.dll")
                 .Select(Path.GetFileName)
                 .OfType<string>()
                 .Where(n => n.Count(c => c == '.') > 2)

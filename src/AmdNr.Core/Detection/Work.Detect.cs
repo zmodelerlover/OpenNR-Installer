@@ -35,7 +35,7 @@ public static partial class Work
         var x64 = new List<string>();
         try
         {
-            foreach (var p in Directory.EnumerateFiles(path, "*.exe"))
+            foreach (var p in Disk.Files(path, "*.exe"))
             {
                 // Our own 64-bit host, beside a 32-bit game on the bridge route: not the game's width.
                 if (string.Equals(Path.GetFileName(p), Host64Name, StringComparison.OrdinalIgnoreCase)) continue;

@@ -8,10 +8,6 @@ namespace AmdNr.Core;
 
 public static partial class Transaction
 {
-    /// <summary>Why nothing is written into a game outside Windows: the Linux build only shows the app for now.</summary>
-    public const string NotOnThisSystem =
-        "Installing into games is only supported on Windows for now. This build shows the app; nothing was changed.";
-
     /// <summary>Everything about the folder that would make the transaction fail halfway, checked
     /// before the journal is written so a refusal costs nothing and says why.
     ///
@@ -21,11 +17,8 @@ public static partial class Transaction
     /// inside a copy.</summary>
     public static void Guard(string dir, SortedDictionary<string, Blob> desired, IEnumerable<string>? displace = null)
     {
-        Engine.Require(OperatingSystem.IsWindows(), NotOnThisSystem);
         Engine.Require(Directory.Exists(dir), $"{dir} is not a folder.");
-        Engine.Require(Engine.FolderIsWritable(dir),
-            "That folder cannot be written to. It is either read-only or somewhere that needs "
-            + "administrator rights -- run this installer as administrator, or move the game.");
+        Engine.Require(Engine.FolderIsWritable(dir), Engine.CannotWrite(dir));
 
         var held = desired.Keys.Concat(displace ?? []).Where(n => Engine.IsLocked(Path.Combine(dir, n))).ToList();
         if (held.Count > 0) throw new InstallException(Engine.OpenElsewhere(dir, held));
@@ -50,6 +43,21 @@ public static partial class Transaction
                 $"Not enough room: {available / 1_048_576} MB free, and this needs {need / 1_048_576} MB "
                 + "including the backup of what it replaces.");
         }
+    }
+
+    /// <summary>Linux: the game's own DLLs under a name this install writes in another case (DXGI.dll beside our dxgi.dll).
+    /// They go to the backup and come back under the name they had, like anything else that is displaced.</summary>
+    private static IEnumerable<string> OtherCase(string dir, IEnumerable<string> names)
+    {
+        try
+        {
+            var here = Directory.EnumerateFiles(dir).Select(f => Path.GetFileName(f)).ToHashSet(StringComparer.Ordinal);
+            // On a disk that does not tell them apart (exFAT, a casefolded folder) the two names are one file, and the
+            // write itself backs it up.
+            var apart = names.Where(n => !n.Contains('/') && (here.Contains(n) || !File.Exists(Path.Combine(dir, n))));
+            return Disk.OtherSpellings(here, apart).Where(Engine.IsPlainDll).ToList();
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return []; }
     }
 
     private sealed class Change
@@ -103,6 +111,8 @@ public static partial class Transaction
         IEnumerable<string>? displace = null, string? reShade = null, string? manifestName = null,
         IEnumerable<string>? created = null)
     {
+        dir = Disk.Real(dir);
+        if (Host.Linux) displace = [.. displace ?? [], .. OtherCase(dir, desired.Keys)];
         Guard(dir, desired, displace);
         if (manifestName is null) MigrateLegacyManifest(dir, route);
         var manifestPath = Path.Combine(dir, manifestName ?? route.ManifestFileName());

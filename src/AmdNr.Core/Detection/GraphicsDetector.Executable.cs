@@ -46,8 +46,8 @@ public static partial class GraphicsDetector
     /// it; the stub imports no renderer at all.</summary>
     internal static IEnumerable<string> CandidateFolders(string root)
     {
-        yield return Path.Combine(root, "Phoenix", "Binaries", "Win64");
-        yield return Path.Combine(root, "Binaries", "Win64");
+        yield return Disk.At(root, @"Phoenix\Binaries\Win64");
+        yield return Disk.At(root, @"Binaries\Win64");
 
         IEnumerable<string> children;
         try { children = Directory.EnumerateDirectories(root).ToList(); }
@@ -55,8 +55,8 @@ public static partial class GraphicsDetector
 
         foreach (var child in children)
         {
-            yield return Path.Combine(child, "Binaries", "Win64");
-            yield return Path.Combine(child, "Binaries", "Win32");
+            yield return Disk.At(child, @"Binaries\Win64");
+            yield return Disk.At(child, @"Binaries\Win32");
         }
 
         yield return root;
@@ -65,7 +65,7 @@ public static partial class GraphicsDetector
         // upscalers, beside its DX11 one in bin\x64; the root holds only REDprelauncher.exe.
         foreach (var sub in new[] { "bin", @"bin\x64_dx12", @"bin\x64", @"bin\win64", @"bin\win_x64", @"game\bin\win64", "x64",
                                     "Bin64", "Game", "bin_x64", "Binaries" })
-            yield return Path.Combine(root, sub);
+            yield return Disk.At(root, sub);
         foreach (var child in children) yield return child;
     }
 
@@ -100,7 +100,7 @@ public static partial class GraphicsDetector
             if (Engine.MachineOfFile(exe) == Engine.MachineX86 && SixtyFourTwin(root, hints) is { } real)
                 return real;
             if (LauncherOf.TryGetValue(Path.GetFileName(exe), out var started)
-                && Path.Combine(Path.GetDirectoryName(exe)!, started) is var game && File.Exists(game))
+                && Disk.At(Path.GetDirectoryName(exe)!, started) is var game && File.Exists(game))
                 return game;
             return exe;
         }
@@ -109,7 +109,7 @@ public static partial class GraphicsDetector
         // largest in the root: a wrong pick here is still overridable, an empty answer is not.
         try
         {
-            return Directory.EnumerateFiles(root, "*.exe")
+            return Disk.Files(root, "*.exe")
                 .Where(e => !IsOurs(e) && Engine.MachineOfFile(e) is not null)
                 .OrderByDescending(e => Engine.SizeOf(e) ?? 0)
                 .FirstOrDefault();
@@ -150,7 +150,7 @@ public static partial class GraphicsDetector
             return folders
                 .SelectMany(f =>
                 {
-                    try { return Directory.EnumerateFiles(f, "*.exe").ToList(); }
+                    try { return Disk.Files(f, "*.exe").ToList(); }
                     catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return []; }
                 })
                 .Where(LooksLikeTheGame)
@@ -177,7 +177,7 @@ public static partial class GraphicsDetector
         List<string> exes;
         try
         {
-            exes = Directory.EnumerateFiles(folder, "*.exe")
+            exes = Disk.Files(folder, "*.exe")
                 .Where(LooksLikeTheGame)
                 .Where(e => Engine.MachineOfFile(e) is not null)
                 .ToList();
@@ -212,20 +212,20 @@ public static partial class GraphicsDetector
         var root = Path.GetDirectoryName(exe)!;
         try
         {
-            var config = Path.Combine(root, "MicrosoftGame.Config");
+            var config = Disk.At(root, "MicrosoftGame.Config");
             if (File.Exists(config))
             {
                 var named = System.Xml.Linq.XDocument.Load(config).Descendants()
                     .Where(e => e.Name.LocalName == "Executable")
                     .Select(e => e.Attribute("Name")?.Value)
                     .OfType<string>()
-                    .Select(n => Path.Combine(root, n))
+                    .Select(n => Disk.At(root, n))
                     .FirstOrDefault(p => File.Exists(p) && LooksLikeTheGame(p) && Engine.MachineOfFile(p) is not null);
                 if (named is not null) return named;
             }
 
             var hints = Hints(root, gameName);
-            return Directory.EnumerateFiles(root, "*.exe", new EnumerationOptions { RecurseSubdirectories = true, MaxRecursionDepth = 3 })
+            return Disk.Files(root, "*.exe", new EnumerationOptions { RecurseSubdirectories = true, MaxRecursionDepth = 3 })
                 .Where(p => !string.Equals(Path.GetDirectoryName(p), root, StringComparison.OrdinalIgnoreCase))
                 .Where(p => LooksLikeTheGame(p) && Engine.MachineOfFile(p) is not null)
                 .OrderByDescending(p => Similarity(Path.GetFileNameWithoutExtension(p), hints))
@@ -256,7 +256,7 @@ public static partial class GraphicsDetector
     {
         foreach (var sub in WideFolders)
         {
-            if (PickIn(Path.Combine(root, sub), hints) is not { } found) continue;
+            if (PickIn(Disk.At(root, sub), hints) is not { } found) continue;
             if (Engine.MachineOfFile(found) == Engine.MachineX64
                 && Similarity(Path.GetFileNameWithoutExtension(found), hints) > 0)
                 return found;
@@ -269,13 +269,13 @@ public static partial class GraphicsDetector
     /// using D3D11 for video or UI interop on top of a D3D12 renderer.</summary>
     internal static bool IsUnreal(string root, string exe) =>
         exe.EndsWith("-Shipping.exe", StringComparison.OrdinalIgnoreCase)
-        || Directory.Exists(Path.Combine(root, "Engine", "Binaries"))
-        || Directory.Exists(Path.Combine(root, "Engine", "Content"));
+        || Directory.Exists(Disk.At(root, @"Engine\Binaries"))
+        || Directory.Exists(Disk.At(root, @"Engine\Content"));
 
     /// <summary>A Unity player keeps its data in &lt;exe name&gt;_Data beside it.</summary>
     internal static bool IsUnity(string exe) =>
-        Directory.Exists(Path.Combine(Path.GetDirectoryName(exe)!, Path.GetFileNameWithoutExtension(exe) + "_Data"))
-        || File.Exists(Path.Combine(Path.GetDirectoryName(exe)!, "UnityPlayer.dll"));
+        Directory.Exists(Disk.At(Path.GetDirectoryName(exe)!, Path.GetFileNameWithoutExtension(exe) + "_Data"))
+        || Disk.HasFile(Path.GetDirectoryName(exe)!, "UnityPlayer.dll");
 
     private static readonly Dictionary<string, string> Roman = new(StringComparer.OrdinalIgnoreCase)
     {
