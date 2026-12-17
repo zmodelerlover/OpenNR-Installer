@@ -22,6 +22,13 @@ using AmdNr.Core;
 using static Seed;
 
 var outDir = args.Length > 0 ? args[0] : ".";
+if (Environment.GetEnvironmentVariable("AMDNR_HOME") is not { Length: > 0 } ownHome
+    || !Path.GetFullPath(ownHome).StartsWith(Path.GetFullPath(Path.GetTempPath()), StringComparison.OrdinalIgnoreCase))
+{
+    Console.Error.WriteLine("AMDNR_HOME has to be a folder under the temp folder: this writes a home and installs into games of its own.");
+    return 2;
+}
+GameScanner.ThisMachine = false;   // what is clicked here never sees this PC's games
 MainWindow.WhatsNewOnUpdate = MainWindow.TourOnFirstRun = false;
 NrLivePage.GlobalHotkeys = false;
 NrLivePage.ComingSoon = false;

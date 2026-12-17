@@ -45,10 +45,15 @@ public static partial class GameScanner
     private static bool IsExcluded(string path) =>
         Excluded.Any(e => path.Contains(e, StringComparison.OrdinalIgnoreCase));
 
+    /// <summary>False where a window is clicked by a test (tools\uishot): no scan finds this PC's games then, so no
+    /// Install or Uninstall of the test can land in one. The Linux rules have a home of their own (Host.UseLinux).</summary>
+    public static bool ThisMachine { get; set; } = true;
+
     /// <summary>Every source, in parallel, deduplicated by folder. One failing source cannot stop
     /// the others -- a launcher that is not installed simply has nothing to read.</summary>
     public static IReadOnlyList<ScannedGame> ScanAll()
     {
+        if (!ThisMachine && !Host.Linux) return [];
         var sources = Host.Linux
             ? new Func<IEnumerable<ScannedGame>>[] { () => LinuxGames.All().Select(g => g.Game) }
             : [() => Steam(), Epic, Gog, Ea, Ubisoft, BattleNet, Xbox, FiveM];
