@@ -1,6 +1,6 @@
 # OpenNR Installer
 
-A Windows app that sets up OpenNR, NVIDIA's DLSS 5 neural rendering (NR) and DLSS Ray Reconstruction on AMD Radeon
+An app for Windows and Linux that sets up OpenNR, NVIDIA's DLSS 5 neural rendering (NR) and DLSS Ray Reconstruction on AMD Radeon
 cards, in your games. It finds your games, works out which renderer each one uses, downloads and checks every file,
 installs it, and takes it all back out again.
 
@@ -13,6 +13,24 @@ Ko-fi: <https://ko-fi.com/T6T213OVFE>
 Get `OpenNR-Installer.exe` from [Releases](https://github.com/zmodelerlover/OpenNR-Installer/releases). It's one file
 and needs nothing else installed. Releases also carry the same exe as `AMD-NR-ReShade-Installer.exe`, the old name,
 so older copies can still update themselves, and a `.7z` with the exe and its lists.
+
+On Linux get `OpenNR-Installer-linux.tar.gz`: unpack it and run `./OpenNR-Installer`. The bare
+`OpenNR-Installer-linux-x64` on the same page is what the app updates itself from.
+
+## Linux
+
+Games run through Proton on Mesa's RADV driver. The app installs the OptiScaler route there, with OpenRR, OpenSR,
+OpenFG and the mochizuki runtime; ReShade, danielblnc and lmxxf are Windows only.
+
+- It finds the games of Steam (native, Flatpak and Snap, every library), Heroic (Epic, GOG, Amazon and your own), Lutris
+  and Bottles, and takes any folder by hand.
+- Nothing to paste in the launch options: an install sets the game's own Proton prefix, for its executable only, and an
+  uninstall takes that back. Where it cannot, the game's page shows the line and where it goes.
+- Use Proton Experimental or GE-Proton 11, and start the game once before installing. The check says when the game's Proton,
+  Mesa or the Vulkan driver is not enough.
+- `./OpenNR-Installer --self-test` tests installing on a game it makes itself in a temporary folder and writes a report.
+
+Only RX 9000 cards have been tested on Linux.
 
 ## Supported GPUs
 
