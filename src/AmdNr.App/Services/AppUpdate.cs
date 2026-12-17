@@ -117,6 +117,7 @@ public static class AppUpdate
         Engine.Require(AppUpdater.VerifySums(sumsBytes, signature),
             "The update's SHA256SUMS.txt is not signed by the key this app trusts. Nothing was downloaded.");
         var sums = System.Text.Encoding.UTF8.GetString(sumsBytes);
+        var staged = AppUpdater.Staged(Environment.ProcessPath ?? throw new InstallException("Cannot tell which file this app is running from."));
 
         // The client's timeout ends at the headers, so a body that goes quiet is ended by this, re-armed
         // by every read -- the same minute the payload downloads get. Without it the button sat at
@@ -151,7 +152,6 @@ public static class AppUpdate
             "The update downloaded, but it does not match the SHA-256 the release publishes. "
             + "Nothing was replaced.");
 
-        var staged = Path.Combine(AppPaths.Root, "update.exe");
         await File.WriteAllBytesAsync(staged, bytes, cancel);
         if (!OperatingSystem.IsWindows()) File.SetUnixFileMode(staged, (UnixFileMode)0b111_101_101); // 0755
         return staged;
@@ -164,8 +164,9 @@ public static class AppUpdate
     {
         var current = Environment.ProcessPath
                       ?? throw new InstallException("Cannot tell which file this app is running from.");
+        if (!OperatingSystem.IsWindows()) AppUpdater.CheckRuns(staged);
         var parked = AppUpdater.Swap(current, staged);
-        try { Process.Start(new ProcessStartInfo(current, Program.AfterUpdate) { UseShellExecute = true }); }
+        try { Process.Start(new ProcessStartInfo(current, Program.AfterUpdate) { UseShellExecute = OperatingSystem.IsWindows() }); }
         catch (Exception e) when (e is System.ComponentModel.Win32Exception or FileNotFoundException
                                       or InvalidOperationException)
         {

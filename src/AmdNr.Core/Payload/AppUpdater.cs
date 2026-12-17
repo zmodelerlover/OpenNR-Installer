@@ -67,6 +67,33 @@ public static class AppUpdater
         return found;
     }
 
+    /// <summary>Where a download waits for the swap: on Linux beside the app, so the swap is a rename on one disk and
+    /// never half a copy, and a folder this user cannot write to (/usr, /opt, a package) is known before downloading.</summary>
+    public static string Staged(string current)
+    {
+        if (!Host.Linux) return Path.Combine(AppPaths.Root, "update.exe");
+        Engine.Require(Engine.FolderIsWritable(Path.GetDirectoryName(current)!),
+            $"{current} is in a folder this user cannot write to, so the app cannot replace itself. Update it the way it was installed, or download it again.");
+        return current + ".new";
+    }
+
+    /// <summary>Linux: the new file is run once, with --version, before it takes the place of one that works. One that does
+    /// not start here (a library this system lacks, a noexec disk) is deleted and the app stays as it is.</summary>
+    public static void CheckRuns(string staged)
+    {
+        try
+        {
+            using var p = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(staged, "--version")
+                { RedirectStandardOutput = true, RedirectStandardError = true })!;
+            var said = p.StandardOutput.ReadToEndAsync();
+            if (!p.WaitForExit(30_000)) p.Kill();
+            else if (p.ExitCode == 0 && said.Result.Contains("OpenNR", StringComparison.Ordinal)) return;
+        }
+        catch (Exception e) when (e is System.ComponentModel.Win32Exception or InvalidOperationException) { }
+        TryDelete(staged);
+        throw new InstallException("The update downloaded and checked out, but it does not start on this system. Nothing was replaced.");
+    }
+
     /// <summary>Puts <paramref name="staged"/> where <paramref name="current"/> is and returns the
     /// path the outgoing one was parked at, so the caller can say so. Throws rather than half-doing
     /// it: if the new file cannot be put in place the old one is moved back, because an app that
