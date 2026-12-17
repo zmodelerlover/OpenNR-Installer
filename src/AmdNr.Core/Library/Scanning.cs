@@ -49,10 +49,9 @@ public static partial class GameScanner
     /// the others -- a launcher that is not installed simply has nothing to read.</summary>
     public static IReadOnlyList<ScannedGame> ScanAll()
     {
-        var sources = new Func<IEnumerable<ScannedGame>>[]
-        {
-            () => Steam(), Epic, Gog, Ea, Ubisoft, BattleNet, Xbox, FiveM,
-        };
+        var sources = Host.Linux
+            ? new Func<IEnumerable<ScannedGame>>[] { () => LinuxGames.All().Select(g => g.Game) }
+            : [() => Steam(), Epic, Gog, Ea, Ubisoft, BattleNet, Xbox, FiveM];
 
         var found = new List<ScannedGame>();
         Parallel.ForEach(sources, source =>
@@ -71,7 +70,7 @@ public static partial class GameScanner
 
         return found
             .Where(g => !IsExcluded(g.InstallPath) && HasContent(g.InstallPath))
-            .GroupBy(g => Engine.WeaklyCanonical(g.InstallPath), StringComparer.OrdinalIgnoreCase)
+            .GroupBy(g => Engine.WeaklyCanonical(g.InstallPath), StringComparer.FromComparison(Engine.PathCase))
             .Select(group => group.First())
             .OrderBy(g => g.Name, StringComparer.CurrentCultureIgnoreCase)
             .ToList();
@@ -102,13 +101,7 @@ public static partial class GameScanner
     /// 32-bit application and that is where it writes.</summary>
     public static string? SteamPath()
     {
-        // Linux: the usual symlink first, then where Steam itself installs. Its libraryfolders.vdf has the same shape.
-        if (!OperatingSystem.IsWindows())
-        {
-            var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
-            return new[] { Path.Combine(home, ".steam", "steam"), Path.Combine(home, ".local", "share", "Steam") }
-                .FirstOrDefault(p => Directory.Exists(Path.Combine(p, "steamapps")));
-        }
+        if (Host.Linux) return LinuxGames.SteamRoots().FirstOrDefault(); // and the others: LinuxGames.cs
         try
         {
             using var machine = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry32);
@@ -409,7 +402,7 @@ public static partial class GameScanner
 
             foreach (var child in children)
             {
-                if (IsExcluded(child) || !HasContent(child)) continue;
+                if (IsExcluded(child) || !HasContent(child) || Host.Linux && Engine.IsLink(new DirectoryInfo(child))) continue;
 
                 // Only an executable that looks like a game makes its folder one. The detection's
                 // last resort takes the largest executable of any kind, which is right for a game it
