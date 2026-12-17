@@ -5,6 +5,17 @@ using AmdNr.Core;
 
 internal static class Seed
 {
+    /// <summary>Before anything else: a home of its own under the temp folder, and no scan that finds this PC's games, so
+    /// an Install or Uninstall clicked here never lands in one.</summary>
+    public static bool OwnHome()
+    {
+        GameScanner.ThisMachine = false;
+        if (Environment.GetEnvironmentVariable("AMDNR_HOME") is { Length: > 0 } home
+            && Path.GetFullPath(home).StartsWith(Path.GetFullPath(Path.GetTempPath()), StringComparison.OrdinalIgnoreCase)) return true;
+        Console.Error.WriteLine("AMDNR_HOME has to be a folder under the temp folder: this writes a home and installs into games of its own.");
+        return false;
+    }
+
     // The smallest file that reads as a 64-bit executable: MZ, the PE signature, AMD64, PE32+.
     public static byte[] Pe64()
     {

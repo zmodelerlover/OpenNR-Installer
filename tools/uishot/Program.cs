@@ -10,7 +10,6 @@
 //
 // Point AMDNR_HOME at an empty folder first: the library page is filled with a made-up list of games
 // written there, so it never reads -- or writes -- the real one.
-//
 // The project has to be self-contained like the app it renders, which is why the csproj pins win-x64.
 using Avalonia;
 using Avalonia.Controls;
@@ -22,13 +21,7 @@ using AmdNr.Core;
 using static Seed;
 
 var outDir = args.Length > 0 ? args[0] : ".";
-if (Environment.GetEnvironmentVariable("AMDNR_HOME") is not { Length: > 0 } ownHome
-    || !Path.GetFullPath(ownHome).StartsWith(Path.GetFullPath(Path.GetTempPath()), StringComparison.OrdinalIgnoreCase))
-{
-    Console.Error.WriteLine("AMDNR_HOME has to be a folder under the temp folder: this writes a home and installs into games of its own.");
-    return 2;
-}
-GameScanner.ThisMachine = false;   // what is clicked here never sees this PC's games
+if (!OwnHome()) return 2;
 MainWindow.WhatsNewOnUpdate = MainWindow.TourOnFirstRun = false;
 NrLivePage.GlobalHotkeys = false;
 NrLivePage.ComingSoon = false;
