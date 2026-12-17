@@ -29,6 +29,13 @@ public partial class SetupWindow : Window
     private bool _settingLanguage;
     private bool _scanned;
 
+    /// <summary>What can be downloaded ahead is the ReShade route's, which Linux does not have: its wizard goes from the
+    /// machine to the games, and each game fetches what it needs.</summary>
+    private static bool NoFiles => Host.Linux;
+
+    /// <summary>The step as the person counts it.</summary>
+    private static int Shown(int step) => NoFiles && step > StepFiles ? step - 1 : step;
+
     private const int StepLanguage = 0, StepData = 1, StepMachine = 2, StepFiles = 3, StepGames = 4, StepCount = 5;
 
     /// <summary>True once the person reached the end. The caller only opens the main window on that,
@@ -66,7 +73,7 @@ public partial class SetupWindow : Window
         PageFiles.IsVisible = step == StepFiles;
         PageGames.IsVisible = step == StepGames;
 
-        StepOf.Text = string.Format(Text("Str.SetupStepOf"), step + 1, StepCount);
+        StepOf.Text = string.Format(Text("Str.SetupStepOf"), Shown(step) + 1, Shown(StepCount));
         BackButton.IsVisible = step > StepLanguage;
         // Only the two steps that do work are skippable; there is nothing to skip past on the others.
         SkipButton.IsVisible = step is StepFiles or StepGames;
@@ -74,8 +81,9 @@ public partial class SetupWindow : Window
 
         for (var i = 0; i < Pips.Children.Count; i++)
         {
-            Pips.Children[i].Classes.Set("done", i < step);
-            Pips.Children[i].Classes.Set("here", i == step);
+            Pips.Children[i].IsVisible = i < Shown(StepCount);
+            Pips.Children[i].Classes.Set("done", i < Shown(step));
+            Pips.Children[i].Classes.Set("here", i == Shown(step));
         }
 
         // Each step reads its own state when it is reached, not on construction: the machine can be
@@ -88,7 +96,7 @@ public partial class SetupWindow : Window
     private void OnBack(object? sender, RoutedEventArgs e)
     {
         if (_busy || _step == StepLanguage) return;
-        ShowStep(_step - 1);
+        ShowStep(NoFiles && _step - 1 == StepFiles ? StepMachine : _step - 1);
     }
 
     private void OnNext(object? sender, RoutedEventArgs e)
@@ -96,7 +104,7 @@ public partial class SetupWindow : Window
         if (_busy) return;
         if (_step < StepGames)
         {
-            ShowStep(_step + 1);
+            ShowStep(NoFiles && _step + 1 == StepFiles ? StepGames : _step + 1);
             return;
         }
 

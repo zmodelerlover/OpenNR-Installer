@@ -40,6 +40,24 @@ internal static class LinuxFlow
         LinuxProcesses.Forget();
         GameStore.Save([]);
 
+        // The wizard has no files step there: nothing to fetch ahead.
+        var setup = new SetupWindow { Width = 820, Height = 900 };
+        setup.Show();
+        var steps = 1;
+        for (; !setup.FindControl<Control>("PageGames")!.IsVisible && steps < 6; steps++)
+        {
+            click(setup.FindControl<Button>("NextButton")!);
+            until(() => false, 1);
+            if (setup.FindControl<Control>("PageMachine")!.IsVisible) save(setup, "linux-0-machine");
+            check(!setup.FindControl<Control>("PageFiles")!.IsVisible, $"Linux: the wizard's step {steps + 1} is not the files");
+        }
+        check(steps == 4, $"Linux: the wizard has four steps ({steps})");
+        save(setup, "linux-0-games");
+        setup.Close();
+        var saved = Settings.Load();
+        saved.ScanDeclined = false;
+        saved.Save();
+
         var main = new MainWindow { Width = 1240, Height = 900 };
         main.Show();
         check(until(() => main.Library.Cards is [{ Graphics: not null }], 40) && main.Library.Cards[0].Name == "Linux Game", "Linux: the first scan finds the Steam game");
