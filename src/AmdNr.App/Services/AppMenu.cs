@@ -47,7 +47,7 @@ internal static class AppMenu
 
         // An entry without its picture is still an entry.
         try { WriteIcons(); }
-        catch (Exception e) when (e is InvalidOperationException or FileNotFoundException) { }
+        catch (Exception) { }
         Directory.CreateDirectory(Path.GetDirectoryName(Entry)!);
         File.WriteAllText(Entry, string.Join('\n',
             "[Desktop Entry]",

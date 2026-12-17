@@ -448,7 +448,7 @@ public partial class LibraryPage : UserControl
             AllowMultiple = false,
         });
         var path = picked.Count > 0 ? picked[0].TryGetLocalPath() : null;
-        return string.IsNullOrWhiteSpace(path) ? null : path;
+        return string.IsNullOrWhiteSpace(path) ? null : Disk.Real(path);
     }
 
     /// <summary>The widest a tile gets, which is also the widest a cover is ever drawn.</summary>

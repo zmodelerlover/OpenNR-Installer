@@ -92,6 +92,20 @@ public static partial class Transaction
         }
     }
 
+    /// <summary>Linux: what a rolled back install would still leave, with every file back in its place: the copies it had
+    /// taken for the backup and the folders it made, when they are empty.</summary>
+    private static void ForgetAttempt(string dir, string stamp, IEnumerable<string> made)
+    {
+        try
+        {
+            var backups = Path.Combine(dir, Engine.BackupDir);
+            if (Directory.Exists(Path.Combine(backups, stamp))) Directory.Delete(Path.Combine(backups, stamp), recursive: true);
+            foreach (var folder in made.Append(backups).Distinct().OrderByDescending(p => p.Length))
+                if (Directory.Exists(folder) && !Directory.EnumerateFileSystemEntries(folder).Any()) Directory.Delete(folder);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { /* only leftovers */ }
+    }
+
     /// <summary>The files moved aside, once they are not needed, and the backup folder when that leaves it empty.</summary>
     private static void DropAside(string dir, string aside)
     {

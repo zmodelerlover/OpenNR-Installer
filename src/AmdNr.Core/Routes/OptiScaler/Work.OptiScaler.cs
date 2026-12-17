@@ -442,7 +442,7 @@ public static partial class Work
                 + "to use it, pick lmxxf under NR runtime in OptiScaler's Neural tab and restart the game.");
         if (mochizuki)
         {
-            report.Info(MochizukiInstalled
+            report.Info((Host.Linux ? MochizukiInstalled.Replace(", AMD driver 25.10 or newer", "") : MochizukiInstalled)
                         + (iniWritten && (lmxxf || runsMochizuki)
                             ? ""
                             : $" {OptiScalerIni} keeps the NR runtime it names: to use mochizuki, pick it under NR runtime in "

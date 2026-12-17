@@ -300,6 +300,7 @@ public static partial class Transaction
         // older version replaces hundreds of MB.
         var aside = Path.Combine(dir, Engine.BackupDir, stamp + ".rollback");
         InstallException? failure = null;
+        var made = new List<string>();
         foreach (var c in changes)
         {
             try
@@ -309,6 +310,7 @@ public static partial class Transaction
                 var dst = Path.Combine(dir, c.Name);
                 if (c.Existed && File.Exists(dst)) c.Aside = MoveAside(dst, Path.Combine(aside, c.Name));
                 if (c.After is null) continue;
+                for (var p = Path.GetDirectoryName(dst); Host.Linux && p is not null && !Directory.Exists(p); p = Path.GetDirectoryName(p)) made.Add(p);
                 Engine.MakeParent(dst);
                 c.After.WriteTo(dst);
             }
@@ -335,6 +337,7 @@ public static partial class Transaction
             return;
         }
 
+        var whole = true;
         for (var i = changes.Count - 1; i >= 0; i--)
         {
             var c = changes[i];
@@ -346,7 +349,7 @@ public static partial class Transaction
                     Engine.Writable(dst);
                     File.Move(was, dst, overwrite: true);
                 }
-                else if (!c.Existed)
+                else if (!c.Existed && File.Exists(dst))
                 {
                     Engine.Writable(dst);
                     File.Delete(dst);
@@ -356,6 +359,7 @@ public static partial class Transaction
             {
                 // Rollback is best effort by design: one file that cannot be put back must not stop
                 // the rest from being put back.
+                whole = false;
             }
         }
         try
@@ -368,6 +372,7 @@ public static partial class Transaction
             // Same: the failure that matters is the one being rethrown.
         }
         DropAside(dir, aside);
+        if (Host.Linux && whole) ForgetAttempt(dir, stamp, made);
         throw failure;
     }
 }

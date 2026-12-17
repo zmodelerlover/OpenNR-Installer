@@ -42,12 +42,21 @@ public static class LinuxGames
         return found;
     }
 
-    /// <summary>The launcher's game this folder belongs to: the deepest one that holds it.</summary>
+    /// <summary>The launcher's game this folder belongs to: the deepest one that holds it. A folder no launcher names but
+    /// that is inside a Wine prefix (.../drive_c/Games/Game) still has that prefix.</summary>
     public static LinuxGame? For(string folder)
     {
         var real = Disk.Real(folder);
         return All().Where(g => Engine.SamePath(g.Game.InstallPath, real) || Engine.IsInside(g.Game.InstallPath, real))
-            .OrderByDescending(g => g.Game.InstallPath.Length).FirstOrDefault();
+            .OrderByDescending(g => g.Game.InstallPath.Length).FirstOrDefault() ?? InPrefix(real);
+    }
+
+    private static LinuxGame? InPrefix(string folder)
+    {
+        for (var at = folder; at is not null; at = Path.GetDirectoryName(at))
+            if (Path.GetFileName(at) == "drive_c" && Path.GetDirectoryName(at) is { } prefix && HasRegistry(prefix))
+                return new LinuxGame(new ScannedGame(Path.GetFileName(folder), folder, GamePlatform.Manual), LinuxLauncher.None, prefix);
+        return null;
     }
 
     // -- Steam -------------------------------------------------------------------------------------------------------

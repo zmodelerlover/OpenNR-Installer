@@ -87,6 +87,11 @@ public class LinuxGamesTests
             var jusant = all.Single(g => g.Launcher == LinuxLauncher.Bottles);
             Assert.Equal("Jusant", Path.GetFileName(jusant.Game.InstallPath));
             Assert.True(Engine.IsInside(jusant.Game.InstallPath, unreal));
+            // A game no launcher names, installed by hand into a prefix.
+            var loose = Game(home, "wine/drive_c/Jogos/Solto/Solto.exe");
+            Assert.Null(LinuxGames.For(Path.GetDirectoryName(loose)!));
+            OnLinux.Write(home, "wine/user.reg", "WINE REGISTRY Version 2\n");
+            Assert.Equal(Path.Combine(home, "wine"), LinuxGames.For(Path.GetDirectoryName(loose)!)!.Prefix);
         });
     }
 

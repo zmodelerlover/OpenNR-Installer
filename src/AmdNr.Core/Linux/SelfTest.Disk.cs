@@ -61,6 +61,20 @@ public sealed partial class SelfTest
             return test();
         });
 
+        Check("an install that fails halfway leaves nothing", () =>
+        {
+            // A file where the install needs a folder: everything before it is already written by then.
+            var inTheWay = Path.Combine(Bin, "opensr");
+            File.WriteAllText(inTheWay, "");
+            try
+            {
+                var report = Work.Install(Exe, src, Preset.OptiScaler, pins, daniel: false);
+                if (!report.Failed) return "did not fail";
+                if (!report.ToLog("").Contains("rolled itself back")) return report.ToLog("");
+            }
+            finally { File.Delete(inTheWay); }
+            return Difference(before, Snapshot(_root));
+        });
         OnLinux("the disk tells upper case from lower", () => { if (!CaseSensitive) Skip("this one does not (exFAT, NTFS, casefold)"); return null; });
         OnLinux("the free space can be read", () => Engine.FreeBytes(Bin) is > 0 ? null : "no answer");
         OnLinux("a file put in by link in the cache is one file on disk", () =>
@@ -86,22 +100,6 @@ public sealed partial class SelfTest
             }
             finally { File.Delete(link); }
             return null;
-        });
-        AsUser("an install that fails halfway leaves nothing", () =>
-        {
-            // opensr\ is there and takes no files: everything before it is already written by then.
-            var shut = Directory.CreateDirectory(Path.Combine(Bin, "opensr")).FullName;
-            Disk.SetMode(shut, 0b101_101_101);
-            try
-            {
-                var report = Work.Install(Exe, src, Preset.OptiScaler, pins, daniel: false);
-                return !report.Failed ? "did not fail" : report.ToLog("").Contains("rolled itself back") ? null : report.ToLog("");
-            }
-            finally
-            {
-                Disk.SetMode(shut, 0b111_101_101);
-                Directory.Delete(shut);
-            }
         });
         AsUser("a folder that takes no writes is refused with a reason", () =>
         {
