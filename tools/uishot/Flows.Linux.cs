@@ -1,7 +1,10 @@
-// `uishot <out> linux`, and part of the flows' gate: the app under the Linux rules (Host.UseLinux) with a home of its
-// own. The first scan finds a Steam game, its page has one route, Install sets the game's Wine prefix and the launch
-// card says there is nothing to paste, a prefix in use turns it into the line to copy, and Uninstall leaves the prefix
-// and the folder as they were.
+// `uishot <out> linux`, a run of its own and never part of `flows`: the app under the Linux rules (Host.UseLinux) with
+// a home of its own. The window is never left to scan: once, after the other flows, it did so under the Windows rules,
+// found the real Cyberpunk 2077, and this installed into it and uninstalled (2026-12-17). The list holds one made-up
+// game, the wizard's "no scan" answer is saved, and nothing is clicked unless the card is that game.
+//
+// The page has one route, Install sets the game's Wine prefix and the launch card says there is nothing to paste, a
+// missing prefix turns it into the line to copy, and Uninstall leaves the prefix and the folder as they were.
 
 using Avalonia.Controls;
 using Avalonia.VisualTree;
@@ -55,12 +58,21 @@ internal static class LinuxFlow
         save(setup, "linux-0-games");
         setup.Close();
         var saved = Settings.Load();
-        saved.ScanDeclined = false;
+        saved.ScanDeclined = true;
         saved.Save();
+        check(GameScanner.ScanAll() is [{ Name: "Linux Game" }], "Linux: the scan finds the Steam game and nothing else");
+        GameStore.Save([new GameEntry { Path = game, Name = "Linux Game", Platform = GamePlatform.Steam, AppId = "99" }]);
 
         var main = new MainWindow { Width = 1240, Height = 900 };
         main.Show();
-        check(until(() => main.Library.Cards is [{ Graphics: not null }], 40) && main.Library.Cards[0].Name == "Linux Game", "Linux: the first scan finds the Steam game");
+        // Not a check to go on after: past here are Install and Uninstall, for real, in the card's folder.
+        if (!until(() => main.Library.Cards is [{ Graphics: not null }], 40) || !Host.Linux
+            || !Path.GetFullPath(main.Library.Cards[0].Path).Equals(Path.GetFullPath(game), StringComparison.OrdinalIgnoreCase))
+        {
+            check(false, "Linux: the window lists something other than the made-up game: stopped before touching it");
+            main.Close();
+            return;
+        }
         var card = main.Library.Cards[0];
         var sheet = main.GetVisualDescendants().OfType<GameSheet>().First();
         T Named<T>(string name) where T : Control => sheet.FindControl<T>(name)!;

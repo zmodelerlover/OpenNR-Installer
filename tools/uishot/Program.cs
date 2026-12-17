@@ -401,7 +401,7 @@ if (args.Length > 2 && args[1] == "pagetime") { PageTime.Run(outDir, args[2], ar
 if (args.Length > 1 && args[1] == "linux") { LinuxFlow.Run(Check, Until, Click, (w, n) => Save(w, n)); return failures == 0 ? 0 : 1; }
 if (args.Length > 1 && args[1] == "flows")
 {
-    Flows(); LinuxFlow.Run(Check, Until, Click, (w, n) => Save(w, n));
+    Flows();
     Console.WriteLine(failures == 0 ? "every flow did what it says" : $"{failures} flow check(s) failed");
     return failures == 0 ? 0 : 1;
 }
