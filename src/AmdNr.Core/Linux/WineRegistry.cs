@@ -107,6 +107,12 @@ public static class WineRegistry
     {
         var file = Path.Combine(prefix, "user.reg");
         LinuxProcesses.Forget();
+        // The wineserver stays a few seconds after a game closes.
+        for (var i = 0; i < 6 && LinuxProcesses.InUse(prefix); i++)
+        {
+            Thread.Sleep(500);
+            LinuxProcesses.Forget();
+        }
         Engine.Require(!LinuxProcesses.InUse(prefix), "The game's Proton is still running: close the game (and its launcher) first.");
         try
         {
