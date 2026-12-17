@@ -19,7 +19,7 @@ public sealed partial class PayloadManifest
     /// 0.8.0 reads it on every card.</summary>
     public PayloadManifest WithoutLmxxf(bool rx7000 = false, bool rx6000 = false) =>
         Without([.. LmxxfComponents, PersonModelComponent, WrongGpuComponent,
-                 .. rx7000 ? Array.Empty<string>() : [OpenRrComponent, OpenRrDlssdComponent, OpenRrGfx11Component,
+                 .. rx7000 ? Array.Empty<string>() : [OpenRrComponent, OpenRrDlssdComponent, OpenRrGfx11Component, OpenRrRadvComponent,
                      .. OpenSrFgComponents.Where(c => !rx6000 || c is not (OpenSrComponent or OpenSrGfx103Component))]]);
 
     /// <summary>lmxxf's weights, its Small model, its RX 9060 kernels and its runtime: what leaving lmxxf out takes away.</summary>
