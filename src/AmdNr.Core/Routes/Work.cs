@@ -224,15 +224,14 @@ public static partial class Work
     {
         var p = raw.Trim().Trim('"');
         if (p.Length == 0) return string.Empty;
-        return File.Exists(p) ? Path.GetDirectoryName(p) ?? p : p;
+        return Disk.Real(File.Exists(p) ? Path.GetDirectoryName(p) ?? p : p);
     }
 
     /// <summary>The path exactly as typed, file or folder -- the 32-bit route needs the executable
     /// itself, because it reads the PE header.</summary>
-    private static string ResolveTarget(string raw) => raw.Trim().Trim('"');
+    private static string ResolveTarget(string raw) => raw.Trim().Trim('"') is { Length: > 0 } p ? Disk.Real(p) : "";
 
     private static string NameOf(string p) => Path.GetFileName(p);
-
     /// <summary>Three names at most: the point is to show the evidence, not to list a folder.</summary>
     private static string Joined(IReadOnlyList<string> names)
     {
@@ -254,8 +253,8 @@ public static partial class Work
     {
         try
         {
-            var info = System.Diagnostics.FileVersionInfo.GetVersionInfo(path);
-            var product = string.IsNullOrWhiteSpace(info.ProductName) ? info.FileDescription : info.ProductName;
+            var info = PeVersion.Of(path);
+            var product = string.IsNullOrWhiteSpace(info.Product) ? info.Description : info.Product;
             var isReShade = (product ?? "").Contains("ReShade", StringComparison.OrdinalIgnoreCase);
             return (isReShade, string.IsNullOrWhiteSpace(product) ? null : product.Trim(), info.ProductVersion?.Trim());
         }
@@ -403,7 +402,7 @@ public static partial class Work
         try
         {
             return preset != Preset.FiveM && InstallFolder(gameDir, preset) is { } dir
-                ? Engine.ProcessesHolding(Directory.EnumerateFiles(dir, "*.exe"))
+                ? Engine.ProcessesHolding(Disk.Files(dir, "*.exe"))
                 : [];
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or InstallException)
@@ -413,11 +412,11 @@ public static partial class Work
     }
 
     /// <summary>The error a running game is, or null when nothing runs from the folder.</summary>
-    private static string? Running(string gameDir, Preset preset) => !OperatingSystem.IsWindows() ? Transaction.NotOnThisSystem
-        : RunningFrom(gameDir, preset) is { Count: > 0 } running
+    private static string? Running(string gameDir, Preset preset) =>
+        RunningFrom(gameDir, preset) is { Count: > 0 } running
             ? $"{Joined(running.Select(p => p.Name).ToList())} is running from this folder. Files it has loaded cannot be "
               + "replaced or taken out while it runs: close it first. A game that crashed or froze can stay running with "
-              + "no window; end it in Task Manager (Details tab)."
+              + $"no window; {Engine.EndIt}."
             : null;
 
     // -- Pre-flight ------------------------------------------------------------------------------
@@ -448,6 +447,7 @@ public static partial class Work
                 daniel)
             : preset == Preset.FiveM ? PreflightFiveM(gameDir, payloadDir, pins, ownRuntime, wantedRuntime)
             : PreflightReShade(gameDir, payloadDir, preset, pins, proxy, mochizuki, ownRuntime, wantedRuntime);
+        CheckLinux(gameDir, api, report);
         if (Running(gameDir, preset) is { } running) report.Err(running);
         // Said before Install is pressed, as what Install does about it rather than as a problem.
         try
@@ -495,6 +495,6 @@ public static partial class Work
             : preset.IsOptiScaler() ? InstallOptiScaler(gameDir, payloadDir, pins, proxy, mochizuki, ownRuntime, wantedRuntime, suggestedProxy, api, wrongGpu, lmxxf, daniel)
             : preset == Preset.FiveM ? InstallFiveM(gameDir, payloadDir, pins, ownRuntime, wantedRuntime)
             : InstallReShade(gameDir, payloadDir, preset, pins, proxy, mochizuki, ownRuntime, wantedRuntime));
-        return ReFrameworkAfter(gameDir, payloadDir, preset, pins, proxy, report);
+        return SetUpWine(ReFrameworkAfter(gameDir, payloadDir, preset, pins, proxy, report), gameDir, preset);
     }
 }

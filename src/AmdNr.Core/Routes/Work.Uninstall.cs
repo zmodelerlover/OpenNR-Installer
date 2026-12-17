@@ -119,6 +119,7 @@ public static partial class Work
         if (opti && before.Any(IsHostFgFile)) PointIniAtHostFg(dir, false, report);
         if (opti && before.Contains(ReShadePlugin)) PointIniAtReShade(dir, false, report);
         if (opti) AfterOptiScalerUninstall(dir, recorded.Count > 0, report);
+        UnsetWine(dir, report);
 
         gone += ClearElsewhere(gameDir, preset, tree, pinned, report);
         if (gone == 0) report.Warn("Nothing of ours was in that folder.");
