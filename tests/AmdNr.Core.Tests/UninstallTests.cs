@@ -317,6 +317,7 @@ public class UninstallTests
     {
         var dir = Fixture.Temp("keptlogs");
         File.WriteAllText(Path.Combine(dir, "OptiScaler.log"), "game log");
+        File.WriteAllText(Path.Combine(dir, "OptiScaler.previous.log"), "the session before");
         Directory.CreateDirectory(Path.Combine(dir, "OptiScaler64"));
         File.WriteAllText(Path.Combine(dir, "OptiScaler64", "dxgi-x86.log"), "proxy log");
         File.WriteAllText(Path.Combine(dir, "OptiScaler.saved.ini"), "not a log");
@@ -325,6 +326,8 @@ public class UninstallTests
 
         var kept = Work.KeptLogs(dir);
         Assert.Equal("game log", File.ReadAllText(Path.Combine(kept, "OptiScaler.log")));
+        Assert.Equal("the session before", File.ReadAllText(Path.Combine(kept, "OptiScaler.previous.log")));
+        Assert.Contains("OptiScaler.previous.log", Work.Droppings);
         Assert.Equal("proxy log", File.ReadAllText(Path.Combine(kept, "OptiScaler64", "dxgi-x86.log")));
         Assert.False(File.Exists(Path.Combine(kept, "OptiScaler.saved.ini")));
 

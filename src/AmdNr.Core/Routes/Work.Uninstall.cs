@@ -343,7 +343,7 @@ public static partial class Work
         "amd-nr-x86-host.log", "dlssnr_on_amd.log", "dlssnr_on_amd.ini",
         // What OptiScaler and its bridge into the runtime write while a game runs: from 0.5.0 on, NR without
         // upscaling loads its own copies of the runtime under these names.
-        "OptiScaler.log", "OptiScaler.saved.ini", "amd_bridge.log", "amd_presr.log",
+        "OptiScaler.log", "OptiScaler.previous.log", "OptiScaler.saved.ini", "amd_bridge.log", "amd_presr.log",
         "dlssnr_amd_present1.dll", "dlssnr_amd_present2.dll", "dlssnr_amd_present3.dll",
         // And the mochizuki runtime, beside itself, and OptiScaler 0.5.4's person protection worker in its folder.
         MochizukiLog, OpenRrLog, HexNeuralLog, "person-model/person-worker.log", "person-model/person-worker.1.log",
@@ -380,7 +380,7 @@ public static partial class Work
 
     /// <summary>The logs a 32-bit game's OptiScaler host and its proxies write in OptiScaler64\.</summary>
     private static readonly string[] OptiHostDroppings =
-        ["OptiScaler.previous.log", "dx9-host.log", "dx9-x86.log", "dxgi-x86.log", "opengl32-x86.log"];
+        ["dx9-host.log", "dx9-x86.log", "dxgi-x86.log", "opengl32-x86.log"];
 
     /// <summary>The folders written while a game runs. dlssnr_amd_host is OptiScaler's for danielblnc 0.8.0: a copy of
     /// the runtime as neuralhub_host.dll, copies of NVIDIA's DLLs, neuralhub.ini and the runtime's log. openfg-dump is
