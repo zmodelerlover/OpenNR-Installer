@@ -54,8 +54,14 @@ public class ReFrameworkTests
         Assert.True(db.ReFrameworkGameFor("2246340", null)!.Risky);
         Assert.True(db.ReFrameworkGameFor(null, "StreetFighter6.exe")!.Risky);
         Assert.Null(db.ReFrameworkGameFor("1091500", "Cyberpunk2077.exe", "Cyberpunk 2077"));
-        Assert.DoesNotContain(db.ReFramework, g => g.Needed);
+        // The games OptiScaler's wiki says do not run it without REFramework (2026-12-17): Requiem closed on start without
+        // it. Monster Hunter Wilds is one too, and stays unticked for its online play.
+        string[] needed = ["Dragon's Dogma 2", "Monster Hunter Stories 3: Twisted Reflection", "Onimusha: Way of the Sword", "Resident Evil Requiem"];
+        Assert.Equal(needed, db.ReFramework.Where(g => g.Needed).Select(g => g.Title).Order());
+        Assert.DoesNotContain(db.ReFramework, g => g is { Needed: true, Risky: true });
 
+        // tools/ApiDbBuilder writes the list back through this, the marks with it.
+        Assert.Equal(needed, ApiDatabase.Parse(db.Serialise()).ReFramework.Where(g => g.Needed).Select(g => g.Title).Order());
         Assert.Equal(db.ReFramework.Count, ApiDatabase.Parse(db.Serialise()).ReFramework.Count);
         Assert.Empty(ApiDatabase.Parse("{\"schema\":1,\"games\":{}}").ReFramework);
     }

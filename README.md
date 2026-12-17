@@ -51,7 +51,7 @@ The first-run wizard checks your card and driver, and the **This machine** page 
   NVIDIA files for it.
 - **NRLive tab**: Caliel's [NRLive](https://github.com/Caliel666/NRLive) plays a game scaled in a window of its own,
   with FSR, frame generation and NR on top, without touching the game's files. Meant for games with anti-cheat.
-- **REFramework** (praydog, MIT) for RE Engine games: an optional card per game, off by default and off where online play makes injection risky.
+- **REFramework** (praydog, MIT) for RE Engine games: an optional card per game, on where OptiScaler does not run without it (Resident Evil Requiem and three others) and off where online play makes injection risky.
 - **Last session**: whether NR ran the last time you played, read from the logs, and what went wrong if not.
 - **NR settings** export and import per game.
 - **Report a problem**: packs the logs and the folder listing into one zip to share. Nothing is sent anywhere.

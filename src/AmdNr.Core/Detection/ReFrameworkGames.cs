@@ -28,7 +28,9 @@ public sealed class ReFrameworkGame : IListedGame
     /// <summary>The REFramework build for it, as REFramework names its release zips: "RE9", "DMC5", "RE2_TDB66".</summary>
     [JsonPropertyName("build")] public string Build { get; set; } = "";
 
-    /// <summary>Something this project installs needs REFramework in this game: the box starts ticked. None yet.</summary>
+    /// <summary>OptiScaler needs REFramework in this game, by its wiki ("Requires REFramework to work": it gets past the
+    /// game's own guard against mods): the box starts ticked on that route. Not for the games whose wiki page asks for
+    /// another branch of it with a plugin (Resident Evil 2 to Village, Devil May Cry 5), which is not what this installs.</summary>
     [JsonPropertyName("needed")] public bool Needed { get; set; }
 
     /// <summary>Why a mod here can cost the player ("online", "anti-cheat"): the card warns and the box starts unticked,
