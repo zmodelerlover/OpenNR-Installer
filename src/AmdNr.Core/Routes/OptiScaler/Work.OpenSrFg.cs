@@ -93,8 +93,14 @@ public static partial class Work
             .Select(f => (OpenSrFgDestination(f.RelativePath), Engine.Lower(f.Sha256)))
             .Where(p => p.Item1 is not null).Select(p => (p.Item1!, p.Item2));
 
-    /// <summary>What keeps OpenSR from this game: 64-bit D3D12 games only.</summary>
-    public static SrFgBlock OpenSrBlocked(string gameDir, GraphicsApi? api = null) => SrFgBlocked(gameDir, api, GraphicsApi.D3D12);
+    /// <summary>What keeps OpenSR from this game: 64-bit D3D12 games, and Vulkan ones from OptiScaler 0.8.0 on.</summary>
+    public static SrFgBlock OpenSrBlocked(string gameDir, GraphicsApi? api = null, string? optiScalerVersion = null) =>
+        VersionOf(optiScalerVersion ?? "") >= OpenSrVulkanSince
+            ? SrFgBlocked(gameDir, api, GraphicsApi.D3D12, GraphicsApi.Vulkan)
+            : SrFgBlocked(gameDir, api, GraphicsApi.D3D12);
+
+    /// <summary>The first OptiScaler release that runs OpenSR in Vulkan games.</summary>
+    private static readonly Version OpenSrVulkanSince = new(0, 8, 0);
 
     /// <summary>What keeps OpenFG from this game: 64-bit D3D12 games, D3D11 ones from the upscaler, and 32-bit ones on
     /// the finished frame.</summary>

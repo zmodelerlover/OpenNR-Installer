@@ -68,6 +68,16 @@ public class OpenSrFgTests
     }
 
     [Fact]
+    public void OpenSrRunsInVulkanGamesFromOptiScaler080()
+    {
+        var game = Game("sf-sel-vk-sr", api: "vulkan-1.dll");
+        Assert.Equal(SrFgBlock.Api, Work.OpenSrBlocked(game, GraphicsApi.Vulkan));
+        Assert.Equal(SrFgBlock.Api, Work.OpenSrBlocked(game, GraphicsApi.Vulkan, "0.7.2-opennr"));
+        Assert.Equal(SrFgBlock.None, Work.OpenSrBlocked(game, GraphicsApi.Vulkan, "0.8.0-opennr"));
+        Assert.Equal(SrFgBlock.Api, Work.OpenSrBlocked(Game("sf-sel-vk-11", api: "d3d11.dll"), GraphicsApi.D3D11, "0.8.0-opennr"));
+    }
+
+    [Fact]
     public void TickedTheyGoInWithTheirKeysAndUntickedTheyComeOutAndGiveTheKeysBack()
     {
         var game = Game("sf-tick");
