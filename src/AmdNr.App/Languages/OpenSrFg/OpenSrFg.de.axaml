@@ -11,7 +11,7 @@
   <sys:String x:Key="Str.OpenSrToggleRx6000">OpenSR (DLSS Super Resolution, RX 6000: Preset K, experimentell)</sys:String>
   <sys:String x:Key="Str.OpenSrNoteRx6000">Aus, solange nicht angehakt. Experimentell auf RX-6000-Karten: nur Preset K, mit für diese GPUs gebauten Kernels (opensr-gfx103\). L und M sind auf ihnen zu langsam. Es baut sein Netzwerk aus der nvngx_dlss.dll des Spiels (310.2 oder neuer für K). Startet es nicht, sagt opensr.log neben dem Spiel warum, und das Spiel bleibt bei FSR.</sys:String>
   <sys:String x:Key="Str.OpenSrPresetTip">OpenSR-Preset: K ist das leichteste, L und M sind neuer und schwerer</sys:String>
-  <sys:String x:Key="Str.OpenSrApiLine">OpenSR läuft in D3D12-Spielen und ab OptiScaler 0.8.0 auch in Vulkan-Spielen.</sys:String>
+  <sys:String x:Key="Str.OpenSrApiLine">OpenSR läuft nur in D3D12-Spielen.</sys:String>
   <sys:String x:Key="Str.OpenSrFoundChip">nvngx_dlss.dll {0}</sys:String>
   <sys:String x:Key="Str.OpenSrFoundLine">OpenSR baut sein Netzwerk daraus</sys:String>
   <sys:String x:Key="Str.OpenSrKOnlyLine">{0} hat Version {1}: nur Preset K. L und M brauchen 310.5 oder neuer.</sys:String>
