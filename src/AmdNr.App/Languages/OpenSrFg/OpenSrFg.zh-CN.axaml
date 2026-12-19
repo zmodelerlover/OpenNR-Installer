@@ -11,7 +11,7 @@
   <sys:String x:Key="Str.OpenSrToggleRx6000">OpenSR (DLSS Super Resolution, RX 6000: 预设 K, 实验性)</sys:String>
   <sys:String x:Key="Str.OpenSrNoteRx6000">不勾选则关闭。在 RX 6000 显卡上为实验性：仅预设 K，使用为这些 GPU 编写的 kernel（opensr-gfx103\）。L 和 M 在这些显卡上太慢。它用游戏自带的 nvngx_dlss.dll 构建网络（K 需要 310.2 或更新版本）。如果无法启动，游戏旁边的 opensr.log 会说明原因，游戏则保持使用 FSR。</sys:String>
   <sys:String x:Key="Str.OpenSrPresetTip">OpenSR 预设：K 最轻，L 和 M 更新也更重</sys:String>
-  <sys:String x:Key="Str.OpenSrApiLine">OpenSR 只在 D3D12 游戏中运行。</sys:String>
+  <sys:String x:Key="Str.OpenSrApiLine">OpenSR 在 D3D12 游戏中运行，在 Vulkan 游戏中从 OptiScaler 0.8.0 起运行。</sys:String>
   <sys:String x:Key="Str.OpenSrFoundChip">nvngx_dlss.dll {0}</sys:String>
   <sys:String x:Key="Str.OpenSrFoundLine">OpenSR 用它构建网络</sys:String>
   <sys:String x:Key="Str.OpenSrKOnlyLine">{0} 的版本是 {1}：只有预设 K。L 和 M 需要 310.5 或更新版本。</sys:String>

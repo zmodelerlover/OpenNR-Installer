@@ -11,7 +11,7 @@
   <sys:String x:Key="Str.OpenSrToggleRx6000">OpenSR (DLSS Super Resolution, RX 6000: พรีเซ็ต K, ทดลอง)</sys:String>
   <sys:String x:Key="Str.OpenSrNoteRx6000">ปิดอยู่จนกว่าจะติ๊ก ทดลองบนการ์ด RX 6000: เฉพาะพรีเซ็ต K ด้วยเคอร์เนลที่สร้างมาสำหรับ GPU เหล่านี้ (opensr-gfx103\) L และ M ช้าเกินไปบนการ์ดเหล่านี้ สร้างเครือข่ายจาก nvngx_dlss.dll ของตัวเกมเอง (310.2 ขึ้นไปสำหรับ K) ถ้าไม่เริ่มทำงาน opensr.log ข้างเกมจะบอกสาเหตุ และเกมจะอยู่ที่ FSR</sys:String>
   <sys:String x:Key="Str.OpenSrPresetTip">พรีเซ็ต OpenSR: K เบาที่สุด ส่วน L และ M ใหม่กว่าและหนักกว่า</sys:String>
-  <sys:String x:Key="Str.OpenSrApiLine">OpenSR ทำงานเฉพาะในเกม D3D12</sys:String>
+  <sys:String x:Key="Str.OpenSrApiLine">OpenSR ทำงานในเกม D3D12 และในเกม Vulkan ตั้งแต่ OptiScaler 0.8.0 ขึ้นไป</sys:String>
   <sys:String x:Key="Str.OpenSrFoundChip">nvngx_dlss.dll {0}</sys:String>
   <sys:String x:Key="Str.OpenSrFoundLine">OpenSR สร้างเครือข่ายจากไฟล์นี้</sys:String>
   <sys:String x:Key="Str.OpenSrKOnlyLine">{0} เป็นเวอร์ชัน {1}: ใช้ได้เฉพาะพรีเซ็ต K ส่วน L และ M ต้องใช้ 310.5 ขึ้นไป</sys:String>

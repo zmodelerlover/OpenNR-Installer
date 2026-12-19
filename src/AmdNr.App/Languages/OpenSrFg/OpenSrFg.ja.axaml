@@ -11,7 +11,7 @@
   <sys:String x:Key="Str.OpenSrToggleRx6000">OpenSR (DLSS Super Resolution, RX 6000: プリセット K, 実験的)</sys:String>
   <sys:String x:Key="Str.OpenSrNoteRx6000">チェックするまでオフ。RX 6000 カードでは実験的：プリセット K のみで、これらの GPU 向けに作ったカーネル（opensr-gfx103\）を使います。L と M はこれらのカードでは遅すぎます。ネットワークはゲーム自身の nvngx_dlss.dll から作られます（K には 310.2 以降）。起動しない場合は、ゲームの隣の opensr.log に理由が出て、ゲームは FSR のままになります。</sys:String>
   <sys:String x:Key="Str.OpenSrPresetTip">OpenSR のプリセット：K は最も軽く、L と M は新しく重め</sys:String>
-  <sys:String x:Key="Str.OpenSrApiLine">OpenSR は D3D12 のゲームでのみ動きます。</sys:String>
+  <sys:String x:Key="Str.OpenSrApiLine">OpenSR は D3D12 のゲームで動き、Vulkan のゲームでは OptiScaler 0.8.0 以降で動きます。</sys:String>
   <sys:String x:Key="Str.OpenSrFoundChip">nvngx_dlss.dll {0}</sys:String>
   <sys:String x:Key="Str.OpenSrFoundLine">OpenSR はこれからネットワークを作ります</sys:String>
   <sys:String x:Key="Str.OpenSrKOnlyLine">{0} はバージョン {1} です：プリセット K のみ。L と M には 310.5 以降が必要です。</sys:String>
