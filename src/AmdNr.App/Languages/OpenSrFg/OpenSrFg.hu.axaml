@@ -11,7 +11,7 @@
   <sys:String x:Key="Str.OpenSrToggleRx6000">OpenSR (DLSS Super Resolution, RX 6000: K preset, kísérleti)</sys:String>
   <sys:String x:Key="Str.OpenSrNoteRx6000">Kikapcsolva, amíg be nem jelölöd. Kísérleti RX 6000 kártyákon: csak a K preset, ezekhez a GPU-khoz készült kernelekkel (opensr-gfx103\). Az L és az M túl lassú rajtuk. A hálóját a játék saját nvngx_dlss.dll fájljából építi (310.2 vagy újabb a K presethez). Ha nem indul el, a játék melletti opensr.log megmondja, miért, és a játék FSR-en marad.</sys:String>
   <sys:String x:Key="Str.OpenSrPresetTip">OpenSR preset: a K a legkönnyebb, az L és az M újabb és nehezebb</sys:String>
-  <sys:String x:Key="Str.OpenSrApiLine">Az OpenSR csak D3D12 játékokban fut.</sys:String>
+  <sys:String x:Key="Str.OpenSrApiLine">Az OpenSR D3D12 játékokban fut, a Vulkan játékokban az OptiScaler 0.8.0-tól.</sys:String>
   <sys:String x:Key="Str.OpenSrFoundChip">nvngx_dlss.dll {0}</sys:String>
   <sys:String x:Key="Str.OpenSrFoundLine">Az OpenSR ebből építi a hálóját</sys:String>
   <sys:String x:Key="Str.OpenSrKOnlyLine">A(z) {0} verziója {1}: csak a K preset. Az L és az M 310.5-öt vagy újabbat igényel.</sys:String>

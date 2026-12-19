@@ -11,7 +11,7 @@
   <sys:String x:Key="Str.OpenSrToggleRx6000">OpenSR (DLSS Super Resolution, RX 6000: K ön ayarı, deneysel)</sys:String>
   <sys:String x:Key="Str.OpenSrNoteRx6000">İşaretlenmedikçe kapalı. RX 6000 kartlarında deneysel: yalnızca K ön ayarı, bu GPU'lar için yapılmış kernel'larla (opensr-gfx103\). L ve M bu kartlarda çok yavaş. Ağını oyunun kendi nvngx_dlss.dll dosyasından kurar (K için 310.2 veya daha yenisi). Başlamazsa oyunun yanındaki opensr.log nedenini söyler ve oyun FSR'de kalır.</sys:String>
   <sys:String x:Key="Str.OpenSrPresetTip">OpenSR ön ayarı: K en hafifi, L ve M daha yeni ve daha ağır</sys:String>
-  <sys:String x:Key="Str.OpenSrApiLine">OpenSR yalnızca D3D12 oyunlarında çalışır.</sys:String>
+  <sys:String x:Key="Str.OpenSrApiLine">OpenSR D3D12 oyunlarında çalışır, Vulkan olanlarda OptiScaler 0.8.0'dan itibaren.</sys:String>
   <sys:String x:Key="Str.OpenSrFoundChip">nvngx_dlss.dll {0}</sys:String>
   <sys:String x:Key="Str.OpenSrFoundLine">OpenSR ağını bundan kurar</sys:String>
   <sys:String x:Key="Str.OpenSrKOnlyLine">{0} sürüm {1}: yalnızca K ön ayarı. L ve M için 310.5 veya daha yenisi gerekir.</sys:String>
