@@ -27,7 +27,7 @@ public partial class GameSheet
             : SrFgRx6000 ? PayloadManifest.OpenSrGfx103Component : PayloadManifest.OpenSrComponent;
         if (!(SrFgCard || sr && SrFgRx6000) || !card.Entry.Preset.IsOptiScaler() || RouteUndecided(card) || _version?.Opti is not { } opti
             || !opti.Components.ContainsKey(component)) return (false, SrFgBlock.None);
-        var block = sr ? Work.OpenSrBlocked(TargetFor(card), OptiApi(card), opti.Version) : Work.OpenFgBlocked(TargetFor(card), OptiApi(card));
+        var block = sr ? Work.OpenSrBlocked(TargetFor(card), OptiApi(card)) : Work.OpenFgBlocked(TargetFor(card), OptiApi(card));
         return (block != SrFgBlock.Width, block);
     }
 
