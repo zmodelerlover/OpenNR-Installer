@@ -112,6 +112,8 @@ public static class Disk
         if (!OperatingSystem.IsWindows()) File.SetUnixFileMode(path, (UnixFileMode)mode);
     }
 
+    internal static int GetMode(string path) => OperatingSystem.IsWindows() ? 0 : (int)File.GetUnixFileMode(path);
+
     /// <summary>The permissions of <paramref name="from"/> on <paramref name="to"/>: a file put back from its backup is
     /// what it was, the bit that lets it run included.</summary>
     internal static void CopyMode(string from, string to)

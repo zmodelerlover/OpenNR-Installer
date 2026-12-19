@@ -103,13 +103,14 @@ public sealed partial class SelfTest
         });
         AsUser("a folder that takes no writes is refused with a reason", () =>
         {
+            var was = Disk.GetMode(Bin);
             Disk.SetMode(Bin, 0b101_101_101);
             try
             {
                 var report = Work.Preflight(Exe, src, Preset.OptiScaler, pins, daniel: false);
                 return report.ToLog("").Contains("Give your user write permission") ? null : report.ToLog("no reason given");
             }
-            finally { Disk.SetMode(Bin, 0b111_101_101); }
+            finally { Disk.SetMode(Bin, was); }
         });
     }
 }

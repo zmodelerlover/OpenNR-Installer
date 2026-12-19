@@ -205,10 +205,14 @@ public partial class App : Application
     private static string SystemLanguage()
     {
         var culture = CultureInfo.CurrentUICulture;
-        var exact = Languages.FirstOrDefault(l => l.Code.Equals(culture.Name, StringComparison.OrdinalIgnoreCase));
+        // Without ICU (LinuxIcu) the culture is the invariant one: the language comes from the environment then.
+        var name = culture.Name.Length > 0 ? culture.Name
+            : (Environment.GetEnvironmentVariable("LC_ALL") ?? Environment.GetEnvironmentVariable("LANG") ?? "").Split('.')[0].Replace('_', '-');
+        var exact = Languages.FirstOrDefault(l => l.Code.Equals(name, StringComparison.OrdinalIgnoreCase));
         if (exact.Code is not null) return exact.Code;
 
-        var language = culture.TwoLetterISOLanguageName;
+        var language = culture.Name.Length > 0 ? culture.TwoLetterISOLanguageName : name.Split('-')[0];
+        if (language.Length == 0) return "en";
         var loose = Languages.FirstOrDefault(l => l.Code.StartsWith(language, StringComparison.OrdinalIgnoreCase));
         return loose.Code ?? "en";
     }

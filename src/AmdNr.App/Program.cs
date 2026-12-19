@@ -16,6 +16,7 @@ internal static class Program
     [STAThread]
     public static void Main(string[] args)
     {
+        if (OperatingSystem.IsLinux()) LinuxIcu.RestartWithoutItIfMissing(args);
         // Linux, from a terminal: the version an update is tried with, and the self-test.
         if (!OperatingSystem.IsWindows() && SelfTestRun.Handles(args))
         {
@@ -39,6 +40,13 @@ internal static class Program
             return;
         }
         try { BuildAvaloniaApp().StartWithClassicDesktopLifetime(args); }
+        catch (DllNotFoundException e) when (OperatingSystem.IsLinux())
+        {
+            // A system with no desktop libraries: say which one instead of a stack trace.
+            Console.Error.WriteLine($"OpenNR Installer needs a desktop library this system does not have: {e.Message.Split(". ")[0]}.");
+            Console.Error.WriteLine("Install libX11, libICE, libSM and fontconfig with your package manager and start it again.");
+            Environment.ExitCode = 1;
+        }
         finally { single.ReleaseMutex(); }
     }
 
