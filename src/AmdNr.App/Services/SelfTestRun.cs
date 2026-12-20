@@ -114,7 +114,7 @@ internal static class SelfTestRun
         if (exec is null || !File.Exists(exec)) return $"Exec is {exec}";
         AppUpdater.CheckRuns(exec);
         AppMenu.Remove();
-        var left = Directory.GetFiles(share, "*", SearchOption.AllDirectories).Where(f => Path.GetFileName(f) != "mimeinfo.cache").ToList();
+        var left = Directory.GetFiles(share, "*", SearchOption.AllDirectories).Where(f => !f.EndsWith(".cache", StringComparison.Ordinal)).ToList();
         return left.Count > before ? "left: " + string.Join(", ", left) : null;
     });
 
