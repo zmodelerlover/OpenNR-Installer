@@ -35,6 +35,8 @@ public partial class MainWindow : Window
         InitializeComponent();
         LinuxChrome.Apply(this, TitleBar);
         _lastTab = TabGames;
+        // NRLive captures Windows windows: nothing of it runs on Linux yet.
+        if (Host.Linux) TabNrLive.IsVisible = false;
         if (NrLivePage.ComingSoon)
         {
             // Greyed but still there: a click says it is coming rather than nothing happening.

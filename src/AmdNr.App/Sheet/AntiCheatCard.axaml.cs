@@ -5,7 +5,11 @@ namespace AmdNr.App;
 
 public partial class AntiCheatCard : UserControl
 {
-    public AntiCheatCard() => InitializeComponent();
+    public AntiCheatCard()
+    {
+        InitializeComponent();
+        UseButton.IsVisible = !AmdNr.Core.Host.Linux;   // no NRLive there to send the game to
+    }
 
     /// <summary>"Use NRLive": the NRLive page with this game picked.</summary>
     public event Action? Use;
