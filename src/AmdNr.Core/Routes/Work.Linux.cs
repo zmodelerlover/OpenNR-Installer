@@ -55,5 +55,8 @@ public static partial class Work
         if (!Host.Linux || ResolveSource(gameDir) is not { Length: > 0 } dir || !Directory.Exists(dir)) return;
         LinuxChecks.Machine(report, Machine?.Driver, Machine?.Radeon, LinuxChecks.VulkanDrivers());
         LinuxChecks.Proton(report, LinuxGames.For(dir), (api ?? DetectedIn(dir).OptiApi(true)) == GraphicsApi.D3D12);
+        if (DetectedIn(dir).Width == Route.X86)
+            report.Warn("This is a 32-bit game, and none was tested on Linux with this version. NR there runs in a 64-bit helper process "
+                        + "beside the game, which may not start under Proton. It installs and uninstalls as any other; tell us how it goes.");
     }
 }
