@@ -62,9 +62,12 @@ public static partial class Work
         // Only the ReShade routes write those builds under a proxy's name: with OptiScaler, one is the person's own
         // copy of the same ReShade.
         bool OursOrPinned(string name, string sha) => Ours(name, sha) || proxies.Contains(name) && builds.Contains(sha);
-        // And a ReShade over theirs that is none of those is the person's own update of it.
-        bool TheirReShade(string name) => proxies.Contains(name) && Path.Combine(dir, name) is var path
-            && (Identify(path).IsReShade || IsUnversionedReShade(path)) && !builds.Contains(Engine.HashFile(path));
+        // Any other file over a proxy's name is the person's own: their update of ReShade, or another mod. Not another
+        // OptiScaler, nor what an install cut off in the middle can have half written.
+        bool Theirs(string name, bool ofOpti, bool whole) => ofOpti
+            ? IsAReShade(dir, name) || whole && ProxyChoicesFor(Preset.OptiScaler).Contains(name)
+                && Identify(Path.Combine(dir, name)).Product?.Contains("OptiScaler", StringComparison.OrdinalIgnoreCase) != true
+            : whole && proxies.Contains(name) && !builds.Contains(Engine.HashFile(Path.Combine(dir, name)));
 
         var gone = 0;
         var byHand = new[] { AddonName, Addon32Name, Host64Name }.Any(n => File.Exists(Path.Combine(dir, n)));
@@ -72,12 +75,13 @@ public static partial class Work
         // A record this build cannot read has nothing to undo by: everything of ours goes by name below,
         // and the record is set aside after, so it stops blocking every install and uninstall after this.
         var unreadable = recorded.Where(m => m.Preset.Length == 0).Select(m => m.Route).ToList();
-        foreach (var (route, ofOpti) in recorded.Where(m => m.Preset.Length > 0).Select(m => (m.Route, m.Preset == Preset.OptiScaler.ManifestPreset())))
+        foreach (var (route, ofOpti, whole) in recorded.Where(m => m.Preset.Length > 0)
+                     .Select(m => (m.Route, m.Preset == Preset.OptiScaler.ManifestPreset(), m.State == "installed")))
         {
             var log = new List<string>();
             try
             {
-                Transaction.Uninstall(dir, route, removeConfig, log, ofOpti ? Ours : OursOrPinned, theirs: ofOpti ? n => IsAReShade(dir, n) : TheirReShade);
+                Transaction.Uninstall(dir, route, removeConfig, log, ofOpti ? Ours : OursOrPinned, theirs: n => Theirs(n, ofOpti, whole));
                 gone++;
             }
             catch (InstallException e)

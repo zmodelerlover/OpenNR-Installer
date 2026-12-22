@@ -220,6 +220,30 @@ public class ReShadeOverTests
         Good(Work.Install(game, src, Preset.OptiScaler, pins));
     }
 
+    /// <summary>Another mod over the name, on either route and with no update in between: it stays, and nothing counts the
+    /// folder as installed. Another OptiScaler over ours is no other mod: the record stays, as it did.</summary>
+    [Theory]
+    [InlineData("Special K", true, false), InlineData("Special K", true, true), InlineData("Special K", false, false), InlineData("Special K", false, true)]
+    [InlineData("", true, false), InlineData("", false, true), InlineData("OptiScaler", true, false)]
+    public void AnotherModPutOverItOutlivesTheRecord(string product, bool opti, bool before)
+    {
+        var (game, src, pins) = Set("rso-mod", "d3d12.dll", "dxgi.dll", "winmm.dll");
+        var (reSrc, rePins) = UninstallInvariantTests.ReShadePayloads("rso-mod");
+        byte[] other = [9, 9, 9], mod = product.Length > 0 ? Build(product, "1.0") : Fixture.PeExporting(true, "Other");
+        if (before) Put(game, "dxgi.dll", other);
+        Report Install(bool o) => o ? Work.Install(game, src, Preset.OptiScaler, pins) : Work.Install(game, reSrc, Preset.Dx12, rePins);
+        Good(Install(opti));
+        Put(game, "dxgi.dll", mod);
+        Good(Work.Uninstall(game, opti ? Preset.OptiScaler : Preset.Dx12, pinned: [rePins.ReShade64Sha]));
+        Assert.True(Is(game, "dxgi.dll", mod));
+        Assert.Equal(product == "OptiScaler" ? RouteFamily.OptiScaler : null, GameScanner.InstalledAs(game));
+        if (product == "OptiScaler") return;
+        Kept(game, before ? other : null);
+        Good(Install(!opti));
+        Good(Work.Uninstall(game, opti ? Preset.Dx12 : Preset.OptiScaler, pinned: [rePins.ReShade64Sha]));
+        Assert.True(Is(game, "dxgi.dll", mod));
+    }
+
     /// <summary>What a mod's file over ours leaves of the one it displaced: that one, in the backup folder.</summary>
     private static void Kept(string game, byte[]? bytes)
     {
