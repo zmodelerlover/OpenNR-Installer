@@ -197,6 +197,45 @@ public class ReShadeOverTests
         if (!refused) Assert.True(Is(game, named, File.ReadAllBytes(Path.Combine(reSrc, "ReShade64.dll"))), named);
     }
 
+    /// <summary>The player updates the ReShade the ReShade route put in: theirs from there on, whatever was there before. A
+    /// build this app pins is still taken, whoever copied it there.</summary>
+    [Theory]
+    [InlineData("versioned", false), InlineData("versioned", true), InlineData("unversioned", false), InlineData("pinned", false)]
+    public void PutOverTheReShadeRouteItOutlivesTheRecord(string what, bool before)
+    {
+        var (game, src, pins) = Set("rso-route", "d3d12.dll", "dxgi.dll", "winmm.dll");
+        var (reSrc, rePins) = UninstallInvariantTests.ReShadePayloads("rso-route");
+        byte[] other = [9, 9, 9], over = Build("ReShade", "6.9.0"), old = Build("ReShade", "6.7.0");
+        if (what == "unversioned") over = ReShade;
+        if (what == "pinned") over = old;
+        if (before) Put(game, "dxgi.dll", other);
+        Good(Work.Install(game, reSrc, Preset.Dx12, rePins, proxy: "dxgi.dll"));
+        Put(game, "dxgi.dll", over);
+        string[] builds = [rePins.ReShade64Sha, Engine.Sha(old)];
+        Good(Work.Uninstall(game, Preset.Dx12, pinned: builds));
+        Assert.Null(GameScanner.InstalledAs(game));
+        Work.Uninstall(game, Preset.Dx12, removeConfig: true, pinned: builds);
+        Assert.Equal(what != "pinned", Is(game, "dxgi.dll", over));
+        Kept(game, before ? other : null);
+        Good(Work.Install(game, src, Preset.OptiScaler, pins));
+    }
+
+    /// <summary>What a mod's file over ours leaves of the one it displaced: that one, in the backup folder.</summary>
+    private static void Kept(string game, byte[]? bytes)
+    {
+        var dir = Path.Combine(game, Engine.BackupDir);
+        var kept = Directory.Exists(dir) ? Directory.GetFiles(dir, "*", SearchOption.AllDirectories) : [];
+        Assert.Equal(bytes is null ? 0 : 1, kept.Length);
+        if (bytes is not null) Assert.Equal(bytes, File.ReadAllBytes(kept[0]));
+    }
+
+    private static byte[] Build(string product, string version)
+    {
+        var file = Path.Combine(Fixture.Temp("rso-build"), "a.dll");
+        Versioned.Write(file, product, version);
+        return File.ReadAllBytes(file);
+    }
+
     /// <summary>The file an install wrote as the real one is: with version information, and recorded so.</summary>
     private static void Dress(string game, string name, string product, string version)
     {

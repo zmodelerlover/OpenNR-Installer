@@ -62,6 +62,9 @@ public static partial class Work
         // Only the ReShade routes write those builds under a proxy's name: with OptiScaler, one is the person's own
         // copy of the same ReShade.
         bool OursOrPinned(string name, string sha) => Ours(name, sha) || proxies.Contains(name) && builds.Contains(sha);
+        // And a ReShade over theirs that is none of those is the person's own update of it.
+        bool TheirReShade(string name) => proxies.Contains(name) && Path.Combine(dir, name) is var path
+            && (Identify(path).IsReShade || IsUnversionedReShade(path)) && !builds.Contains(Engine.HashFile(path));
 
         var gone = 0;
         var byHand = new[] { AddonName, Addon32Name, Host64Name }.Any(n => File.Exists(Path.Combine(dir, n)));
@@ -74,7 +77,7 @@ public static partial class Work
             var log = new List<string>();
             try
             {
-                Transaction.Uninstall(dir, route, removeConfig, log, ofOpti ? Ours : OursOrPinned, theirs: ofOpti ? n => IsAReShade(dir, n) : null);
+                Transaction.Uninstall(dir, route, removeConfig, log, ofOpti ? Ours : OursOrPinned, theirs: ofOpti ? n => IsAReShade(dir, n) : TheirReShade);
                 gone++;
             }
             catch (InstallException e)
