@@ -33,4 +33,5 @@
   <sys:String x:Key="Str.AppMenuFailed">Meniul de aplicații nu a putut fi modificat: {0}</sys:String>
   <sys:String x:Key="Str.SessionNeverOpti">Ai jucat deja și Insert nu a deschis meniul OptiScaler? Atunci jocul nu încarcă OptiScaler: alege alt nume la „OptiScaler se încarcă drept” și instalează din nou.</sys:String>
   <sys:String x:Key="Str.SessionNeverOneName">Ai jucat deja și Insert nu a deschis meniul OptiScaler? Atunci jocul nu încarcă OptiScaler; în acest joc, alt nume nu ajută. Instalează din nou și, dacă nu se schimbă nimic, folosește „Raportează o problemă”.</sys:String>
+  <sys:String x:Key="Str.SwitchedOut">{0} fusese deja eliminat, așa că acum nu este instalat nimic aici: instalează din nou.</sys:String>
 </ResourceDictionary>

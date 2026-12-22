@@ -33,4 +33,5 @@
   <sys:String x:Key="Str.AppMenuFailed">Impossibile modificare il menu delle applicazioni: {0}</sys:String>
   <sys:String x:Key="Str.SessionNeverOpti">Hai già giocato e Insert non ha aperto il menu di OptiScaler? Allora il gioco non carica OptiScaler: scegli un altro nome in “OptiScaler viene caricato come” e installa di nuovo.</sys:String>
   <sys:String x:Key="Str.SessionNeverOneName">Hai già giocato e Insert non ha aperto il menu di OptiScaler? Allora il gioco non carica OptiScaler; in questo gioco un altro nome non serve. Installa di nuovo e, se non cambia nulla, usa “Segnala un problema”.</sys:String>
+  <sys:String x:Key="Str.SwitchedOut">{0} era già stato rimosso, quindi ora qui non è installato nulla: installa di nuovo.</sys:String>
 </ResourceDictionary>

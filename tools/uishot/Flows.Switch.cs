@@ -1,5 +1,6 @@
 // Trading ReShade for OptiScaler when OptiScaler cannot go in: its download fails, or a ReShade of the player's has the
-// only name it could take. Either way the ReShade route is still installed after. Runs with that route in the folder.
+// only name it could take. Either way the ReShade route is still installed after. When only the writing fails, the result
+// says the ReShade route is out. Runs with that route in the folder.
 
 using Avalonia.Controls;
 using Avalonia.VisualTree;
@@ -43,7 +44,22 @@ internal static class SwitchFlow
         check(card.InstalledVia == RouteFamily.ReShade && Files().SequenceEqual(before), "OptiScaler refused for its name: ReShade is still in, untouched");
         File.Delete(theirs);
         names.SelectedIndex = 0;
+
+        // A file where the install makes a folder: only the writing finds it, with ReShade out by then.
+        var inTheWay = Path.Combine(card.Path, "OptiScaler");
+        File.WriteAllText(inTheWay, "");
+        Switch();
+        // The page takes a new look at the folder after it, which used to put its check over the result.
+        check(!until(() => !Named<Border>("ResultBanner").IsVisible, 2), "the result stays");
+        save(main, "flow-1-switch-half");
+        var detail = Named<TextBlock>("ResultDetail");
+        check(card.InstalledVia is null && detail.IsVisible && detail.Text == string.Format((string)main.FindResource("Str.SwitchedOut")!, "ReShade"),
+            $"OptiScaler not written: the result says ReShade is out already ({detail.Text})");
+        File.Delete(inTheWay);
         Named<RadioButton>("RouteReShade").IsChecked = true;
+        until(() => !main.Session.Busy && Named<Button>("InstallButton").IsEnabled, 10);
+        click(Named<Button>("InstallButton"));
+        check(until(() => !main.Session.Busy && card.InstalledVia == RouteFamily.ReShade, 60), "and installing again puts it back");
         until(() => !main.Session.Busy && Named<Button>("InstallButton").IsEnabled, 10);
     }
 }

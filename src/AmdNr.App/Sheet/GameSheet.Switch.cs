@@ -7,10 +7,20 @@ namespace AmdNr.App;
 
 public partial class GameSheet
 {
+    private static RouteFamily OtherRoute(GameCard card) =>
+        card.Entry.Preset.Family() == RouteFamily.OptiScaler ? RouteFamily.ReShade : RouteFamily.OptiScaler;
+
+    /// <summary>In the result of an install that failed after all: it rolled itself back, and the route before it is not
+    /// put back.</summary>
+    private void SayOtherRouteIsOut(GameCard card)
+    {
+        ResultDetail.Text = Ui.Format("Str.SwitchedOut", OtherRoute(card));
+        ResultDetail.IsVisible = true;
+    }
+
     private async Task<bool> AskSwitchAsync(GameCard card)
     {
-        var to = card.Entry.Preset.Family();
-        var from = to == RouteFamily.OptiScaler ? RouteFamily.ReShade : RouteFamily.OptiScaler;
+        var (to, from) = (card.Entry.Preset.Family(), OtherRoute(card));
         return await ChoiceDialog.ShowAsync(_shell, Ui.Format("Str.SwitchTitle", to),
             Ui.Format("Str.SwitchBody", card.Name, from, to),
             [

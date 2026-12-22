@@ -33,4 +33,5 @@
   <sys:String x:Key="Str.AppMenuFailed">Uygulama menüsü değiştirilemedi: {0}</sys:String>
   <sys:String x:Key="Str.SessionNeverOpti">Oynadınız ve Insert OptiScaler menüsünü açmadı mı? Öyleyse oyun OptiScaler'ı yüklemiyor: “OptiScaler şu adla yüklenir” altında başka bir ad seçip yeniden kurun.</sys:String>
   <sys:String x:Key="Str.SessionNeverOneName">Oynadınız ve Insert OptiScaler menüsünü açmadı mı? Öyleyse oyun OptiScaler'ı yüklemiyor; bu oyunda başka bir ad işe yaramaz. Yeniden kurun, hiçbir şey değişmezse “Sorun bildir” seçeneğini kullanın.</sys:String>
+  <sys:String x:Key="Str.SwitchedOut">{0} zaten kaldırılmıştı, bu yüzden şu anda burada kurulu bir şey yok: yeniden kurun.</sys:String>
 </ResourceDictionary>

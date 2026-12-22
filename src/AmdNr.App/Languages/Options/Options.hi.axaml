@@ -33,4 +33,5 @@
   <sys:String x:Key="Str.AppMenuFailed">ऐप्लिकेशन मेन्यू बदला नहीं जा सका: {0}</sys:String>
   <sys:String x:Key="Str.SessionNeverOpti">गेम खेल चुके हैं और Insert से OptiScaler का मेनू नहीं खुला? तो गेम OptiScaler को लोड नहीं करता: “OptiScaler इस नाम से लोड होता है” में दूसरा नाम चुनें और फिर से इंस्टॉल करें।</sys:String>
   <sys:String x:Key="Str.SessionNeverOneName">गेम खेल चुके हैं और Insert से OptiScaler का मेनू नहीं खुला? तो गेम OptiScaler को लोड नहीं करता। इस गेम में दूसरा नाम काम नहीं आता। फिर से इंस्टॉल करें, और कुछ न बदले तो “समस्या रिपोर्ट करें” का उपयोग करें।</sys:String>
+  <sys:String x:Key="Str.SwitchedOut">{0} पहले ही हटाया जा चुका था, इसलिए अभी यहाँ कुछ भी इंस्टॉल नहीं है: फिर से इंस्टॉल करें।</sys:String>
 </ResourceDictionary>

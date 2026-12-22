@@ -33,4 +33,5 @@
   <sys:String x:Key="Str.AppMenuFailed">无法更改应用程序菜单：{0}</sys:String>
   <sys:String x:Key="Str.SessionNeverOpti">已经玩过，但按 Insert 没有打开 OptiScaler 菜单？说明游戏没有加载 OptiScaler：请在“OptiScaler 加载为”中选择其他名称并重新安装。</sys:String>
   <sys:String x:Key="Str.SessionNeverOneName">已经玩过，但按 Insert 没有打开 OptiScaler 菜单？说明游戏没有加载 OptiScaler；这款游戏换其他名称也没有用。请重新安装，如果仍无变化，请使用“报告问题”。</sys:String>
+  <sys:String x:Key="Str.SwitchedOut">{0} 已被移除，因此这里现在没有安装任何内容：请重新安装。</sys:String>
 </ResourceDictionary>
