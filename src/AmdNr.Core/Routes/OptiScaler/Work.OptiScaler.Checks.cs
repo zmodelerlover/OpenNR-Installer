@@ -27,6 +27,7 @@ public static partial class Work
 
         var existing = Disk.At(dir, proxyName);
         if (!File.Exists(existing) || m?.Entries.Any(e => e.Name == proxyName && e.Owned) == true) return;
+        if (IsUnversionedReShade(existing)) return; // AroundReShade refused the install
 
         var (isReShade, product, version) = Identify(existing);
         var named = product is null ? "a file with no version information" : $"{product}{(version is null ? "" : $" {version}")}";

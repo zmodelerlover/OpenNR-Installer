@@ -1,0 +1,170 @@
+using AmdNr.Core;
+
+namespace AmdNr.Core.Tests;
+
+/// <summary>A player's own ReShade with no version information under the name OptiScaler wants (7SEaS, 2026-12): known
+/// by its exports, never touched, and OptiScaler goes in under another name that update and uninstall follow.</summary>
+public class ReShadeKeptTests
+{
+    private static readonly byte[] ReShade = Fixture.PeExporting(true, "ReShadeVersion");
+
+    private static string Game(string tag, byte[]? dxgi, params string[] imports)
+    {
+        var game = Fixture.Temp(tag);
+        File.WriteAllBytes(Path.Combine(game, "Game.exe"), Fixture.PeWithImports(true, ["d3d12.dll", .. imports]));
+        if (dxgi is not null) File.WriteAllBytes(Path.Combine(game, "dxgi.dll"), dxgi);
+        return game;
+    }
+
+    private static bool Is(string game, string name, byte[] bytes) => File.ReadAllBytes(Path.Combine(game, name)).SequenceEqual(bytes);
+
+    private static bool Has(string game, string name) => File.Exists(Path.Combine(game, name));
+
+    private static void Good(Report report) => Assert.False(report.Failed, report.ToLog("report"));
+
+    [Fact]
+    public void ItStaysAndUpdateAndUninstallFollowTheOtherName()
+    {
+        var game = Game("rsk-life", ReShade);
+        var (src, pins) = OptiScalerRouteTests.Payloads("rsk-life", "0.8.0-opennr");
+        var opti = File.ReadAllBytes(Path.Combine(src, Work.OptiScalerDllPayload));
+        var pre = Work.Preflight(game, src, Preset.OptiScaler, pins, api: GraphicsApi.D3D12);
+        Assert.True(Fixture.HasAny(pre, "OptiScaler goes in as winmm.dll"), pre.ToLog("pre"));
+        Assert.False(Fixture.HasAny(pre, "a file with no version information"), pre.ToLog("pre"));
+
+        Good(Work.Install(game, src, Preset.OptiScaler, pins, api: GraphicsApi.D3D12));
+        Assert.True(Is(game, "dxgi.dll", ReShade));
+        Assert.True(Is(game, "winmm.dll", opti));
+
+        // Updated, with the name picked by nobody, by the wiki and by the player.
+        opti = [.. opti, 1];
+        File.WriteAllBytes(Path.Combine(src, Work.OptiScalerDllPayload), opti);
+        ((Dictionary<string, string>)pins.OptiFiles)[Work.OptiScalerDllPayload] = Engine.Sha(opti);
+        Good(Work.Install(game, src, Preset.OptiScaler, pins, api: GraphicsApi.D3D12));
+        Good(Work.Install(game, src, Preset.OptiScaler, pins, suggestedProxy: "dxgi.dll"));
+        Good(Work.Install(game, src, Preset.OptiScaler, pins, proxy: "dxgi.dll"));
+        Assert.True(Is(game, "dxgi.dll", ReShade));
+        Assert.True(Is(game, "winmm.dll", opti));
+        Assert.False(Has(game, "version.dll"));
+
+        Good(Work.Uninstall(game, Preset.OptiScaler));
+        Assert.True(Is(game, "dxgi.dll", ReShade));
+        Assert.False(Has(game, "winmm.dll"));
+        Assert.False(Directory.Exists(Path.Combine(game, Engine.BackupDir)));
+    }
+
+    [Fact]
+    public void ANameTheGameImportsComesFirstAndATakenOneIsSkipped()
+    {
+        var (src, pins) = OptiScalerRouteTests.Payloads("rsk-pick", "0.8.0-opennr");
+        var imports = Game("rsk-imports", ReShade, "WINHTTP.dll");
+        Good(Work.Install(imports, src, Preset.OptiScaler, pins));
+        Assert.True(Has(imports, "winhttp.dll"));
+        Assert.False(Has(imports, "winmm.dll"));
+
+        var taken = Game("rsk-taken", ReShade);
+        byte[] mod = [1, 2, 3];
+        File.WriteAllBytes(Path.Combine(taken, "winmm.dll"), mod);
+        Good(Work.Install(taken, src, Preset.OptiScaler, pins));
+        Assert.True(Is(taken, "winmm.dll", mod));
+        Assert.True(Is(taken, "dxgi.dll", ReShade));
+        Assert.True(Has(taken, "version.dll"));
+
+        // Only the API's own name is left, and the game imports it.
+        var api = Game("rsk-api", ReShade);
+        foreach (var name in new[] { "winmm.dll", "version.dll", "dbghelp.dll", "wininet.dll", "winhttp.dll" })
+            File.WriteAllBytes(Path.Combine(api, name), mod);
+        Good(Work.Install(api, src, Preset.OptiScaler, pins));
+        Assert.True(Has(api, "d3d12.dll"));
+        Assert.False(Has(api, "d3d9.dll"));
+    }
+
+    [Fact]
+    public void WithEveryNameTakenNothingIsWritten()
+    {
+        var game = Game("rsk-full", ReShade);
+        foreach (var name in Work.ProxyChoicesFor(Preset.OptiScaler).Where(n => n != "dxgi.dll"))
+            File.WriteAllBytes(Path.Combine(game, name), [1, 2, 3]);
+        var before = Directory.GetFiles(game).Order().ToList();
+        var (src, pins) = OptiScalerRouteTests.Payloads("rsk-full", "0.8.0-opennr");
+        Assert.True(Work.Preflight(game, src, Preset.OptiScaler, pins).Failed);
+        var report = Work.Install(game, src, Preset.OptiScaler, pins);
+        Assert.True(report.Failed);
+        Assert.True(Fixture.HasAny(report, "every other one is taken"), report.ToLog("install"));
+        Assert.True(Is(game, "dxgi.dll", ReShade));
+        Assert.Equal(before, Directory.GetFiles(game).Order());
+    }
+
+    [Fact]
+    public void AnUnknownDllKeepsTheWarningEvenIfItsTextNamesReShade()
+    {
+        // The name is in the file, as an import, and not among its exports.
+        var unknown = Fixture.PeWithImports(true, ["kernel32.dll", "ReShadeVersion"]);
+        Assert.False(PeImports.Exports(WriteTemp(unknown), "ReShadeVersion"));
+        Assert.True(PeImports.Exports(WriteTemp(ReShade), "ReShadeVersion"));
+        Assert.False(PeImports.Exports(WriteTemp([1, 2, 3]), "ReShadeVersion"));
+
+        var game = Game("rsk-unknown", unknown);
+        var (src, pins) = OptiScalerRouteTests.Payloads("rsk-unknown", "0.8.0-opennr");
+        var report = Work.Install(game, src, Preset.OptiScaler, pins);
+        Good(report);
+        Assert.True(Fixture.HasAny(report, "dxgi.dll here is a file with no version information"), report.ToLog("install"));
+        Assert.False(Has(game, "winmm.dll"));
+        Good(Work.Uninstall(game, Preset.OptiScaler));
+        Assert.True(Is(game, "dxgi.dll", unknown));
+    }
+
+    private static string WriteTemp(byte[] bytes)
+    {
+        var path = Path.Combine(Fixture.Temp("rsk-pe"), "a.dll");
+        File.WriteAllBytes(path, bytes);
+        return path;
+    }
+
+    [Fact]
+    public void PutOverAnInstalledOptiScalerItStaysToo()
+    {
+        var game = Game("rsk-over", null);
+        var (src, pins) = OptiScalerRouteTests.Payloads("rsk-over", "0.8.0-opennr");
+        Good(Work.Install(game, src, Preset.OptiScaler, pins));
+        File.WriteAllBytes(Path.Combine(game, "dxgi.dll"), ReShade);
+        for (var i = 0; i < 2; i++)
+        {
+            Good(Work.Install(game, src, Preset.OptiScaler, pins));
+            Assert.True(Is(game, "dxgi.dll", ReShade));
+            Assert.True(Has(game, "winmm.dll"));
+        }
+        Good(Work.Uninstall(game, Preset.OptiScaler));
+        Assert.True(Is(game, "dxgi.dll", ReShade));
+        Assert.False(Has(game, "winmm.dll"));
+    }
+
+    [Fact]
+    public void A32BitGameHasNoOtherNameAndIsRefused()
+    {
+        var reShade = Fixture.PeExporting(false, "ReShadeVersion");
+        var game = Fixture.Temp("rsk-x86");
+        File.WriteAllBytes(Path.Combine(game, "Game.exe"), Fixture.PeWithImports(false, ["d3d11.dll"]));
+        File.WriteAllBytes(Path.Combine(game, "dxgi.dll"), reShade);
+        var (src, pins) = OptiScalerRouteTests.Payloads("rsk-x86", "0.8.0-opennr");
+        var report = Work.Install(game, src, Preset.OptiScaler, pins, api: GraphicsApi.D3D11);
+        Assert.True(report.Failed);
+        Assert.True(Fixture.HasAny(report, "in a 32-bit game it takes only that one"), report.ToLog("install"));
+        Assert.True(Is(game, "dxgi.dll", reShade));
+    }
+
+    [Fact]
+    public void OnLinuxTheLaunchLineHasTheNameItWentInAs()
+    {
+        var game = Game("rsk-linux", ReShade);
+        var (src, pins) = OptiScalerRouteTests.Payloads("rsk-linux", "0.8.0-opennr");
+        OnLinux.Run(Fixture.Temp("rsk-home"), () =>
+        {
+            var report = Work.Install(game, src, Preset.OptiScaler, pins);
+            Good(report);
+            Assert.True(Fixture.HasAny(report, "WINEDLLOVERRIDES=\"winmm=n,b\" %command%"), report.ToLog("install"));
+            Assert.Equal("winmm=n,b", Work.LaunchSetupOf(game)!.Value);
+            Assert.True(Is(game, "dxgi.dll", ReShade));
+        });
+    }
+}

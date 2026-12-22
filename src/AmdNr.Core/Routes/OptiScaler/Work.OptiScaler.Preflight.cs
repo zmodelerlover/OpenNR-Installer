@@ -66,12 +66,13 @@ public static partial class Work
             report.Err(refused);
         var manifest = InstalledManifest(dir, x86 ? Route.X86 : Route.X64);
         var everywhere = OptiRunsEverywhere(pins.OptiScalerVersion);
-        var proxyName = x86 ? OptiX86Proxy(X86Api(detected, api, pins.OptiScalerVersion))
+        var asked = x86 ? OptiX86Proxy(X86Api(detected, api, pins.OptiScalerVersion))
             : OptiProxyFor(proxy, manifest, suggestedProxy, everywhere ? api : null);
+        var proxyName = AroundReShade(dir, asked, manifest, x86, report);
         if (x86)
             report.Info($"A 32-bit game: OptiScaler and its 64-bit host go in {OptiHostFolder}\\, and the 32-bit {proxyName} "
                         + "beside the game.");
-        else
+        else if (proxyName == asked)
             NoteProxy(proxyName, proxy, manifest, suggestedProxy, report);
         var retiring = !mochizuki && MochizukiRecorded(manifest).Count > 0;
         var held = new[] { proxyName, WeightsName }.Concat(OptiPasses).Concat(AuthorsRuntimesHere(dir, pins).Select(f => f.Name))

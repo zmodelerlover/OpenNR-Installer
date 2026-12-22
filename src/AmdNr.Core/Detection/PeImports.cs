@@ -1,4 +1,4 @@
-// Import tables, read straight off the file.
+// Import and export tables, read straight off the file.
 
 namespace AmdNr.Core;
 
@@ -21,18 +21,32 @@ public static class PeImports
         }
     }
 
-    internal static IReadOnlyCollection<string> Read(Stream f)
+    /// <summary>Whether the image exports this name.</summary>
+    public static bool Exports(string path, string name)
     {
-        var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        try
+        {
+            using var f = File.OpenRead(path);
+            if (Headers(f) is not { Count: > 0 } pe || pe.Offset(U32(f, pe.Directories)) is not { } table) return false;
+            if (pe.Offset(U32(f, table + 32)) is not { } names) return false;
+            for (var i = 0; i < Math.Min(U32(f, table + 24), 65536); i++)
+                if (pe.Offset(U32(f, names + i * 4L)) is { } at && Name(f, at) == name) return true;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+        return false;
+    }
 
+    /// <summary>Where the data directories are, how many, the image base, and RVA to file offset.</summary>
+    private static (uint Directories, uint Count, ulong ImageBase, Func<ulong, long?> Offset)? Headers(Stream f)
+    {
         var peAt = U32(f, 0x3c);
-        if (U16(f, 0) != 0x5a4d || U32(f, peAt) != 0x4550) return names;
+        if (U16(f, 0) != 0x5a4d || U32(f, peAt) != 0x4550) return null;
 
         var sections = U16(f, peAt + 6);
         var optionalSize = U16(f, peAt + 20);
         var optional = peAt + 24;
         var magic = U16(f, optional);
-        if (magic is not (0x10b or 0x20b)) return names;
+        if (magic is not (0x10b or 0x20b)) return null;
 
         var pe32Plus = magic == 0x20b;
         ulong imageBase = pe32Plus ? U64(f, optional + 24) : U32(f, optional + 28);
@@ -57,22 +71,29 @@ public static class PeImports
             }
             return null;
         }
+        return (directories, directoryCount, imageBase, Offset);
+    }
+
+    internal static IReadOnlyCollection<string> Read(Stream f)
+    {
+        var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        if (Headers(f) is not var (directories, directoryCount, imageBase, offset)) return names;
 
         // Ordinary imports: 20-byte descriptors, name RVA at +12, ended by a zeroed one.
-        if (directoryCount > 1 && Offset(U32(f, directories + 8)) is { } imports)
+        if (directoryCount > 1 && offset(U32(f, directories + 8)) is { } imports)
         {
             for (var i = 0; i < 512; i++)
             {
                 var d = imports + i * 20;
                 var nameRva = U32(f, d + 12);
                 if (nameRva == 0 && U32(f, d) == 0 && U32(f, d + 16) == 0) break;
-                if (Offset(nameRva) is { } at && Name(f, at) is { } name) names.Add(name);
+                if (offset(nameRva) is { } at && Name(f, at) is { } name) names.Add(name);
             }
         }
 
         // Delay-loaded imports: 32-byte descriptors, name at +4. The oldest linkers wrote VAs here
         // instead of RVAs, which bit 0 of Attributes distinguishes.
-        if (directoryCount > 13 && Offset(U32(f, directories + 13 * 8)) is { } delayed)
+        if (directoryCount > 13 && offset(U32(f, directories + 13 * 8)) is { } delayed)
         {
             for (var i = 0; i < 512; i++)
             {
@@ -81,7 +102,7 @@ public static class PeImports
                 ulong nameRef = U32(f, d + 4);
                 if (nameRef == 0) break;
                 var rva = (attributes & 1) == 0 && nameRef >= imageBase ? nameRef - imageBase : nameRef;
-                if (Offset(rva) is { } at && Name(f, at) is { } name) names.Add(name);
+                if (offset(rva) is { } at && Name(f, at) is { } name) names.Add(name);
             }
         }
 

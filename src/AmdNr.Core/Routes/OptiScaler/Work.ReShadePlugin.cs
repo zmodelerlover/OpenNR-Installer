@@ -32,6 +32,35 @@ public static partial class Work
                                  && Identify(Path.Combine(dir, n)).IsReShade);
     }
 
+    /// <summary>A ReShade whose file has no version information, known by the ReShadeVersion every ReShade exports. No
+    /// add-on and no other proxy exports it; that they mention ReShade in their text says nothing.</summary>
+    internal static bool IsUnversionedReShade(string path) =>
+        File.Exists(path) && Identify(path).Product is null && PeImports.Exports(path, "ReShadeVersion");
+
+    /// <summary>The name OptiScaler goes in as when <paramref name="name"/> is a ReShade without version information,
+    /// which is the player's and stays: the one an install here already has, or a free one, those the game's executable
+    /// imports first. A graphics API's own name comes last and only when it is imported: nothing else says the game
+    /// loads it. With none left, or in a 32-bit game, whose proxy has one name only, the install is refused.</summary>
+    internal static string AroundReShade(string dir, string name, Manifest? m, bool x86, Report report)
+    {
+        if (!IsUnversionedReShade(Disk.At(dir, name))) return name;
+        static bool OfAnApi(string n) => n is "dxgi.dll" or "d3d12.dll" or "d3d9.dll" or "opengl32.dll";
+        var imports = DetectedIn(dir).Executable is { } exe ? PeImports.Read(exe) : [];
+        var installed = InstalledOptiProxies(m).ToList();
+        var other = x86 ? null : installed
+            .Concat(ProxyChoicesFor(Preset.OptiScaler)
+                .Where(n => !Disk.HasFile(dir, n) && (!OfAnApi(n) || imports.Contains(n)))
+                .OrderBy(n => OfAnApi(n) ? 2 : imports.Contains(n) ? 0 : 1))
+            .FirstOrDefault(n => !IsUnversionedReShade(Disk.At(dir, n)));
+        if (other is null)
+            report.Err($"{name} here is a ReShade with no version information, and OptiScaler has no other name to go in as: "
+                       + (x86 ? "in a 32-bit game it takes only that one. " : "every other one is taken. ")
+                       + $"This ReShade is not touched: move {name} out of the game folder yourself to install OptiScaler.");
+        else
+            report.Info($"{name} here is a ReShade with no version information. It stays as it is, and OptiScaler goes in as {other}.");
+        return other ?? name;
+    }
+
     private static string ManualReShade(string from) =>
         $"ReShade is here as {from}. To keep it with OptiScaler, put a copy of it beside the game as {ReShadePlugin} and set "
         + $"LoadReShade=true under [Plugins] in {OptiScalerIni}. Not as d3d12.dll: there it flickers and costs frame rate.";

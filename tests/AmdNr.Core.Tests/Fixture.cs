@@ -107,6 +107,28 @@ internal static class Fixture
         return b;
     }
 
+    /// <summary>A PE with no version information that exports one name.</summary>
+    public static byte[] PeExporting(bool x64, string export)
+    {
+        // The name rides in the import table, a second time as the export's; the directory goes in the section's tail.
+        var b = PeWithImports(x64, ["kernel32.dll", export]).ToList();
+        const int sectionRva = 0x1000, sectionRaw = 0x200, optional = 0x80 + 24;
+        while (b.Count % 4 != 0) b.Add(0);
+        var name = b.ToArray().AsSpan().IndexOf(Encoding.ASCII.GetBytes(export)) - sectionRaw + sectionRva;
+        var at = b.Count - sectionRaw + sectionRva;
+        var directory = new byte[44];
+        BitConverter.GetBytes(1).CopyTo(directory, 24);       // NumberOfNames
+        BitConverter.GetBytes(at + 40).CopyTo(directory, 32); // AddressOfNames
+        BitConverter.GetBytes(name).CopyTo(directory, 40);
+        b.AddRange(directory);
+        var pe = b.ToArray();
+        var table = optional + (x64 ? 240 : 224);
+        BitConverter.GetBytes(pe.Length - sectionRaw).CopyTo(pe, table + 8);
+        BitConverter.GetBytes(pe.Length - sectionRaw).CopyTo(pe, table + 16);
+        BitConverter.GetBytes(at).CopyTo(pe, optional + (x64 ? 112 : 96));
+        return pe;
+    }
+
     /// <summary>A payload folder holding stand-ins, and the pins that match them.</summary>
     public static (string Dir, PayloadPins Pins) Payloads(string tag)
     {
