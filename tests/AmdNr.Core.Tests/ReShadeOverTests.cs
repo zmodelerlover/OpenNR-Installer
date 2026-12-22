@@ -124,4 +124,72 @@ public class ReShadeOverTests
         Assert.True(Is(game, "dxgi.dll", pinned));
         Assert.False(File.Exists(Path.Combine(game, Work.OptiScalerIni)));
     }
+
+    /// <summary>Another route's install with the player's ReShade in its backup, the way it is before a switch.</summary>
+    private static void OtherRoute(string game, bool x64, byte[] reShade)
+    {
+        Put(game, "dxgi.dll", reShade);
+        Transaction.Apply(game, (x64 ? Preset.Dx12 : Preset.X86Dx11).ManifestPreset(), x64 ? Route.X64 : Route.X86,
+            new SortedDictionary<string, Blob>(StringComparer.Ordinal) { ["dxgi.dll"] = new byte[] { 1, 2, 3 } }, []);
+        Assert.Equal(RouteFamily.ReShade, GameScanner.InstalledAs(game));
+    }
+
+    [Fact]
+    public void ASwitchThatWouldBeRefusedAfterwardsIsRefusedBefore()
+    {
+        var (game, src, pins) = Set("rso-switch32");
+        var reShade = Fixture.PeExporting(false, "ReShadeVersion");
+        File.WriteAllBytes(Path.Combine(game, "Game.exe"), Fixture.PeWithImports(false, ["d3d11.dll", "dxgi.dll"]));
+        OtherRoute(game, false, reShade);
+        foreach (var report in new[]
+                 {
+                     Work.Preflight(game, src, Preset.OptiScaler, pins, api: GraphicsApi.D3D11),
+                     Work.Install(game, src, Preset.OptiScaler, pins, api: GraphicsApi.D3D11),
+                 })
+        {
+            Assert.True(report.Failed, report.ToLog("report"));
+            Assert.True(Fixture.HasAny(report, "in a 32-bit game it takes only dxgi.dll"), report.ToLog("report"));
+            // The dxgi.dll in the folder is the install's: the player's is in the backup.
+            Assert.True(Fixture.HasAny(report, "uninstall what is here first, then move dxgi.dll"), report.ToLog("report"));
+            Assert.False(Fixture.HasAny(report, "dxgi.dll here is"), report.ToLog("report"));
+        }
+        Assert.Equal(RouteFamily.ReShade, GameScanner.InstalledAs(game));
+        Assert.True(Is(game, "dxgi.dll", [1, 2, 3]));
+    }
+
+    [Fact]
+    public void TheCheckBeforeASwitchNamesWhatTheInstallAfterItUses()
+    {
+        var (game, src, pins) = Set("rso-switch64", "d3d12.dll", "dxgi.dll", "winmm.dll");
+        OtherRoute(game, true, ReShade);
+        var pre = Work.Preflight(game, src, Preset.OptiScaler, pins, api: GraphicsApi.D3D12);
+        Good(pre);
+        Assert.True(Fixture.HasAny(pre, "OptiScaler goes in as winmm.dll"), pre.ToLog("pre"));
+        Good(Work.Uninstall(game, Preset.Dx12));
+        Good(Work.Install(game, src, Preset.OptiScaler, pins, api: GraphicsApi.D3D12));
+        Assert.True(File.Exists(Path.Combine(game, "winmm.dll")));
+        Assert.True(Is(game, "dxgi.dll", ReShade));
+    }
+
+    /// <summary>An install clears an earlier one in another folder of the game first: not when it is going to be refused.</summary>
+    [Fact]
+    public void ARefusedInstallLeavesTheOneInAnotherFolder()
+    {
+        var (game, src, pins) = Set("rso-tree", "opengl32.dll");
+        var bin = Path.Combine(game, "bin");
+        Directory.CreateDirectory(bin);
+        File.Copy(Path.Combine(game, "Game.exe"), Path.Combine(bin, "Old.exe"));
+        Good(Work.Install(bin, src, Preset.OptiScaler, pins, api: GraphicsApi.OpenGL));
+        Put(game, "opengl32.dll", ReShade);
+        var tree = new GameTree(game, []);
+        var exe = Path.Combine(game, "Game.exe");
+        Assert.Equal([bin], Work.InstalledElsewhere(exe, Preset.OptiScaler, tree));
+        var report = Work.Install(exe, src, Preset.OptiScaler, pins, api: GraphicsApi.OpenGL, tree: tree);
+        Assert.True(report.Failed, report.ToLog("install"));
+        Assert.Equal(RouteFamily.OptiScaler, GameScanner.InstalledAs(bin));
+        // Moved out as the message says, it goes in and the other comes out.
+        File.Delete(Path.Combine(game, "opengl32.dll"));
+        Good(Work.Install(exe, src, Preset.OptiScaler, pins, api: GraphicsApi.OpenGL, tree: tree));
+        Assert.Null(GameScanner.InstalledAs(bin));
+    }
 }

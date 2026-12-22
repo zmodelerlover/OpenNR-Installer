@@ -253,8 +253,7 @@ public static partial class Work
         var iniName = home + OptiScalerIni;
         var manifest = InstalledManifest(dir, route);
         var everywhere = OptiRunsEverywhere(pins.OptiScalerVersion);
-        var proxyName = AroundReShade(dir, x86 ? OptiX86Proxy(X86Api(detected, api, pins.OptiScalerVersion))
-            : OptiProxyFor(proxy, manifest, suggestedProxy, everywhere ? api : null), manifest, x86, api, pins.WikiNames, report);
+        var (_, proxyName) = OptiName(dir, pins, proxy, suggestedProxy, api, manifest, report);
         CheckOptiInTheWay(dir, proxyName, manifest, report, moving: pins.MoveReShade, x86: x86);
         CheckStrayOptiScaler(dir, manifest, proxyName, report);
         var foreign = ForeignNrMod(dir, manifest);

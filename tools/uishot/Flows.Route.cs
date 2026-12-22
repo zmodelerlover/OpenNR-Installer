@@ -36,5 +36,6 @@ internal static class RouteFlow
         var log = new DirectoryInfo(AppPaths.Logs).GetFiles("*-install-*.log").MaxBy(f => f.LastWriteTimeUtc);
         check(log is not null && File.ReadAllLines(log.FullName).Any(l => l.Contains("route chosen by") && l.TrimEnd().EndsWith("hand")),
             "and its log says the route was chosen by hand");
+        SwitchFlow.Run(main, sheet, card, check, until, click, save);
     }
 }

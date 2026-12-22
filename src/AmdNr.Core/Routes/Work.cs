@@ -479,10 +479,10 @@ public static partial class Work
         if (Running(gameDir, preset) is { } running)
         {
             var refused = new Report();
-            refused.Err(running);
-            refused.Info("Nothing was written.");
+            refused.Err($"{running} Nothing was written.");
             return refused;
         }
+        if (NameRefused(gameDir, preset, pins, proxy, suggestedProxy, api) is { } unnamed) return unnamed;
         // What would make the transaction refuse, cleared first, on every route: see InTheWay.
         var report = ClearTheWay(gameDir, preset, pins, tree);
         if (report.Failed)

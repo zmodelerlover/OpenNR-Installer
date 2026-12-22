@@ -15,6 +15,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\AmdNr.App\AmdNr.App.csproj" />
+    <Compile Include="..\..\tests\AmdNr.Core.Tests\Fixture.cs" />
     <Compile Include="..\..\tests\AmdNr.Core.Tests\Fixture.Versioned.cs" />
   </ItemGroup>
 </Project>

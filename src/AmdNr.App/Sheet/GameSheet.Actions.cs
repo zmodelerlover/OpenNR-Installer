@@ -144,16 +144,6 @@ public partial class GameSheet
                 return;
             }
 
-            if (switching)
-            {
-                var removed = await RunUninstallAsync(card, InstalledPreset(card), removeConfig: false);
-                if (removed.Failed || card.Installed)
-                {
-                    ShowOutcome(removed, "Str.Uninstall", card.Name);
-                    return;
-                }
-            }
-
             ResultBanner.IsVisible = false;
             ShowStep(StepDownload);
             var folder = await EnsurePayloadsAsync(ComponentsFor(preset, mochizuki, wrongGpu, NeedsDlss(card, pins), !Skips(card, DanielRuntime), pins.HostFg, [.. OpenRrComponents(card, pins), .. ReFrameworkComponents(pins), .. HexNeuralComponents(pins), .. SrFgComponents(card, pins)]));
@@ -167,13 +157,16 @@ public partial class GameSheet
 
             if (wrongGpu && !await FetchWrongGpuAsync(card, pins, fetched)) return;
 
-            ShowStep(StepInstall);
-            Status(Ui.Text("Str.Working"));
             var target = TargetFor(card);
             Report report;
             var wiki = WikiProxy(card);
             var api = OptiApi(card);
             var tree = TreeFor(card);
+            if (switching && !await TakeOtherRouteOutAsync(card, () => Work.Preflight(target, folder, preset, pins, proxy, mochizuki, runtime, wanted,
+                    wiki, api, wrongGpu, !Skips(card, DanielRuntime)))) return;
+
+            ShowStep(StepInstall);
+            Status(Ui.Text("Str.Working"));
             try { report = await WritingAsync(() => Work.Install(target, folder, preset, pins, proxy, mochizuki, runtime, wanted, wiki, api, wrongGpu,
                 Rdna4 && !Skips(card, LmxxfRuntime), !Skips(card, DanielRuntime), tree)); }
             catch (Exception ex)
@@ -210,18 +203,6 @@ public partial class GameSheet
             Busy(false);
             ShowRoutes(card, card.Graphics ?? GraphicsDetector.Detect(card.Path));
         }
-    }
-
-    private async Task<bool> AskSwitchAsync(GameCard card)
-    {
-        var to = card.Entry.Preset.Family();
-        var from = to == RouteFamily.OptiScaler ? RouteFamily.ReShade : RouteFamily.OptiScaler;
-        return await ChoiceDialog.ShowAsync(_shell, Ui.Format("Str.SwitchTitle", to),
-            Ui.Format("Str.SwitchBody", card.Name, from, to),
-            [
-                ("switch", Ui.Format("Str.SwitchYes", from, to), Ui.Text("Str.SwitchYesBody")),
-                ("keep", Ui.Text("Str.Dismiss"), Ui.Format("Str.SwitchNoBody", from)),
-            ]) == "switch";
     }
 
     private void OnUninstall(object? sender, RoutedEventArgs e) => _shell.Run("uninstall", async () =>
