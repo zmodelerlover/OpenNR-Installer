@@ -58,10 +58,13 @@ public static partial class Work
         // A file the runtime rewrites on its own (the mochizuki prewarm list) is changed by design,
         // and still this app's.
         bool Ours(string name, string sha) => (OurNames.Contains(name) && !(authors && name == WeightsName))
-                                              || Engine.IsRuntimeMaintained(name)
-                                              || proxies.Contains(name) && builds.Contains(sha);
+                                              || Engine.IsRuntimeMaintained(name);
+        // Only the ReShade routes write those builds under a proxy's name: with OptiScaler, one is the person's own
+        // copy of the same ReShade.
+        bool OursOrPinned(string name, string sha) => Ours(name, sha) || proxies.Contains(name) && builds.Contains(sha);
 
         var gone = 0;
+        var byHand = new[] { AddonName, Addon32Name, Host64Name }.Any(n => File.Exists(Path.Combine(dir, n)));
         var opti = preset.IsOptiScaler() || recorded.Any(m => m.Preset == Preset.OptiScaler.ManifestPreset());
         // A record this build cannot read has nothing to undo by: everything of ours goes by name below,
         // and the record is set aside after, so it stops blocking every install and uninstall after this.
@@ -71,7 +74,7 @@ public static partial class Work
             var log = new List<string>();
             try
             {
-                Transaction.Uninstall(dir, route, removeConfig, log, Ours, theirs: ofOpti ? n => IsAReShade(dir, n) : null);
+                Transaction.Uninstall(dir, route, removeConfig, log, ofOpti ? Ours : OursOrPinned, theirs: ofOpti ? n => IsAReShade(dir, n) : null);
                 gone++;
             }
             catch (InstallException e)
@@ -88,7 +91,7 @@ public static partial class Work
         var still = Manifests(dir, migrate: false).SelectMany(m => m.Entries).Select(e => e.Name).ToHashSet();
         foreach (var name in OurNames.Where(n => !still.Contains(n) && !(authors && n == WeightsName)))
             gone += RemoveFile(dir, name, report);
-        foreach (var name in proxies.Where(n => !before.Contains(n)))
+        foreach (var name in proxies.Where(n => (!opti || byHand) && !before.Contains(n)))
         {
             var path = Path.Combine(dir, name);
             if (File.Exists(path) && builds.Contains(Engine.HashFile(path))) gone += RemoveFile(dir, name, report);

@@ -101,4 +101,27 @@ public class ReShadeOverTests
             Gone(game);
         });
     }
+
+    /// <summary>The player's own ReShade can be the very build this app pins: in the backup, beside OptiScaler, or put over it.</summary>
+    [Theory]
+    [InlineData("displaced"), InlineData("beside"), InlineData("over"), InlineData("moved")]
+    public void TheirCopyOfThePinnedReShadeIsNotTakenByItsHash(string how)
+    {
+        var (game, src, pins) = Set("rso-pin", "d3d12.dll", "dxgi.dll", "winmm.dll");
+        var made = Path.Combine(Fixture.Temp("rso-build"), "ReShade64.dll");
+        Versioned.Write(made, "ReShade", "6.8.0.1");
+        var pinned = File.ReadAllBytes(made);
+        string[] builds = [Engine.Sha(pinned)];
+        pins.MoveReShade = how == "moved";
+        if (how != "over") Put(game, "dxgi.dll", pinned);
+        Good(Work.Install(game, src, Preset.OptiScaler, pins, proxy: how == "beside" ? "winmm.dll" : null));
+        if (how == "over") Put(game, "dxgi.dll", pinned);
+        Good(Work.Uninstall(game, Preset.OptiScaler, pinned: builds));
+        Assert.True(Is(game, "dxgi.dll", pinned));
+        Assert.Null(GameScanner.InstalledAs(game));
+        // The second pass the app makes when the settings are to go too.
+        Work.Uninstall(game, Preset.OptiScaler, removeConfig: true, pinned: builds);
+        Assert.True(Is(game, "dxgi.dll", pinned));
+        Assert.False(File.Exists(Path.Combine(game, Work.OptiScalerIni)));
+    }
 }
