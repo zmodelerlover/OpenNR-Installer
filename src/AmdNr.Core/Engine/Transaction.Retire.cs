@@ -11,8 +11,9 @@ public static partial class Transaction
     /// <summary>Plans taking out each recorded file in <paramref name="retire"/> that
     /// <paramref name="desired"/> does not write, the way uninstall takes it: what the install wrote
     /// goes, and what it displaced comes back from its backup. A file changed since stays, entry and
-    /// all, with a warning -- except one the runtime rewrites on its own, which is this app's either way, and one
-    /// <paramref name="theirs"/> knows as the person's: the file stays and the entry goes (<see cref="LeaveTo"/>).
+    /// all, with a warning -- except one the runtime rewrites on its own or <paramref name="mine"/> knows, which is this
+    /// app's either way, and one <paramref name="theirs"/> knows as the person's: the file stays and the entry goes
+    /// (<see cref="LeaveTo"/>).
     /// An entry the install only recorded -- an identical copy that was already there -- is dropped
     /// and its file left, since it was somebody's before it was recorded.
     ///
@@ -20,7 +21,7 @@ public static partial class Transaction
     /// written, and the backups that are spent by then.</summary>
     private static (HashSet<Entry> Retired, List<string> Spent) PlanRetire(string dir, Manifest m,
         SortedDictionary<string, Blob> desired, IEnumerable<string> retire, List<Change> changes, List<string> log,
-        Func<string, bool>? theirs)
+        Func<string, bool>? theirs, Func<string, bool>? mine)
     {
         var retired = new HashSet<Entry>(ReferenceEqualityComparer.Instance);
         var spent = new List<string>();
@@ -47,8 +48,12 @@ public static partial class Transaction
                     retired.Add(entry);
                     continue;
                 }
-                log.Add($"WARNING modified after install; retained with backup: {name}");
-                continue;
+                if (mine?.Invoke(name) != true)
+                {
+                    log.Add($"WARNING modified after install; retained with backup: {name}");
+                    continue;
+                }
+                log.Add($"CHANGED: {name}");
             }
             if (exists && Engine.IsLocked(dst)) throw new InstallException(Engine.OpenElsewhere(dir, [name]));
 

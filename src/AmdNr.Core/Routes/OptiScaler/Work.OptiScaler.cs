@@ -381,7 +381,7 @@ public static partial class Work
         var log = new List<string>();
         try
         {
-            Transaction.Apply(dir, Preset.OptiScaler.ManifestPreset(), route, files, log, recorded, x86 ? [] : [.. moves, .. reShadeLeaves is { } leaves ? [leaves] : Array.Empty<string>()], theirs: n => IsAReShade(dir, n));
+            Transaction.Apply(dir, Preset.OptiScaler.ManifestPreset(), route, files, log, recorded, x86 ? [] : [.. moves, .. reShadeLeaves is { } leaves ? [leaves] : Array.Empty<string>()], theirs: n => IsTheirProxy(dir, n), mine: n => IsOurOptiScaler(Path.Combine(dir, n)));
             foreach (var line in log) Narrate(line, report);
         }
         catch (InstallException e)

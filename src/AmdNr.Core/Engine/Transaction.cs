@@ -106,11 +106,11 @@ public static partial class Transaction
     /// as the ReShade in use, the pinned build unless told. <paramref name="manifestName"/> keeps the record in a
     /// file of its own instead of the route's (REFramework), and <paramref name="created"/> names folders to
     /// record as this install's when they are not there yet (<see cref="Manifest.Created"/>). <paramref name="theirs"/>:
-    /// see <see cref="PlanRetire"/>.</summary>
+    /// see <see cref="PlanRetire"/>. <paramref name="mine"/>: whether what is under a recorded name now is this app's, any version of it.</summary>
     public static void Apply(string dir, string preset, Route route,
         SortedDictionary<string, Blob> desired, List<string> log, IEnumerable<string>? retire = null,
         IEnumerable<string>? displace = null, string? reShade = null, string? manifestName = null,
-        IEnumerable<string>? created = null, Func<string, bool>? theirs = null)
+        IEnumerable<string>? created = null, Func<string, bool>? theirs = null, Func<string, bool>? mine = null)
     {
         dir = Disk.Real(dir);
         if (Host.Linux) displace = [.. displace ?? [], .. OtherCase(dir, desired.Keys)];
@@ -174,6 +174,8 @@ public static partial class Transaction
                         Configuration = Engine.IsConfig(name),
                     });
                 }
+                // Copied in by hand before this install brought it: the record says what is there from here on.
+                else if (m.Entries[index].Owned) m.Entries[index].Hash = wanted;
                 continue;
             }
 
@@ -198,6 +200,8 @@ public static partial class Transaction
                     }
                     m.Entries[index].Owned = true;
                 }
+                // Another version of the same file: the backup stays the one of what was there before any of them.
+                else if (m.Entries[index].Owned && mine?.Invoke(name) == true) log.Add($"CHANGED: {name}");
                 else
                 {
                     // Replaced since the install (a build copied in by hand, another ReShade): refusing
@@ -286,7 +290,7 @@ public static partial class Transaction
             log.Add($"MOVED to the backup: {name}");
         }
 
-        var (retired, spent) = PlanRetire(dir, m, desired, retire ?? [], changes, log, theirs);
+        var (retired, spent) = PlanRetire(dir, m, desired, retire ?? [], changes, log, theirs, mine);
         spent.AddRange(superseded);
 
         // Journal precedes target writes. Uninstall can recover interrupted installs using hashes.

@@ -26,6 +26,13 @@ public static partial class Work
     private static bool IsAnOptiScaler(string path) =>
         Identify(path).Product?.Contains("OptiScaler", StringComparison.OrdinalIgnoreCase) == true || PeImports.Exports(path, OptiX86Export);
 
+    /// <summary>Any version of this project's OptiScaler: the 64-bit one names it in its version ("0.8.0-opennr", "0.5.0-amd-nr").</summary>
+    private static bool IsOurOptiScaler(string path) =>
+        Identify(path) is { Product: "OptiScaler", Version: { } v } && (v.Contains("-opennr") || v.Contains("-amd-nr")) || PeImports.Exports(path, OptiX86Export);
+
+    /// <summary>A file over a name OptiScaler was installed under that is not this project's: a ReShade, another mod.</summary>
+    private static bool IsTheirProxy(string dir, string name) => ProxyChoicesFor(Preset.OptiScaler).Contains(name) && !IsOurOptiScaler(Path.Combine(dir, name));
+
     /// <summary>Takes back everything of this app's in the folder, and puts back what it displaced.
     /// The settings -- a configuration entry in a manifest, or the tuning by name -- stay unless
     /// <paramref name="removeConfig"/>; <see cref="KeptConfiguration"/> says which stayed, so the
@@ -65,11 +72,14 @@ public static partial class Work
         // A file the runtime rewrites on its own (the mochizuki prewarm list) is changed by design,
         // and still this app's.
         bool Ours(string name, string sha) => (OurNames.Contains(name) && !(authors && name == WeightsName))
-                                              || Engine.IsRuntimeMaintained(name) || IsOurX86(name, sha);
+                                              || Engine.IsRuntimeMaintained(name) || IsOurX86(name, sha) || IsOurX64(name, sha);
         // Any version of OptiScaler's 32-bit DLLs, there or in the backup: they carry no version information.
         bool IsOurX86(string name, string sha) => proxies.Contains(name)
             && recorded.SelectMany(m => m.Entries).Where(e => e.Name == name && e.Backup.Length > 0).Select(e => e.Backup).Prepend(name)
                 .Select(n => Path.Combine(dir, n)).Any(p => File.Exists(p) && PeImports.Exports(p, OptiX86Export) && Engine.HashFile(p) == sha);
+        // The 64-bit one there now. In the backup it is what the player had put in before the install, and comes back.
+        bool IsOurX64(string name, string sha) => ProxyChoicesFor(Preset.OptiScaler).Contains(name) && Path.Combine(dir, name) is var p
+            && File.Exists(p) && IsOurOptiScaler(p) && Engine.HashFile(p) == sha;
         // Only the ReShade routes write those builds under a proxy's name: with OptiScaler, one is the person's own
         // copy of the same ReShade.
         bool OursOrPinned(string name, string sha) => Ours(name, sha) || proxies.Contains(name) && builds.Contains(sha);
