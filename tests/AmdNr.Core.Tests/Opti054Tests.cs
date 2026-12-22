@@ -199,7 +199,7 @@ public class Opti054Tests
     {
         var shipped = PayloadManifest.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "payload.json")));
         var newest = shipped.Offered(PayloadManifest.OptiScalerComponent)[0];
-        Assert.Equal("0.7.2-opennr", newest.Version);
+        Assert.Equal("0.8.0-opennr", newest.Version);
         var pins = shipped.With(newest).Pins();
         Assert.Equal("7e966e2639dbec6596aa0bac3b8761137d2c40ca8cb4aca30df7ca10043c6e33", pins.MochizukiFiles["dlssnr-amd/dlssnr-small.bin"]);
         Assert.Contains(pins.MochizukiFiles.Keys, k => k.StartsWith("dlssnr-amd.shaders.renodx/", StringComparison.Ordinal));
@@ -208,9 +208,8 @@ public class Opti054Tests
         Assert.Contains("x86/opengl32.dll", pins.OptiFiles.Keys);
         // lmxxf 0.44's Small model, from 0.5.6 on: the 93 weights and their manifest.
         Assert.Equal(94, pins.OptiFiles.Keys.Count(k => k.StartsWith(Work.LmxxfSmallPayload, StringComparison.Ordinal)));
-        // WrongGPU 0.6.0, the kit's four files.
-        Assert.Equal(4, pins.WrongGpuFiles.Count);
-        Assert.Equal("0.6.0", pins.WrongGpuVersion);
+        // No WrongGPU from 0.8.0 on: its RR plugin is for the older plugin API.
+        Assert.Empty(pins.WrongGpuFiles);
         foreach (var path in pins.OptiFiles.Keys.Where(k => !k.StartsWith("x86/", StringComparison.Ordinal)))
             Assert.True(Engine.IsAllowed(Work.OptiDestination(path, "dxgi.dll"))
                         && Engine.IsAllowed("OptiScaler64/" + Work.OptiDestination(path, "OptiScaler.dll")), path);

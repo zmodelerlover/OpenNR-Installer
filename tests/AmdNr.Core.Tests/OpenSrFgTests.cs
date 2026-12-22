@@ -401,6 +401,7 @@ public class OpenSrFgTests
         Assert.Contains(Work.OpenSrRuntimeName, pins.OpenSrFiles.Keys);
         Assert.Contains(Work.OpenFgRuntimeName, pins.OpenFgFiles.Keys);
         Assert.Contains(pins.OpenSrFiles.Keys, k => k.StartsWith("opensr-gfx11/", StringComparison.Ordinal));
+        Assert.Contains("opensr-gfx103/rdna2.txt", pins.OpenSrFiles.Keys);
         foreach (var path in pins.OpenSrFiles.Keys.Concat(pins.OpenFgFiles.Keys))
         {
             Assert.NotNull(Work.OpenSrFgDestination(path));
@@ -413,7 +414,7 @@ public class OpenSrFgTests
         Assert.Empty(newest.WithoutLmxxf().Pins().OpenFgFiles);
         Assert.NotEmpty(newest.WithoutLmxxf(rx7000: true).Pins().OpenFgFiles);
         // No release before 0.7.0 has them, so the tiles stay hidden there.
-        Assert.All(shipped.OptiScalerMenu().Where(r => r.Version is not ("0.7.2-opennr" or "0.7.1-opennr" or "0.7.0-opennr")),
+        Assert.All(shipped.OptiScalerMenu().Where(r => r.Version is not ("0.8.0-opennr" or "0.7.2-opennr" or "0.7.1-opennr" or "0.7.0-opennr")),
             r => Assert.DoesNotContain(PayloadManifest.OpenSrComponent, r.Components.Keys));
     }
 
