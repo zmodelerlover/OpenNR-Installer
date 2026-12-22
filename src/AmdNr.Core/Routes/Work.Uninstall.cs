@@ -77,9 +77,11 @@ public static partial class Work
         bool IsOurX86(string name, string sha) => proxies.Contains(name)
             && recorded.SelectMany(m => m.Entries).Where(e => e.Name == name && e.Backup.Length > 0).Select(e => e.Backup).Prepend(name)
                 .Select(n => Path.Combine(dir, n)).Any(p => File.Exists(p) && PeImports.Exports(p, OptiX86Export) && Engine.HashFile(p) == sha);
-        // The 64-bit one there now. In the backup it is what the player had put in before the install, and comes back.
+        // The 64-bit one there now. In the backup it is what the player had put in before the install, and comes back,
+        // even when the one there now is the same build.
         bool IsOurX64(string name, string sha) => ProxyChoicesFor(Preset.OptiScaler).Contains(name) && Path.Combine(dir, name) is var p
-            && File.Exists(p) && IsOurOptiScaler(p) && Engine.HashFile(p) == sha;
+            && File.Exists(p) && IsOurOptiScaler(p) && Engine.HashFile(p) == sha
+            && !recorded.SelectMany(m => m.Entries).Any(e => e.Name == name && e.Backup.Length > 0 && e.BackupHash == sha);
         // Only the ReShade routes write those builds under a proxy's name: with OptiScaler, one is the person's own
         // copy of the same ReShade.
         bool OursOrPinned(string name, string sha) => Ours(name, sha) || proxies.Contains(name) && builds.Contains(sha);

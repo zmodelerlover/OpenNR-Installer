@@ -87,6 +87,25 @@ public class ByHandTests
         Assert.Equal(Mod, File.ReadAllBytes(dxgi));
     }
 
+    /// <summary>The player's own OptiScaler, there before the first install, comes back even when it is the build there now.</summary>
+    [Theory]
+    [InlineData(true), InlineData(false)]
+    public void ThePlayersOwnOptiScalerComesBack(bool byHand)
+    {
+        var (src1, pins1) = Release("0.8.0-opennr");
+        var (src2, pins2) = Release("0.8.1-opennr");
+        var game = Game();
+        var dxgi = Path.Combine(game, "dxgi.dll");
+        File.Copy(Path.Combine(src1, "OptiScaler.dll"), dxgi);
+        Good(Work.Install(game, src2, Preset.OptiScaler, pins2, proxy: "dxgi.dll"));
+        if (byHand) File.Copy(Path.Combine(src1, "OptiScaler.dll"), dxgi, overwrite: true);
+        else Good(Work.Install(game, src1, Preset.OptiScaler, pins1, proxy: "dxgi.dll"));
+        Good(Work.Uninstall(game, Preset.OptiScaler));
+        Assert.Null(GameScanner.InstalledAs(game));
+        Assert.Equal(pins1.OptiFiles["OptiScaler.dll"], Engine.HashFile(dxgi));
+        Assert.False(Directory.Exists(Path.Combine(game, Engine.BackupDir)));
+    }
+
     /// <summary>The same in a 32-bit game, whose DLL is known by its export.</summary>
     [Theory]
     [InlineData(true), InlineData(false)]

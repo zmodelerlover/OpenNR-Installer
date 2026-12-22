@@ -79,9 +79,11 @@ public static partial class Transaction
                 var current = Engine.HashFile(dst);
                 if (current != e.Hash)
                 {
-                    if (m.State == "installing" && restore && current == e.BackupHash)
+                    // The original is there already: the install never got to it, or it was put back by hand.
+                    if (restore && current == e.BackupHash)
                     {
                         TryDelete(backupPath);
+                        log.Add($"RESTORED: {e.Name}");
                         continue;
                     }
                     if (theirs?.Invoke(e.Name) == true)
