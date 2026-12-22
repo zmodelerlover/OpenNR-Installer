@@ -2,7 +2,7 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:sys="clr-namespace:System;assembly=System.Runtime">
 
-  <!-- Linux only: the launch options card on a game's page (LaunchCard) and the tour's Linux steps. Every
+  <!-- Linux only: the launch options card on a game's page (LaunchCard), the tour's Linux steps and the notice of a missing OpenSSL. Every
        Linux.*.axaml has these keys, in this order. -->
 
   <sys:String x:Key="Str.LaunchDoneTitle">लॉन्चर में कुछ सेट नहीं करना है</sys:String>
@@ -19,4 +19,6 @@
   <sys:String x:Key="Str.TourLinuxGameBody">इंस्टॉल दबाएँ। OptiScaler गेम के फ़ोल्डर में जाता है और गेम के अपने अपस्केलर के अंदर चलता है। अपडेट और अनइंस्टॉल उसी पेज पर हैं।</sys:String>
   <sys:String x:Key="Str.TourLinuxTitle">Linux पर खेलना</sys:String>
   <sys:String x:Key="Str.TourLinuxBody">गेम के लिए Proton Experimental या GE-Proton 11 चुनें और उसे एक बार शुरू करें। बाकी इंस्टॉल खुद सेट करता है। अगर फिर भी लॉन्च विकल्प चाहिए, तो गेम का पेज कॉपी करने की लाइन दिखाता है।</sys:String>
+  <sys:String x:Key="Str.OpenSslTitle">OpenSSL 3 नहीं मिला</sys:String>
+  <sys:String x:Key="Str.OpenSslBody">इंस्टॉलर को OpenSSL 3 (libssl.so.3) चाहिए, जो इस सिस्टम में नहीं है। इसे मौजूदा OpenSSL के साथ इंस्टॉल करें और इंस्टॉलर फिर से खोलें। Fedora के लिए कमांड नीचे है; किसी और डिस्ट्रिब्यूशन पर वह पैकेज इंस्टॉल करें जिसमें libssl.so.3 है।</sys:String>
 </ResourceDictionary>

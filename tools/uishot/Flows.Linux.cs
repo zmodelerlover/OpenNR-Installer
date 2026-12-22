@@ -43,6 +43,18 @@ internal static class LinuxFlow
         LinuxProcesses.Forget();
         GameStore.Save([]);
 
+        // The only window of a start without an OpenSSL .NET can load, in every language.
+        foreach (var (code, _, _) in App.Languages)
+        {
+            App.ChangeLanguage(code);
+            var notice = LinuxOpenSsl.Notice();
+            notice.Show();
+            until(() => false, 1);
+            save(notice, $"linux-openssl-{code}");
+            notice.Close();
+        }
+        App.ChangeLanguage("en");
+
         // The wizard has no files step there: nothing to fetch ahead.
         var setup = new SetupWindow { Width = 820, Height = 900 };
         setup.Show();

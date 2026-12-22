@@ -2,7 +2,7 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:sys="clr-namespace:System;assembly=System.Runtime">
 
-  <!-- Linux only: the launch options card on a game's page (LaunchCard) and the tour's Linux steps. Every
+  <!-- Linux only: the launch options card on a game's page (LaunchCard), the tour's Linux steps and the notice of a missing OpenSSL. Every
        Linux.*.axaml has these keys, in this order. -->
 
   <sys:String x:Key="Str.LaunchDoneTitle">Az indítóban nincs mit beállítani</sys:String>
@@ -19,4 +19,6 @@
   <sys:String x:Key="Str.TourLinuxGameBody">Nyomd meg a Telepítést. Az OptiScaler a játék mappájába kerül, és a játék saját felskálázójában fut. A frissítés és az eltávolítás ugyanezen az oldalon van.</sys:String>
   <sys:String x:Key="Str.TourLinuxTitle">Játék Linuxon</sys:String>
   <sys:String x:Key="Str.TourLinuxBody">Válaszd a Proton Experimentalt vagy a GE-Proton 11-et a játékhoz, és indítsd el egyszer. A többit a telepítés beállítja. Ha mégis kell indítási beállítás, a játék oldala mutatja a másolandó sort.</sys:String>
+  <sys:String x:Key="Str.OpenSslTitle">Hiányzik az OpenSSL 3</sys:String>
+  <sys:String x:Key="Str.OpenSslBody">A telepítőnek szüksége van az OpenSSL 3-ra (libssl.so.3), amely hiányzik erről a rendszerről. Telepítsd a meglévő OpenSSL mellé, majd nyisd meg újra a telepítőt. Fedorán a parancs lent látható; más disztribúción telepítsd a libssl.so.3 fájlt tartalmazó csomagot.</sys:String>
 </ResourceDictionary>

@@ -2,7 +2,7 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:sys="clr-namespace:System;assembly=System.Runtime">
 
-  <!-- Linux only: the launch options card on a game's page (LaunchCard) and the tour's Linux steps. Every
+  <!-- Linux only: the launch options card on a game's page (LaunchCard), the tour's Linux steps and the notice of a missing OpenSSL. Every
        Linux.*.axaml has these keys, in this order. -->
 
   <sys:String x:Key="Str.LaunchDoneTitle">启动器里无需设置</sys:String>
@@ -19,4 +19,6 @@
   <sys:String x:Key="Str.TourLinuxGameBody">点击安装。OptiScaler 会放入游戏文件夹,并在游戏自带的超分辨率中运行。更新和卸载也在同一页面。</sys:String>
   <sys:String x:Key="Str.TourLinuxTitle">在 Linux 上游玩</sys:String>
   <sys:String x:Key="Str.TourLinuxBody">为游戏选择 Proton Experimental 或 GE-Proton 11,并启动一次。其余由安装程序设置。如果仍需要启动选项,游戏页面会显示要复制的那一行。</sys:String>
+  <sys:String x:Key="Str.OpenSslTitle">缺少 OpenSSL 3</sys:String>
+  <sys:String x:Key="Str.OpenSslBody">安装程序需要 OpenSSL 3 (libssl.so.3)，但此系统中没有。请在现有 OpenSSL 之外另行安装，然后重新打开安装程序。Fedora 的命令见下方；其他发行版请安装包含 libssl.so.3 的软件包。</sys:String>
 </ResourceDictionary>

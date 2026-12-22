@@ -2,7 +2,7 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:sys="clr-namespace:System;assembly=System.Runtime">
 
-  <!-- Linux only: the launch options card on a game's page (LaunchCard) and the tour's Linux steps. Every
+  <!-- Linux only: the launch options card on a game's page (LaunchCard), the tour's Linux steps and the notice of a missing OpenSSL. Every
        Linux.*.axaml has these keys, in this order. -->
 
   <sys:String x:Key="Str.LaunchDoneTitle">U pokretaču nema ništa za postaviti</sys:String>
@@ -19,4 +19,6 @@
   <sys:String x:Key="Str.TourLinuxGameBody">Pritisni Instaliraj. OptiScaler ide u mapu igre i radi unutar upscalera same igre. Ažuriranje i deinstalacija su na istoj stranici.</sys:String>
   <sys:String x:Key="Str.TourLinuxTitle">Igranje na Linuxu</sys:String>
   <sys:String x:Key="Str.TourLinuxBody">Odaberi Proton Experimental ili GE-Proton 11 za igru i pokreni je jednom. Instalacija postavlja ostalo. Ako je opcija pokretanja i dalje potrebna, stranica igre pokazuje redak za kopiranje.</sys:String>
+  <sys:String x:Key="Str.OpenSslTitle">Nedostaje OpenSSL 3</sys:String>
+  <sys:String x:Key="Str.OpenSslBody">Instalacijskom programu treba OpenSSL 3 (libssl.so.3), kojeg nema na ovom sustavu. Instaliraj ga uz postojeći OpenSSL i ponovno otvori instalacijski program. Za Fedoru je naredba ispod; na drugoj distribuciji instaliraj paket koji sadrži libssl.so.3.</sys:String>
 </ResourceDictionary>

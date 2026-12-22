@@ -112,7 +112,12 @@ public partial class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            if (AppPaths.Missing is not null)
+            if (LinuxOpenSsl.Missing)
+            {
+                ChangeLanguage(SystemLanguage());
+                desktop.MainWindow = LinuxOpenSsl.Notice();
+            }
+            else if (AppPaths.Missing is not null)
             {
                 // Nothing reads the data folder until it is settled, the saved language included.
                 ChangeLanguage(SystemLanguage());

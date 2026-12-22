@@ -17,6 +17,16 @@ internal static class Program
     public static void Main(string[] args)
     {
         if (OperatingSystem.IsLinux()) LinuxIcu.RestartWithoutItIfMissing(args);
+        if (OperatingSystem.IsLinux() && args is not ["--version" or "--help", ..] && LinuxOpenSsl.IsMissing())
+        {
+            LinuxOpenSsl.Say();
+            Environment.ExitCode = 1;
+            // Opened by a double click nobody reads that, so a window says it too, when there is a screen.
+            if (SelfTestRun.Handles(args)) return;
+            try { BuildAvaloniaApp().StartWithClassicDesktopLifetime(args); }
+            catch (Exception e) { Console.Error.WriteLine($"(No window: {e.Message})"); }
+            return;
+        }
         // Linux, from a terminal: the version an update is tried with, and the self-test.
         if (!OperatingSystem.IsWindows() && SelfTestRun.Handles(args))
         {

@@ -41,6 +41,7 @@ public static class ChoiceDialog
             text.Children.Add(new TextBlock
             {
                 Text = detail,
+                IsVisible = detail.Length > 0,
                 TextWrapping = TextWrapping.Wrap,
                 TextAlignment = TextAlignment.Center,
                 HorizontalAlignment = HorizontalAlignment.Stretch,
