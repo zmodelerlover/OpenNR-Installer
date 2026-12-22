@@ -141,7 +141,7 @@ public static partial class Work
             catch (InstallException) { continue; }
             if (manifest.State != "installed") continue;
 
-            var pinned = PinnedFor(payload, manifest.Route, manifest.Preset);
+            var pinned = PinnedFor(payload, manifest);
             foreach (var entry in manifest.Entries)
             {
                 if (!entry.Owned || entry.Configuration) continue;
@@ -166,16 +166,16 @@ public static partial class Work
     /// The reshade component itself is never in here under either route: it is published as
     /// ReShade64.dll and ReShade32.dll and installed as whatever the game's API is called, so its
     /// name in the folder is not a name this can look up.</summary>
-    private static Dictionary<string, string> PinnedFor(PayloadManifest payload, Route route, string preset)
+    private static Dictionary<string, string> PinnedFor(PayloadManifest payload, Manifest installed)
     {
         // The OptiScaler route shares the 64-bit manifest but none of its files but the weights,
         // and its runtime is a different build under the same name: compared against the add-on's
         // pins, every OptiScaler install would read as out of date for ever.
-        if (preset == Preset.OptiScaler.ManifestPreset()) return PinnedForOptiScaler(payload);
+        if (installed.Preset == Preset.OptiScaler.ManifestPreset()) return PinnedForOptiScaler(payload, installed);
         payload = payload.WithMochizuki();
 
         var pinned = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-        string[] components = route == Route.X64
+        string[] components = installed.Route == Route.X64
             ? [PayloadManifest.AddonComponent, PayloadManifest.RuntimeComponent, PayloadManifest.ShaderComponent]
             : [PayloadManifest.BridgeComponent, PayloadManifest.RuntimeComponent,
                PayloadManifest.ShaderComponent, PayloadManifest.X86ExtrasComponent];

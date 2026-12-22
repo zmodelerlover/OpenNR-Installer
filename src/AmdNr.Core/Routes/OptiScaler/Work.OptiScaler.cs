@@ -127,7 +127,7 @@ public static partial class Work
     /// <summary>What an OptiScaler install is compared against: the newest version the payload
     /// offers, the one an install gets when nobody picks another. Keyed by the path in the game
     /// folder, because the lmxxf weights and shaders share file names across folders.</summary>
-    private static Dictionary<string, string> PinnedForOptiScaler(PayloadManifest payload)
+    private static Dictionary<string, string> PinnedForOptiScaler(PayloadManifest payload, Manifest installed)
     {
         payload = payload.Newest(PayloadManifest.OptiScalerComponent);
         var pinned = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
@@ -151,8 +151,9 @@ public static partial class Work
                 foreach (var file in payload.Component(name).Installed)
                     pinned[MochizukiDestination(file.RelativePath)] = Engine.Lower(file.Sha256);
         foreach (var (at, sha) in WrongGpuPins(payload).Concat(OpenRrPins(payload)).Concat(SrFgPins(payload))) pinned[at] = sha;
-        // A 32-bit game's install keeps all of it in OptiScaler64\ with the host; its proxies are left out of the
-        // comparison, as OptiScaler under its proxy name is on a 64-bit game.
+        // OptiScaler is in the folder under the proxy's name. A 32-bit game's install keeps the rest in OptiScaler64\ with the host.
+        var proxies = InstalledOptiProxies(installed).ToDictionary(n => n, n => installed.Route == Route.X64 ? OptiScalerDllPayload : OptiX86Payload + n);
+        foreach (var (name, from) in proxies) if (pinned.TryGetValue(from, out var sha)) pinned[name] = sha;
         foreach (var (name, sha) in pinned.ToList())
         {
             pinned.Remove(name);

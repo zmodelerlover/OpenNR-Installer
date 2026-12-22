@@ -297,6 +297,10 @@ public class OptiScalerRouteTests
         var moved = Manifest(pins, new string('a', 64));
         Assert.True(Work.PayloadMovedOn(game, moved));
 
+        // A release that only changes OptiScaler itself, which is in the folder under the proxy's name.
+        ((Dictionary<string, string>)pins.OptiFiles)["OptiScaler.dll"] = new string('b', 64);
+        Assert.True(Work.PayloadMovedOn(game, Manifest(pins, pins.OptiRuntimeSha)));
+
         // The payload's JSON with the add-on's own runtime, as the live manifest carries it: a
         // different build under dlssnr_amd_pass1.dll, which must not make this install look old.
         static PayloadManifest Manifest(PayloadPins pins, string optiRuntimeSha)
