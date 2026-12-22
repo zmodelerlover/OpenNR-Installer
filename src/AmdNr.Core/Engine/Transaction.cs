@@ -213,7 +213,9 @@ public static partial class Transaction
                     // left a folder no install could update. That copy is the backup now, and the earlier
                     // one is spent, as when a displaced file is put back (see displace below).
                     var entry = m.Entries[index];
-                    if (entry.Backup.Length > 0) superseded.Add(Path.Combine(dir, entry.Backup));
+                    // Another mod over the one the install had displaced: each is the person's, and the earlier stays.
+                    if (entry.Backup.Length > 0 && entry.BackupHash != old && theirs?.Invoke(name) == true) log.Add(StaysIn(entry));
+                    else if (entry.Backup.Length > 0) superseded.Add(Path.Combine(dir, entry.Backup));
                     entry.Backup = $"{Engine.BackupDir}/{stamp}/{name}";
                     entry.BackupHash = old;
                     entry.Owned = true;
