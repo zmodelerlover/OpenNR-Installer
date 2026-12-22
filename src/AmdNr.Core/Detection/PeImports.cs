@@ -21,6 +21,19 @@ public static class PeImports
         }
     }
 
+    /// <summary>What the image imports, and what the DLLs beside it that it loads import in turn: a Unity game's
+    /// executable imports UnityPlayer.dll and nothing else.</summary>
+    public static IReadOnlyCollection<string> ReadWithNeighbours(string path)
+    {
+        var dir = Path.GetDirectoryName(path) ?? "";
+        var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var queue = new Queue<string>([path]);
+        while (queue.TryDequeue(out var file))
+            foreach (var name in Read(file).Where(names.Add))
+                if (Disk.HasFile(dir, name)) queue.Enqueue(Disk.At(dir, name));
+        return names;
+    }
+
     /// <summary>Whether the image exports this name.</summary>
     public static bool Exports(string path, string name)
     {

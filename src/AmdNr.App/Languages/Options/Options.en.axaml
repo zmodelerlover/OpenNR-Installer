@@ -32,4 +32,5 @@
   <sys:String x:Key="Str.AppMenuAdded">Added: OpenNR Installer is in the applications menu</sys:String>
   <sys:String x:Key="Str.AppMenuRemoved">Removed from the applications menu</sys:String>
   <sys:String x:Key="Str.AppMenuFailed">The applications menu could not be changed: {0}</sys:String>
+  <sys:String x:Key="Str.SessionNeverOpti">Already played it and Insert did not open OptiScaler's menu? Then the game does not load OptiScaler: pick another name under “OptiScaler loads as” and install again.</sys:String>
 </ResourceDictionary>

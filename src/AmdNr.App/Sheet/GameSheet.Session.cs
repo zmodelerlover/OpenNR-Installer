@@ -42,7 +42,7 @@ public partial class GameSheet
         LastSession.SessionLine.IsVisible = LastSession.SessionLine.Text.Length > 0;
         if (result is null)
         {
-            Paint(Level.Info, "Str.SessionNever", "", null);
+            Paint(Level.Info, "Str.SessionNever", "", card.InstalledVia == RouteFamily.OptiScaler ? "Str.SessionNeverOpti" : null);
             return;
         }
 

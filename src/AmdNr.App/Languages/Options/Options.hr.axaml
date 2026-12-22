@@ -31,4 +31,5 @@
   <sys:String x:Key="Str.AppMenuAdded">Dodano: OpenNR Installer je u izborniku aplikacija</sys:String>
   <sys:String x:Key="Str.AppMenuRemoved">Uklonjeno iz izbornika aplikacija</sys:String>
   <sys:String x:Key="Str.AppMenuFailed">Izbornik aplikacija nije se mogao promijeniti: {0}</sys:String>
+  <sys:String x:Key="Str.SessionNeverOpti">Već si igrao, a Insert nije otvorio izbornik OptiScalera? Onda igra ne učitava OptiScaler: odaberi drugo ime pod „OptiScaler se učitava kao” i instaliraj ponovno.</sys:String>
 </ResourceDictionary>

@@ -31,4 +31,5 @@
   <sys:String x:Key="Str.AppMenuAdded">Eklendi: OpenNR Installer uygulama menüsünde</sys:String>
   <sys:String x:Key="Str.AppMenuRemoved">Uygulama menüsünden kaldırıldı</sys:String>
   <sys:String x:Key="Str.AppMenuFailed">Uygulama menüsü değiştirilemedi: {0}</sys:String>
+  <sys:String x:Key="Str.SessionNeverOpti">Oynadınız ve Insert OptiScaler menüsünü açmadı mı? Öyleyse oyun OptiScaler'ı yüklemiyor: “OptiScaler şu adla yüklenir” altında başka bir ad seçip yeniden kurun.</sys:String>
 </ResourceDictionary>

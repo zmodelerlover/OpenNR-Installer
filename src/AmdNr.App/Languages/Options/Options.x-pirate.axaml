@@ -31,4 +31,5 @@
   <sys:String x:Key="Str.AppMenuAdded">Aye: OpenNR Installer be in the applications menu</sys:String>
   <sys:String x:Key="Str.AppMenuRemoved">Struck from the applications menu</sys:String>
   <sys:String x:Key="Str.AppMenuFailed">The applications menu wouldn't budge: {0}</sys:String>
+  <sys:String x:Key="Str.SessionNeverOpti">Sailed already and Insert opened no OptiScaler menu? Then the game be leavin' OptiScaler ashore: pick another name under “OptiScaler boards as” and install again.</sys:String>
 </ResourceDictionary>

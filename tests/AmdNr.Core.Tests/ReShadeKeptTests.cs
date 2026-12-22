@@ -11,7 +11,7 @@ public class ReShadeKeptTests
     private static string Game(string tag, byte[]? dxgi, params string[] imports)
     {
         var game = Fixture.Temp(tag);
-        File.WriteAllBytes(Path.Combine(game, "Game.exe"), Fixture.PeWithImports(true, ["d3d12.dll", .. imports]));
+        File.WriteAllBytes(Path.Combine(game, "Game.exe"), Fixture.PeWithImports(true, ["d3d12.dll", .. imports.DefaultIfEmpty("winmm.dll")]));
         if (dxgi is not null) File.WriteAllBytes(Path.Combine(game, "dxgi.dll"), dxgi);
         return game;
     }
@@ -62,7 +62,15 @@ public class ReShadeKeptTests
         Assert.True(Has(imports, "winhttp.dll"));
         Assert.False(Has(imports, "winmm.dll"));
 
-        var taken = Game("rsk-taken", ReShade);
+        // A Unity game: the executable imports the engine alone, and the engine the rest.
+        var unity = Game("rsk-unity", ReShade, "UnityPlayer.dll");
+        File.WriteAllBytes(Path.Combine(unity, "UnityPlayer.dll"), Fixture.PeWithImports(true, ["VERSION.dll", "UnityPlayer.dll"]));
+        var sure = Work.Install(unity, src, Preset.OptiScaler, pins);
+        Good(sure);
+        Assert.True(Has(unity, "version.dll"));
+        Assert.False(Fixture.HasAny(sure, "says it loads"), sure.ToLog("install"));
+
+        var taken = Game("rsk-taken", ReShade, "winmm.dll", "version.dll");
         byte[] mod = [1, 2, 3];
         File.WriteAllBytes(Path.Combine(taken, "winmm.dll"), mod);
         Good(Work.Install(taken, src, Preset.OptiScaler, pins));
@@ -70,13 +78,27 @@ public class ReShadeKeptTests
         Assert.True(Is(taken, "dxgi.dll", ReShade));
         Assert.True(Has(taken, "version.dll"));
 
-        // Only the API's own name is left, and the game imports it.
+        // The API's own name, which the game imports, before one nothing says it loads.
         var api = Game("rsk-api", ReShade);
-        foreach (var name in new[] { "winmm.dll", "version.dll", "dbghelp.dll", "wininet.dll", "winhttp.dll" })
-            File.WriteAllBytes(Path.Combine(api, name), mod);
+        File.WriteAllBytes(Path.Combine(api, "winmm.dll"), mod);
         Good(Work.Install(api, src, Preset.OptiScaler, pins));
         Assert.True(Has(api, "d3d12.dll"));
         Assert.False(Has(api, "d3d9.dll"));
+    }
+
+    [Fact]
+    public void ANameNothingSaysTheGameLoadsIsSaidSo()
+    {
+        var game = Fixture.Temp("rsk-unsure");
+        File.WriteAllBytes(Path.Combine(game, "Game.exe"), Fixture.PeWithImports(true, ["d3d11.dll", "kernel32.dll"]));
+        File.WriteAllBytes(Path.Combine(game, "dxgi.dll"), ReShade);
+        var (src, pins) = OptiScalerRouteTests.Payloads("rsk-unsure", "0.8.0-opennr");
+        foreach (var report in new[] { Work.Preflight(game, src, Preset.OptiScaler, pins), Work.Install(game, src, Preset.OptiScaler, pins) })
+        {
+            Good(report);
+            Assert.True(Fixture.HasAny(report, "Nothing in the game's files says it loads winmm.dll"), report.ToLog("report"));
+        }
+        Assert.True(Has(game, "winmm.dll"));
     }
 
     [Fact]

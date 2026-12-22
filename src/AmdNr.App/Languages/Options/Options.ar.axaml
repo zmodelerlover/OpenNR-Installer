@@ -31,4 +31,5 @@
   <sys:String x:Key="Str.AppMenuAdded">تمت الإضافة: OpenNR Installer موجود في قائمة التطبيقات</sys:String>
   <sys:String x:Key="Str.AppMenuRemoved">تمت الإزالة من قائمة التطبيقات</sys:String>
   <sys:String x:Key="Str.AppMenuFailed">تعذّر تغيير قائمة التطبيقات: {0}</sys:String>
+  <sys:String x:Key="Str.SessionNeverOpti">هل لعبت بالفعل ولم يفتح Insert قائمة OptiScaler؟ إذن اللعبة لا تحمّل OptiScaler: اختر اسمًا آخر ضمن «يُحمَّل OptiScaler باسم» وثبّت من جديد.</sys:String>
 </ResourceDictionary>

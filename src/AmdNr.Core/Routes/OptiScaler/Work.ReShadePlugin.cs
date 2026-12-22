@@ -38,19 +38,19 @@ public static partial class Work
         File.Exists(path) && Identify(path).Product is null && PeImports.Exports(path, "ReShadeVersion");
 
     /// <summary>The name OptiScaler goes in as when <paramref name="name"/> is a ReShade without version information,
-    /// which is the player's and stays: the one an install here already has, or a free one, those the game's executable
-    /// imports first. A graphics API's own name comes last and only when it is imported: nothing else says the game
-    /// loads it. With none left, or in a 32-bit game, whose proxy has one name only, the install is refused.</summary>
+    /// which is the player's and stays: the one an install here already has, or a free one the game imports, or any
+    /// other free one, with a warning, since nothing says the game loads it. A graphics API's own name is taken only
+    /// when it is imported, and after the others. With none left, or in a 32-bit game, whose proxy has one name only, the install is refused.</summary>
     internal static string AroundReShade(string dir, string name, Manifest? m, bool x86, Report report)
     {
         if (!IsUnversionedReShade(Disk.At(dir, name))) return name;
         static bool OfAnApi(string n) => n is "dxgi.dll" or "d3d12.dll" or "d3d9.dll" or "opengl32.dll";
-        var imports = DetectedIn(dir).Executable is { } exe ? PeImports.Read(exe) : [];
+        var imports = DetectedIn(dir).Executable is { } exe ? PeImports.ReadWithNeighbours(exe) : [];
         var installed = InstalledOptiProxies(m).ToList();
         var other = x86 ? null : installed
             .Concat(ProxyChoicesFor(Preset.OptiScaler)
                 .Where(n => !Disk.HasFile(dir, n) && (!OfAnApi(n) || imports.Contains(n)))
-                .OrderBy(n => OfAnApi(n) ? 2 : imports.Contains(n) ? 0 : 1))
+                .OrderBy(n => !imports.Contains(n) ? 2 : OfAnApi(n) ? 1 : 0))
             .FirstOrDefault(n => !IsUnversionedReShade(Disk.At(dir, n)));
         if (other is null)
             report.Err($"{name} here is a ReShade with no version information, and OptiScaler has no other name to go in as: "
@@ -58,6 +58,9 @@ public static partial class Work
                        + $"This ReShade is not touched: move {name} out of the game folder yourself to install OptiScaler.");
         else
             report.Info($"{name} here is a ReShade with no version information. It stays as it is, and OptiScaler goes in as {other}.");
+        if (other is not null && !imports.Contains(other))
+            report.Warn($"Nothing in the game's files says it loads {other}. If Insert does not open OptiScaler's menu in the game, it does not: "
+                        + $"pick another name under \"OptiScaler loads as\" and install again, or move your ReShade out of {name} yourself.");
         return other ?? name;
     }
 
