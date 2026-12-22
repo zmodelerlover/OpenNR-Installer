@@ -224,7 +224,7 @@ public class ReShadeOverTests
     /// folder as installed. Another OptiScaler over ours is no other mod: the record stays, as it did.</summary>
     [Theory]
     [InlineData("Special K", true, false), InlineData("Special K", true, true), InlineData("Special K", false, false), InlineData("Special K", false, true)]
-    [InlineData("", true, false), InlineData("", false, true), InlineData("OptiScaler", true, false)]
+    [InlineData("", true, false), InlineData("", false, true), InlineData("OptiScaler", true, false), InlineData("OptiScaler", false, false)]
     public void AnotherModPutOverItOutlivesTheRecord(string product, bool opti, bool before)
     {
         var (game, src, pins) = Set("rso-mod", "d3d12.dll", "dxgi.dll", "winmm.dll");
@@ -236,7 +236,7 @@ public class ReShadeOverTests
         Put(game, "dxgi.dll", mod);
         Good(Work.Uninstall(game, opti ? Preset.OptiScaler : Preset.Dx12, pinned: [rePins.ReShade64Sha]));
         Assert.True(Is(game, "dxgi.dll", mod));
-        Assert.Equal(product == "OptiScaler" ? RouteFamily.OptiScaler : null, GameScanner.InstalledAs(game));
+        Assert.Equal(product != "OptiScaler" ? null : opti ? RouteFamily.OptiScaler : RouteFamily.ReShade, GameScanner.InstalledAs(game));
         if (product == "OptiScaler") return;
         Kept(game, before ? other : null);
         Good(Install(!opti));
@@ -290,6 +290,42 @@ public class ReShadeOverTests
         Assert.True(refused == report.Failed, report.ToLog("install"));
         if (refused) Assert.Equal(before, Files());
         Assert.Equal(RouteFamily.ReShade, GameScanner.InstalledAs(from));
+    }
+
+    /// <summary>This project's 32-bit DLL of another version, copied over the one an install wrote or there before it: it has no
+    /// version information, and is known by its export. It goes, and what the player had comes back.</summary>
+    [Theory]
+    [InlineData(true, "over"), InlineData(true, "over theirs"), InlineData(true, "before"), InlineData(true, "both")]
+    [InlineData(false, "over"), InlineData(false, "over theirs"), InlineData(false, "before")]
+    public void AnotherVersionOfOur32BitDllIsNotThePlayers(bool opti, string how)
+    {
+        var game = Fixture.Temp("rso-ours32");
+        var exe = Path.Combine(game, "Game.exe");
+        File.WriteAllBytes(exe, Fixture.PeWithImports(false, ["d3d11.dll", "dxgi.dll"]));
+        var (src, pins) = OptiScalerRouteTests.Payloads("rso-ours32", "0.8.0-opennr");
+        foreach (var name in new[] { "x86/dxgi.dll", "x86/OptiScalerDx9Host.exe" })
+        {
+            var bytes = System.Text.Encoding.UTF8.GetBytes("stand-in " + name);
+            Directory.CreateDirectory(Path.Combine(src, "x86"));
+            File.WriteAllBytes(Path.Combine(src, name), bytes);
+            ((Dictionary<string, string>)pins.OptiFiles)[name] = Engine.Sha(bytes);
+        }
+        var (app, builds) = UninstallInvariantTests.X86Release("rso-ours32");
+        var rePins = new PayloadPins
+        {
+            AddonSha = "", AddonSize = 0, RuntimeSha = app.RuntimeSha, WeightsSha = app.WeightsSha,
+            ReShade32Sha = app.ReShadeSha, D3d8To9Sha = app.D3d8To9Sha, BridgeVersion = "0.7.0",
+        };
+        byte[] older = Fixture.PeExporting(false, "OptiScalerX86Status"), other = [9, 9, 9];
+        if (how == "over theirs") Put(game, "dxgi.dll", other);
+        if (how is "before" or "both") Put(game, "dxgi.dll", older);
+        Good(opti ? Work.Install(exe, src, Preset.OptiScaler, pins, api: GraphicsApi.D3D11) : Work.Install(exe, app.Release, Preset.X86Dx11, rePins));
+        if (how != "before") Put(game, "dxgi.dll", [.. older, 0]);
+        Good(Work.Uninstall(exe, opti ? Preset.OptiScaler : Preset.X86Dx11, pinned: builds));
+        Assert.Null(GameScanner.InstalledAs(game));
+        Assert.Equal(how == "over theirs", File.Exists(Path.Combine(game, "dxgi.dll")));
+        if (how == "over theirs") Assert.True(Is(game, "dxgi.dll", other));
+        Kept(game, null);
     }
 
     /// <summary>What a mod's file over ours leaves of the one it displaced: that one, in the backup folder.</summary>

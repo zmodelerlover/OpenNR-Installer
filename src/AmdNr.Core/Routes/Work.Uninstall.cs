@@ -19,6 +19,13 @@ public static partial class Work
     /// rather than taken.</summary>
     private static readonly string[] OurSettings = ["amd-nr.ini", "dlss5-neural.ini", $"{FiveMGame}/amd-nr.ini"];
 
+    /// <summary>What the 32-bit DLLs of this project's OptiScaler export, every version of them, and nothing else does
+    /// (tools\dx9-x86\exports*.def in the fork).</summary>
+    private const string OptiX86Export = "OptiScalerX86Status";
+
+    private static bool IsAnOptiScaler(string path) =>
+        Identify(path).Product?.Contains("OptiScaler", StringComparison.OrdinalIgnoreCase) == true || PeImports.Exports(path, OptiX86Export);
+
     /// <summary>Takes back everything of this app's in the folder, and puts back what it displaced.
     /// The settings -- a configuration entry in a manifest, or the tuning by name -- stay unless
     /// <paramref name="removeConfig"/>; <see cref="KeptConfiguration"/> says which stayed, so the
@@ -58,16 +65,19 @@ public static partial class Work
         // A file the runtime rewrites on its own (the mochizuki prewarm list) is changed by design,
         // and still this app's.
         bool Ours(string name, string sha) => (OurNames.Contains(name) && !(authors && name == WeightsName))
-                                              || Engine.IsRuntimeMaintained(name);
+                                              || Engine.IsRuntimeMaintained(name) || IsOurX86(name, sha);
+        // Any version of OptiScaler's 32-bit DLLs, there or in the backup: they carry no version information.
+        bool IsOurX86(string name, string sha) => proxies.Contains(name)
+            && recorded.SelectMany(m => m.Entries).Where(e => e.Name == name && e.Backup.Length > 0).Select(e => e.Backup).Prepend(name)
+                .Select(n => Path.Combine(dir, n)).Any(p => File.Exists(p) && PeImports.Exports(p, OptiX86Export) && Engine.HashFile(p) == sha);
         // Only the ReShade routes write those builds under a proxy's name: with OptiScaler, one is the person's own
         // copy of the same ReShade.
         bool OursOrPinned(string name, string sha) => Ours(name, sha) || proxies.Contains(name) && builds.Contains(sha);
         // Any other file over a proxy's name is the person's own: their update of ReShade, or another mod. Not another
         // OptiScaler, nor what an install cut off in the middle can have half written.
-        bool Theirs(string name, bool ofOpti, bool whole) => ofOpti
-            ? IsAReShade(dir, name) || whole && ProxyChoicesFor(Preset.OptiScaler).Contains(name)
-                && Identify(Path.Combine(dir, name)).Product?.Contains("OptiScaler", StringComparison.OrdinalIgnoreCase) != true
-            : whole && proxies.Contains(name) && !builds.Contains(Engine.HashFile(Path.Combine(dir, name)));
+        bool Theirs(string name, bool ofOpti, bool whole) => ofOpti && IsAReShade(dir, name)
+            || whole && (ofOpti ? ProxyChoicesFor(Preset.OptiScaler) : proxies).Contains(name) && !IsAnOptiScaler(Path.Combine(dir, name))
+                && (ofOpti || !builds.Contains(Engine.HashFile(Path.Combine(dir, name))));
 
         var gone = 0;
         var byHand = new[] { AddonName, Addon32Name, Host64Name }.Any(n => File.Exists(Path.Combine(dir, n)));
