@@ -206,6 +206,32 @@ public static partial class Work
                 : $"Delete {string.Join(" and ", extra)} from the game folder and run this again."));
     }
 
+    /// <summary>What a ReShade install refuses for what is in the folder, or null: asked before it takes an earlier one out,
+    /// so a refused one leaves that as it was. Not the second ReShade while a record here cannot be read, since that says what
+    /// comes back: the install finds it once that is cleared.</summary>
+    private static Report? ReShadeRefused(string gameDir, string payloadDir, Preset preset, string? proxy)
+    {
+        if (preset.IsOptiScaler() || preset == Preset.FiveM) return null;
+        string? dir;
+        try { dir = InstallFolder(gameDir, preset); }
+        catch (InstallException) { return null; }
+        if (dir is null) return null;
+        var report = new Report();
+        report.Info($"target: {dir}");
+        report.Info($"preset: {preset.Label()}");
+        if (preset.Route() != Route.X86)
+        {
+            CheckNotOnlyDirect3D(dir, preset, report);
+            CheckLauncher(dir, report);
+        }
+        if (preset.IsVulkan() && ForeignLayerProblem(FindReShadeLayer()) is { } problem) report.Err(problem);
+        if (InstalledManifest(dir, preset.Route()) is not null || InTheWay(dir, preset) is null)
+            CheckDoubleReShade(dir, preset, report, ProxyNameFor(preset, dir, proxy), ShippedReShade(ResolveSource(payloadDir), preset));
+        if (!report.Failed) return null;
+        report.Info("Nothing was written: fix the problem above and run it again.");
+        return report;
+    }
+
     /// <summary>The names an ASI loader (Ultimate ASI Loader) goes in as.</summary>
     private static readonly string[] AsiLoaders =
         ["dinput8.dll", "version.dll", "winmm.dll", "dsound.dll", "wininet.dll", "winhttp.dll", "xinput1_3.dll",

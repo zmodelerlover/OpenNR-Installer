@@ -244,6 +244,54 @@ public class ReShadeOverTests
         Assert.True(Is(game, "dxgi.dll", mod));
     }
 
+    /// <summary>Another API within the ReShade route, refused: by the player's ReShade that comes back under another name, or
+    /// since the game has no Vulkan. The install that is there stays whole, also when it is in another folder of the game.</summary>
+    [Theory]
+    [InlineData(Preset.Dx12, "d3d12.dll", false), InlineData(Preset.Dx12, "d3d12.dll", true), InlineData(Preset.Vulkan, null, false)]
+    [InlineData(Preset.Vulkan, null, true)]
+    public void ARefusedApiChangeLeavesTheInstallThere(Preset to, string? pick, bool elsewhere)
+    {
+        var (game, _, _) = Set("rso-api", "d3d11.dll", "d3d12.dll", "dxgi.dll");
+        var (src, pins) = UninstallInvariantTests.ReShadePayloads("rso-api");
+        var from = elsewhere ? Path.Combine(game, "bin") : game;
+        Directory.CreateDirectory(from);
+        foreach (var dir in new[] { from, game }.Distinct()) Versioned.Write(Path.Combine(dir, "dxgi.dll"), "ReShade", "6.5.1");
+        if (elsewhere) File.Copy(Path.Combine(game, "Game.exe"), Path.Combine(from, "Old.exe"));
+        Good(Work.Install(from, src, Preset.Dx11, pins, proxy: "dxgi.dll"));
+        ApiChange(game, from, () => Work.Install(Path.Combine(game, "Game.exe"), src, to, pins, proxy: pick, tree: new GameTree(game, [])), refused: true);
+        // Under the name that comes back it goes in.
+        if (to == Preset.Dx12) ApiChange(game, from, () => Work.Install(game, src, to, pins), refused: false);
+    }
+
+    /// <summary>In a 32-bit game each API has a name of its own, so nothing has to be picked for that.</summary>
+    [Fact]
+    public void ARefusedApiChangeLeavesThe32BitInstallThere()
+    {
+        var game = Fixture.Temp("rso-api32");
+        var exe = Path.Combine(game, "Game.exe");
+        File.WriteAllBytes(exe, Fixture.PeWithImports(false, ["d3d9.dll", "d3d11.dll", "dxgi.dll"]));
+        Versioned.Write(Path.Combine(game, "dxgi.dll"), "ReShade", "6.5.1");
+        var (app, _) = UninstallInvariantTests.X86Release("rso-api32");
+        var pins = new PayloadPins
+        {
+            AddonSha = "", AddonSize = 0, RuntimeSha = app.RuntimeSha, WeightsSha = app.WeightsSha,
+            ReShade32Sha = app.ReShadeSha, D3d8To9Sha = app.D3d8To9Sha, BridgeVersion = "0.7.0",
+        };
+        Good(Work.Install(exe, app.Release, Preset.X86Dx11, pins));
+        ApiChange(game, game, () => Work.Install(exe, app.Release, Preset.X86Dx9, pins), refused: true);
+    }
+
+    private static void ApiChange(string game, string from, Func<Report> install, bool refused)
+    {
+        Dictionary<string, string> Files() =>
+            Directory.GetFiles(game, "*", SearchOption.AllDirectories).ToDictionary(f => f, Engine.HashFile);
+        var before = Files();
+        var report = install();
+        Assert.True(refused == report.Failed, report.ToLog("install"));
+        if (refused) Assert.Equal(before, Files());
+        Assert.Equal(RouteFamily.ReShade, GameScanner.InstalledAs(from));
+    }
+
     /// <summary>What a mod's file over ours leaves of the one it displaced: that one, in the backup folder.</summary>
     private static void Kept(string game, byte[]? bytes)
     {

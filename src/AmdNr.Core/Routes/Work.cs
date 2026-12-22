@@ -482,7 +482,7 @@ public static partial class Work
             refused.Err($"{running} Nothing was written.");
             return refused;
         }
-        if (NameRefused(gameDir, preset, pins, proxy, suggestedProxy, api) is { } unnamed) return unnamed;
+        if ((NameRefused(gameDir, preset, pins, proxy, suggestedProxy, api) ?? ReShadeRefused(gameDir, payloadDir, preset, proxy)) is { } no) return no;
         // What would make the transaction refuse, cleared first, on every route: see InTheWay.
         var report = ClearTheWay(gameDir, preset, pins, tree);
         if (report.Failed)
