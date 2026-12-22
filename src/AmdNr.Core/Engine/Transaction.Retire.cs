@@ -11,14 +11,16 @@ public static partial class Transaction
     /// <summary>Plans taking out each recorded file in <paramref name="retire"/> that
     /// <paramref name="desired"/> does not write, the way uninstall takes it: what the install wrote
     /// goes, and what it displaced comes back from its backup. A file changed since stays, entry and
-    /// all, with a warning -- except one the runtime rewrites on its own, which is this app's either way.
+    /// all, with a warning -- except one the runtime rewrites on its own, which is this app's either way, and one
+    /// <paramref name="theirs"/> knows as the person's: the file stays and the entry goes (<see cref="LeaveTo"/>).
     /// An entry the install only recorded -- an identical copy that was already there -- is dropped
     /// and its file left, since it was somebody's before it was recorded.
     ///
     /// Adds the writes to <paramref name="changes"/> and returns the entries to drop once everything is
     /// written, and the backups that are spent by then.</summary>
     private static (HashSet<Entry> Retired, List<string> Spent) PlanRetire(string dir, Manifest m,
-        SortedDictionary<string, Blob> desired, IEnumerable<string> retire, List<Change> changes, List<string> log)
+        SortedDictionary<string, Blob> desired, IEnumerable<string> retire, List<Change> changes, List<string> log,
+        Func<string, bool>? theirs)
     {
         var retired = new HashSet<Entry>(ReferenceEqualityComparer.Instance);
         var spent = new List<string>();
@@ -39,6 +41,12 @@ public static partial class Transaction
             var maintained = Engine.IsRuntimeMaintained(name);
             if (exists && !maintained && Engine.HashFile(dst) != entry.Hash)
             {
+                if (theirs?.Invoke(name) == true)
+                {
+                    if (LeaveTo(dir, entry, log) is { } same) spent.Add(same);
+                    retired.Add(entry);
+                    continue;
+                }
                 log.Add($"WARNING modified after install; retained with backup: {name}");
                 continue;
             }
@@ -69,6 +77,21 @@ public static partial class Transaction
             log.Add(original is null ? $"REMOVED: {name}" : $"RESTORED: {name}");
         }
         return (retired, spent);
+    }
+
+    /// <summary>A file the person put over one an install wrote: theirs from here on, and the record lets go of the name.
+    /// What the install had displaced cannot go back to a name that is taken: a copy of that same file is not needed any
+    /// more, and is returned; any other stays in the backup folder, said.</summary>
+    private static string? LeaveTo(string dir, Entry entry, List<string> log)
+    {
+        log.Add($"PRESERVED, it is yours: {entry.Name}");
+        if (entry.Backup.Length == 0) return null;
+        var backup = Path.Combine(dir, entry.Backup);
+        Engine.SafePath(backup);
+        if (!File.Exists(backup)) return null;
+        if (entry.BackupHash == Engine.HashFile(Path.Combine(dir, entry.Name))) return backup;
+        log.Add($"PRESERVED the {entry.Name} that was here before the install: it is in {entry.Backup}");
+        return null;
     }
 
     /// <summary>Takes one file out of the way, as an install write: a failure is the transaction's, and

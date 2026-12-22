@@ -10,9 +10,10 @@ public static partial class Transaction
     /// <summary>Undo an install using its own manifest. Files the installer did not own are left
     /// alone, files changed afterwards are kept with a warning, and anything displaced at install
     /// time is put back from its backup. <paramref name="ours"/> is asked about a changed file, by
-    /// name and current hash: when it says the file is this app's anyway, it goes too.</summary>
+    /// name and current hash: when it says the file is this app's anyway, it goes too.
+    /// <paramref name="theirs"/> is asked first, by name: a file it knows as the person's stays, and the record of it goes.</summary>
     public static void Uninstall(string dir, Route route, bool removeConfigs, List<string> log,
-        Func<string, string, bool>? ours = null, string? manifestName = null)
+        Func<string, string, bool>? ours = null, string? manifestName = null, Func<string, bool>? theirs = null)
     {
         dir = Disk.Real(Engine.Absolute(dir));
         Engine.SafePath(dir);
@@ -81,6 +82,11 @@ public static partial class Transaction
                     if (m.State == "installing" && restore && current == e.BackupHash)
                     {
                         TryDelete(backupPath);
+                        continue;
+                    }
+                    if (theirs?.Invoke(e.Name) == true)
+                    {
+                        if (LeaveTo(dir, e, log) is { } same) TryDelete(same);
                         continue;
                     }
                     // A file that no longer hashes to what was written is somebody else's work now --

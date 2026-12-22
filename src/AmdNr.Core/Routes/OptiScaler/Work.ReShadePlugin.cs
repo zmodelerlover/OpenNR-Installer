@@ -37,6 +37,12 @@ public static partial class Work
     internal static bool IsUnversionedReShade(string path) =>
         File.Exists(path) && Identify(path).Product is null && PeImports.Exports(path, "ReShadeVersion");
 
+    /// <summary>Whether a ReShade is here under a name OptiScaler goes in as. No OptiScaler install writes one there, so
+    /// over a file one wrote it is the player's.</summary>
+    private static bool IsAReShade(string dir, string name) =>
+        ProxyChoicesFor(Preset.OptiScaler).Contains(name, StringComparer.OrdinalIgnoreCase) && Disk.At(dir, name) is var path
+        && (IsUnversionedReShade(path) || File.Exists(path) && Identify(path).IsReShade);
+
     /// <summary>The name OptiScaler goes in as when <paramref name="name"/> is a ReShade without version information,
     /// which is the player's and stays: the one an install here already has, or a free one the game imports, or any
     /// other free one, with a warning, since nothing says the game loads it. A graphics API's own name is taken only

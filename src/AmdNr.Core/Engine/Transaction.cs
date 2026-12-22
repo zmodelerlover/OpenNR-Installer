@@ -105,11 +105,12 @@ public static partial class Transaction
     /// goes to the backup, and uninstall puts it back. <paramref name="reShade"/> is what the manifest records
     /// as the ReShade in use, the pinned build unless told. <paramref name="manifestName"/> keeps the record in a
     /// file of its own instead of the route's (REFramework), and <paramref name="created"/> names folders to
-    /// record as this install's when they are not there yet (<see cref="Manifest.Created"/>).</summary>
+    /// record as this install's when they are not there yet (<see cref="Manifest.Created"/>). <paramref name="theirs"/>:
+    /// see <see cref="PlanRetire"/>.</summary>
     public static void Apply(string dir, string preset, Route route,
         SortedDictionary<string, Blob> desired, List<string> log, IEnumerable<string>? retire = null,
         IEnumerable<string>? displace = null, string? reShade = null, string? manifestName = null,
-        IEnumerable<string>? created = null)
+        IEnumerable<string>? created = null, Func<string, bool>? theirs = null)
     {
         dir = Disk.Real(dir);
         if (Host.Linux) displace = [.. displace ?? [], .. OtherCase(dir, desired.Keys)];
@@ -285,7 +286,7 @@ public static partial class Transaction
             log.Add($"MOVED to the backup: {name}");
         }
 
-        var (retired, spent) = PlanRetire(dir, m, desired, retire ?? [], changes, log);
+        var (retired, spent) = PlanRetire(dir, m, desired, retire ?? [], changes, log, theirs);
         spent.AddRange(superseded);
 
         // Journal precedes target writes. Uninstall can recover interrupted installs using hashes.

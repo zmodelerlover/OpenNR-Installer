@@ -66,12 +66,12 @@ public static partial class Work
         // A record this build cannot read has nothing to undo by: everything of ours goes by name below,
         // and the record is set aside after, so it stops blocking every install and uninstall after this.
         var unreadable = recorded.Where(m => m.Preset.Length == 0).Select(m => m.Route).ToList();
-        foreach (var route in recorded.Where(m => m.Preset.Length > 0).Select(m => m.Route))
+        foreach (var (route, ofOpti) in recorded.Where(m => m.Preset.Length > 0).Select(m => (m.Route, m.Preset == Preset.OptiScaler.ManifestPreset())))
         {
             var log = new List<string>();
             try
             {
-                Transaction.Uninstall(dir, route, removeConfig, log, Ours);
+                Transaction.Uninstall(dir, route, removeConfig, log, Ours, theirs: ofOpti ? n => IsAReShade(dir, n) : null);
                 gone++;
             }
             catch (InstallException e)
