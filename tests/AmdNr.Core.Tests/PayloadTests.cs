@@ -246,12 +246,6 @@ public class PayloadTests
         Assert.Empty(Directory.GetFiles(dir, "*.part"));
     }
 
-    /// <summary>Progress&lt;T&gt; with no context hands its events to the pool, and the last can come after the download ends.</summary>
-    private sealed class Direct(Action<DownloadProgress> seen) : IProgress<DownloadProgress>
-    {
-        public void Report(DownloadProgress p) => seen(p);
-    }
-
     [Fact]
     public async Task ProgressIsReportedWhileItDownloads()
     {
@@ -259,7 +253,7 @@ public class PayloadTests
         var seen = new List<DownloadProgress>();
         var cache = new PayloadCache(new HttpClient(new BlobServer(blob)));
 
-        await cache.EnsureAsync(manifest, component, new Direct(seen.Add));
+        await cache.EnsureAsync(manifest, component, new Direct<DownloadProgress>(seen.Add));
 
         Assert.NotEmpty(seen);
         Assert.Equal(Work.RuntimeName, seen[^1].File);

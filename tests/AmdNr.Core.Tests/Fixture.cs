@@ -161,3 +161,9 @@ internal static class Fixture
     public static IEnumerable<string> Walk(string dir) =>
         Directory.Exists(dir) ? Directory.EnumerateFiles(dir, "*", SearchOption.AllDirectories) : [];
 }
+
+/// <summary>Progress&lt;T&gt; with no context hands its events to the pool, and the last can come after the work ends.</summary>
+internal sealed class Direct<T>(Action<T> seen) : IProgress<T>
+{
+    public void Report(T value) => seen(value);
+}

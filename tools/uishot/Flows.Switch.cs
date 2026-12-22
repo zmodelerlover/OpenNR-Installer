@@ -29,7 +29,13 @@ internal static class SwitchFlow
         var before = Files();
         var cached = Path.Combine(PayloadCache.FolderFor("optiscaler", "1.0.0"), "OptiScaler.dll");
         var bytes = File.ReadAllBytes(cached);
-        File.Delete(cached);
+        // The check that picking the route starts reads it.
+        until(() =>
+        {
+            try { File.Delete(cached); }
+            catch (IOException) { }
+            return !File.Exists(cached);
+        }, 10);
         Switch();
         check(card.InstalledVia == RouteFamily.ReShade && Files().SequenceEqual(before), "OptiScaler not downloaded: ReShade is still in, untouched");
         File.WriteAllBytes(cached, bytes);
