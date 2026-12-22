@@ -1,0 +1,7 @@
+{
+  // The runtime inside the released installer is the SDK's: from 10.0.405 (runtime 10.0.16) on, it takes OpenSSL 4.
+  "sdk": {
+    "version": "10.0.405",
+    "rollForward": "latestFeature"
+  }
+}
