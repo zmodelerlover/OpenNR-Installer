@@ -34,7 +34,8 @@ public partial class GameSheet
         ShowWrongGpu();
         Lock(Session.Busy);
         ShowInstallLabel();
-        _ = RefreshAsync();
+        // Not over the result of the install or uninstall that made the look necessary.
+        if (!ResultBanner.IsVisible) _ = RefreshAsync();
     }
 
     /// <summary>The pre-flight while the look is taken: it says it is checking, and runs once the look is there (LookAsync).</summary>
