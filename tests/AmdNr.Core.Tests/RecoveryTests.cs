@@ -7,6 +7,7 @@ namespace AmdNr.Core.Tests;
 /// garbage, an interrupted install, a file of ours replaced by hand, the backups deleted. Each used to end
 /// in a red line of its own and an install that could not be run again; now the install clears it and goes
 /// in, and the uninstall after it is clean. Stand-ins only.</summary>
+[Collection("VulkanLayers")]
 public class RecoveryTests
 {
     private sealed record Case(string Name, string Dir, string ManifestName, string Ours, Func<Report> Install, Func<Report> Uninstall);

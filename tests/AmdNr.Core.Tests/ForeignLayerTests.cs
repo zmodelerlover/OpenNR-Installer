@@ -4,7 +4,8 @@ using Microsoft.Win32;
 namespace AmdNr.Core.Tests;
 
 /// <summary>Registering a layer nobody else may see: the run's layer key is shared, and a foreign layer in it
-/// would fail every other Vulkan install running beside these.</summary>
+/// would fail every other Vulkan install running beside these. The classes that install on Vulkan are in it too: two at
+/// once write one layer file and one key.</summary>
 [CollectionDefinition("VulkanLayers", DisableParallelization = true)]
 public class VulkanLayersCollection;
 

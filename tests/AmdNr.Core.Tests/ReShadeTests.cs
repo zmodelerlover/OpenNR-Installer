@@ -3,6 +3,7 @@ using AmdNr.Core;
 
 namespace AmdNr.Core.Tests;
 
+[Collection("VulkanLayers")]
 public class ReShadeTests
 {
     /// <summary>An executable with a zip appended to it, the way ReShade's setup ships its DLLs: the
