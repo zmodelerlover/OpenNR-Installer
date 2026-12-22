@@ -43,28 +43,37 @@ public static partial class Work
         ProxyChoicesFor(Preset.OptiScaler).Contains(name, StringComparer.OrdinalIgnoreCase) && Disk.At(dir, name) is var path
         && (IsUnversionedReShade(path) || File.Exists(path) && Identify(path).IsReShade);
 
+    /// <summary>The one name OptiScaler works under in this game, or null when any does: a 32-bit game has the proxy of its
+    /// API, and the OpenGL and D3D9 hooks go in only as those APIs' own DLL (dllmain.cpp in the fork).</summary>
+    private static string? OnlyName(string name, bool x86, GraphicsApi? api) =>
+        x86 || api is null && name is "opengl32.dll" or "d3d9.dll" ? name
+        : api is GraphicsApi.OpenGL or GraphicsApi.D3D9 ? OptiProxyForApi(api) : null;
+
     /// <summary>The name OptiScaler goes in as when <paramref name="name"/> is a ReShade without version information,
     /// which is the player's and stays: the one an install here already has, or a free one the game imports, or any
     /// other free one, with a warning, since nothing says the game loads it. A graphics API's own name is taken only
-    /// when it is imported, and after the others. With none left, or in a 32-bit game, whose proxy has one name only, the install is refused.</summary>
-    internal static string AroundReShade(string dir, string name, Manifest? m, bool x86, Report report)
+    /// when it is imported, and after the others. With none left, or where OptiScaler works under one name only
+    /// (<see cref="OnlyName"/>) and it is this one, the install is refused.</summary>
+    internal static string AroundReShade(string dir, string name, Manifest? m, bool x86, GraphicsApi? api, Report report)
     {
         if (!IsUnversionedReShade(Disk.At(dir, name))) return name;
         static bool OfAnApi(string n) => n is "dxgi.dll" or "d3d12.dll" or "d3d9.dll" or "opengl32.dll";
         var imports = DetectedIn(dir).Executable is { } exe ? PeImports.ReadWithNeighbours(exe) : [];
         var installed = InstalledOptiProxies(m).ToList();
-        var other = x86 ? null : installed
+        var only = OnlyName(name, x86, api);
+        var other = (only is not null ? [only] : installed
             .Concat(ProxyChoicesFor(Preset.OptiScaler)
                 .Where(n => !Disk.HasFile(dir, n) && (!OfAnApi(n) || imports.Contains(n)))
-                .OrderBy(n => !imports.Contains(n) ? 2 : OfAnApi(n) ? 1 : 0))
-            .FirstOrDefault(n => !IsUnversionedReShade(Disk.At(dir, n)));
+                .OrderBy(n => !imports.Contains(n) ? 2 : OfAnApi(n) ? 1 : 0)))
+            .FirstOrDefault(n => n != name && !IsUnversionedReShade(Disk.At(dir, n)));
         if (other is null)
             report.Err($"{name} here is a ReShade with no version information, and OptiScaler has no other name to go in as: "
-                       + (x86 ? "in a 32-bit game it takes only that one. " : "every other one is taken. ")
+                       + (only is null ? "every other one is taken. "
+                          : $"in {(x86 ? "a 32-bit" : only == "d3d9.dll" ? "a D3D9" : "an OpenGL")} game it takes only {only}. ")
                        + $"This ReShade is not touched: move {name} out of the game folder yourself to install OptiScaler.");
         else
             report.Info($"{name} here is a ReShade with no version information. It stays as it is, and OptiScaler goes in as {other}.");
-        if (other is not null && !imports.Contains(other))
+        if (other is not null && only is null && !imports.Contains(other))
             report.Warn($"Nothing in the game's files says it loads {other}. If Insert does not open OptiScaler's menu in the game, it does not: "
                         + $"pick another name under \"OptiScaler loads as\" and install again, or move your ReShade out of {name} yourself.");
         return other ?? name;

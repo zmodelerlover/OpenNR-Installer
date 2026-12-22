@@ -68,7 +68,7 @@ public static partial class Work
         var everywhere = OptiRunsEverywhere(pins.OptiScalerVersion);
         var asked = x86 ? OptiX86Proxy(X86Api(detected, api, pins.OptiScalerVersion))
             : OptiProxyFor(proxy, manifest, suggestedProxy, everywhere ? api : null);
-        var proxyName = AroundReShade(dir, asked, manifest, x86, report);
+        var proxyName = AroundReShade(dir, asked, manifest, x86, api, report);
         if (x86)
             report.Info($"A 32-bit game: OptiScaler and its 64-bit host go in {OptiHostFolder}\\, and the 32-bit {proxyName} "
                         + "beside the game.");

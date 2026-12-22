@@ -171,8 +171,35 @@ public class ReShadeKeptTests
         var (src, pins) = OptiScalerRouteTests.Payloads("rsk-x86", "0.8.0-opennr");
         var report = Work.Install(game, src, Preset.OptiScaler, pins, api: GraphicsApi.D3D11);
         Assert.True(report.Failed);
-        Assert.True(Fixture.HasAny(report, "in a 32-bit game it takes only that one"), report.ToLog("install"));
+        Assert.True(Fixture.HasAny(report, "in a 32-bit game it takes only dxgi.dll"), report.ToLog("install"));
         Assert.True(Is(game, "dxgi.dll", reShade));
+    }
+
+    /// <summary>OptiScaler hooks OpenGL only as opengl32.dll and D3D9 only as d3d9.dll: under any other name it would go in
+    /// and do nothing there.</summary>
+    [Theory]
+    [InlineData("opengl32.dll", GraphicsApi.OpenGL, "an OpenGL game")]
+    [InlineData("d3d9.dll", GraphicsApi.D3D9, "a D3D9 game")]
+    public void WhereOnlyTheApisOwnNameWorksItIsRefused(string name, GraphicsApi api, string game)
+    {
+        var dir = Fixture.Temp("rsk-only");
+        File.WriteAllBytes(Path.Combine(dir, "Game.exe"), Fixture.PeWithImports(true, [name, "winmm.dll", "kernel32.dll"]));
+        File.WriteAllBytes(Path.Combine(dir, name), ReShade);
+        var (src, pins) = OptiScalerRouteTests.Payloads("rsk-only", "0.8.0-opennr");
+        foreach (var report in new[] { Work.Preflight(dir, src, Preset.OptiScaler, pins, api: api), Work.Install(dir, src, Preset.OptiScaler, pins, api: api) })
+        {
+            Assert.True(report.Failed, report.ToLog("report"));
+            Assert.True(Fixture.HasAny(report, $"in {game} it takes only {name}"), report.ToLog("report"));
+            Assert.False(Fixture.HasAny(report, "Nothing in the way"), report.ToLog("report"));
+        }
+        Assert.True(Is(dir, name, ReShade));
+        Assert.Equal(2, Directory.GetFiles(dir).Length);
+
+        // ReShade under a name the API does not need: OptiScaler takes the one it does.
+        File.Move(Path.Combine(dir, name), Path.Combine(dir, "dxgi.dll"));
+        Good(Work.Install(dir, src, Preset.OptiScaler, pins, proxy: "dxgi.dll", api: api));
+        Assert.True(Has(dir, name));
+        Assert.True(Is(dir, "dxgi.dll", ReShade));
     }
 
     [Fact]
