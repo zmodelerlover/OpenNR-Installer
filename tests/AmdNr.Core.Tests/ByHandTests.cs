@@ -118,4 +118,37 @@ public class ByHandTests
         Assert.Null(GameScanner.InstalledAs(game));
         Assert.Equal(Mod, File.ReadAllBytes(dxgi));
     }
+
+    /// <summary>A list that is behind the install (a server not refreshed yet, an older app's own copy) does not call it out of
+    /// date: updating to it would take the game back. The official OptiScaler's own numbers say nothing about ours.</summary>
+    [Theory]
+    [InlineData("0.8.0-opennr", true), InlineData("0.8.1-opennr", false), InlineData("0.8.2-opennr", false), InlineData("0.9.4-final", true)]
+    public void AnOlderListDoesNotTakeTheGameBack(string there, bool outdated)
+    {
+        var (src, pins) = Release(there);
+        var (_, listed) = Release("0.8.1-opennr");
+        if (there == listed.OptiScalerVersion) listed = pins;
+        var game = Game();
+        Good(Work.Install(game, src, Preset.OptiScaler, pins));
+        Assert.Equal(outdated, Work.PayloadMovedOn(game, List(listed)));
+    }
+
+    /// <summary>In a 32-bit game the DLL carries no version: the 64-bit one beside its host does.</summary>
+    [Fact]
+    public void NorA32BitOne()
+    {
+        var (_, listed) = Release("0.8.1-opennr");
+        ((Dictionary<string, string>)listed.OptiFiles)["x86/dxgi.dll"] = new string('a', 64);
+        var game = Fixture.Temp("hand-ahead32");
+        Directory.CreateDirectory(Path.Combine(game, "OptiScaler64"));
+        File.WriteAllBytes(Path.Combine(game, "dxgi.dll"), Fixture.PeExporting(false, "OptiScalerX86Status"));
+        var m = new Manifest(Preset.OptiScaler.ManifestPreset(), Route.X86) { State = "installed" };
+        m.Entries.Add(new Entry { Name = "dxgi.dll", Hash = Engine.HashFile(Path.Combine(game, "dxgi.dll")), Owned = true });
+        Manifest.WriteAtomic(game, m);
+        foreach (var (version, outdated) in new[] { ("0.8.0-opennr", true), ("0.8.2-opennr", false) })
+        {
+            Versioned.Write(Path.Combine(game, "OptiScaler64", "OptiScaler.dll"), "OptiScaler", version);
+            Assert.Equal(outdated, Work.PayloadMovedOn(game, List(listed)));
+        }
+    }
 }

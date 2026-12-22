@@ -235,6 +235,18 @@ public static partial class Work
                 + "only a warning.");
     }
 
+    /// <summary>Whether the OptiScaler installed is newer than the newest this list has: the list is behind (a server not
+    /// refreshed yet), and updating to it would take the game back. A 32-bit game's DLL carries no version, the one beside
+    /// the host does.</summary>
+    private static bool AheadOf(string folder, Manifest installed, PayloadManifest payload)
+    {
+        var names = InstalledOptiProxies(installed).ToList();
+        if (names.Count == 0 || !payload.Has(PayloadManifest.OptiScalerComponent)) return false;
+        var newest = AddonReleases.Version(payload.Newest(PayloadManifest.OptiScalerComponent).Component(PayloadManifest.OptiScalerComponent).Version);
+        return newest is not null && names.Append($"{OptiHostFolder}/{OptiScalerDllPayload}").Select(n => Path.Combine(folder, n))
+            .Any(p => IsOurOptiScaler(p) && AddonReleases.Version(Identify(p).Version ?? "") > newest);
+    }
+
     private static void CheckOptiRouteIsReachable(string dir, Report report, bool everywhere, bool bridges = false,
         bool x86Wide = false)
     {

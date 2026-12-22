@@ -59,7 +59,8 @@ public partial class MainWindow : Window
         // the pages, so the sheet's own refresh already sees it.
         Session.ManifestChanged += () =>
         {
-            GameCard.Payload = Session.Manifest;
+            // A list that did not come from the network can be older than what is installed: it installs, and updates nothing.
+            GameCard.Payload = Session.ManifestProblem is null ? Session.Manifest : null;
             foreach (var card in Library.Cards) card.RefreshInstalled();
         };
         GamesPage.Attach(this);

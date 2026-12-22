@@ -134,10 +134,9 @@ void Click(Button button) => button.RaiseEvent(new Avalonia.Interactivity.Routed
 
 void Flows()
 {
-    File.WriteAllText(Path.Combine(AppPaths.Root, "config.json"), """
+    File.WriteAllText(Path.Combine(AppPaths.Root, "config.json"), $$"""
         { "App": { "Owner": "", "Repo": "" }, "Addon": { "Owner": "", "Repo": "" },
-          "Payload": { "ManifestUrl": "https://127.0.0.1:1/payload.json",
-                       "ApiDbUrl": "https://127.0.0.1:1/api-db.json" } }
+          "Payload": { "ManifestUrl": "{{ListServer.Address}}", "ApiDbUrl": "https://127.0.0.1:1/api-db.json" } }
         """); // Payload in the shape the shipped config.json has: only the two addresses.
     SeedPayload("1.0.0");
     FirstRunDataFlow.Run(Check, Until, Click, (w, n) => Save(w, n));
@@ -193,6 +192,7 @@ void Flows()
     // OptiScaler moves on too, and its badge is the longest one there is -- in Portuguese. It has to
     // fit the narrowest tile the grid makes, 150 wide, inside its 8 of margin either side.
     SeedPayload("1.0.0", "1.0.1");
+    AutoUpdateFlow.Offline(session, card, label, install, Check, Until); // leaves the network up
     var optiReload = session.LoadManifestAsync();
     Check(Until(() => optiReload.IsCompleted && card.Outdated) && Until(() => label.Text == S("Str.Update"), 10),
         "an OptiScaler the payload moved past offers Update");

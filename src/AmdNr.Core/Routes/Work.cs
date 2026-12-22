@@ -150,7 +150,7 @@ public static partial class Work
                     && Engine.Lower(entry.Hash) != want
                     && !(manifest.Preset == Preset.OptiScaler.ManifestPreset()
                         ? OwnRuntimeIsCurrent(payload, entry.Name, Engine.Lower(entry.Hash))
-                        : UserRuntimeIsCurrent(payload, manifest.Route, entry.Name, Engine.Lower(entry.Hash))))
+                        : UserRuntimeIsCurrent(payload, manifest.Route, entry.Name, Engine.Lower(entry.Hash))) && !AheadOf(folder, manifest, payload))
                     return true;
             }
         }
