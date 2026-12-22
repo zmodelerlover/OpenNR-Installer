@@ -34,6 +34,7 @@ public partial class GameSheet
         pins.OpenRr = WantsOpenRr(card);
         SrFgPins(card, pins);
         pins.MoveReShade = card.Entry.Preset.IsOptiScaler() && card.Entry.MoveReShade == true;
+        pins.WikiNames = WikiNames(card);
         pins.HexNeural = OffersHexNeural(card) ? WantsHexNeural(card) : null;
         pins.WrongGpuRr = WantsWrongGpuRr(card);
         pins.ReFramework = OffersReFramework(card) ? WantsReFramework(card) : null;

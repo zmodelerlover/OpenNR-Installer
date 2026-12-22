@@ -87,6 +87,29 @@ public class ReShadeKeptTests
     }
 
     [Fact]
+    public void TheWikisOtherNamesComeFirstInItsOrder()
+    {
+        // Neither is imported, which the wiki knows better than the import table; winmm.dll and d3d12.dll are.
+        var game = Game("rsk-wiki", ReShade);
+        var (src, pins) = OptiScalerRouteTests.Payloads("rsk-wiki", "0.8.0-opennr");
+        pins.WikiNames = ["dxgi.dll", "nvngx.dll", "WinInet.dll", "version.dll"];
+        var report = Work.Install(game, src, Preset.OptiScaler, pins, suggestedProxy: "dxgi.dll");
+        Good(report);
+        Assert.True(Has(game, "wininet.dll"), report.ToLog("install"));
+        Assert.False(Has(game, "winmm.dll"));
+        Assert.False(Fixture.HasAny(report, "says it loads"), report.ToLog("install"));
+        Good(Work.Install(game, src, Preset.OptiScaler, pins, suggestedProxy: "dxgi.dll"));
+        Assert.False(Has(game, "version.dll"));
+
+        // Taken by somebody else's file, the next of the wiki's.
+        var taken = Game("rsk-wiki2", ReShade);
+        File.WriteAllBytes(Path.Combine(taken, "wininet.dll"), [1, 2, 3]);
+        Good(Work.Install(taken, src, Preset.OptiScaler, pins, suggestedProxy: "dxgi.dll"));
+        Assert.True(Has(taken, "version.dll"));
+        Assert.True(Is(taken, "wininet.dll", [1, 2, 3]));
+    }
+
+    [Fact]
     public void ANameNothingSaysTheGameLoadsIsSaidSo()
     {
         var game = Fixture.Temp("rsk-unsure");
