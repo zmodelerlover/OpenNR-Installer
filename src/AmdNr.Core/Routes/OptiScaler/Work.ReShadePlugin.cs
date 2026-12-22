@@ -71,10 +71,10 @@ public static partial class Work
 
     /// <summary>The file that has this name once what an install takes out first is out, or null: the other route's
     /// install, or one cut off in the middle, gives back what it displaced.</summary>
-    private static string? AfterSwitch(string dir, string name, Manifest? m)
+    private static string? AfterSwitch(string dir, string name, Manifest? m, Preset preset = Preset.OptiScaler)
     {
         var here = Disk.HasFile(dir, name) ? Disk.At(dir, name) : null;
-        if (m is null || m.State == "installed" && !OtherRouteInstalled(m, dir)
+        if (m is null || m.State == "installed" && !OtherRouteInstalled(m, dir, preset)
             || m.Entries.Find(e => e.Owned && string.Equals(e.Name, name, StringComparison.OrdinalIgnoreCase)) is not { } entry
             || here is not null && Engine.HashFile(here) != entry.Hash) return here;
         return entry.Backup.Length > 0 && Path.Combine(dir, entry.Backup) is var backup && File.Exists(backup) ? backup : null;

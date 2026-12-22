@@ -179,8 +179,8 @@ public static partial class Work
     /// <summary>Whether another route's install is still in this folder. What is left once a
     /// ReShade install has been taken back is its manifest holding only the configuration it keeps
     /// on purpose, and that is not an install: Transaction.Apply carries it over.</summary>
-    private static bool OtherRouteInstalled(Manifest? m, string dir) =>
-        m is not null && m.Preset != Preset.OptiScaler.ManifestPreset()
+    private static bool OtherRouteInstalled(Manifest? m, string dir, Preset preset = Preset.OptiScaler) =>
+        m is not null && m.Preset != preset.ManifestPreset()
         && m.Entries.Any(e => e.Owned && !e.Configuration && File.Exists(Path.Combine(dir, e.Name)));
 
     /// <summary>Where the name OptiScaler goes in as came from, when it is not simply the one picked.</summary>

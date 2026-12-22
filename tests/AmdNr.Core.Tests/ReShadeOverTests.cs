@@ -171,6 +171,41 @@ public class ReShadeOverTests
         Assert.True(Is(game, "dxgi.dll", ReShade));
     }
 
+    /// <summary>OptiScaler with the player's ReShade in its backup, and the ReShade route: the check before the switch says what
+    /// the install after it does, with the version information a real OptiScaler has.</summary>
+    [Theory]
+    [InlineData("dxgi.dll", "dinput8.dll", true), InlineData("dxgi.dll", "d3d12.dll", true), InlineData("dxgi.dll", null, false)]
+    [InlineData("d3d12.dll", null, false), InlineData("d3d12.dll", "dxgi.dll", true), InlineData(null, null, false), InlineData(null, "d3d12.dll", false)]
+    public void ASwitchToReShadeIsCheckedAgainstWhatComesBack(string? theirs, string? pick, bool refused)
+    {
+        var (game, src, pins) = Set("rso-back", "d3d12.dll", "dxgi.dll", "winmm.dll");
+        if (theirs is not null) Versioned.Write(Path.Combine(game, theirs), "ReShade", "6.5.1");
+        Good(Work.Install(game, src, Preset.OptiScaler, pins, proxy: theirs));
+        Dress(game, theirs ?? "dxgi.dll", "OptiScaler", "0.8.0-opennr");
+        var (reSrc, rePins) = UninstallInvariantTests.ReShadePayloads("rso-back");
+        var before = Directory.GetFiles(game, "*", SearchOption.AllDirectories).Order().ToArray();
+
+        var pre = Work.Preflight(game, reSrc, Preset.Dx12, rePins, proxy: pick);
+        Assert.Equal(refused, pre.Failed);
+        Assert.Equal(refused, Fixture.HasErr(pre, $"second ReShade in this folder: {theirs}"));
+        Assert.Equal(refused, Fixture.HasErr(pre, "uninstall what is here first, then move"));
+        Assert.Equal(before, Directory.GetFiles(game, "*", SearchOption.AllDirectories).Order().ToArray());
+        Good(Work.Uninstall(game, Preset.OptiScaler, pinned: [rePins.ReShade64Sha]));
+        var report = Work.Install(game, reSrc, Preset.Dx12, rePins, proxy: pick);
+        Assert.True(refused == report.Failed, report.ToLog("install"));
+        var named = pre.Lines.Single(l => l.Text.Contains("is part of this install, as ")).Text.Split(", as ")[1].Split(';')[0];
+        if (!refused) Assert.True(Is(game, named, File.ReadAllBytes(Path.Combine(reSrc, "ReShade64.dll"))), named);
+    }
+
+    /// <summary>The file an install wrote as the real one is: with version information, and recorded so.</summary>
+    private static void Dress(string game, string name, string product, string version)
+    {
+        Versioned.Write(Path.Combine(game, name), product, version);
+        var m = Manifest.Decode(Engine.Read(Path.Combine(game, Engine.ManifestNameX64)));
+        m.Entries.Single(e => e.Name == name).Hash = Engine.HashFile(Path.Combine(game, name));
+        Manifest.WriteAtomic(game, m);
+    }
+
     /// <summary>An install clears an earlier one in another folder of the game first: not when it is going to be refused.</summary>
     [Fact]
     public void ARefusedInstallLeavesTheOneInAnotherFolder()

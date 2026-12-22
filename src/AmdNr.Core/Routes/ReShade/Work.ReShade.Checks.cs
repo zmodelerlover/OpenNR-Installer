@@ -178,15 +178,16 @@ public static partial class Work
     ///
     /// It is checked over every proxy name rather than this route's, because the file that collides
     /// is by definition the one this route was not looking for -- which is exactly why a check
-    /// scoped to the route's own names never saw it.</summary>
+    /// scoped to the route's own names never saw it. One the other route's install gives back when it is
+    /// taken out counts as here (<see cref="AfterSwitch"/>).</summary>
     private static void CheckDoubleReShade(string dir, Preset preset, Report report, string? keep,
         string? shipped)
     {
         keep ??= ProxiesFor(preset).FirstOrDefault(n => File.Exists(Path.Combine(dir, n)));
+        var m = InstalledManifest(dir, preset.Route());
         var extra = Proxies
             .Where(n => !string.Equals(n, keep, StringComparison.OrdinalIgnoreCase)
-                        && File.Exists(Path.Combine(dir, n))
-                        && IsReShadeFile(Path.Combine(dir, n), shipped))
+                        && AfterSwitch(dir, n, m, preset) is { } file && IsReShadeFile(file, shipped))
             .ToList();
         CheckForeignD3d11(dir, preset, report, keep);
         CheckAsiReShade(dir, report);
@@ -198,8 +199,11 @@ public static partial class Work
                 ? "Only one of them is ever loaded"
                 : $"This route loads ReShade as {keep}")
             + ", and a process that loads two ReShades does not start at all -- the game closes before "
-            + "a window appears and writes nothing anywhere saying why. Delete "
-            + $"{string.Join(" and ", extra)} from the game folder and run this again.");
+            + "a window appears and writes nothing anywhere saying why. "
+            + (extra.Any(n => AfterSwitch(dir, n, m, preset) != Disk.At(dir, n))
+                ? "It is in the backup, and comes back when the install here is taken out. Nothing was changed. To switch, uninstall "
+                  + $"what is here first, then move {string.Join(" and ", extra)} out of the game folder yourself."
+                : $"Delete {string.Join(" and ", extra)} from the game folder and run this again."));
     }
 
     /// <summary>The names an ASI loader (Ultimate ASI Loader) goes in as.</summary>
@@ -289,12 +293,12 @@ public static partial class Work
             preset == Preset.OpenGL ? ["opengl32.dll"]
             : preset == Preset.Dx12 ? ["dxgi.dll", "d3d12.dll"]
             : ["dxgi.dll", "d3d11.dll"];
-        var existing = candidates.FirstOrDefault(n =>
-            File.Exists(Path.Combine(dir, n)) && Identify(Path.Combine(dir, n)).IsReShade);
+        var m = InstalledManifest(dir, preset.Route());
+        var existing = candidates.FirstOrDefault(n => AfterSwitch(dir, n, m, preset) is { } file && Identify(file).IsReShade);
         if (existing is not null) return existing;
 
         return candidates.FirstOrDefault(n =>
-                   !File.Exists(Path.Combine(dir, n)) || Identify(Path.Combine(dir, n)).Product is null)
+                   AfterSwitch(dir, n, m, preset) is not { } file || Identify(file).Product is null)
                ?? candidates[^1];
     }
 
