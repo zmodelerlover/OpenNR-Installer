@@ -32,4 +32,5 @@
   <sys:String x:Key="Str.AppMenuRemoved">Aus dem Anwendungsmenü entfernt</sys:String>
   <sys:String x:Key="Str.AppMenuFailed">Das Anwendungsmenü konnte nicht geändert werden: {0}</sys:String>
   <sys:String x:Key="Str.SessionNeverOpti">Schon gespielt, und Insert (Einfg) hat das OptiScaler-Menü nicht geöffnet? Dann lädt das Spiel OptiScaler nicht: Wähle unter „OptiScaler lädt als“ einen anderen Namen und installiere erneut.</sys:String>
+  <sys:String x:Key="Str.SessionNeverOneName">Schon gespielt, und Insert (Einfg) hat das OptiScaler-Menü nicht geöffnet? Dann lädt das Spiel OptiScaler nicht; ein anderer Name hilft bei diesem Spiel nicht. Installiere erneut, und wenn sich nichts ändert, nutze „Problem melden“.</sys:String>
 </ResourceDictionary>

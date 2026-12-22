@@ -254,7 +254,7 @@ public static partial class Work
         var manifest = InstalledManifest(dir, route);
         var everywhere = OptiRunsEverywhere(pins.OptiScalerVersion);
         var (_, proxyName) = OptiName(dir, pins, proxy, suggestedProxy, api, manifest, report);
-        CheckOptiInTheWay(dir, proxyName, manifest, report, moving: pins.MoveReShade, x86: x86);
+        CheckOptiInTheWay(dir, proxyName, manifest, report, moving: pins.MoveReShade, x86: x86, api: api);
         CheckStrayOptiScaler(dir, manifest, proxyName, report);
         var foreign = ForeignNrMod(dir, manifest);
         CheckForeignMod(dir, manifest, report);

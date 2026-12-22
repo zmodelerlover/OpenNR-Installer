@@ -32,4 +32,5 @@
   <sys:String x:Key="Str.AppMenuRemoved">Struck from the applications menu</sys:String>
   <sys:String x:Key="Str.AppMenuFailed">The applications menu wouldn't budge: {0}</sys:String>
   <sys:String x:Key="Str.SessionNeverOpti">Sailed already and Insert opened no OptiScaler menu? Then the game be leavin' OptiScaler ashore: pick another name under “OptiScaler boards as” and install again.</sys:String>
+  <sys:String x:Key="Str.SessionNeverOneName">Sailed already and Insert opened no OptiScaler menu? Then the game be leavin' OptiScaler ashore; no other name be helpin' in this game. Install again, and if naught changes, use “Send up a flare”.</sys:String>
 </ResourceDictionary>

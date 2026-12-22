@@ -32,4 +32,5 @@
   <sys:String x:Key="Str.AppMenuRemoved">Убрано из меню приложений</sys:String>
   <sys:String x:Key="Str.AppMenuFailed">Не удалось изменить меню приложений: {0}</sys:String>
   <sys:String x:Key="Str.SessionNeverOpti">Уже играли, а Insert не открыл меню OptiScaler? Значит, игра не загружает OptiScaler: выберите другое имя в пункте «OptiScaler загружается как» и установите снова.</sys:String>
+  <sys:String x:Key="Str.SessionNeverOneName">Уже играли, а Insert не открыл меню OptiScaler? Значит, игра не загружает OptiScaler; в этой игре другое имя не поможет. Установите снова, а если ничего не изменится, используйте «Сообщить о проблеме».</sys:String>
 </ResourceDictionary>

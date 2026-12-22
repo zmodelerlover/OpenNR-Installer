@@ -42,7 +42,7 @@ public partial class GameSheet
         LastSession.SessionLine.IsVisible = LastSession.SessionLine.Text.Length > 0;
         if (result is null)
         {
-            Paint(Level.Info, "Str.SessionNever", "", card.InstalledVia == RouteFamily.OptiScaler ? "Str.SessionNeverOpti" : null);
+            Paint(Level.Info, "Str.SessionNever", "", card.InstalledVia == RouteFamily.OptiScaler ? NeverHint(card) : null);
             return;
         }
 
@@ -82,6 +82,12 @@ public partial class GameSheet
             if (hintKey is not null) Ui.Localize(LastSession.SessionHint, hintKey);
         }
     }
+
+    /// <summary>What to try when the game was played and OptiScaler left no log: Wine needs its override first, and
+    /// another name is worth picking only where OptiScaler works under one.</summary>
+    private string NeverHint(GameCard card) =>
+        Host.Linux ? "Str.SessionNeverLinux"
+        : Work.OneNameOnly(card.Graphics?.Width == Route.X86, OptiApi(card)) ? "Str.SessionNeverOneName" : "Str.SessionNeverOpti";
 
     private (bool Two, bool Session)? _infoLaid;
 

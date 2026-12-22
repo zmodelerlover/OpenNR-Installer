@@ -32,4 +32,5 @@
   <sys:String x:Key="Str.AppMenuRemoved">Eltávolítva az alkalmazásmenüből</sys:String>
   <sys:String x:Key="Str.AppMenuFailed">Az alkalmazásmenüt nem sikerült módosítani: {0}</sys:String>
   <sys:String x:Key="Str.SessionNeverOpti">Már játszottál, és az Insert nem nyitotta meg az OptiScaler menüjét? Akkor a játék nem tölti be az OptiScalert: válassz másik nevet itt: „Az OptiScaler betöltési neve”, és telepítsd újra.</sys:String>
+  <sys:String x:Key="Str.SessionNeverOneName">Már játszottál, és az Insert nem nyitotta meg az OptiScaler menüjét? Akkor a játék nem tölti be az OptiScalert; ennél a játéknál másik név nem segít. Telepítsd újra, és ha semmi sem változik, használd ezt: „Probléma jelentése”.</sys:String>
 </ResourceDictionary>

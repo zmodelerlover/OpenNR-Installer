@@ -33,4 +33,5 @@
   <sys:String x:Key="Str.AppMenuRemoved">Removed from the applications menu</sys:String>
   <sys:String x:Key="Str.AppMenuFailed">The applications menu could not be changed: {0}</sys:String>
   <sys:String x:Key="Str.SessionNeverOpti">Already played it and Insert did not open OptiScaler's menu? Then the game does not load OptiScaler: pick another name under “OptiScaler loads as” and install again.</sys:String>
+  <sys:String x:Key="Str.SessionNeverOneName">Already played it and Insert did not open OptiScaler's menu? Then the game does not load OptiScaler; another name does not help in this game. Install again, and if nothing changes use “Report a problem”.</sys:String>
 </ResourceDictionary>

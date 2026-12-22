@@ -225,6 +225,27 @@ public class ReShadeKeptTests
         Assert.True(Is(dir, "dxgi.dll", ReShade));
     }
 
+    /// <summary>Another name is suggested only where one would work.</summary>
+    [Theory]
+    [InlineData("dxgi.dll", GraphicsApi.D3D12, false)]
+    [InlineData("winmm.dll", GraphicsApi.Vulkan, false)]
+    [InlineData("opengl32.dll", GraphicsApi.OpenGL, true)]
+    [InlineData("d3d9.dll", GraphicsApi.D3D9, true)]
+    public void AnotherNameIsSuggestedOnlyWhereOneWorks(string name, GraphicsApi api, bool one)
+    {
+        var dir = Fixture.Temp("rsk-hint");
+        File.WriteAllBytes(Path.Combine(dir, "Game.exe"), Fixture.PeWithImports(true, [name]));
+        File.WriteAllBytes(Path.Combine(dir, name), [1, 2, 3]);
+        var (src, pins) = OptiScalerRouteTests.Payloads("rsk-hint", "0.8.0-opennr");
+        var report = Work.Preflight(dir, src, Preset.OptiScaler, pins, api: api);
+        Good(report);
+        Assert.True(Fixture.HasAny(report, $"{name} here is a file with no version information"), report.ToLog("report"));
+        Assert.Equal(!one, Fixture.HasAny(report, "as the name to keep it loading"));
+        Assert.Equal(one, Work.OneNameOnly(false, api));
+        Assert.True(Work.OneNameOnly(true, api));
+        if (api == GraphicsApi.Vulkan) Assert.False(Fixture.HasAny(report, "Pick winmm.dll"), report.ToLog("report"));
+    }
+
     [Fact]
     public void OnLinuxTheLaunchLineHasTheNameItWentInAs()
     {

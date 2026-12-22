@@ -11,7 +11,7 @@ public static partial class Work
     /// <param name="moving">The player said yes to handing a ReShade here to OptiScaler (Work.ReShadePlugin.cs), which
     /// then says what happens to it.</param>
     private static void CheckOptiInTheWay(string dir, string proxyName, Manifest? m, Report report, bool preflight = false,
-        bool moving = false, bool x86 = false)
+        bool moving = false, bool x86 = false, GraphicsApi? api = null)
     {
         if (OtherRouteInstalled(m, dir))
         {
@@ -47,7 +47,8 @@ public static partial class Work
         else
             report.Warn(
                 $"{proxyName} here is {named}. OptiScaler replaces it, the original is backed up and uninstall "
-                + "puts it back. Pick winmm.dll as the name to keep it loading.");
+                + "puts it back." + (OnlyName(proxyName, x86, api) is null
+                    ? $" Pick {(proxyName == "winmm.dll" ? "version.dll" : "winmm.dll")} as the name to keep it loading." : ""));
     }
 
     /// <summary>Files only the AMD NR mods of other projects leave: the AMDNR mod's packed lmxxf weights and its

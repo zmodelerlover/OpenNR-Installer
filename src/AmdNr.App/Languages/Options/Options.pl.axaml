@@ -32,4 +32,5 @@
   <sys:String x:Key="Str.AppMenuRemoved">Usunięto z menu aplikacji</sys:String>
   <sys:String x:Key="Str.AppMenuFailed">Nie udało się zmienić menu aplikacji: {0}</sys:String>
   <sys:String x:Key="Str.SessionNeverOpti">Gra była już uruchomiona, a Insert nie otworzył menu OptiScalera? To znaczy, że gra go nie ładuje: wybierz inną nazwę w „OptiScaler ładuje się jako” i zainstaluj ponownie.</sys:String>
+  <sys:String x:Key="Str.SessionNeverOneName">Gra była już uruchomiona, a Insert nie otworzył menu OptiScalera? To znaczy, że gra go nie ładuje; w tej grze inna nazwa nie pomoże. Zainstaluj ponownie, a jeśli nic się nie zmieni, użyj „Zgłoś problem”.</sys:String>
 </ResourceDictionary>

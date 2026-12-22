@@ -21,4 +21,5 @@
   <sys:String x:Key="Str.TourLinuxBody">Válaszd a Proton Experimentalt vagy a GE-Proton 11-et a játékhoz, és indítsd el egyszer. A többit a telepítés beállítja. Ha mégis kell indítási beállítás, a játék oldala mutatja a másolandó sort.</sys:String>
   <sys:String x:Key="Str.OpenSslTitle">Hiányzik az OpenSSL 3</sys:String>
   <sys:String x:Key="Str.OpenSslBody">A telepítőnek szüksége van az OpenSSL 3-ra (libssl.so.3), amely hiányzik erről a rendszerről. Telepítsd a meglévő OpenSSL mellé, majd nyisd meg újra a telepítőt. Fedorán a parancs lent látható; más disztribúción telepítsd a libssl.so.3 fájlt tartalmazó csomagot.</sys:String>
+  <sys:String x:Key="Str.SessionNeverLinux">Már játszottál, és az Insert nem nyitotta meg az OptiScaler menüjét? Akkor a játék nem tölti be az OptiScalert: ellenőrizd, hogy az ezen az oldalon lévő indítási beállítások sora benne van-e az indítódban.</sys:String>
 </ResourceDictionary>

@@ -32,4 +32,5 @@
   <sys:String x:Key="Str.AppMenuRemoved">นำออกจากเมนูแอปพลิเคชันแล้ว</sys:String>
   <sys:String x:Key="Str.AppMenuFailed">เปลี่ยนเมนูแอปพลิเคชันไม่ได้: {0}</sys:String>
   <sys:String x:Key="Str.SessionNeverOpti">เล่นแล้วแต่กด Insert ไม่เปิดเมนู OptiScaler ใช่ไหม แสดงว่าเกมไม่ได้โหลด OptiScaler ให้เลือกชื่ออื่นที่ “OptiScaler โหลดในชื่อ” แล้วติดตั้งอีกครั้ง</sys:String>
+  <sys:String x:Key="Str.SessionNeverOneName">เล่นแล้วแต่กด Insert ไม่เปิดเมนู OptiScaler ใช่ไหม แสดงว่าเกมไม่ได้โหลด OptiScaler ในเกมนี้การเปลี่ยนชื่อไม่ช่วย ให้ติดตั้งอีกครั้ง ถ้ายังเหมือนเดิมให้ใช้ “รายงานปัญหา”</sys:String>
 </ResourceDictionary>

@@ -32,4 +32,5 @@
   <sys:String x:Key="Str.AppMenuRemoved">Retiré du menu des applications</sys:String>
   <sys:String x:Key="Str.AppMenuFailed">Impossible de modifier le menu des applications : {0}</sys:String>
   <sys:String x:Key="Str.SessionNeverOpti">Vous avez déjà joué et Insert n'a pas ouvert le menu d'OptiScaler ? Alors le jeu ne charge pas OptiScaler : choisissez un autre nom sous « OptiScaler se charge en tant que » et réinstallez.</sys:String>
+  <sys:String x:Key="Str.SessionNeverOneName">Vous avez déjà joué et Insert n'a pas ouvert le menu d'OptiScaler ? Alors le jeu ne charge pas OptiScaler ; dans ce jeu, un autre nom n'y change rien. Réinstallez et, si rien ne change, utilisez « Signaler un problème ».</sys:String>
 </ResourceDictionary>

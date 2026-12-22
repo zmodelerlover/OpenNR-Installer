@@ -86,6 +86,9 @@ public static partial class Work
         x86 || api is null && name is "opengl32.dll" or "d3d9.dll" ? name
         : api is GraphicsApi.OpenGL or GraphicsApi.D3D9 ? OptiProxyForApi(api) : null;
 
+    /// <summary>Whether no name but the one it has would work for OptiScaler in such a game (<see cref="OnlyName"/>).</summary>
+    public static bool OneNameOnly(bool x86, GraphicsApi? api) => OnlyName("", x86, api) is not null;
+
     /// <summary>The name OptiScaler goes in as when <paramref name="name"/> is a ReShade without version information,
     /// which is the player's and stays: the next free one the OptiScaler wiki gives for the game, or the one an install
     /// here already has, or a free one the game imports, or any other free one, with a warning, since nothing says the game loads it. A graphics API's own name is taken only

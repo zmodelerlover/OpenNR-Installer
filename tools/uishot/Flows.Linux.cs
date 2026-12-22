@@ -102,7 +102,22 @@ internal static class LinuxFlow
         check(until(() => !main.Session.Busy && card.InstalledVia == RouteFamily.OptiScaler, 40), $"Linux: Install installs ({Named<TextBlock>("ResultTitle").Text})");
         check(until(() => launch.IsVisible, 10) && Title().Text == S("Str.LaunchDoneTitle"), "Linux: the card says there is nothing to set");
         check(WineRegistry.Get(File.ReadAllText(reg), "Game.exe", "dxgi") == WineRegistry.Ours, "Linux: the game's prefix loads dxgi.dll from its folder");
+        sheet.ShowSession(card);
+        check(until(() => sheet.GetVisualDescendants().OfType<TextBlock>().Any(t => t.Name == "SessionHint" && t.IsEffectivelyVisible && t.Text == S("Str.SessionNeverLinux")), 10),
+            "Linux: played with nothing loaded, the page points at the launch options");
         save(main, "linux-2-installed");
+        foreach (var code in new[] { "de", "ar", "pt-BR" })
+        {
+            App.ChangeLanguage(code);
+            main.FlowDirection = App.Flow;
+            main.Relabel();
+            sheet.ShowSession(card);
+            until(() => false, 1);
+            save(main, $"linux-2-hint-{code}");
+        }
+        App.ChangeLanguage("en");
+        main.FlowDirection = App.Flow;
+        main.Relabel();
 
         click(uninstall);
         check(until(() => main.OwnedWindows.Count > 0, 10), "Linux: Uninstall asks about the settings");

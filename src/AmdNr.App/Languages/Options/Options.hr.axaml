@@ -32,4 +32,5 @@
   <sys:String x:Key="Str.AppMenuRemoved">Uklonjeno iz izbornika aplikacija</sys:String>
   <sys:String x:Key="Str.AppMenuFailed">Izbornik aplikacija nije se mogao promijeniti: {0}</sys:String>
   <sys:String x:Key="Str.SessionNeverOpti">Već si igrao, a Insert nije otvorio izbornik OptiScalera? Onda igra ne učitava OptiScaler: odaberi drugo ime pod „OptiScaler se učitava kao” i instaliraj ponovno.</sys:String>
+  <sys:String x:Key="Str.SessionNeverOneName">Već si igrao, a Insert nije otvorio izbornik OptiScalera? Onda igra ne učitava OptiScaler; u ovoj igri drugo ime ne pomaže. Instaliraj ponovno, a ako se ništa ne promijeni, upotrijebi „Prijavi problem”.</sys:String>
 </ResourceDictionary>

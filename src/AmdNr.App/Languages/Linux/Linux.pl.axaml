@@ -21,4 +21,5 @@
   <sys:String x:Key="Str.TourLinuxBody">Wybierz dla gry Proton Experimental lub GE-Proton 11 i uruchom ją raz. Resztę ustawi instalacja. Jeśli nadal potrzebna jest opcja uruchamiania, strona gry pokaże linię do skopiowania.</sys:String>
   <sys:String x:Key="Str.OpenSslTitle">Brakuje OpenSSL 3</sys:String>
   <sys:String x:Key="Str.OpenSslBody">Instalator potrzebuje OpenSSL 3 (libssl.so.3), którego nie ma w tym systemie. Zainstaluj go obok obecnego OpenSSL i otwórz instalator ponownie. Polecenie dla Fedory jest poniżej; w innej dystrybucji zainstaluj pakiet zawierający libssl.so.3.</sys:String>
+  <sys:String x:Key="Str.SessionNeverLinux">Gra była już uruchomiona, a Insert nie otworzył menu OptiScalera? To znaczy, że gra go nie ładuje: sprawdź, czy wiersz opcji uruchamiania z tej strony jest w Twoim launcherze.</sys:String>
 </ResourceDictionary>

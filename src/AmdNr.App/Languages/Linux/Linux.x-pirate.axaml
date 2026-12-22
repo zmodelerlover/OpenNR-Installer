@@ -21,4 +21,5 @@
   <sys:String x:Key="Str.TourLinuxBody">Pick Proton Experimental or GE-Proton 11 for the game an' launch it once. The install rigs the rest. If a launch option still be needed, the game's page shows the line to copy.</sys:String>
   <sys:String x:Key="Str.OpenSslTitle">OpenSSL 3 be missin'</sys:String>
   <sys:String x:Key="Str.OpenSslBody">This here installer needs OpenSSL 3 (libssl.so.3), and yer ship ain't got it. Stow it beside the OpenSSL ye have and open the installer again. For Fedora the order be below; on another vessel, haul aboard the package that holds libssl.so.3.</sys:String>
+  <sys:String x:Key="Str.SessionNeverLinux">Sailed already and Insert opened no OptiScaler menu? Then the game be leavin' OptiScaler ashore: see that the launch options line on this page be aboard yer launcher.</sys:String>
 </ResourceDictionary>

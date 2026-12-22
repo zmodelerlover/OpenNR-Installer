@@ -21,4 +21,5 @@
   <sys:String x:Key="Str.TourLinuxBody">为游戏选择 Proton Experimental 或 GE-Proton 11,并启动一次。其余由安装程序设置。如果仍需要启动选项,游戏页面会显示要复制的那一行。</sys:String>
   <sys:String x:Key="Str.OpenSslTitle">缺少 OpenSSL 3</sys:String>
   <sys:String x:Key="Str.OpenSslBody">安装程序需要 OpenSSL 3 (libssl.so.3)，但此系统中没有。请在现有 OpenSSL 之外另行安装，然后重新打开安装程序。Fedora 的命令见下方；其他发行版请安装包含 libssl.so.3 的软件包。</sys:String>
+  <sys:String x:Key="Str.SessionNeverLinux">已经玩过，但按 Insert 没有打开 OptiScaler 菜单？说明游戏没有加载 OptiScaler：请确认本页的启动选项那一行已填入您的启动器。</sys:String>
 </ResourceDictionary>

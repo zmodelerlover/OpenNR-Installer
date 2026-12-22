@@ -21,4 +21,5 @@
   <sys:String x:Key="Str.TourLinuxBody">Oyun için Proton Experimental veya GE-Proton 11'i seç ve oyunu bir kez başlat. Gerisini yükleme ayarlar. Yine de bir başlatma seçeneği gerekirse oyunun sayfası kopyalanacak satırı gösterir.</sys:String>
   <sys:String x:Key="Str.OpenSslTitle">OpenSSL 3 eksik</sys:String>
   <sys:String x:Key="Str.OpenSslBody">Yükleyicinin OpenSSL 3'e (libssl.so.3) ihtiyacı var ve bu sistemde yok. Mevcut OpenSSL'in yanına kurun ve yükleyiciyi yeniden açın. Fedora için komut aşağıda; başka bir dağıtımda libssl.so.3 dosyasını içeren paketi kurun.</sys:String>
+  <sys:String x:Key="Str.SessionNeverLinux">Oynadınız ve Insert OptiScaler menüsünü açmadı mı? Öyleyse oyun OptiScaler'ı yüklemiyor: bu sayfadaki başlatma seçenekleri satırının başlatıcınızda olduğunu kontrol edin.</sys:String>
 </ResourceDictionary>

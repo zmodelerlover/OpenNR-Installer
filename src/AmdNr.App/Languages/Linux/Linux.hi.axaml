@@ -21,4 +21,5 @@
   <sys:String x:Key="Str.TourLinuxBody">गेम के लिए Proton Experimental या GE-Proton 11 चुनें और उसे एक बार शुरू करें। बाकी इंस्टॉल खुद सेट करता है। अगर फिर भी लॉन्च विकल्प चाहिए, तो गेम का पेज कॉपी करने की लाइन दिखाता है।</sys:String>
   <sys:String x:Key="Str.OpenSslTitle">OpenSSL 3 नहीं मिला</sys:String>
   <sys:String x:Key="Str.OpenSslBody">इंस्टॉलर को OpenSSL 3 (libssl.so.3) चाहिए, जो इस सिस्टम में नहीं है। इसे मौजूदा OpenSSL के साथ इंस्टॉल करें और इंस्टॉलर फिर से खोलें। Fedora के लिए कमांड नीचे है; किसी और डिस्ट्रिब्यूशन पर वह पैकेज इंस्टॉल करें जिसमें libssl.so.3 है।</sys:String>
+  <sys:String x:Key="Str.SessionNeverLinux">गेम खेल चुके हैं और Insert से OptiScaler का मेनू नहीं खुला? तो गेम OptiScaler को लोड नहीं करता: देखें कि इस पेज की लॉन्च विकल्प वाली लाइन आपके लॉन्चर में है।</sys:String>
 </ResourceDictionary>

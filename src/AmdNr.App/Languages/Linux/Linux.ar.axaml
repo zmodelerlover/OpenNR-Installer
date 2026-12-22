@@ -21,4 +21,5 @@
   <sys:String x:Key="Str.TourLinuxBody">اختر Proton Experimental أو GE-Proton 11 للعبة وشغّلها مرة واحدة. التثبيت يضبط الباقي. إذا بقيت حاجة إلى خيار تشغيل، تعرض صفحة اللعبة السطر المطلوب نسخه.</sys:String>
   <sys:String x:Key="Str.OpenSslTitle">OpenSSL 3 غير موجود</sys:String>
   <sys:String x:Key="Str.OpenSslBody">يحتاج المثبّت إلى OpenSSL 3 (libssl.so.3)، وهو غير موجود في هذا النظام. ثبّته إلى جانب OpenSSL الموجود لديك ثم افتح المثبّت من جديد. أمر Fedora في الأسفل؛ وفي توزيعة أخرى ثبّت الحزمة التي تحتوي على libssl.so.3.</sys:String>
+  <sys:String x:Key="Str.SessionNeverLinux">هل لعبت بالفعل ولم يفتح Insert قائمة OptiScaler؟ إذن اللعبة لا تحمّل OptiScaler: تأكد من أن سطر خيارات التشغيل في هذه الصفحة موجود في مشغّل الألعاب لديك.</sys:String>
 </ResourceDictionary>

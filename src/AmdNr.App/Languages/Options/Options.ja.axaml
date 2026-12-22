@@ -32,4 +32,5 @@
   <sys:String x:Key="Str.AppMenuRemoved">アプリケーションメニューから削除しました</sys:String>
   <sys:String x:Key="Str.AppMenuFailed">アプリケーションメニューを変更できませんでした：{0}</sys:String>
   <sys:String x:Key="Str.SessionNeverOpti">プレイ済みなのに Insert で OptiScaler のメニューが開きませんでしたか？ゲームが OptiScaler を読み込んでいません。「OptiScaler の読み込み名」で別の名前を選び、もう一度インストールしてください。</sys:String>
+  <sys:String x:Key="Str.SessionNeverOneName">プレイ済みなのに Insert で OptiScaler のメニューが開きませんでしたか？ゲームが OptiScaler を読み込んでいません。このゲームでは別の名前にしても効果はありません。もう一度インストールし、変わらなければ「問題を報告」を使ってください。</sys:String>
 </ResourceDictionary>

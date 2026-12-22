@@ -21,4 +21,5 @@
   <sys:String x:Key="Str.TourLinuxBody">Pasirink žaidimui Proton Experimental arba GE-Proton 11 ir paleisk jį vieną kartą. Visa kita nustato diegimas. Jei paleidimo parinkties vis dar reikia, žaidimo puslapis parodo eilutę kopijavimui.</sys:String>
   <sys:String x:Key="Str.OpenSslTitle">Trūksta OpenSSL 3</sys:String>
   <sys:String x:Key="Str.OpenSslBody">Diegimo programai reikia OpenSSL 3 (libssl.so.3), kurio šioje sistemoje nėra. Įdiekite jį šalia turimo OpenSSL ir vėl atidarykite diegimo programą. Fedora komanda pateikta žemiau; kitoje distribucijoje įdiekite paketą, kuriame yra libssl.so.3.</sys:String>
+  <sys:String x:Key="Str.SessionNeverLinux">Jau žaidėte, o Insert neatidarė OptiScaler meniu? Vadinasi, žaidimas neįkelia OptiScaler: patikrinkite, ar šio puslapio paleidimo parinkčių eilutė yra jūsų paleidyklėje.</sys:String>
 </ResourceDictionary>
