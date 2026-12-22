@@ -21,7 +21,7 @@ public static partial class Transaction
     /// written, and the backups that are spent by then.</summary>
     private static (HashSet<Entry> Retired, List<string> Spent) PlanRetire(string dir, Manifest m,
         SortedDictionary<string, Blob> desired, IEnumerable<string> retire, List<Change> changes, List<string> log,
-        Func<string, bool>? theirs, Func<string, bool>? mine)
+        Func<string, bool>? theirs, Func<string, bool>? mine, Func<string, bool>? unknown, string stamp)
     {
         var retired = new HashSet<Entry>(ReferenceEqualityComparer.Instance);
         var spent = new List<string>();
@@ -54,6 +54,7 @@ public static partial class Transaction
                     continue;
                 }
                 log.Add($"CHANGED: {name}");
+                if (Engine.HashFile(dst) is var now && unknown?.Invoke(now) == true) KeepCopy(dir, stamp, name, now, log);
             }
             if (exists && Engine.IsLocked(dst)) throw new InstallException(Engine.OpenElsewhere(dir, [name]));
 
@@ -95,8 +96,22 @@ public static partial class Transaction
         Engine.SafePath(backup);
         if (!File.Exists(backup)) return null;
         if (entry.BackupHash == Engine.HashFile(Path.Combine(dir, entry.Name))) return backup;
-        log.Add($"PRESERVED the {entry.Name} that was here before the install: it is in {entry.Backup}");
+        log.Add(StaysIn(entry));
         return null;
+    }
+
+    private static string StaysIn(Entry entry) => $"PRESERVED the {entry.Name} that was here before the install: it is in {entry.Backup}";
+
+    /// <summary>A build of this app's own file that it never published (somebody's, or a test one) may have no other copy: one
+    /// stays in the backup folder, in no record, and the backup of what was there before the install is as it was.</summary>
+    private static void KeepCopy(string dir, string stamp, string name, string sha, List<string> log)
+    {
+        var copy = $"{Engine.BackupDir}/{stamp}/{name}";
+        var path = Path.Combine(dir, copy);
+        Engine.SafePath(path);
+        Engine.MakeParent(path);
+        Engine.CopyVerified(Path.Combine(dir, name), path, sha, "Backup");
+        log.Add($"PRESERVED a copy of the {name} that was there, a build this app did not publish: it is in {copy}");
     }
 
     /// <summary>Takes one file out of the way, as an install write: a failure is the transaction's, and

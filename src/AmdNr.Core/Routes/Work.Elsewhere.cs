@@ -102,7 +102,7 @@ public static partial class Work
     /// while a program runs from one of those folders or holds a recorded file open: half an install taken out is
     /// worse than a whole one left, so the report fails instead and says what to close.</summary>
     private static int ClearElsewhere(string gameDir, Preset preset, GameTree? tree, IEnumerable<string>? pinned, Report report,
-        bool migrate = false)
+        bool migrate = false, IReadOnlySet<string>? optiBuilds = null)
     {
         var all = Elsewhere(gameDir, preset, tree);
         foreach (var (folder, _) in all.Where(e => e.Twin))
@@ -130,7 +130,7 @@ public static partial class Work
         foreach (var folder in folders)
         {
             // Whichever route the record names: Uninstall undoes every record in the folder.
-            var removed = Uninstall(folder, Preset.Dx11, removeConfig: false, pinned);
+            var removed = Uninstall(folder, Preset.Dx11, removeConfig: false, pinned, optiBuilds: optiBuilds);
             report.Append(removed);
             // A file that would not delete after all is a warning to Uninstall, which can be run again. Here the
             // game would go on loading it beside the new install.

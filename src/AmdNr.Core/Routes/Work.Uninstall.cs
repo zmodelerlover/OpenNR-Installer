@@ -45,9 +45,10 @@ public static partial class Work
     /// as installed and could not be uninstalled at all. A proxy a manifest records as the person's
     /// own, or put back from a backup, stays whatever it hashes to.
     ///
-    /// With <paramref name="tree"/>, an earlier install in another folder of the game goes too (<see cref="ClearElsewhere"/>).</summary>
+    /// With <paramref name="tree"/>, an earlier install in another folder of the game goes too (<see cref="ClearElsewhere"/>).
+    /// <paramref name="optiBuilds"/>: <see cref="PayloadPins.OptiScalerBuilds"/>.</summary>
     public static Report Uninstall(string gameDir, Preset preset, bool removeConfig = false, IEnumerable<string>? pinned = null,
-        GameTree? tree = null)
+        GameTree? tree = null, IReadOnlySet<string>? optiBuilds = null)
     {
         Forget();
         var report = new Report();
@@ -103,7 +104,8 @@ public static partial class Work
             var log = new List<string>();
             try
             {
-                Transaction.Uninstall(dir, route, removeConfig, log, ofOpti ? Ours : OursOrPinned, theirs: n => Theirs(n, ofOpti, whole));
+                Transaction.Uninstall(dir, route, removeConfig, log, ofOpti ? Ours : OursOrPinned, theirs: n => Theirs(n, ofOpti, whole),
+                    unknown: (n, sha) => (IsOurX86(n, sha) || IsOurX64(n, sha)) && optiBuilds?.Contains(sha) != true);
                 gone++;
             }
             catch (InstallException e)
@@ -153,7 +155,7 @@ public static partial class Work
         if (opti) AfterOptiScalerUninstall(dir, recorded.Count > 0, report);
         UnsetWine(dir, report);
 
-        gone += ClearElsewhere(gameDir, preset, tree, pinned, report);
+        gone += ClearElsewhere(gameDir, preset, tree, pinned, report, optiBuilds: optiBuilds);
         if (gone == 0) report.Warn("Nothing of ours was in that folder.");
         if (KeptConfigurationIn(dir) is { Count: > 0 } kept)
             report.Info($"Kept your settings: {string.Join(", ", kept)}.");
@@ -248,14 +250,14 @@ public static partial class Work
         Forget();
         string[] pinned = [pins.ReShade64Sha, pins.ReShade32Sha, pins.D3d8To9Sha, .. pins.MochizukiFiles.Values];
         var report = new Report();
-        ClearElsewhere(gameDir, preset, tree, pinned, report, migrate: true);
+        ClearElsewhere(gameDir, preset, tree, pinned, report, migrate: true, pins.OptiScalerBuilds);
         if (report.Failed) return report;
         string? dir;
         try { dir = InstallFolder(gameDir, preset); }
         catch (InstallException) { return report; }
         if (dir is null || InTheWay(dir, preset) is not { } why) return report;
         report.Info($"{why} {ClearsTheWay}");
-        report.Append(Uninstall(dir, preset, removeConfig: false, pinned));
+        report.Append(Uninstall(dir, preset, removeConfig: false, pinned, optiBuilds: pins.OptiScalerBuilds));
         return report;
     }
 

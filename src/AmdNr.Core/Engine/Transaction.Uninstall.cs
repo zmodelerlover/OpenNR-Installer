@@ -11,9 +11,10 @@ public static partial class Transaction
     /// alone, files changed afterwards are kept with a warning, and anything displaced at install
     /// time is put back from its backup. <paramref name="ours"/> is asked about a changed file, by
     /// name and current hash: when it says the file is this app's anyway, it goes too.
-    /// <paramref name="theirs"/> is asked first, by name: a file it knows as the person's stays, and the record of it goes.</summary>
+    /// <paramref name="theirs"/> is asked first, by name: a file it knows as the person's stays, and the record of it goes.
+    /// <paramref name="unknown"/>, by name and hash: this app's, but no build it published, so that a copy of it stays.</summary>
     public static void Uninstall(string dir, Route route, bool removeConfigs, List<string> log,
-        Func<string, string, bool>? ours = null, string? manifestName = null, Func<string, bool>? theirs = null)
+        Func<string, string, bool>? ours = null, string? manifestName = null, Func<string, bool>? theirs = null, Func<string, string, bool>? unknown = null)
     {
         dir = Disk.Real(Engine.Absolute(dir));
         Engine.SafePath(dir);
@@ -25,6 +26,7 @@ public static partial class Transaction
         var m = Manifest.Decode(Engine.Read(manifestPath));
         m.FileName = manifestName;
         var keep = new List<Entry>();
+        var stamp = ((ulong)(DateTime.UtcNow - DateTime.UnixEpoch).Ticks * 100).ToString();
 
         foreach (var e in m.Entries)
         {
@@ -54,6 +56,11 @@ public static partial class Transaction
             var discard = e.Backup.Length > 0 && ours?.Invoke(e.Name, e.BackupHash) == true;
             var restore = e.Backup.Length > 0 && !discard;
             if (discard) Engine.SafePath(backupPath);
+            void Discard()
+            {
+                if (unknown?.Invoke(e.Name, e.BackupHash) == true && File.Exists(backupPath)) log.Add(StaysIn(e));
+                else TryDelete(backupPath);
+            }
             if (restore)
             {
                 Engine.SafePath(backupPath);
@@ -106,11 +113,12 @@ public static partial class Transaction
                         continue;
                     }
                     if (!e.Configuration) log.Add($"CHANGED: {e.Name}");
+                    if (current != e.BackupHash && unknown?.Invoke(e.Name, current) == true) KeepCopy(dir, stamp, e.Name, current, log);
                 }
             }
             else if (!restore)
             {
-                if (discard) TryDelete(backupPath);
+                if (discard) Discard();
                 continue;
             }
 
@@ -129,7 +137,7 @@ public static partial class Transaction
             }
             else if (TryDelete(dst))
             {
-                if (discard) TryDelete(backupPath);
+                if (discard) Discard();
                 log.Add($"REMOVED: {e.Name}");
             }
             else

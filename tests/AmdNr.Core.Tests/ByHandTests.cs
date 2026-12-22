@@ -49,6 +49,8 @@ public class ByHandTests
     {
         var (src1, pins1) = Release("0.8.0-opennr");
         var (src2, pins2) = Release("0.8.1-opennr");
+        foreach (var pins in new[] { pins1, pins2 })
+            ((HashSet<string>)pins.OptiScalerBuilds).UnionWith([pins1.OptiFiles["OptiScaler.dll"], pins2.OptiFiles["OptiScaler.dll"]]);
         var game = Game();
         var dxgi = Path.Combine(game, "dxgi.dll");
         File.WriteAllBytes(dxgi, Mod);
@@ -63,11 +65,14 @@ public class ByHandTests
             // Under another name there is no second OptiScaler left under the first.
             if (next != "dxgi.dll") Assert.Equal(Mod, File.ReadAllBytes(dxgi));
         }
-        Good(Work.Uninstall(game, Preset.OptiScaler));
+        Good(Work.Uninstall(game, Preset.OptiScaler, optiBuilds: pins2.OptiScalerBuilds));
         Assert.Null(GameScanner.InstalledAs(game));
         Assert.False(File.Exists(Path.Combine(game, "winmm.dll")));
         Assert.Equal(Mod, File.ReadAllBytes(dxgi));
-        Assert.False(Directory.Exists(Path.Combine(game, Engine.BackupDir)));
+        // A build nobody published may have no other copy: one stays. A published one goes.
+        var backups = Path.Combine(game, Engine.BackupDir);
+        if (build == pins2.OptiScalerVersion) Assert.False(Directory.Exists(backups));
+        else Assert.Equal(Engine.HashFile(copied), Engine.HashFile(Assert.Single(Directory.GetFiles(backups, "*", SearchOption.AllDirectories))));
     }
 
     /// <summary>Another mod copied over it, and the update sent to another name: the mod is the player's and nothing asks again.</summary>

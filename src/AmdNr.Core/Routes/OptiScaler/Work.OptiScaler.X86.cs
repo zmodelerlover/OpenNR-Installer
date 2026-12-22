@@ -27,7 +27,7 @@ public static partial class Work
 
     /// <summary>The 64-bit host the 32-bit proxies start, and the folder of the package that holds it and them.</summary>
     internal const string OptiHostName = "OptiScalerDx9Host.exe";
-    private const string OptiX86Payload = "x86/";
+    internal const string OptiX86Payload = "x86/";
 
     /// <summary>The 32-bit proxy for a 32-bit game's API: d3d9.dll for D3D9, opengl32.dll for OpenGL, dxgi.dll (which
     /// D3D10 and D3D11 make their swap chains through) for the others.</summary>

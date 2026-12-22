@@ -321,7 +321,8 @@ public class ReShadeOverTests
         if (how is "before" or "both") Put(game, "dxgi.dll", older);
         Good(opti ? Work.Install(exe, src, Preset.OptiScaler, pins, api: GraphicsApi.D3D11) : Work.Install(exe, app.Release, Preset.X86Dx11, rePins));
         if (how != "before") Put(game, "dxgi.dll", [.. older, 0]);
-        Good(Work.Uninstall(exe, opti ? Preset.OptiScaler : Preset.X86Dx11, pinned: builds));
+        Good(Work.Uninstall(exe, opti ? Preset.OptiScaler : Preset.X86Dx11, pinned: builds,
+            optiBuilds: new HashSet<string> { Engine.Sha(older), Engine.Sha([.. older, 0]) }));
         Assert.Null(GameScanner.InstalledAs(game));
         Assert.Equal(how == "over theirs", File.Exists(Path.Combine(game, "dxgi.dll")));
         if (how == "over theirs") Assert.True(Is(game, "dxgi.dll", other));

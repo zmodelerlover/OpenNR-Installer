@@ -117,6 +117,10 @@ public class OptiScalerVersionTests
         var newestRuntime = shipped.With(offered[0]).Component(PayloadManifest.OptiRuntimeComponent);
         Assert.Equal("0.6.0", newestRuntime.Version);
         Assert.Equal("195c4a891b6eac4c1cb7671e10ff62bbbe2b17f1dfae1344dc5a6714e4775721", newestRuntime.Files.Single().Sha256);
+        // The builds an install knows as published, of every version, the 32-bit DLLs too.
+        var builds = shipped.Pins().OptiScalerBuilds;
+        Assert.True(builds.Count > 60, $"{builds.Count}");
+        foreach (var release in offered) Assert.Contains(release.Components[PayloadManifest.OptiScalerComponent].Installed.Single(f => f.RelativePath == Work.OptiScalerDllPayload).Sha256, builds);
         // What v0.4.0 reads stays the version it knows how to install.
         Assert.Equal("0.1.1-amd-nr", shipped.Component(PayloadManifest.OptiScalerComponent).Version);
 

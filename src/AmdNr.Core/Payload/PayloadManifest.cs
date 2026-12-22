@@ -464,7 +464,7 @@ public sealed partial class PayloadManifest
             // installable has no shader component, and an install from one must still work.
             ShaderSha = optionalShader?.Sha256 ?? string.Empty,
             ShaderSize = optionalShader?.Size ?? 0,
-            OptiFiles = optiFiles,
+            OptiFiles = optiFiles, OptiScalerBuilds = OptiScalerBuilds(),
             OptiRuntimeName = optiRuntime?.RelativePath ?? string.Empty,
             OptiRuntimeSha = optiRuntime is null ? string.Empty : Engine.Lower(optiRuntime.Sha256),
             OptiRuntimeSize = optiRuntime?.Size ?? 0,

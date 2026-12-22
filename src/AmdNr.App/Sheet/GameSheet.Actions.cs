@@ -278,7 +278,7 @@ public partial class GameSheet
         var pinned = new[] { pins.ReShade64Sha, pins.ReShade32Sha, pins.D3d8To9Sha }.Concat(pins.MochizukiFiles.Values).ToArray();
         var tree = TreeFor(card);
         Report report;
-        try { report = await WritingAsync(() => Work.Uninstall(target, preset, removeConfig, pinned, tree)); }
+        try { report = await WritingAsync(() => Work.Uninstall(target, preset, removeConfig, pinned, tree, pins.OptiScalerBuilds)); }
         catch (Exception ex) { report = Failure(ex); }
         Show(report);
         var what = removeConfig ? "uninstall (settings too)" : "uninstall";
