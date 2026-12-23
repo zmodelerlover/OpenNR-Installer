@@ -283,7 +283,7 @@ public sealed class Library(Session session)
             await gate.WaitAsync();
             try
             {
-                var file = card.Entry.CustomCover is { } own && File.Exists(own)
+                var file = CoverCache.Picked(card.Entry.CustomCover) is { } own
                     ? own
                     : await covers.EnsureAsync(card.Entry.AppId, card.Entry.LookupName, card.Path);
                 if (file is null) return;
@@ -309,7 +309,7 @@ public sealed class Library(Session session)
         card.HeroLooked = true;
         try
         {
-            var file = card.Entry.CustomHero is { } own && File.Exists(own)
+            var file = CoverCache.Picked(card.Entry.CustomHero) is { } own
                 ? own
                 : await new CoverCache(session.Http, session.ApiDb)
                     .EnsureHeroAsync(card.Entry.AppId, card.Entry.LookupName, card.Path);
@@ -416,8 +416,8 @@ public sealed class Library(Session session)
 
     private static void DeleteCover(string? file)
     {
-        if (file is null) return;
-        try { File.Delete(file); }
+        if (CoverCache.Picked(file) is not { } here) return;
+        try { File.Delete(here); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { /* a stray file in the cache */ }
     }
 }

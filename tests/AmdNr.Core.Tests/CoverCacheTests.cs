@@ -5,6 +5,20 @@ namespace AmdNr.Core.Tests;
 public class CoverCacheTests
 {
     [Fact]
+    public void APictureKeptByItsWholePathIsFoundAfterTheDataFolderMoved()
+    {
+        var name = Guid.NewGuid().ToString("N") + ".png";
+        var now = Path.Combine(CoverCache.Folder, "custom", name);
+        Directory.CreateDirectory(Path.GetDirectoryName(now)!);
+        File.WriteAllText(now, "picked");
+        Assert.Equal(now, CoverCache.Picked(now));
+        Assert.Equal(now, CoverCache.Picked(Path.Combine(Fixture.Temp("cover-old"), "cache", "covers", "custom", name)));
+        File.Delete(now);
+        Assert.Null(CoverCache.Picked(now));
+        Assert.Null(CoverCache.Picked(null));
+    }
+
+    [Fact]
     public void AGameIsLookedUpByItsNameTheNameBeforeADashAndAFolderThatIsNotPlumbing()
     {
         Assert.Equal(["Cyberpunk 2077 - REDmod", "Cyberpunk 2077", "Satisfactory"],

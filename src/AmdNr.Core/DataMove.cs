@@ -82,7 +82,7 @@ public static class DataMove
     public static ulong Size(string root, bool withCache) =>
         (ulong)Files(root, withCache).Sum(f => new FileInfo(f).Length);
 
-    /// <summary>Everything that moves, as full paths: all but what <see cref="Stays"/>, and the cache only when asked.</summary>
+    /// <summary>Everything that moves, as full paths: all but what <see cref="Stays"/>, and the cache, but for the pictures picked by hand, only when asked.</summary>
     private static List<string> Files(string root, bool withCache)
     {
         var files = new List<string>();
@@ -94,6 +94,9 @@ public static class DataMove
                     .Where(f => !InStaging(root, f)));
             else files.Add(entry.FullName);
         }
+        // The pictures picked by hand are in the cache, and no download brings them back.
+        var picked = Path.Combine(root, CacheFolder, "covers", "custom");
+        if (!withCache && Directory.Exists(picked)) files.AddRange(Directory.EnumerateFiles(picked, "*", SearchOption.AllDirectories));
         return files;
     }
 

@@ -15,6 +15,11 @@ public sealed class CoverCache(HttpClient http, ApiDatabase? db = null)
 {
     public static string Folder => Path.Combine(AppPaths.Cache, "covers");
 
+    /// <summary>A picture picked by hand, where it is now: games.json has its whole path, and the data folder may have been
+    /// moved since. Null when it is gone.</summary>
+    public static string? Picked(string? saved) => saved is null || File.Exists(saved) ? saved
+        : Path.Combine(Folder, "custom", Path.GetFileName(saved)) is var here && File.Exists(here) ? here : null;
+
     /// <summary>Folder names that say where the executable sits rather than what the game is: a folder
     /// added by hand as ...\Crimson Desert\bin64 is Crimson Desert.</summary>
     private static readonly string[] Plumbing = ["bin", "bin64", "bin32", "x64", "win64", "binaries", "retail", "game"];

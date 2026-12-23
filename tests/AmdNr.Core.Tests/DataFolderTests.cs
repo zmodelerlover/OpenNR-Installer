@@ -299,4 +299,18 @@ public sealed class DataFolderTests : IDisposable
     {
         public void Report(double value) => report(value);
     }
+
+    /// <summary>The pictures a person picked for a game come along even when the cache does not: nothing downloads them
+    /// again, and the old folder is deleted.</summary>
+    [Fact]
+    public void ThePicturesPickedByHandComeAlongWithoutTheCache()
+    {
+        Fill(Home);
+        Put(Path.Combine(Home, "cache", "covers", "440.jpg"), "downloaded");
+        Put(Path.Combine(Home, "cache", "covers", "custom", "a.png"), "picked");
+        var to = Path.Combine(_dir, "D", "OpenNR");
+        DataMove.Move(Home, to, Home, withCache: false);
+        Assert.Equal("picked", File.ReadAllText(Path.Combine(to, "cache", "covers", "custom", "a.png")));
+        Assert.Single(Directory.GetFiles(Path.Combine(to, "cache"), "*", SearchOption.AllDirectories));
+    }
 }
