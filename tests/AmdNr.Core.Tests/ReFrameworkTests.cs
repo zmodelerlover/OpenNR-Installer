@@ -199,6 +199,35 @@ public class ReFrameworkTests
         Assert.False(Directory.Exists(Path.Combine(game, Engine.BackupDir)));
     }
 
+    /// <summary>Cut off in the middle, or its record no longer reads: the next install puts it in, and an uninstall takes it out.</summary>
+    [Theory]
+    [InlineData(true, true), InlineData(true, false), InlineData(false, true), InlineData(false, false)]
+    public void ABrokenRecordDoesNotKeepItOutOrIn(bool cutOff, bool install)
+    {
+        var game = Game("refw-broken");
+        var (src, pins) = Payloads("refw-broken");
+        Assert.False(Work.Install(game, src, Preset.OptiScaler, pins).Failed);
+        var record = Path.Combine(game, Engine.ReFrameworkManifestName);
+        var text = File.ReadAllText(record);
+        File.WriteAllText(record, cutOff ? text.Replace("\"installed\"", "\"installing\"") : text[..(text.Length / 2)]);
+        if (install)
+        {
+            var (src2, pins2) = Payloads("refw-broken2", "newer build");
+            var report = Work.Install(game, src2, Preset.OptiScaler, pins2);
+            Assert.False(Fixture.HasAny(report, "REFramework did not go in"), report.ToLog("install"));
+            Assert.StartsWith("newer build", Dll(game));
+            Assert.True(Work.HasReFramework(game));
+        }
+        else
+        {
+            var gone = Work.Uninstall(game, Preset.OptiScaler);
+            Assert.False(gone.Failed, gone.ToLog("uninstall"));
+            Assert.False(File.Exists(Path.Combine(game, Work.ReFrameworkDll)));
+            Assert.False(File.Exists(Path.Combine(game, Work.ReFrameworkLicense)));
+            Assert.False(File.Exists(record));
+        }
+    }
+
     [Fact]
     public void ReShadeUnderItsNameIsRefused()
     {

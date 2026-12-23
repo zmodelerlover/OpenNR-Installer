@@ -143,7 +143,7 @@ public static partial class Work
             report.Info("Nothing was written: fix the problem above and run it again.");
             return true;
         }
-        if (!on && ResolveSource(gameDir) is { Length: > 0 } dir && ReFrameworkRecord(dir) is not null)
+        if (!on && ResolveSource(gameDir) is { Length: > 0 } dir) // nothing without a record
             UninstallReFramework(dir, report);
         return false;
     }
@@ -177,6 +177,8 @@ public static partial class Work
             report.Warn("REFramework did not go in; the rest did.");
             return report;
         }
+        // Cut off in the middle, or a record that does not read: taken out first, as InTheWay does for a route.
+        if (ReFrameworkRecord(dir) is not { State: "installed" }) UninstallReFramework(dir, report);
         var log = new List<string>();
         try
         {
@@ -203,6 +205,13 @@ public static partial class Work
     private static int UninstallReFramework(string dir, Report report)
     {
         if (!File.Exists(Path.Combine(dir, Engine.ReFrameworkManifestName))) return 0;
+        if (ReFrameworkRecord(dir) is null)
+        {
+            // Nothing to undo by. The licence under that name is only ever this app's, and says the dinput8.dll beside it is too.
+            if (File.Exists(Path.Combine(dir, ReFrameworkLicense)) && IsReFramework(Path.Combine(dir, ReFrameworkDll))) RemoveFile(dir, ReFrameworkDll, report);
+            RemoveFile(dir, ReFrameworkLicense, report);
+            return SetAside(dir, Engine.ReFrameworkManifestName, report);
+        }
         var log = new List<string>();
         try
         {

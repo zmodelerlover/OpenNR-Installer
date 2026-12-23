@@ -138,7 +138,7 @@ public static partial class Work
         // FiveM's add-on writes its runtime copies and logs beside the game process, not in FiveM.app.
         if (Directory.Exists(Path.Combine(dir, FiveMGame))) gone += SweepDroppings(Path.Combine(dir, FiveMGame), report);
         gone += RemovePinnedMochizuki(dir, builds, still, report);
-        foreach (var route in unreadable) gone += SetAside(dir, route, report);
+        foreach (var route in unreadable) gone += SetAside(dir, route.ManifestFileName(), report);
         gone += UninstallReFramework(dir, report);
         PruneEmpty(dir, [Engine.BackupDir, Engine.LegacyBackupDir, ShaderFolder, "reshade-shaders"], report);
         AfterMochizukiUninstall(dir, report);
@@ -192,9 +192,8 @@ public static partial class Work
 
     /// <summary>Moves a record this build cannot read out of the way, kept beside it under
     /// <c>.unreadable</c> for whoever wants to see it. Everything of ours has gone by name by now.</summary>
-    private static int SetAside(string dir, Route route, Report report)
+    private static int SetAside(string dir, string name, Report report)
     {
-        var name = route.ManifestFileName();
         var path = Path.Combine(dir, name);
         string why;
         try
