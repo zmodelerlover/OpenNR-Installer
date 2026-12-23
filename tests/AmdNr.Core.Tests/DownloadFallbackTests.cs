@@ -285,10 +285,28 @@ public class DownloadFallbackTests
         Assert.Equal(1, requests);
     }
 
-    private sealed class DiskFull : MemoryStream
+    /// <summary>On Linux the exception carries errno: ENOSPC, or EDQUOT for a quota.</summary>
+    [Theory]
+    [InlineData(28), InlineData(122)]
+    public void AFullDiskOnLinuxDoesToo(int errno) => OnLinux.Run(Fixture.Temp("full-linux"), () =>
+    {
+        var requests = 0;
+        var manifest = OneFile(Version("full-linux" + errno), Blob(15), "https://primary.example/f", "https://mirror.example/f");
+        var cache = new PayloadCache(new HttpClient(new Answers(_ =>
+        {
+            requests++;
+            return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StreamContent(new DiskFull(errno)) };
+        })));
+        var error = Assert.ThrowsAsync<InstallException>(() => cache.EnsureAsync(manifest, PayloadManifest.RuntimeComponent)).GetAwaiter().GetResult();
+        Assert.Contains("full", error.Message, StringComparison.Ordinal);
+        Assert.DoesNotContain("antivirus", error.Message, StringComparison.Ordinal);
+        Assert.Equal(1, requests);
+    });
+
+    private sealed class DiskFull(int code = unchecked((int)0x80070070)) : MemoryStream
     {
         public override ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancel = default) =>
-            throw new IOException("There is not enough space on the disk.", unchecked((int)0x80070070));
+            throw new IOException("There is not enough space on the disk.", code);
     }
 
     /// <summary>A verified file gone by the time the install stages it is an antivirus, and says so,

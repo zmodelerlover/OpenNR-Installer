@@ -102,9 +102,10 @@ public sealed partial class PayloadCache
         "the connection was cut. An antivirus or a firewall that inspects downloads can do this; "
         + "trying again picks up where it stopped.";
 
-    /// <summary>ERROR_DISK_FULL and ERROR_HANDLE_DISK_FULL, as the HResult an IOException carries.</summary>
+    /// <summary>ERROR_DISK_FULL and ERROR_HANDLE_DISK_FULL, as the HResult an IOException carries. On Linux that is errno:
+    /// ENOSPC, or EDQUOT.</summary>
     private static bool IsDiskFull(Exception e) =>
-        e is IOException { HResult: unchecked((int)0x80070070) or unchecked((int)0x80070027) };
+        e is IOException { HResult: var code } && (code is unchecked((int)0x80070070) or unchecked((int)0x80070027) || Host.Linux && code is 28 or 122);
 
     /// <summary>Why one address did not work, as somebody who has to do something about it would
     /// put it. The cases are the ones that actually happen: no network, a name that cannot be
