@@ -219,6 +219,7 @@ public static partial class Engine
 
     private const uint MoveFileReplaceExisting = 0x1;
     private const uint MoveFileWriteThrough = 0x8;
+    private const int AccessDenied = 5, SharingViolation = 32;
 
     /// <summary>File.Move(overwrite: true) would do the replace, but not the write-through: the
     /// journal only means anything if it is on the disk before the writes it describes.</summary>
@@ -237,8 +238,14 @@ public static partial class Engine
             }
             return;
         }
-        var ok = MoveFileExW(Long(from), Long(to), MoveFileReplaceExisting | MoveFileWriteThrough);
-        Require(ok, $"Manifest commit failed: {Marshal.GetLastPInvokeErrorMessage()}");
+        // Somebody reading the old one or the new one at this moment (an antivirus, a backup) is done in no time, and
+        // giving up on it rolled a whole install back.
+        for (var tries = 0; !MoveFileExW(Long(from), Long(to), MoveFileReplaceExisting | MoveFileWriteThrough); tries++)
+        {
+            Require(tries < 10 && Marshal.GetLastPInvokeError() is AccessDenied or SharingViolation,
+                $"Manifest commit failed: {Marshal.GetLastPInvokeErrorMessage()}");
+            Thread.Sleep(100);
+        }
     }
 
     /// <summary>The \\?\ form, which Win32 takes at any length whatever the machine's settings. .NET

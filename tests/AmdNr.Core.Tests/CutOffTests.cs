@@ -160,6 +160,22 @@ public class CutOffTests
         Assert.Null(GameScanner.InstalledAs(game));
     }
 
+    /// <summary>Whoever reads the record as it is replaced (an antivirus, a backup) makes the install wait, not fail.</summary>
+    [Fact]
+    public void SomebodyReadingTheRecordDoesNotStopAnUpdate()
+    {
+        var game = Fixture.Temp("cut-read");
+        Apply(game, (Small, One));
+        Task update;
+        using (new FileStream(Path.Combine(game, Engine.ManifestNameX64), FileMode.Open, FileAccess.Read, FileShare.Read))
+        {
+            update = Task.Run(() => Apply(game, (Small, Two)));
+            Thread.Sleep(300);
+        }
+        update.Wait();
+        Assert.Equal(Two, File.ReadAllBytes(Path.Combine(game, Small)));
+    }
+
     /// <summary>An install that failed and went back whole leaves no copies: the folder is as it was.</summary>
     [Theory]
     [InlineData(true), InlineData(false)]
