@@ -152,10 +152,11 @@ public static partial class Transaction
             }
         }
 
-        // What an install cut off had moved aside or was writing. Every file is back by now, and each one it moved is this
-        // app's or has its copy in the backup.
+        // What an install cut off had moved aside or was writing, before or after its record was done. Every file is back by
+        // now, and each one it moved is this app's or has its copy in the backup.
+        TryDelete(manifestPath + ".tmp");
         var backups = Path.Combine(dir, Engine.BackupDir);
-        if (m.State == "installing" && Directory.Exists(backups))
+        if (Directory.Exists(backups))
             foreach (var left in Directory.GetDirectories(backups).Where(d => Path.GetExtension(d) is ".rollback" or ".new")) DropAside(dir, left);
 
         m.Created = m.Created.Where(f => !PruneCreated(dir, f, log)).ToList();

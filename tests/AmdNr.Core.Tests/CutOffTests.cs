@@ -93,6 +93,20 @@ public class CutOffTests
         Assert.False(Directory.Exists(Path.Combine(cut, Engine.BackupDir)), string.Join("\n", Fixture.Walk(cut)));
     }
 
+    /// <summary>Nor what one cut off after its record was done, or before it was renamed into place, had still to delete.</summary>
+    [Fact]
+    public void NothingOfAnInstallCutOffAtTheVeryEndStaysEither()
+    {
+        var game = Fixture.Temp("cut-end");
+        Apply(game, (Small, One));
+        var aside = Path.Combine(game, Engine.BackupDir, "1798012800000000000.rollback", Small);
+        Directory.CreateDirectory(Path.GetDirectoryName(aside)!);
+        File.WriteAllBytes(aside, Two);
+        File.WriteAllBytes(Path.Combine(game, Engine.ManifestNameX64 + ".tmp"), One);
+        Assert.False(Work.Uninstall(game, Preset.OptiScaler).Failed);
+        Assert.Empty(Fixture.Walk(game));
+    }
+
     /// <summary>At no moment is there half a DLL under the name the game loads.</summary>
     [Fact]
     public void AFileIsNeverThereByHalf()
