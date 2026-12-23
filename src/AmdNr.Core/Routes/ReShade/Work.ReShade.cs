@@ -165,6 +165,10 @@ public static partial class Work
         }
     }
 
+    /// <summary>A name ReShade or d3d8to9 goes in under: a file over one that the install did not write is somebody else's
+    /// (<see cref="Transaction.Apply"/>'s theirs).</summary>
+    internal static bool IsProxyName(string name) => Path.GetFileName(name) is var file && (Proxies.Contains(file) || file == "d3d8R.dll");
+
     private static Report InstallReShade(string gameDir, string payloadDir, Preset preset, PayloadPins pins,
         string? proxy, bool mochizuki, string? ownRuntime, UserRuntime? wantedRuntime)
     {
@@ -282,7 +286,7 @@ public static partial class Work
         try
         {
             Transaction.Apply(dir, preset.ManifestPreset(), Route.X64, files, log, recorded, moves,
-                layer is { Ours: false } ? LayerReShade(layer) : null);
+                layer is { Ours: false } ? LayerReShade(layer) : null, theirs: IsProxyName);
             foreach (var line in log) Narrate(line, report);
         }
         catch (InstallException e)

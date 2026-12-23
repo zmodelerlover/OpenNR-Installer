@@ -159,7 +159,7 @@ public sealed class X86Installer(string release)
         Engine.SafePath(dir);
         var desired = Plan(Engine.Absolute(target), preset, proxyName);
         foreach (var (name, bytes) in extra ?? new Dictionary<string, Blob>()) desired[name] = bytes;
-        Transaction.Apply(dir, preset, Route.X86, desired, Log, retire, displace);
+        Transaction.Apply(dir, preset, Route.X86, desired, Log, retire, displace, theirs: Work.IsProxyName);
         if (GameQuirks.Seal(Engine.Absolute(target), dir, proxyName is { Length: > 0 } ? proxyName : Engine.X86ProxyName(preset)) is { } sealedLine)
             Note(sealedLine);
         // The same sweep the x64 route has done since the rename, and this route needs it more:

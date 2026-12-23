@@ -124,7 +124,7 @@ public static partial class Work
         var log = new List<string>();
         try
         {
-            Transaction.Apply(app, Preset.FiveM.ManifestPreset(), Route.X64, files, log);
+            Transaction.Apply(app, Preset.FiveM.ManifestPreset(), Route.X64, files, log, theirs: IsProxyName);
             foreach (var line in log) Narrate(line, report);
         }
         catch (InstallException e)
