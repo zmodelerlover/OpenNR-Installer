@@ -183,7 +183,7 @@ public static partial class Work
         try
         {
             Transaction.Apply(dir, Engine.ReFrameworkPreset, Route.X64, files, log,
-                manifestName: Engine.ReFrameworkManifestName, created: [ReFrameworkFolder]);
+                manifestName: Engine.ReFrameworkManifestName, created: [ReFrameworkFolder], theirs: IsProxyName);
             foreach (var line in log) Narrate(line, report);
         }
         catch (InstallException e)
@@ -215,7 +215,7 @@ public static partial class Work
         var log = new List<string>();
         try
         {
-            Transaction.Uninstall(dir, Route.X64, removeConfigs: false, log, manifestName: Engine.ReFrameworkManifestName);
+            Transaction.Uninstall(dir, Route.X64, removeConfigs: false, log, manifestName: Engine.ReFrameworkManifestName, theirs: IsProxyName);
         }
         catch (InstallException e)
         {

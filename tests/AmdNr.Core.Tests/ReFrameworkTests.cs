@@ -228,6 +228,27 @@ public class ReFrameworkTests
         }
     }
 
+    /// <summary>The player's own newer build over ours: theirs after an uninstall, in no record, and an update in between keeps
+    /// the build that was there before the first install too.</summary>
+    [Theory]
+    [InlineData(true), InlineData(false)]
+    public void TheirNewerBuildOverOursIsTheirs(bool update)
+    {
+        var game = Game("refw-theirs");
+        var (src, pins) = Payloads("refw-theirs");
+        var dll = Path.Combine(game, Work.ReFrameworkDll);
+        File.WriteAllText(dll, $"first build {Mark}");
+        Assert.False(Work.Install(game, src, Preset.OptiScaler, pins).Failed);
+        File.WriteAllText(dll, $"their build {Mark}");
+        if (update) Assert.False(Work.Install(game, src, Preset.OptiScaler, pins).Failed);
+
+        var gone = Work.Uninstall(game, Preset.OptiScaler);
+        Assert.False(gone.Failed, gone.ToLog("uninstall"));
+        Assert.StartsWith("their build", Dll(game));
+        Assert.False(File.Exists(Path.Combine(game, Engine.ReFrameworkManifestName)));
+        Assert.Contains(Fixture.Walk(game), f => File.ReadAllText(f).StartsWith("first build", StringComparison.Ordinal));
+    }
+
     [Fact]
     public void ReShadeUnderItsNameIsRefused()
     {
