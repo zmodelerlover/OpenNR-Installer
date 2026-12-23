@@ -175,4 +175,19 @@ public class CutOffTests
         Assert.Equal(Theirs, File.ReadAllBytes(Path.Combine(game, "dxgi.dll")));
         Assert.False(Directory.Exists(Path.Combine(game, Engine.BackupDir)));
     }
+
+    /// <summary>A copy that failed for another reason (a full disk, a source that will not read) is not put down to a
+    /// program that has the file open: the only one that had was this app.</summary>
+    [Fact]
+    public void ACopyThatFailedIsNotBlamedOnAnOpenFile()
+    {
+        var dir = Fixture.Temp("cut-reason");
+        var from = Path.Combine(dir, "from.bin");
+        File.WriteAllBytes(from, new byte[4096]);
+        using var held = new FileStream(from, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+        held.Lock(0, 4096);
+        var error = Assert.Throws<InstallException>(() => Engine.CopyVerified(from, Path.Combine(dir, "to.dll"), new string('a', 64), "to.dll"));
+        Assert.DoesNotContain("open by another program", error.Message);
+        Assert.Contains("Cannot write", error.Message);
+    }
 }

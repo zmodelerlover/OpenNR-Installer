@@ -110,13 +110,9 @@ public static partial class Engine
                         sink.Write(buffer, 0, read);
                     }
                 }
-                catch (IOException) when (IsLocked(to))
-                {
-                    throw new InstallException(OpenElsewhere(Path.GetDirectoryName(to)!, [Path.GetFileName(to)]));
-                }
                 catch (Exception e) when (e is not InstallException)
                 {
-                    throw new InstallException($"Cannot write {to}: {e.Message}");
+                    throw NotWritten(to, e);
                 }
             }
             got = Convert.ToHexStringLower(sha.GetHashAndReset());

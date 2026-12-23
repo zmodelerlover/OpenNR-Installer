@@ -115,12 +115,13 @@ public static partial class Engine
             Writable(path);
             File.WriteAllBytes(path, bytes);
         }
-        catch (IOException) when (IsLocked(path))
-        {
-            throw new InstallException(OpenElsewhere(Path.GetDirectoryName(path)!, [Path.GetFileName(path)]));
-        }
-        catch (Exception e) { throw new InstallException($"Cannot write {path}: {e.Message}"); }
+        catch (Exception e) { throw NotWritten(path, e); }
     }
+
+    /// <summary>Why a write failed. Called from the catch, never from its filter: that runs with this app's own handle still
+    /// open, and a full disk read as a program that has the file open.</summary>
+    private static InstallException NotWritten(string path, Exception e) => new(e is IOException && IsLocked(path)
+        ? OpenElsewhere(Path.GetDirectoryName(path)!, [Path.GetFileName(path)]) : $"Cannot write {path}: {e.Message}");
 
     /// <summary>Clears read-only on a file about to be replaced or removed. Every file this writes
     /// over has been backed up first, and the flag is how old CD installs mark everything.</summary>
