@@ -54,8 +54,19 @@ public class CutOffTests
         {
             var to = Path.Combine(copy, Path.GetRelativePath(game, file));
             Directory.CreateDirectory(Path.GetDirectoryName(to)!);
-            try { File.Copy(file, to); }
-            catch (IOException) { File.WriteAllBytes(to, [0]); } // being written: half of it
+            for (var done = false; !done;)
+                try
+                {
+                    File.Copy(file, to, overwrite: true);
+                    done = true;
+                }
+                catch (FileNotFoundException) { done = true; } // moved since the listing
+                catch (IOException) when (file.Contains(".new")) // being written: half of it
+                {
+                    File.WriteAllBytes(to, [0]);
+                    done = true;
+                }
+                catch (IOException) { Thread.Sleep(1); } // being moved
         }
         Assert.False(running.IsCompleted, "it finished while it was looked at");
         running.Wait();
