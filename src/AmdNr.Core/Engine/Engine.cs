@@ -25,6 +25,9 @@ public sealed class InstallException(string message) : Exception(message)
     /// connection never made or gone quiet -- rather than what came back. Those are the failures a
     /// stale DNS cache causes, and the ones clearing it can fix.</summary>
     public bool Network { get; init; }
+
+    /// <summary>The rollback could not put every file back: the journal stays, and the next install or uninstall does.</summary>
+    public bool HalfWritten { get; set; }
 }
 
 public static partial class Engine

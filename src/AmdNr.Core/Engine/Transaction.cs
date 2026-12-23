@@ -384,10 +384,12 @@ public static partial class Transaction
                 whole = false;
             }
         }
+        failure.HalfWritten = !whole;
         try
         {
-            if (hadManifest) Engine.Write(manifestPath, oldManifest);
-            else File.Delete(manifestPath);
+            // With a file still to go back the journal stays: it has every hash and backup, and an uninstall finishes from it.
+            if (whole && hadManifest) Engine.Write(manifestPath, oldManifest);
+            else if (whole) File.Delete(manifestPath);
         }
         catch
         {

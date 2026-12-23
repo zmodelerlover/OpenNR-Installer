@@ -244,7 +244,7 @@ public static partial class Work
     /// <summary>A transaction's refusal and that nothing was left behind. Some refusals are sentences of their own
     /// (<see cref="Engine.OpenElsewhere"/>) and end with a period, so one is not added twice.</summary>
     internal static string RolledBack(InstallException e) =>
-        $"{e.Message.TrimEnd().TrimEnd('.')}. Nothing was left half-written: the install rolled itself back.";
+        $"{e.Message.TrimEnd().TrimEnd('.')}. {(e.HalfWritten ? "Not every file could be put back: close the game and install or uninstall again, which finishes it." : "Nothing was left half-written: the install rolled itself back.")}";
 
     /// <summary>What a proxy DLL actually is, from its version resource. The filename says nothing:
     /// OptiScaler, DXVK and SpecialK all install as dxgi.dll too, and calling one of them "ReShade

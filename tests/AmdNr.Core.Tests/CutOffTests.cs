@@ -115,4 +115,33 @@ public class CutOffTests
         Assert.Equal(One, File.ReadAllBytes(link));
         Assert.DoesNotContain(Fixture.Walk(game), f => f != dxgi);
     }
+
+    /// <summary>A file the rollback cannot put back, because something opened ours in the meantime, comes back with the next
+    /// uninstall, and nobody is told that nothing was left.</summary>
+    [Fact]
+    public void AFileTheRollbackCannotPutBackIsNotForgotten()
+    {
+        var game = Fixture.Temp("cut-held");
+        var first = Path.Combine(game, Large);
+        File.WriteAllBytes(first, Theirs);
+        var large = LargeFile("cut-held-src");
+        var bad = Blob.OfFile(large, new string('a', 64));
+        InstallException? failed = null;
+        var running = Task.Run(() => failed = Assert.Throws<InstallException>(() => Apply(game, (Large, One), (Small, bad))));
+        FileStream? held = null;
+        while (held is null && !running.IsCompleted)
+            if (Is(first, One))
+                try { held = new FileStream(first, FileMode.Open, FileAccess.Read, FileShare.Read); }
+                catch (IOException) { }
+        Assert.NotNull(held);
+        using (held) running.Wait();
+        Assert.Equal(One, File.ReadAllBytes(first));
+        Assert.DoesNotContain("Nothing was left half-written", Work.RolledBack(failed!));
+
+        var report = Work.Uninstall(game, Preset.OptiScaler);
+        Assert.False(report.Failed, report.ToLog("uninstall"));
+        Assert.Equal(Theirs, File.ReadAllBytes(first));
+        Assert.False(Directory.Exists(Path.Combine(game, Engine.BackupDir)));
+        Assert.Null(GameScanner.InstalledAs(game));
+    }
 }
