@@ -207,8 +207,17 @@ public static partial class Work
         if (!File.Exists(Path.Combine(dir, Engine.ReFrameworkManifestName))) return 0;
         if (ReFrameworkRecord(dir) is null)
         {
-            // Nothing to undo by. The licence under that name is only ever this app's, and says the dinput8.dll beside it is too.
-            if (File.Exists(Path.Combine(dir, ReFrameworkLicense)) && IsReFramework(Path.Combine(dir, ReFrameworkDll))) RemoveFile(dir, ReFrameworkDll, report);
+            // Nothing to undo by. The licence under that name is only ever this app's, and says the dinput8.dll beside it is
+            // too, or a newer one the player put over it: out of the game either way, and not deleted.
+            var dll = Path.Combine(dir, ReFrameworkDll);
+            if (File.Exists(Path.Combine(dir, ReFrameworkLicense)) && IsReFramework(dll))
+                try
+                {
+                    var kept = $"{Engine.BackupDir}/{DateTime.UtcNow.Ticks}/{ReFrameworkDll}";
+                    Transaction.MoveAside(dll, Path.Combine(dir, kept));
+                    report.Info($"Without its record nobody can tell whose this REFramework is, so it is kept: its {ReFrameworkDll} is in {kept}.");
+                }
+                catch (InstallException e) { report.Err($"could not take {ReFrameworkDll} out: {e.Message}"); }
             RemoveFile(dir, ReFrameworkLicense, report);
             return SetAside(dir, Engine.ReFrameworkManifestName, report);
         }

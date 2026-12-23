@@ -116,7 +116,7 @@ public static partial class Transaction
 
     /// <summary>Takes one file out of the way, as an install write: a failure is the transaction's, and
     /// rolls back everything before it. Returns where it went.</summary>
-    private static string MoveAside(string path, string to)
+    internal static string MoveAside(string path, string to)
     {
         try
         {

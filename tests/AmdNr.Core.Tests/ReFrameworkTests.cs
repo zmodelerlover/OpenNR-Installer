@@ -228,6 +228,20 @@ public class ReFrameworkTests
         }
     }
 
+    /// <summary>With no record that reads, a build the player put over ours leaves the game and is not deleted.</summary>
+    [Fact]
+    public void TheirBuildIsKeptWhenTheRecordDoesNotRead()
+    {
+        var game = Game("refw-kept");
+        var (src, pins) = Payloads("refw-kept");
+        Assert.False(Work.Install(game, src, Preset.OptiScaler, pins).Failed);
+        File.WriteAllText(Path.Combine(game, Work.ReFrameworkDll), $"their build {Mark}");
+        File.WriteAllText(Path.Combine(game, Engine.ReFrameworkManifestName), "{");
+        Assert.False(Work.Uninstall(game, Preset.OptiScaler).Failed);
+        Assert.False(File.Exists(Path.Combine(game, Work.ReFrameworkDll)));
+        Assert.Contains(Fixture.Walk(game), f => File.ReadAllText(f).StartsWith("their build", StringComparison.Ordinal));
+    }
+
     /// <summary>The player's own newer build over ours: theirs after an uninstall, in no record, and an update in between keeps
     /// the build that was there before the first install too.</summary>
     [Theory]
