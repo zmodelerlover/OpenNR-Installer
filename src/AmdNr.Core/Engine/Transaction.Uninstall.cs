@@ -131,8 +131,8 @@ public static partial class Transaction
 
             if (restore)
             {
-                Engine.CopyVerified(backupPath, dst, e.BackupHash, e.Name);
-                TryDelete(backupPath);
+                Engine.MakeParent(dst);
+                MoveInto(backupPath, dst);
                 log.Add($"RESTORED: {e.Name}");
             }
             else if (TryDelete(dst))

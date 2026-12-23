@@ -135,6 +135,27 @@ public static partial class Transaction
         }
     }
 
+    /// <summary>Puts a whole file under a name in one step, over whatever is there. An antivirus reads a new file the moment
+    /// it is closed, and until it is done the file does not move: worth waiting a second for.</summary>
+    private static void MoveInto(string from, string to)
+    {
+        for (var tries = 0; ; tries++)
+        {
+            try
+            {
+                Engine.Writable(to);
+                File.Move(from, to, overwrite: true);
+                return;
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            {
+                if (Engine.IsLocked(to)) throw new InstallException(Engine.OpenElsewhere(Path.GetDirectoryName(to)!, [Path.GetFileName(to)]));
+                if (tries == 10) throw new InstallException($"Cannot write {to}: {e.Message}");
+                Thread.Sleep(100);
+            }
+        }
+    }
+
     /// <summary>Linux: what a rolled back install would still leave, with every file back in its place: the copies it had
     /// taken for the backup and the folders it made, when they are empty.</summary>
     private static void ForgetAttempt(string dir, string stamp, IEnumerable<string> made)

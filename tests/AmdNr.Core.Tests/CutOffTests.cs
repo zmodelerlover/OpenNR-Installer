@@ -1,0 +1,96 @@
+using System.Runtime.InteropServices;
+using AmdNr.Core;
+
+namespace AmdNr.Core.Tests;
+
+/// <summary>An install or uninstall that ends in the middle (the process killed, the power gone, a file somebody holds):
+/// what is on disk at that moment, and what the next uninstall makes of it.</summary>
+public class CutOffTests
+{
+    // Written in this order: the first one is large, so there is a middle to look at.
+    private const string Large = "LmxxfNrRuntime.dll", Small = "OptiScaler/libxess.dll";
+
+    private static readonly byte[] Theirs = [9, 9, 9], One = [1], Two = [2];
+
+    private static void Apply(string game, params (string Name, Blob Bytes)[] files) =>
+        Transaction.Apply(game, "OptiScaler", Route.X64,
+            new SortedDictionary<string, Blob>(files.ToDictionary(f => f.Name, f => f.Bytes), StringComparer.Ordinal), []);
+
+    private static string LargeFile(string tag)
+    {
+        var path = Path.Combine(Fixture.Temp(tag), "large.bin");
+        var piece = new byte[1 << 20];
+        new Random(7).NextBytes(piece);
+        using var f = File.Create(path);
+        for (var i = 0; i < 160; i++) f.Write(piece);
+        return path;
+    }
+
+    private static bool Is(string path, byte[] bytes)
+    {
+        try { return new FileInfo(path).Length == bytes.Length && File.ReadAllBytes(path).SequenceEqual(bytes); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return false; }
+    }
+
+    /// <summary>The folder as it is while <paramref name="install"/> writes its first file, which is what a killed process leaves.</summary>
+    private static string Cut(string game, Action install)
+    {
+        var copy = Fixture.Temp("cut-copy");
+        var record = Path.Combine(game, Engine.ManifestNameX64);
+        var running = Task.Run(install);
+        while (true)
+        {
+            Assert.False(running.IsCompleted, "it finished before it could be looked at");
+            try { if (File.ReadAllText(record).Contains("\"installing\"")) break; }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+        }
+        foreach (var file in Fixture.Walk(game).ToList())
+        {
+            var to = Path.Combine(copy, Path.GetRelativePath(game, file));
+            Directory.CreateDirectory(Path.GetDirectoryName(to)!);
+            try { File.Copy(file, to); }
+            catch (IOException) { File.WriteAllBytes(to, [0]); } // being written: half of it
+        }
+        Assert.False(running.IsCompleted, "it finished while it was looked at");
+        running.Wait();
+        return copy;
+    }
+
+    /// <summary>At no moment is there half a DLL under the name the game loads.</summary>
+    [Fact]
+    public void AFileIsNeverThereByHalf()
+    {
+        var game = Fixture.Temp("cut-half");
+        var large = LargeFile("cut-half-src");
+        var whole = new FileInfo(large).Length;
+        var blob = Blob.OfFile(large);
+        var running = Task.Run(() => Apply(game, (Large, blob)));
+        var least = long.MaxValue;
+        while (!running.IsCompleted)
+            if (new FileInfo(Path.Combine(game, Large)) is { Exists: true } now) least = Math.Min(least, now.Length);
+        running.Wait();
+        Assert.True(least == long.MaxValue || least == whole, $"seen with {least} of {whole} bytes");
+    }
+
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool CreateHardLinkW(string link, string existing, IntPtr security);
+
+    /// <summary>Uninstall puts the player's file back in one step: written over ours a piece at a time, an uninstall cut
+    /// off left half of it. A second name for our file sees such a write.</summary>
+    [Fact]
+    public void ThePlayersFileComesBackInOneStep()
+    {
+        var game = Fixture.Temp("cut-back");
+        var dxgi = Path.Combine(game, "dxgi.dll");
+        File.WriteAllBytes(dxgi, Theirs);
+        Apply(game, ("dxgi.dll", One));
+        var link = Path.Combine(Fixture.Temp("cut-back-link"), "link.dll");
+        Assert.True(CreateHardLinkW(link, dxgi, IntPtr.Zero));
+
+        Transaction.Uninstall(game, Route.X64, removeConfigs: true, []);
+        Assert.Equal(Theirs, File.ReadAllBytes(dxgi));
+        Assert.Equal(One, File.ReadAllBytes(link));
+        Assert.DoesNotContain(Fixture.Walk(game), f => f != dxgi);
+    }
+}

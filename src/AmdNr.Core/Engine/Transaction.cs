@@ -311,6 +311,9 @@ public static partial class Transaction
         // What was there is moved aside rather than held in memory for the rollback: a reinstall over an
         // older version replaces hundreds of MB.
         var aside = Path.Combine(dir, Engine.BackupDir, stamp + ".rollback");
+        // And what goes in is written here first and renamed into place: a process killed in the middle of a write left
+        // half a DLL under the name the game loads.
+        var fresh = Path.Combine(dir, Engine.BackupDir, stamp + ".new");
         InstallException? failure = null;
         var made = new List<string>();
         foreach (var c in changes)
@@ -324,7 +327,11 @@ public static partial class Transaction
                 if (c.After is null) continue;
                 for (var p = Path.GetDirectoryName(dst); Host.Linux && p is not null && !Directory.Exists(p); p = Path.GetDirectoryName(p)) made.Add(p);
                 Engine.MakeParent(dst);
-                c.After.WriteTo(dst);
+                var ready = Path.Combine(fresh, c.Name);
+                Engine.SafePath(ready);
+                Engine.MakeParent(ready);
+                c.After.WriteTo(ready);
+                MoveInto(ready, dst);
             }
             catch (InstallException e)
             {
@@ -333,6 +340,7 @@ public static partial class Transaction
             }
         }
 
+        DropAside(dir, fresh);
         if (failure is null)
         {
             m.Entries.RemoveAll(retired.Contains);
