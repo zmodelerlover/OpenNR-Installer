@@ -89,6 +89,8 @@ public static partial class Work
         // Any other file over a proxy's name is the person's own: their update of ReShade, or another mod. Not another
         // OptiScaler, nor what an install cut off in the middle can have half written.
         bool Theirs(string name, bool ofOpti, bool whole) => ofOpti && IsAReShade(dir, name)
+            // The game's own update brings its nvngx_dlssd.dll back over the one OpenRR needed.
+            || whole && ofOpti && name == DlssdName
             || whole && (ofOpti ? ProxyChoicesFor(Preset.OptiScaler) : proxies).Contains(name) && !IsAnOptiScaler(Path.Combine(dir, name))
                 && (ofOpti || !builds.Contains(Engine.HashFile(Path.Combine(dir, name))));
 

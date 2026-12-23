@@ -303,4 +303,24 @@ public class OpenRrTests
         Assert.Empty(newest.WithoutLmxxf().Pins().OpenRrFiles);
         Assert.True(Gfx11(newest.WithoutLmxxf(rx7000: true).Pins()));
     }
+
+    /// <summary>The game's own update brings another nvngx_dlssd.dll over the one the install put in: it is the game's, and the
+    /// record does not hold on to it after an uninstall.</summary>
+    [Fact]
+    public void TheGamesOwnUpdateOfNvngxDlssdIsTheGames()
+    {
+        var game = Game("rr-game-update", "310.2.1.0");
+        var (src, pins) = Payloads("rr-game-update");
+        pins.OpenRr = true;
+        var report = Work.Install(game, src, Preset.OptiScaler, pins);
+        Assert.False(report.Failed, report.ToLog("install"));
+        var dlssd = Path.Combine(game, "nvngx_dlssd.dll");
+        Assert.Equal("310.9.1.0", Version(dlssd));
+
+        Versioned.Write(dlssd, "NVIDIA DLSS-RR", "310.5.0.0");
+        var gone = Work.Uninstall(game, Preset.OptiScaler);
+        Assert.False(gone.Failed, gone.ToLog("uninstall"));
+        Assert.Equal("310.5.0.0", Version(dlssd));
+        Assert.Null(GameScanner.InstalledAs(game));
+    }
 }
