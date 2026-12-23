@@ -115,4 +115,39 @@ public class RealPayloadTests
 
         Directory.Delete(dir, recursive: true);
     }
+
+    /// <summary>The download waits in the data folder, which can be on another disk than the app: what is under the app's name
+    /// is a whole program all through the swap. Needs a second disk, and says nothing without one.</summary>
+    [Fact]
+    public void TheAppIsNeverHalfAnUpdateFromAnotherDisk()
+    {
+        var dir = Fixture.Temp("swap-disk");
+        if (new[] { AppContext.BaseDirectory, Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Temp") }
+                .FirstOrDefault(d => !Engine.SamePath(Path.GetPathRoot(d)!, Path.GetPathRoot(dir)!)) is not { } other) return;
+        var (current, staged) = (Path.Combine(dir, "app.exe"), Path.Combine(other, $"amdnr-swap-{Guid.NewGuid():N}.exe"));
+        File.WriteAllText(current, "o");
+        try
+        {
+            using (var f = File.Create(staged))
+            {
+                f.Write(new byte[200 << 20]);
+                f.WriteByte((byte)'n');
+            }
+            var swap = Task.Run(() => AppUpdater.Swap(current, staged));
+            var seen = new HashSet<string>();
+            while (!swap.IsCompleted)
+                try
+                {
+                    using var f = new FileStream(current, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete, 1);
+                    f.Seek(-1, SeekOrigin.End);
+                    seen.Add(((char)f.ReadByte()).ToString());
+                }
+                catch (FileNotFoundException) { /* between the two renames */ }
+                catch (IOException) { seen.Add("being written"); }
+            swap.Wait();
+            Assert.Subset(new HashSet<string> { "o", "n" }, seen);
+            Assert.Equal((200 << 20) + 1, new FileInfo(current).Length);
+        }
+        finally { File.Delete(staged); }
+    }
 }

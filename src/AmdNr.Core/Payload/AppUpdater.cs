@@ -21,6 +21,10 @@ public static class AppUpdater
     /// </summary>
     public const string OldSuffix = ".old";
 
+    /// <summary>The incoming one's, beside it until it is whole: the data folder can be on another disk, and a move from
+    /// there is a copy, that cut off in the middle left half an executable under the app's name.</summary>
+    private const string NewSuffix = ".new";
+
     /// <summary>The public half of the key a release's SHA256SUMS.txt is signed with (ECDSA P-256 over
     /// SHA-256, tools/sign-sums.ps1). The hash only says the exe is the one the sums name; the
     /// signature says the sums came from whoever holds the private key, which a GitHub token alone
@@ -74,7 +78,7 @@ public static class AppUpdater
         if (!Host.Linux) return Path.Combine(AppPaths.Root, "update.exe");
         Engine.Require(Engine.FolderIsWritable(Path.GetDirectoryName(current)!),
             $"{current} is in a folder this user cannot write to, so the app cannot replace itself. Update it the way it was installed, or download it again.");
-        return current + ".new";
+        return current + NewSuffix;
     }
 
     /// <summary>Linux: the new file is run once, with --version, before it takes the place of one that works. One that does
@@ -103,12 +107,14 @@ public static class AppUpdater
         Engine.Require(File.Exists(staged), "The downloaded update is not where it was put.");
         Engine.Require(new FileInfo(staged).Length > 0, "The downloaded update is empty.");
 
+        var ready = current + NewSuffix;
+        if (staged != ready) File.Move(staged, ready, overwrite: true);
         var parked = current + OldSuffix;
         if (File.Exists(parked)) TryDelete(parked);       // a sweep that could not run last time
         File.Move(current, parked);                        // allowed while it is running
         try
         {
-            File.Move(staged, current);
+            File.Move(ready, current);
         }
         catch (Exception)
         {
