@@ -200,6 +200,33 @@ public class CutOffTests
         Assert.Null(GameScanner.InstalledAs(game));
     }
 
+    /// <summary>Up to 1.0.4 an uninstall wrote the original back over the DLL it took out: cut off there, half of the player's
+    /// file was taken for a mod of theirs, and the whole one stayed in the backup.</summary>
+    [Theory]
+    [InlineData(0, null), InlineData(2, null), InlineData(2, "dxgi.dll"), InlineData(2, "winmm.dll")]
+    public void AnUninstallCutOffPuttingAFileBackIsFinished(int part, string? installAs)
+    {
+        var game = Fixture.Temp("cut-back");
+        File.WriteAllBytes(Path.Combine(game, "Game.exe"), Fixture.PeWithImports(true, ["d3d12.dll", "dxgi.dll"]));
+        var (src, pins) = OptiScalerRouteTests.Payloads("cut-back");
+        var dll = Path.Combine(game, "dxgi.dll");
+        Versioned.Write(dll, "Some Mod", "1.0.0");
+        var mod = File.ReadAllBytes(dll);
+        var report = Work.Install(game, src, Preset.OptiScaler, pins, proxy: "dxgi.dll");
+        Assert.False(report.Failed, report.ToLog("install"));
+        File.WriteAllBytes(dll, part == 0 ? [] : mod[..(mod.Length / part)]);
+        if (installAs is not null)
+        {
+            report = Work.Install(game, src, Preset.OptiScaler, pins, proxy: installAs);
+            Assert.False(report.Failed, report.ToLog("install over it"));
+        }
+
+        report = Work.Uninstall(game, Preset.OptiScaler);
+        Assert.False(report.Failed, report.ToLog("uninstall"));
+        Assert.Equal(mod, File.ReadAllBytes(dll));
+        Assert.Null(GameScanner.InstalledAs(game));
+    }
+
     /// <summary>An update that fails while a program looks at what it had written, or at the record: the rollback waits, and
     /// both are the version before again.</summary>
     [Theory]

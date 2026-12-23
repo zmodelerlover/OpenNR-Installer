@@ -7,6 +7,24 @@ namespace AmdNr.Core;
 
 public static partial class Transaction
 {
+    /// <summary>Whether what is there is the beginning of what was there before the install and no more: an uninstall cut off as it
+    /// put that back, in place up to 1.0.4. Nobody's, and the backup is still the original.</summary>
+    private static bool IsHalfPutBack(string dir, Entry entry)
+    {
+        if (entry.Backup.Length == 0) return false;
+        try
+        {
+            using var a = File.OpenRead(Path.Combine(dir, entry.Name));
+            using var b = File.OpenRead(Path.Combine(dir, entry.Backup));
+            if (a.Length >= b.Length) return false;
+            byte[] one = new byte[1 << 16], other = new byte[1 << 16];
+            for (int read; (read = a.ReadAtLeast(one, one.Length, throwOnEndOfStream: false)) > 0;)
+                if (b.ReadAtLeast(other.AsSpan(0, read), read, throwOnEndOfStream: false) != read || !one.AsSpan(0, read).SequenceEqual(other.AsSpan(0, read))) return false;
+            return true;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return false; }
+    }
+
     /// <summary>Undo an install using its own manifest. Files the installer did not own are left
     /// alone, files changed afterwards are kept with a warning, and anything displaced at install
     /// time is put back from its backup. <paramref name="ours"/> is asked about a changed file, by
@@ -94,7 +112,8 @@ public static partial class Transaction
                         log.Add($"RESTORED: {e.Name}");
                         continue;
                     }
-                    if (theirs?.Invoke(e.Name) == true)
+                    var halfway = restore && IsHalfPutBack(dir, e);
+                    if (!halfway && theirs?.Invoke(e.Name) == true)
                     {
                         if (LeaveTo(dir, e, log) is { } same) TryDelete(same);
                         continue;
@@ -104,7 +123,7 @@ public static partial class Transaction
                     // Keeping one of those was a folder that said installed for ever: Castle
                     // Crashers, with the pair replaced by hand. Configuration is the person's
                     // either way, and goes only when they say so.
-                    var take = e.Configuration ? removeConfigs : ours?.Invoke(e.Name, current) == true;
+                    var take = halfway || (e.Configuration ? removeConfigs : ours?.Invoke(e.Name, current) == true);
                     if (!take)
                     {
                         log.Add(e.Configuration
@@ -114,7 +133,7 @@ public static partial class Transaction
                         continue;
                     }
                     if (!e.Configuration) log.Add($"CHANGED: {e.Name}");
-                    if (current != e.BackupHash && unknown?.Invoke(e.Name, current) == true) KeepCopy(dir, stamp, e.Name, current, log);
+                    if (!halfway && current != e.BackupHash && unknown?.Invoke(e.Name, current) == true) KeepCopy(dir, stamp, e.Name, current, log);
                 }
             }
             else if (!restore)

@@ -214,6 +214,7 @@ public static partial class Transaction
                     }
                     m.Entries[index].Owned = true;
                 }
+                else if (m.Entries[index].Owned && IsHalfPutBack(dir, m.Entries[index])) log.Add($"CHANGED: {name}");
                 // Another version of the same file: the backup stays the one of what was there before any of them.
                 else if (m.Entries[index].Owned && mine?.Invoke(name) == true)
                 {

@@ -42,19 +42,20 @@ public static partial class Transaction
             var maintained = Engine.IsRuntimeMaintained(name);
             if (exists && !maintained && Engine.HashFile(dst) != entry.Hash)
             {
-                if (theirs?.Invoke(name) == true)
+                var halfway = IsHalfPutBack(dir, entry);
+                if (!halfway && theirs?.Invoke(name) == true)
                 {
                     if (LeaveTo(dir, entry, log) is { } same) spent.Add(same);
                     retired.Add(entry);
                     continue;
                 }
-                if (mine?.Invoke(name) != true)
+                if (!halfway && mine?.Invoke(name) != true)
                 {
                     log.Add($"WARNING modified after install; retained with backup: {name}");
                     continue;
                 }
                 log.Add($"CHANGED: {name}");
-                if (Engine.HashFile(dst) is var now && unknown?.Invoke(now) == true) KeepCopy(dir, stamp, name, now, log);
+                if (!halfway && Engine.HashFile(dst) is var now && unknown?.Invoke(now) == true) KeepCopy(dir, stamp, name, now, log);
             }
             if (exists && Engine.IsLocked(dst)) throw new InstallException(Engine.OpenElsewhere(dir, [name]));
 
