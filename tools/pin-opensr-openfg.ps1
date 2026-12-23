@@ -15,6 +15,7 @@
       OpenFgRuntime.dll
       openfg\*.spv, openfg\net\*.spv         RX 9000
       openfg\net-gfx11\*.spv                 RX 7000 networks
+      licenses\opensr\*, licenses\openfg\*   LICENSE, THIRD_PARTY.md and the permissions: into each archive, not installed
 
   Anything else there (dxgi.dll, the mochizuki files, notes, opensr\lang\ of the ASI plugin) is ignored. A payload path
   is two levels deep at most, so a folder below opensr\ or openfg\ is spelled with a dot (opensr.aco/x for
@@ -75,9 +76,16 @@ function Runtime($name) {
 
 New-Item -ItemType Directory -Force -Path $Out | Out-Null
 $stamp = [DateTimeOffset]::new(2026, 1, 1, 0, 0, 0, [TimeSpan]::Zero)
+# The licence of the code in an archive and the permissions beside it, at the archive's root and not in extract: the app
+# (every version) takes out of an archive only what extract lists.
+function Notices($dir) {
+    if (-not (Test-Path -LiteralPath (Join-Path $dir 'LICENSE') -PathType Leaf) -or -not (Test-Path -LiteralPath (Join-Path $dir 'THIRD_PARTY.md') -PathType Leaf)) { Fail "$dir needs LICENSE and THIRD_PARTY.md" }
+    Get-ChildItem -LiteralPath $dir -File | ForEach-Object { [pscustomobject]@{ Path = $_.Name; File = $_.FullName; Notice = $true } }
+}
+$legal = @{ opensr = @(Notices (Join-Path $From 'licenses\opensr')); openfg = @(Notices (Join-Path $From 'licenses\openfg')) }
 $uploads = @()
 function Pack($component, $version, $files) {
-    $files = @($files | Sort-Object Path -Culture ([cultureinfo]::InvariantCulture))
+    $files = @(@($files) + $legal[($component -split '-')[0]] | Sort-Object Path -Culture ([cultureinfo]::InvariantCulture))
     $zipName = "$component-$version.zip"
     $zipPath = Join-Path $Out $zipName
     if (Test-Path -LiteralPath $zipPath) { Remove-Item -LiteralPath $zipPath -Force }
@@ -91,7 +99,7 @@ function Pack($component, $version, $files) {
             $sink = $entry.Open()
             $source = [IO.File]::OpenRead($f.File)
             try { $source.CopyTo($sink) } finally { $source.Dispose(); $sink.Dispose() }
-            $extract.Add([ordered]@{ name = [IO.Path]::GetFileName($f.Path); path = $f.Path; size = (Get-Item -LiteralPath $f.File).Length; sha256 = Sha256File $f.File })
+            if (-not $f.PSObject.Properties['Notice']) { $extract.Add([ordered]@{ name = [IO.Path]::GetFileName($f.Path); path = $f.Path; size = (Get-Item -LiteralPath $f.File).Length; sha256 = Sha256File $f.File }) }
         }
     } finally { $zip.Dispose(); $stream.Dispose() }
     Good "$zipPath  ($($files.Count) files)"

@@ -14,6 +14,7 @@
       opennr-rr\shaders-aco\*.spv     (the ACO set, OpenRR 0.1.8 on; optional, with what follows)
       opennr-rr\aco\gfx1200\openrr-d3d12-v1\*, opennr-rr\aco\gfx1201\openrr-d3d12-v1\*   (its records)
       opennr-rr\aco\*                 (plain files beside them: the records' grant)
+      licenses\openrr\*               (LICENSE, THIRD_PARTY.md and the permissions: into every archive, not installed)
 
   Anything else there (INSTALAR.txt, notes) is ignored. What this does:
 
@@ -88,9 +89,16 @@ if (Test-Path -LiteralPath (Join-Path $From 'opennr-rr\shaders-aco')) {
 
 New-Item -ItemType Directory -Force -Path $Out | Out-Null
 $stamp = [DateTimeOffset]::new(2026, 1, 1, 0, 0, 0, [TimeSpan]::Zero)
+# The licence of the code in an archive and the permissions beside it, at the archive's root and not in extract: the app
+# (every version) takes out of an archive only what extract lists.
+function Notices($dir) {
+    if (-not (Test-Path -LiteralPath (Join-Path $dir 'LICENSE') -PathType Leaf) -or -not (Test-Path -LiteralPath (Join-Path $dir 'THIRD_PARTY.md') -PathType Leaf)) { Fail "$dir needs LICENSE and THIRD_PARTY.md" }
+    Get-ChildItem -LiteralPath $dir -File | ForEach-Object { [pscustomobject]@{ Path = $_.Name; File = $_.FullName; Notice = $true } }
+}
+$legal = @(Notices (Join-Path $From 'licenses\openrr'))
 # a component: the archive in <Out> and every file in it, under the payload paths, at openrr/<version>/ in the dataset
 function Pack($zipName, $files) {
-    $files = @($files | Sort-Object Path -Culture ([cultureinfo]::InvariantCulture))
+    $files = @(@($files) + $legal | Sort-Object Path -Culture ([cultureinfo]::InvariantCulture))
     $zipPath = Join-Path $Out $zipName
     if (Test-Path -LiteralPath $zipPath) { Remove-Item -LiteralPath $zipPath -Force }
     $extract = [System.Collections.Generic.List[object]]::new()
@@ -103,7 +111,7 @@ function Pack($zipName, $files) {
             $sink = $entry.Open()
             $source = [IO.File]::OpenRead($f.File)
             try { $source.CopyTo($sink) } finally { $source.Dispose(); $sink.Dispose() }
-            $extract.Add([ordered]@{ name = [IO.Path]::GetFileName($f.Path); path = $f.Path; size = (Get-Item -LiteralPath $f.File).Length; sha256 = Sha256File $f.File })
+            if (-not $f.PSObject.Properties['Notice']) { $extract.Add([ordered]@{ name = [IO.Path]::GetFileName($f.Path); path = $f.Path; size = (Get-Item -LiteralPath $f.File).Length; sha256 = Sha256File $f.File }) }
         }
     } finally { $zip.Dispose(); $stream.Dispose() }
     Good "$zipPath  ($($files.Count) files)"

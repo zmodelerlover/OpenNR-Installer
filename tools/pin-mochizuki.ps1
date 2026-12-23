@@ -248,7 +248,7 @@ function Archive($zipName, $list) {
             $sink = $entry.Open()
             $source = [IO.File]::OpenRead($f.File)
             try { $source.CopyTo($sink) } finally { $source.Dispose(); $sink.Dispose() }
-            $extract.Add([ordered]@{ name = [IO.Path]::GetFileName($f.Path); path = $f.Path; size = (Get-Item -LiteralPath $f.File).Length; sha256 = Sha256File $f.File })
+            if (-not $f.PSObject.Properties['Notice']) { $extract.Add([ordered]@{ name = [IO.Path]::GetFileName($f.Path); path = $f.Path; size = (Get-Item -LiteralPath $f.File).Length; sha256 = Sha256File $f.File }) }
         }
     } finally { $zip.Dispose(); $stream.Dispose() }
     return [pscustomobject]@{ Name = $zipName; Path = $zipPath; Sha = (Sha256File $zipPath); Size = (Get-Item -LiteralPath $zipPath).Length; Extract = $extract.ToArray() }
@@ -257,9 +257,11 @@ $zipName = "mochizuki-$Version.zip"
 $main = Archive $zipName $files
 $zipPath = $main.Path; $zipSha = $main.Sha; $zipSize = $main.Size; $extract = $main.Extract
 Good "$zipPath  ($($files.Count) files, $zipSize bytes)"
-$rdna3Zip = if ($rdna3Files.Count) { Archive "mochizuki-rdna3-$Version.zip" $rdna3Files }
+# the licence in these two as well, outside extract: the app installs the one of the main archive
+$notice = [pscustomobject]@{ Path = 'LICENSE-DLSSNR-AMD.txt'; File = $License; Notice = $true }
+$rdna3Zip = if ($rdna3Files.Count) { Archive "mochizuki-rdna3-$Version.zip" (@($rdna3Files) + $notice) }
 if ($rdna3Zip) { Good "$($rdna3Zip.Path)  ($($rdna3Files.Count) files, $($rdna3Zip.Size) bytes)" }
-$rdna2Zip = if ($rdna2Files.Count) { Archive "mochizuki-rdna2-$Version.zip" $rdna2Files }
+$rdna2Zip = if ($rdna2Files.Count) { Archive "mochizuki-rdna2-$Version.zip" (@($rdna2Files) + $notice) }
 if ($rdna2Zip) { Good "$($rdna2Zip.Path)  ($($rdna2Files.Count) files, $($rdna2Zip.Size) bytes)" }
 
 # --- 4. payload.json -------------------------------------------------------------------------------

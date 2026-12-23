@@ -116,6 +116,15 @@ $sides = [ordered]@{
     'lmxxf-runtime'  = @{ Prefixes = @('LmxxfNrRuntime.dll', 'lmxxf-modules/', 'shaders/'); Keep = $true; Label = 'lmxxf runtime, kernels and shaders'; Files = [System.Collections.Generic.List[object]]::new() }
 }
 $sourceOf = @{}
+$legal = [ordered]@{}   # Licenses\: goes into the archives below too, outside extract, so nothing installs it
+function AddLegal($zipOut) {
+    foreach ($n in $legal.Keys) {
+        $e = $zipOut.CreateEntry($n, [IO.Compression.CompressionLevel]::Optimal)
+        $e.LastWriteTime = [DateTimeOffset]::new(2026, 1, 1, 0, 0, 0, [TimeSpan]::Zero)
+        $w = $e.Open()
+        try { $w.Write($legal[$n], 0, $legal[$n].Length) } finally { $w.Dispose() }
+    }
+}
 $srfg = 0
 $sums = @{}
 $unknown = @()
@@ -134,7 +143,13 @@ try {
     foreach ($entry in $archive.Entries) {
         $full = $entry.FullName.Replace('\', '/')
         if ($full.EndsWith('/')) { continue }                        # a folder
-        if ($full -like 'Licenses/*') { continue }
+        if ($full -like 'Licenses/*') {
+            $ms = [IO.MemoryStream]::new()
+            $s2 = $entry.Open()
+            try { $s2.CopyTo($ms) } finally { $s2.Dispose() }
+            $legal[$full] = $ms.ToArray()
+            continue
+        }
         if ($full -notmatch '/' -and ($full -eq 'README.md' -or $full -like 'Setup*' -or $full -like 'Uninstall*' -or $full -eq 'SHA256SUMS.txt')) { continue }
         # OpenSR and OpenFG are components of their own (tools/pin-opensr-openfg.ps1), which the published installers never ask for.
         if ($full -cin 'OpenSrRuntime.dll', 'OpenFgRuntime.dll' -or $full -cmatch '^(opensr|opensr-gfx11|opensr-gfx103|openfg)/') { $srfg++; continue }
@@ -218,6 +233,7 @@ foreach ($sideName in $sides.Keys) {
             $w = $e.Open()
             try { $w.Write($g.Bytes, 0, $g.Bytes.Length) } finally { $w.Dispose() }
         }
+        if ($sideName -eq 'optiscaler-x86') { AddLegal $zipOut }
     } finally { $zipOut.Dispose(); $fs.Dispose() }
     $gUrl = "https://huggingface.co/datasets/$Repo/resolve/main/$sideName/$Version/$gName"
     $gComponent = [ordered]@{
@@ -252,6 +268,7 @@ if ($lmxxfPaths.Count -gt 0) {
             $w = $e.Open()
             try { $r.CopyTo($w) } finally { $w.Dispose(); $r.Dispose() }
         }
+        AddLegal $zipOut
     } finally { $zipOut.Dispose(); $fs.Dispose(); $source.Dispose() }
     $release.components | Add-Member -NotePropertyName $leanName -NotePropertyValue ([ordered]@{
         version   = $Version
