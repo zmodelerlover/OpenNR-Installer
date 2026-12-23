@@ -51,6 +51,10 @@ public sealed class Settings
 
     private static string Path => System.IO.Path.Combine(AppPaths.Root, "settings.json");
 
+    /// <summary>The file is there and could not be read (an antivirus, a backup): these are the defaults, and saved over it
+    /// they would take the list of ignored games with them.</summary>
+    private bool _unread;
+
     public static Settings Load()
     {
         try
@@ -59,15 +63,14 @@ public sealed class Settings
                 ? JsonSerializer.Deserialize(File.ReadAllText(Path), AppJson.Default.Settings) ?? new Settings()
                 : new Settings();
         }
-        catch (Exception e) when (e is JsonException or IOException or UnauthorizedAccessException)
-        {
-            return new Settings();
-        }
+        catch (JsonException) { return new Settings(); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return new Settings { _unread = true }; }
     }
 
     public void Save()
     {
-        try { File.WriteAllText(Path, JsonSerializer.Serialize(this, AppJson.Default.Settings)); }
+        if (_unread) return;
+        try { Engine.Replace(Path, JsonSerializer.SerializeToUtf8Bytes(this, AppJson.Default.Settings)); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
             // A preference that did not persist is not worth interrupting anyone over.

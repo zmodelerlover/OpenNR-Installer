@@ -24,6 +24,8 @@
     <!-- The manifest that actually ships, checked against the add-on's own constants by a test. -->
     <Content Include="..\..\payload\payload.json" Link="payload.json" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="..\..\src\AmdNr.Core\AmdNr.Core.csproj" />
+    <!-- The app's own files (settings.json, games.json), which need nothing of the window. -->
+    <Compile Include="..\..\src\AmdNr.App\Services\Settings.cs;..\..\src\AmdNr.App\Services\GameStore.cs;..\..\src\AmdNr.App\Services\AppConfig.cs" LinkBase="App" />
   </ItemGroup>
 
 </Project>
