@@ -342,7 +342,7 @@ public static partial class Work
             var plugins = Path.Combine(dir, "plugins");
             if (!rr && Directory.Exists(plugins) && !Directory.EnumerateFileSystemEntries(plugins).Any()) Directory.Delete(plugins);
             if (!File.Exists(ini)) return;
-            var before = File.ReadAllText(ini);
+            var before = Engine.ReadIni(ini);
             var named = Engine.Trim(Engine.GetIni(before, "Libraries", "FfxDx12SRPath"));
             string after;
             if (here)
@@ -362,7 +362,7 @@ public static partial class Work
                 after = Engine.SetIni(after, "Plugins", "LoadAsiPlugins", "auto");
             }
             else after = before;
-            if (after != before) File.WriteAllText(ini, after);
+            if (after != before) Engine.WriteIni(ini, after);
             if (after == before && !here) return;
             report.Info(here
                 ? $"{OptiScalerIni} has WrongGPU as its FFX upscaler (FfxDx12SRPath, Dx12Upscaler=ffx, Model M first in its "

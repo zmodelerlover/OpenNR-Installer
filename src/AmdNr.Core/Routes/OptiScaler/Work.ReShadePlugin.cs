@@ -185,10 +185,10 @@ public static partial class Work
         try
         {
             if (!File.Exists(ini)) return;
-            var before = File.ReadAllText(ini);
+            var before = Engine.ReadIni(ini);
             var after = ReShadeIni(before, on);
             if (after == before) return;
-            File.WriteAllText(ini, after);
+            Engine.WriteIni(ini, after);
             if (!on) report.Info($"{OptiScalerIni} no longer loads ReShade (LoadReShade is back to auto).");
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)

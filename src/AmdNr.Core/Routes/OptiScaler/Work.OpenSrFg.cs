@@ -313,9 +313,9 @@ public static partial class Work
         try
         {
             if (!File.Exists(ini)) return;
-            var before = File.ReadAllText(ini);
+            var before = Engine.ReadIni(ini);
             var after = SrFgIni(before, pins, x86);
-            if (after != before) File.WriteAllText(ini, after);
+            if (after != before) Engine.WriteIni(ini, after);
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {

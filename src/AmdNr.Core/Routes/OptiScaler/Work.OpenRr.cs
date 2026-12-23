@@ -232,9 +232,9 @@ public static partial class Work
         try
         {
             if (!File.Exists(ini)) return;
-            var before = File.ReadAllText(ini);
+            var before = Engine.ReadIni(ini);
             var after = OpenRrIni(before, on);
-            if (after != before) File.WriteAllText(ini, after);
+            if (after != before) Engine.WriteIni(ini, after);
             report.Info(here
                 ? "OpenRR is in. In the game turn DLSS Ray Reconstruction on: OptiScaler's menu (Insert) shows OpenRR, and "
                   + "its log is opennr_rr.log beside the game."

@@ -9,6 +9,63 @@ public static partial class Engine
     // -- INI -----------------------------------------------------------------------------------
     // Preserve all unedited INI bytes, including comments and unrelated preferences.
 
+    /// <summary>An ini's bytes as text to edit. A byte that is no UTF-8 (an accent in one saved as ANSI) becomes a lone
+    /// surrogate, which <see cref="IniBytes"/> writes back as that byte; read plainly it came back as U+FFFD, for good.</summary>
+    internal static string IniText(ReadOnlySpan<byte> bytes)
+    {
+        if (bytes.StartsWith(Encoding.Unicode.Preamble)) return Encoding.Unicode.GetString(bytes[2..]);
+        if (System.Text.Unicode.Utf8.IsValid(bytes)) return Encoding.UTF8.GetString(bytes);
+        var o = new StringBuilder();
+        while (bytes.Length > 0)
+        {
+            var known = Rune.DecodeFromUtf8(bytes, out var rune, out var used) == System.Buffers.OperationStatus.Done;
+            if (known) o.Append(rune.ToString());
+            else foreach (var b in bytes[..used]) o.Append((char)(0xDC00 | b));
+            bytes = bytes[used..];
+        }
+        return o.ToString();
+    }
+
+    internal static byte[] IniBytes(string text)
+    {
+        var o = new MemoryStream();
+        Span<byte> utf8 = stackalloc byte[4];
+        for (var rest = text.AsSpan(); rest.Length > 0;)
+        {
+            if (Rune.DecodeFromUtf16(rest, out var rune, out var used) == System.Buffers.OperationStatus.Done) o.Write(utf8[..rune.EncodeToUtf8(utf8)]);
+            else o.WriteByte((byte)rest[0]);
+            rest = rest[used..];
+        }
+        return o.ToArray();
+    }
+
+    internal static string ReadIni(string path) => IniText(File.ReadAllBytes(path));
+
+    internal static void WriteIni(string path, string text) => Replace(path, IniBytes(text));
+
+    /// <summary>A small file written whole beside the old one and renamed over it: cut off in the middle, or with the disk
+    /// full, the old one is still there. Throws what System.IO does.</summary>
+    public static void Replace(string path, byte[] bytes)
+    {
+        if (File.Exists(path) && File.GetAttributes(path).HasFlag(FileAttributes.ReadOnly)) throw new UnauthorizedAccessException($"{path} is read-only");
+        var temp = path + ".tmp";
+        try
+        {
+            using (var stream = new FileStream(temp, FileMode.Create, FileAccess.Write, FileShare.None))
+            {
+                stream.Write(bytes);
+                stream.Flush(flushToDisk: true);
+            }
+            if (File.Exists(path)) Disk.CopyMode(path, temp);
+            File.Move(temp, path, overwrite: true);
+        }
+        catch
+        {
+            try { File.Delete(temp); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+            throw;
+        }
+    }
+
     public static string GetIni(string s, string section, string key)
     {
         var sec = string.Empty;

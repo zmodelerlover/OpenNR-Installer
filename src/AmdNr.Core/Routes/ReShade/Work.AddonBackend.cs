@@ -45,9 +45,9 @@ public static partial class Work
         var ini = Path.Combine(dir, AddonIni);
         try
         {
-            var before = File.Exists(ini) ? File.ReadAllText(ini) : "";
+            var before = File.Exists(ini) ? Engine.ReadIni(ini) : "";
             var after = Engine.SetIni(before, "amd-nr", "NrBackend", backend);
-            if (after != before) File.WriteAllText(ini, after);
+            if (after != before) Engine.WriteIni(ini, after);
             report.Info($"{AddonIni} runs {backend} (NrBackend={backend}) from the next start of the game; "
                         + "NR runtime in the add-on's panel switches it.");
         }

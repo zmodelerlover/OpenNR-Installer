@@ -101,9 +101,9 @@ public static partial class Work
         var iniPath = Path.Combine(plugins, "ReShade.ini");
         if (reshade is not null || File.Exists(iniPath))
         {
-            var before = File.Exists(iniPath) ? File.ReadAllText(iniPath) : "";
+            var before = File.Exists(iniPath) ? Engine.ReadIni(iniPath) : "";
             var after = ReadyReShadeIni(before);
-            if (after != before) files[$"{FiveMPlugins}/ReShade.ini"] = System.Text.Encoding.UTF8.GetBytes(after);
+            if (after != before) files[$"{FiveMPlugins}/ReShade.ini"] = Engine.IniBytes(after);
         }
 
         if (pins.ShaderSha.Length > 0)

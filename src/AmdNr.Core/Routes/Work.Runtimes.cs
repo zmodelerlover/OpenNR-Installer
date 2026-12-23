@@ -476,9 +476,9 @@ public static partial class Work
         var path = Path.Combine(dir, RuntimeIni);
         try
         {
-            var before = File.Exists(path) ? File.ReadAllText(path) : "";
+            var before = File.Exists(path) ? Engine.ReadIni(path) : "";
             var after = Engine.SetIni(before, "DlssNrOnAmd", "UsePreExposure", "0");
-            if (after != before) File.WriteAllText(path, after);
+            if (after != before) Engine.WriteIni(path, after);
             report.Info($"{RuntimeIni} has UsePreExposure=0: danielblnc {runtime} would read a pre-exposure OptiScaler does not "
                         + "send, and the frame would come out green noise.");
         }

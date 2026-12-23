@@ -160,9 +160,9 @@ public static partial class Work
         try
         {
             if (!File.Exists(ini)) return;
-            var before = File.ReadAllText(ini);
+            var before = Engine.ReadIni(ini);
             var after = HostFgIni(before, on);
-            if (after != before) File.WriteAllText(ini, after);
+            if (after != before) Engine.WriteIni(ini, after);
             if (!on)
             {
                 if (after != before) report.Info($"{OptiScalerIni} no longer runs danielblnc's DLSS-FG: FGInput and FGOutput are back to auto.");

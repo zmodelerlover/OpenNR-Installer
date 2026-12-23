@@ -117,7 +117,7 @@ public static class SettingsTransfer
         {
             var path = Path.Combine(folder, name);
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-            File.WriteAllText(path, text, new UTF8Encoding(false));
+            Engine.WriteIni(path, text);
         }
         return [.. writes.Keys];
     }
@@ -189,19 +189,21 @@ public static class SettingsTransfer
     {
         // A settings file is a few kilobytes; anything past a megabyte is not one.
         if (entry.Length > 1024 * 1024) throw new SettingsTransferException("too large");
-        using var reader = new StreamReader(entry.Open(), Encoding.UTF8);
-        return reader.ReadToEnd();
+        using var stream = entry.Open();
+        var bytes = new MemoryStream();
+        stream.CopyTo(bytes);
+        return Engine.IniText(bytes.ToArray()).TrimStart('\uFEFF');
     }
 
     private static void Write(ZipArchive zip, string name, string text)
     {
         using var stream = zip.CreateEntry(name).Open();
-        stream.Write(Encoding.UTF8.GetBytes(text));
+        stream.Write(Engine.IniBytes(text));
     }
 
     private static string? ReadText(string path)
     {
-        try { return File.Exists(path) ? File.ReadAllText(path) : null; }
+        try { return File.Exists(path) ? Engine.ReadIni(path).TrimStart('\uFEFF') : null; }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return null; }
     }
 }

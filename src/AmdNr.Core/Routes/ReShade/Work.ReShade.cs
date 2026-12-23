@@ -260,9 +260,9 @@ public static partial class Work
         var iniPath = Path.Combine(dir, "ReShade.ini");
         if (shipsReShade || preset.IsVulkan() || File.Exists(iniPath))
         {
-            var before = File.Exists(iniPath) ? File.ReadAllText(iniPath) : "";
+            var before = File.Exists(iniPath) ? Engine.ReadIni(iniPath) : "";
             var after = ReadyReShadeIni(before);
-            if (after != before) files["ReShade.ini"] = System.Text.Encoding.UTF8.GetBytes(after);
+            if (after != before) files["ReShade.ini"] = Engine.IniBytes(after);
         }
 
         if (mochizuki)

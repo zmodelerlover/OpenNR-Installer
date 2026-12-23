@@ -146,13 +146,13 @@ public static partial class Work
         try
         {
             if (!File.Exists(ini)) return;
-            var before = File.ReadAllText(ini);
+            var before = Engine.ReadIni(ini);
             var named = Engine.Trim(Engine.GetIni(before, "DlssNr", "NrBackend"));
             var after = here ? pins.HexNeuralArrives ? Engine.SetIni(before, "DlssNr", "NrBackend", HexNeuralBackend) : before
                 : NamesHexNeural(named) ? Engine.SetIni(before, "DlssNr", "NrBackend",
                     File.Exists(Path.Combine(dir, MochizukiRuntimeName)) ? MochizukiBackend : "auto")
                 : before;
-            if (after != before) File.WriteAllText(ini, after);
+            if (after != before) Engine.WriteIni(ini, after);
             if (here && !NamesHexNeural(Engine.Trim(Engine.GetIni(after, "DlssNr", "NrBackend"))))
                 report.Info($"HexNeural is in, and {OptiScalerIni} keeps the NR runtime it names: to use it, pick RDNA2 (HexNeural) "
                             + "under NR runtime in OptiScaler's Neural tab and restart the game.");

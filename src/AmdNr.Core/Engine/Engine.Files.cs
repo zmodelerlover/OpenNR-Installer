@@ -102,7 +102,7 @@ public static partial class Engine
         SafePath(redirect);
         if (!File.Exists(redirect)) return root;
 
-        var text = Encoding.UTF8.GetString(Read(redirect));
+        var text = IniText(Read(redirect));
         var configured = Trim(GetIni(text, "INSTALL", "BasePath"));
         if (configured.Length == 0) return root;
 
