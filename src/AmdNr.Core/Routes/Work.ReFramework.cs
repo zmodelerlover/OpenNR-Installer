@@ -205,7 +205,7 @@ public static partial class Work
     private static int UninstallReFramework(string dir, Report report)
     {
         if (!File.Exists(Path.Combine(dir, Engine.ReFrameworkManifestName))) return 0;
-        if (ReFrameworkRecord(dir) is null)
+        if (ReFrameworkRecord(dir) is not { } record)
         {
             // Nothing to undo by. The licence under that name is only ever this app's, and says the dinput8.dll beside it is
             // too, or a newer one the player put over it: out of the game either way, and not deleted.
@@ -224,7 +224,8 @@ public static partial class Work
         var log = new List<string>();
         try
         {
-            Transaction.Uninstall(dir, Route.X64, removeConfigs: false, log, manifestName: Engine.ReFrameworkManifestName, theirs: IsProxyName);
+            Transaction.Uninstall(dir, Route.X64, removeConfigs: false, log, (n, sha) => IsHalfWritten(dir, record, n, sha),
+                Engine.ReFrameworkManifestName, n => IsProxyName(n) && !IsHalfWritten(dir, record, n));
         }
         catch (InstallException e)
         {

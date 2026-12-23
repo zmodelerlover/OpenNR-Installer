@@ -174,6 +174,32 @@ public class CutOffTests
         Assert.Null(GameScanner.InstalledAs(game));
     }
 
+    /// <summary>An uninstall over an install cut off in the middle: half a DLL under the proxy's name goes and what was there comes
+    /// back, and a whole one is another mod the player put there, which stays. It stayed recorded, and the game installed for ever.</summary>
+    [Theory]
+    [InlineData(false, false), InlineData(false, true), InlineData(true, false), InlineData(true, true)]
+    public void AnUninstallAfterACutTellsHalfADllFromAMod(bool reFramework, bool half)
+    {
+        var game = Fixture.Temp("cut-mod");
+        File.WriteAllBytes(Path.Combine(game, "re9.exe"), Fixture.PeWithImports(true, ["d3d12.dll", "dxgi.dll"]));
+        var (src, pins) = reFramework ? ReFrameworkTests.Payloads("cut-mod") : OptiScalerRouteTests.Payloads("cut-mod");
+        var (dll, record) = reFramework ? (Work.ReFrameworkDll, Engine.ReFrameworkManifestName) : ("dxgi.dll", Engine.ManifestNameX64);
+        (dll, record) = (Path.Combine(game, dll), Path.Combine(game, record));
+        var before = Fixture.PeWithImports(true, ["kernel32.dll", .. reFramework ? new[] { ReFrameworkTests.Mark } : []]);
+        File.WriteAllBytes(dll, before);
+        var report = Work.Install(game, src, Preset.OptiScaler, pins, proxy: "dxgi.dll");
+        Assert.False(report.Failed, report.ToLog("install"));
+        File.WriteAllText(record, File.ReadAllText(record).Replace("\"installed\"", "\"installing\""));
+        Versioned.Write(dll, "Some Mod", "1.0.0");
+        var mod = File.ReadAllBytes(dll);
+        if (half) File.WriteAllBytes(dll, mod[..(mod.Length / 2)]);
+
+        report = Work.Uninstall(game, Preset.OptiScaler);
+        Assert.False(report.Failed, report.ToLog("uninstall"));
+        Assert.Equal(half ? before : mod, File.ReadAllBytes(dll));
+        Assert.Null(GameScanner.InstalledAs(game));
+    }
+
     /// <summary>An update that fails while a program looks at what it had written, or at the record: the rollback waits, and
     /// both are the version before again.</summary>
     [Theory]

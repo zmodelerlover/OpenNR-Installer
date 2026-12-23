@@ -87,11 +87,11 @@ public static partial class Work
         // copy of the same ReShade.
         bool OursOrPinned(string name, string sha) => Ours(name, sha) || proxies.Contains(name) && builds.Contains(sha);
         // Any other file over a proxy's name is the person's own: their update of ReShade, or another mod. Not another
-        // OptiScaler, nor what an install cut off in the middle can have half written.
-        bool Theirs(string name, bool ofOpti, bool whole) => ofOpti && IsAReShade(dir, name)
+        // OptiScaler, nor half a DLL where an install was cut off in the middle (<see cref="IsHalfWritten"/>).
+        bool Theirs(string name, bool ofOpti) => ofOpti && IsAReShade(dir, name)
             // The game's own update brings its nvngx_dlssd.dll back over the one OpenRR needed.
-            || whole && ofOpti && name == DlssdName
-            || whole && (ofOpti ? ProxyChoicesFor(Preset.OptiScaler) : proxies).Contains(ofOpti ? name : Path.GetFileName(name)) && !IsAnOptiScaler(Path.Combine(dir, name))
+            || ofOpti && name == DlssdName
+            || (ofOpti ? ProxyChoicesFor(Preset.OptiScaler) : proxies).Contains(ofOpti ? name : Path.GetFileName(name)) && !IsAnOptiScaler(Path.Combine(dir, name))
                 && (ofOpti || !builds.Contains(Engine.HashFile(Path.Combine(dir, name))));
 
         var gone = 0;
@@ -100,13 +100,14 @@ public static partial class Work
         // A record this build cannot read has nothing to undo by: everything of ours goes by name below,
         // and the record is set aside after, so it stops blocking every install and uninstall after this.
         var unreadable = recorded.Where(m => m.Preset.Length == 0).Select(m => m.Route).ToList();
-        foreach (var (route, ofOpti, whole) in recorded.Where(m => m.Preset.Length > 0)
-                     .Select(m => (m.Route, m.Preset == Preset.OptiScaler.ManifestPreset(), m.State == "installed")))
+        foreach (var m in recorded.Where(m => m.Preset.Length > 0))
         {
+            var (route, ofOpti) = (m.Route, m.Preset == Preset.OptiScaler.ManifestPreset());
             var log = new List<string>();
             try
             {
-                Transaction.Uninstall(dir, route, removeConfig, log, ofOpti ? Ours : OursOrPinned, theirs: n => Theirs(n, ofOpti, whole),
+                Transaction.Uninstall(dir, route, removeConfig, log, (n, sha) => IsHalfWritten(dir, m, n, sha) || (ofOpti ? Ours(n, sha) : OursOrPinned(n, sha)),
+                    theirs: n => !IsHalfWritten(dir, m, n) && Theirs(n, ofOpti),
                     unknown: (n, sha) => (IsOurX86(n, sha) || IsOurX64(n, sha)) && optiBuilds?.Contains(sha) != true);
                 gone++;
             }

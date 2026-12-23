@@ -12,6 +12,15 @@ public static partial class Work
     private static readonly string[] Proxies =
         ["d3d11.dll", "dxgi.dll", "d3d12.dll", "opengl32.dll", "d3d9.dll", "d3d8.dll", "dinput8.dll"];
 
+    /// <summary>Half a DLL under a name another mod can have, where the install of <paramref name="m"/> was cut off in the
+    /// middle: nobody's. Up to 1.0.4 a file was written under its own name.</summary>
+    private static bool IsHalfWritten(string dir, Manifest m, string name, string? sha = null)
+    {
+        var path = Path.Combine(dir, name);
+        return m.State != "installed" && (IsProxyName(name) || name == DlssdName || ProxyChoicesFor(Preset.OptiScaler).Contains(name)) && File.Exists(path) && !Engine.IsWholePe(path)
+               && Engine.HashFile(path) is var here && (sha is null || sha == here) && !m.Entries.Any(e => e.Name == name && e.BackupHash == here);
+    }
+
     /// <summary>The names ReShade can be loaded under *for this route*. A 32-bit D3D9 game loads
     /// d3d9.dll and never dxgi.dll, so checking the 64-bit names there reported "no ReShade proxy
     /// DLL found" about a folder with ReShade sitting in it -- on every 32-bit install this route

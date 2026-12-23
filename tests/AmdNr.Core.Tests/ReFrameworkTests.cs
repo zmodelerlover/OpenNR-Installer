@@ -8,9 +8,9 @@ namespace AmdNr.Core.Tests;
 /// only while it is empty and this install found it missing.</summary>
 public class ReFrameworkTests
 {
-    private const string Mark = "REFramework: Unable to load the original dinput8.dll";
+    internal const string Mark = "REFramework: Unable to load the original dinput8.dll";
 
-    private static (string Dir, PayloadPins Pins) Payloads(string tag, string build = "stand-in build")
+    internal static (string Dir, PayloadPins Pins) Payloads(string tag, string build = "stand-in build")
     {
         var (dir, pins) = OptiScalerRouteTests.Payloads(tag, "0.5.9-opennr");
         var files = new Dictionary<string, string>(StringComparer.Ordinal);

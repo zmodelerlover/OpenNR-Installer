@@ -92,6 +92,25 @@ public static partial class Engine
         }
     }
 
+    /// <summary>Whether everything a PE's headers name is in the file, its sections and its certificates: one cut off while
+    /// it was being written is not.</summary>
+    public static bool IsWholePe(string path)
+    {
+        try
+        {
+            var b = Head(path);
+            var x64 = Machine(b) == MachineX64;
+            var pe = (int)U32At(b, 60);
+            var directories = pe + 24 + (x64 ? 112 : 96);
+            var end = (ulong)U32At(b, directories + 4 * 8) + U32At(b, directories + 4 * 8 + 4);
+            var table = pe + 24 + U16At(b, pe + 20);
+            for (var i = 0; i < U16At(b, pe + 6); i++)
+                end = Math.Max(end, (ulong)U32At(b, table + i * 40 + 16) + U32At(b, table + i * 40 + 20));
+            return end <= (ulong)new FileInfo(path).Length;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or InstallException) { return false; }
+    }
+
     /// <summary>Some maintained game wrappers deliberately forward Direct3D 8 to d3d8R.dll. Detect
     /// only an explicit embedded sidecar name; otherwise fail closed rather than replacing an
     /// unknown wrapper.</summary>
