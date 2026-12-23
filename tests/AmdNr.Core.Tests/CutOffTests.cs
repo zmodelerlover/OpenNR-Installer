@@ -160,6 +160,32 @@ public class CutOffTests
         Assert.Null(GameScanner.InstalledAs(game));
     }
 
+    /// <summary>An update that fails while a program looks at what it had written, or at the record: the rollback waits, and
+    /// both are the version before again.</summary>
+    [Theory]
+    [InlineData(false), InlineData(true)]
+    public void ARollbackPutsEverythingBackWhileSomebodyReads(bool theRecord)
+    {
+        var game = Fixture.Temp("cut-rollback");
+        var (first, record) = (Path.Combine(game, Large), Path.Combine(game, Engine.ManifestNameX64));
+        Apply(game, (Large, One), (Small, One));
+        var before = File.ReadAllBytes(record);
+        var bad = Blob.OfFile(LargeFile("cut-rollback-src"), new string('a', 64));
+        Task<InstallException> Start() => Task.Run(() => Assert.Throws<InstallException>(() => Apply(game, (Large, Two), (Small, bad))));
+        var running = Start();
+        // On a busy machine it can be over before it is looked at: everything is back, so it goes again.
+        while (!Is(first, Two)) if (running.IsCompleted) running = Start();
+        using (new FileStream(theRecord ? record : first, FileMode.Open, FileAccess.Read, FileShare.Read))
+        {
+            // Until the rollback is under way.
+            while (Directory.GetDirectories(Path.Combine(game, Engine.BackupDir), "*.new").Length > 0) Thread.Sleep(1);
+            Thread.Sleep(200);
+        }
+        Assert.False(running.Result.HalfWritten);
+        Assert.Equal(One, File.ReadAllBytes(first));
+        Assert.Equal(before, File.ReadAllBytes(record));
+    }
+
     /// <summary>Whoever reads the record as it is replaced (an antivirus, a backup) makes the install wait, not fail.</summary>
     [Fact]
     public void SomebodyReadingTheRecordDoesNotStopAnUpdate()

@@ -378,11 +378,7 @@ public static partial class Transaction
             try
             {
                 var dst = Path.Combine(dir, c.Name);
-                if (c.Aside is { } was)
-                {
-                    Engine.Writable(dst);
-                    File.Move(was, dst, overwrite: true);
-                }
+                if (c.Aside is { } was) MoveInto(was, dst);
                 else if (!c.Existed && File.Exists(dst))
                 {
                     Engine.Writable(dst);
@@ -400,7 +396,7 @@ public static partial class Transaction
         try
         {
             // With a file still to go back the journal stays: it has every hash and backup, and an uninstall finishes from it.
-            if (whole && hadManifest) Engine.Write(manifestPath, oldManifest);
+            if (whole && hadManifest) Manifest.WriteAtomic(manifestPath, oldManifest);
             else if (whole) File.Delete(manifestPath);
         }
         catch

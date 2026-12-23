@@ -149,8 +149,9 @@ public static partial class Transaction
             }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException)
             {
-                if (Engine.IsLocked(to)) throw new InstallException(Engine.OpenElsewhere(Path.GetDirectoryName(to)!, [Path.GetFileName(to)]));
-                if (tries == 10) throw new InstallException($"Cannot write {to}: {e.Message}");
+                if (tries == 10)
+                    throw new InstallException(Engine.IsLocked(to) ? Engine.OpenElsewhere(Path.GetDirectoryName(to)!, [Path.GetFileName(to)])
+                        : $"Cannot write {to}: {e.Message}");
                 Thread.Sleep(100);
             }
         }

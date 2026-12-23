@@ -256,13 +256,14 @@ public sealed class Manifest(string preset, Route route)
     /// <summary>The journal only means anything if it lands before the writes it describes, so the
     /// manifest is written to a temporary file and moved over the old one through the filesystem's
     /// own replace.</summary>
-    public static void WriteAtomic(string dir, Manifest m)
+    public static void WriteAtomic(string dir, Manifest m) =>
+        WriteAtomic(Path.Combine(dir, m.FileName ?? m.Route.ManifestFileName()), Encoding.UTF8.GetBytes(Encode(m)));
+
+    internal static void WriteAtomic(string path, byte[] encoded)
     {
-        var name = m.FileName ?? m.Route.ManifestFileName();
-        var finalPath = Path.Combine(dir, name);
-        var tmp = Path.Combine(dir, $"{name}.tmp");
+        var tmp = path + ".tmp";
         Engine.SafePath(tmp);
-        Engine.Write(tmp, Encoding.UTF8.GetBytes(Encode(m)));
-        Engine.CommitRename(tmp, finalPath);
+        Engine.Write(tmp, encoded);
+        Engine.CommitRename(tmp, path);
     }
 }
