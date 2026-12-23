@@ -264,6 +264,7 @@ public static partial class Transaction
                     m.Entries[index].Backup = backup;
                     m.Entries[index].BackupHash = old;
                 }
+                if (m.Entries[index].Owned && old == m.Entries[index].Hash) m.Entries[index].Previous = old;
                 m.Entries[index].Hash = wanted;
                 m.Entries[index].Owned = true;
             }
@@ -345,6 +346,7 @@ public static partial class Transaction
         {
             m.Entries.RemoveAll(retired.Contains);
             m.State = "installed";
+            foreach (var e in m.Entries) e.Previous = string.Empty;
             try { Manifest.WriteAtomic(dir, m); }
             catch (InstallException e) { failure = e; }
         }

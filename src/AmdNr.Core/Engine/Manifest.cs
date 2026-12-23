@@ -20,6 +20,10 @@ public sealed class Entry
     public bool Owned { get; set; }
     public bool Configuration { get; init; }
 
+    /// <summary>Only while an update is being written: the hash of the version it replaces. A file an update that was cut
+    /// off had not reached still has it, and is this app's like the new one.</summary>
+    public string Previous { get; set; } = string.Empty;
+
     public Entry Clone() => new()
     {
         Name = Name,
@@ -93,7 +97,7 @@ public sealed class Manifest(string preset, Route route)
             var e = m.Entries[i];
             o.Append($"{{\"name\":\"{e.Name}\",\"sha256\":\"{e.Hash}\",\"backup\":\"{e.Backup}\",")
                 .Append($"\"backup_sha256\":\"{e.BackupHash}\",\"owned\":{Bool(e.Owned)},")
-                .Append($"\"configuration\":{Bool(e.Configuration)}}}")
+                .Append($"\"configuration\":{Bool(e.Configuration)}{(e.Previous.Length > 0 ? $",\"previous\":\"{e.Previous}\"" : "")}}}")
                 .Append(i + 1 == m.Entries.Count ? "" : ",").Append('\n');
         }
         o.Append("]\n}\n");
@@ -210,9 +214,10 @@ public sealed class Manifest(string preset, Route route)
                 BackupHash = Text(row, "backup_sha256"),
                 Owned = Flag(row, "owned"),
                 Configuration = Flag(row, "configuration"),
+                Previous = Text(row, "previous"),
             };
 
-            Engine.Require(Engine.IsHex(e.Hash, 64), "Unsafe/duplicate manifest entry");
+            Engine.Require(Engine.IsHex(e.Hash, 64) && (e.Previous.Length == 0 || Engine.IsHex(e.Previous, 64)), "Unsafe/duplicate manifest entry");
             // Anybody's DLL an install moved to the backup, under its own name: only ever put back.
             var displaced = Engine.IsPlainDll(e.Name) && e.Hash == Engine.Sha([]) && e.Backup.Length > 0;
             Engine.Require((Engine.IsAllowed(e.Name) || displaced) && seen.Add(e.Name),

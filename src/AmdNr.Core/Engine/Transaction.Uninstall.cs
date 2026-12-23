@@ -39,6 +39,7 @@ public static partial class Transaction
                 continue;
             }
 
+            if (e.Previous.Length > 0 && File.Exists(dst) && Engine.HashFile(dst) == e.Previous) e.Hash = e.Previous;
             var backupPath = Path.Combine(dir, e.Backup);
             // A file moved out that is back under its name already: the original put back by hand, which
             // is done, or another file, which is the person's now. Either way nothing is written over it,

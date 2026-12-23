@@ -40,9 +40,15 @@ public class CutOffTests
         var running = Task.Run(install);
         while (true)
         {
-            Assert.False(running.IsCompleted, "it finished before it could be looked at");
-            try { if (File.ReadAllText(record).Contains("\"installing\"")) break; }
+            Assert.False(running.IsCompleted, $"it finished before it could be looked at: {running.Exception}");
+            try
+            {
+                // Shared for everything: the install renames over this file.
+                using var now = new StreamReader(new FileStream(record, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete));
+                if (now.ReadToEnd().Contains("\"installing\"")) break;
+            }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+            Thread.Sleep(1);
         }
         foreach (var file in Fixture.Walk(game).ToList())
         {
@@ -54,6 +60,22 @@ public class CutOffTests
         Assert.False(running.IsCompleted, "it finished while it was looked at");
         running.Wait();
         return copy;
+    }
+
+    /// <summary>The files an update had not reached are still the last version's, not the player's.</summary>
+    [Fact]
+    public void AnUpdateCutOffLeavesNothingOfTheVersionBefore()
+    {
+        var game = Fixture.Temp("cut-update");
+        Apply(game, (Large, One), (Small, One));
+        var large = LargeFile("cut-update-src");
+        var cut = Cut(game, () => Apply(game, (Large, Blob.OfFile(large)), (Small, Two)));
+        Assert.Equal(One, File.ReadAllBytes(Path.Combine(cut, Small)));
+
+        var report = Work.Uninstall(cut, Preset.OptiScaler);
+        Assert.False(report.Failed, report.ToLog("uninstall"));
+        Assert.Null(GameScanner.InstalledAs(cut));
+        Assert.False(File.Exists(Path.Combine(cut, Small)));
     }
 
     /// <summary>At no moment is there half a DLL under the name the game loads.</summary>
