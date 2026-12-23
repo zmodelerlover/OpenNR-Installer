@@ -91,7 +91,7 @@ public static partial class Work
         bool Theirs(string name, bool ofOpti, bool whole) => ofOpti && IsAReShade(dir, name)
             // The game's own update brings its nvngx_dlssd.dll back over the one OpenRR needed.
             || whole && ofOpti && name == DlssdName
-            || whole && (ofOpti ? ProxyChoicesFor(Preset.OptiScaler) : proxies).Contains(name) && !IsAnOptiScaler(Path.Combine(dir, name))
+            || whole && (ofOpti ? ProxyChoicesFor(Preset.OptiScaler) : proxies).Contains(ofOpti ? name : Path.GetFileName(name)) && !IsAnOptiScaler(Path.Combine(dir, name))
                 && (ofOpti || !builds.Contains(Engine.HashFile(Path.Combine(dir, name))));
 
         var gone = 0;

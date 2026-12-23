@@ -190,4 +190,23 @@ public class FiveMTests
         // The runtime's own assemblies carry an embedded Authenticode signature.
         Assert.True(Engine.IsSignedFile(typeof(object).Assembly.Location));
     }
+
+    /// <summary>The player's newer ReShade over the one the install put in: theirs, and FiveM no longer counts as installed.</summary>
+    [Fact]
+    public void TheirNewerReShadeOverOursOutlivesTheRecord()
+    {
+        var (_, app, _) = Player("newer");
+        var (src, pins, _) = Payloads("newer");
+        var install = Work.Install(app, src, Preset.FiveM, pins);
+        Assert.False(install.Failed, install.ToLog("install"));
+        var dxgi = Path.Combine(app, "plugins", "dxgi.dll");
+        Versioned.Write(dxgi, "ReShade", "6.9.0.1");
+        var theirs = File.ReadAllBytes(dxgi);
+
+        var gone = Work.Uninstall(app, Preset.FiveM);
+        Assert.False(gone.Failed, gone.ToLog("uninstall"));
+        Assert.Equal(theirs, File.ReadAllBytes(dxgi));
+        Assert.Null(GameScanner.InstalledAs(app));
+        Assert.False(File.Exists(Path.Combine(app, Engine.ManifestNameX64)));
+    }
 }
