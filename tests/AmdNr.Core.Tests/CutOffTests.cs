@@ -200,6 +200,28 @@ public class CutOffTests
         Assert.Null(GameScanner.InstalledAs(game));
     }
 
+    /// <summary>An update cut off by 1.0.4 or older: the record does not say whose the files it had not reached are, nor half of one.
+    /// They stayed recorded, and the game installed for ever. They go, and a copy stays of a whole one.</summary>
+    [Theory]
+    [InlineData(true), InlineData(false)]
+    public void AnUpdateAnOlderAppWasCutOffInComesOut(bool whole)
+    {
+        var game = Fixture.Temp("cut-older");
+        Apply(game, (Large, One), (Small, One));
+        var record = Path.Combine(game, Engine.ManifestNameX64);
+        File.WriteAllText(record, File.ReadAllText(record).Replace("\"installed\"", "\"installing\""));
+        Versioned.Write(Path.Combine(game, Small), "Older", "1.0.0");
+        var older = File.ReadAllBytes(Path.Combine(game, Small));
+        if (!whole) File.WriteAllBytes(Path.Combine(game, Small), older[..(older.Length / 2)]);
+
+        var report = Work.Uninstall(game, Preset.OptiScaler);
+        Assert.False(report.Failed, report.ToLog("uninstall"));
+        Assert.Null(GameScanner.InstalledAs(game));
+        Assert.False(File.Exists(Path.Combine(game, Small)));
+        Assert.Equal(whole ? 1 : 0, Fixture.Walk(game).Count());
+        Assert.All(Fixture.Walk(game), f => Assert.Equal(older, File.ReadAllBytes(f)));
+    }
+
     /// <summary>Up to 1.0.4 an uninstall wrote the original back over the DLL it took out: cut off there, half of the player's
     /// file was taken for a mod of theirs, and the whole one stayed in the backup.</summary>
     [Theory]

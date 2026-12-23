@@ -224,8 +224,10 @@ public static partial class Work
         var log = new List<string>();
         try
         {
-            Transaction.Uninstall(dir, Route.X64, removeConfigs: false, log, (n, sha) => IsHalfWritten(dir, record, n, sha),
-                Engine.ReFrameworkManifestName, n => IsProxyName(n) && !IsHalfWritten(dir, record, n));
+            Transaction.Uninstall(dir, Route.X64, removeConfigs: false, log,
+                (n, sha) => IsHalfWritten(dir, record, n, sha) || IsUnsaid(dir, record, n, sha, IsReFramework), Engine.ReFrameworkManifestName,
+                n => IsProxyName(n) && !IsHalfWritten(dir, record, n) && !IsUnsaid(dir, record, n, null, IsReFramework),
+                (n, sha) => IsUnsaid(dir, record, n, sha, IsReFramework) && IsWorthACopy(dir, n));
         }
         catch (InstallException e)
         {

@@ -103,12 +103,14 @@ public static partial class Work
         foreach (var m in recorded.Where(m => m.Preset.Length > 0))
         {
             var (route, ofOpti) = (m.Route, m.Preset == Preset.OptiScaler.ManifestPreset());
+            bool Unsaid(string n, string? sha = null) => IsUnsaid(dir, m, n, sha, p => !ofOpti && (IsUnversionedReShade(p) || Identify(p).IsReShade));
             var log = new List<string>();
             try
             {
-                Transaction.Uninstall(dir, route, removeConfig, log, (n, sha) => IsHalfWritten(dir, m, n, sha) || (ofOpti ? Ours(n, sha) : OursOrPinned(n, sha)),
-                    theirs: n => !IsHalfWritten(dir, m, n) && Theirs(n, ofOpti),
-                    unknown: (n, sha) => (IsOurX86(n, sha) || IsOurX64(n, sha)) && optiBuilds?.Contains(sha) != true);
+                Transaction.Uninstall(dir, route, removeConfig, log, (n, sha) => IsHalfWritten(dir, m, n, sha) || Unsaid(n, sha) || (ofOpti ? Ours(n, sha) : OursOrPinned(n, sha)),
+                    theirs: n => !IsHalfWritten(dir, m, n) && !Unsaid(n) && Theirs(n, ofOpti),
+                    unknown: (n, sha) => (IsOurX86(n, sha) || IsOurX64(n, sha)) && optiBuilds?.Contains(sha) != true
+                                         || Unsaid(n, sha) && !Ours(n, sha) && IsWorthACopy(dir, n));
                 gone++;
             }
             catch (InstallException e)
