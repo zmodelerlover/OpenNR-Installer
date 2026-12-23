@@ -156,7 +156,7 @@ public static partial class Transaction
         }
     }
 
-    /// <summary>Linux: what a rolled back install would still leave, with every file back in its place: the copies it had
+    /// <summary>What an install that failed would still leave, with every file back in its place: the copies it had
     /// taken for the backup and the folders it made, when they are empty.</summary>
     private static void ForgetAttempt(string dir, string stamp, IEnumerable<string> made)
     {

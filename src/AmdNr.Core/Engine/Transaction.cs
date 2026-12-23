@@ -114,6 +114,20 @@ public static partial class Transaction
         IEnumerable<string>? created = null, Func<string, bool>? theirs = null, Func<string, bool>? mine = null, Func<string, bool>? unknown = null)
     {
         dir = Disk.Real(dir);
+        var stamp = ((ulong)(DateTime.UtcNow - DateTime.UnixEpoch).Ticks * 100).ToString();
+        var made = new List<string>();
+        try { Write(dir, preset, route, desired, log, retire, displace, reShade, manifestName, created, theirs, mine, unknown, stamp, made); }
+        catch (InstallException e) when (!e.HalfWritten)
+        {
+            ForgetAttempt(dir, stamp, made);
+            throw;
+        }
+    }
+
+    private static void Write(string dir, string preset, Route route, SortedDictionary<string, Blob> desired, List<string> log,
+        IEnumerable<string>? retire, IEnumerable<string>? displace, string? reShade, string? manifestName, IEnumerable<string>? created,
+        Func<string, bool>? theirs, Func<string, bool>? mine, Func<string, bool>? unknown, string stamp, List<string> made)
+    {
         if (Host.Linux) displace = [.. displace ?? [], .. OtherCase(dir, desired.Keys)];
         Guard(dir, desired, displace);
         if (manifestName is null) MigrateLegacyManifest(dir, route);
@@ -149,7 +163,6 @@ public static partial class Transaction
 
         var changes = new List<Change>();
         var superseded = new List<string>();
-        var stamp = ((ulong)(DateTime.UtcNow - DateTime.UnixEpoch).Ticks * 100).ToString();
 
         foreach (var (name, data) in desired)
         {
@@ -316,7 +329,6 @@ public static partial class Transaction
         // half a DLL under the name the game loads.
         var fresh = Path.Combine(dir, Engine.BackupDir, stamp + ".new");
         InstallException? failure = null;
-        var made = new List<string>();
         foreach (var c in changes)
         {
             try
@@ -326,7 +338,7 @@ public static partial class Transaction
                 var dst = Path.Combine(dir, c.Name);
                 if (c.Existed && File.Exists(dst)) c.Aside = MoveAside(dst, Path.Combine(aside, c.Name));
                 if (c.After is null) continue;
-                for (var p = Path.GetDirectoryName(dst); Host.Linux && p is not null && !Directory.Exists(p); p = Path.GetDirectoryName(p)) made.Add(p);
+                for (var p = Path.GetDirectoryName(dst); p is not null && !Directory.Exists(p); p = Path.GetDirectoryName(p)) made.Add(p);
                 Engine.MakeParent(dst);
                 var ready = Path.Combine(fresh, c.Name);
                 Engine.SafePath(ready);
@@ -396,7 +408,6 @@ public static partial class Transaction
             // Same: the failure that matters is the one being rethrown.
         }
         DropAside(dir, aside);
-        if (Host.Linux && whole) ForgetAttempt(dir, stamp, made);
         throw failure;
     }
 }

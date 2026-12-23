@@ -41,7 +41,7 @@ public class BlobTests
         Assert.Equal("somebody's dxgi", File.ReadAllText(Path.Combine(game, "dxgi.dll")));
         Assert.False(File.Exists(Path.Combine(game, "amd-nr.addon64")));
         Assert.False(File.Exists(Path.Combine(game, Route.X64.ManifestFileName())));
-        Assert.Empty(Directory.GetDirectories(Path.Combine(game, Engine.BackupDir), "*.rollback"));
+        Assert.False(Directory.Exists(Path.Combine(game, Engine.BackupDir)));
     }
 
     [Fact]

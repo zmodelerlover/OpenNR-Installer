@@ -78,6 +78,21 @@ public class CutOffTests
         Assert.False(File.Exists(Path.Combine(cut, Small)));
     }
 
+    /// <summary>What an install cut off had moved aside, or was writing, is not left in the game's folder for good.</summary>
+    [Fact]
+    public void NothingOfTheCutOffInstallStaysInTheBackupFolder()
+    {
+        var game = Fixture.Temp("cut-left");
+        File.WriteAllBytes(Path.Combine(game, Large), Theirs);
+        var large = LargeFile("cut-left-src");
+        var cut = Cut(game, () => Apply(game, (Large, Blob.OfFile(large)), (Small, Two)));
+
+        var report = Work.Uninstall(cut, Preset.OptiScaler);
+        Assert.False(report.Failed, report.ToLog("uninstall"));
+        Assert.Equal(Theirs, File.ReadAllBytes(Path.Combine(cut, Large)));
+        Assert.False(Directory.Exists(Path.Combine(cut, Engine.BackupDir)), string.Join("\n", Fixture.Walk(cut)));
+    }
+
     /// <summary>At no moment is there half a DLL under the name the game loads.</summary>
     [Fact]
     public void AFileIsNeverThereByHalf()
@@ -143,5 +158,21 @@ public class CutOffTests
         Assert.Equal(Theirs, File.ReadAllBytes(first));
         Assert.False(Directory.Exists(Path.Combine(game, Engine.BackupDir)));
         Assert.Null(GameScanner.InstalledAs(game));
+    }
+
+    /// <summary>An install that failed and went back whole leaves no copies: the folder is as it was.</summary>
+    [Theory]
+    [InlineData(true), InlineData(false)]
+    public void AnInstallThatWentBackLeavesNoCopies(bool beforeWriting)
+    {
+        var game = Fixture.Temp("cut-copies");
+        File.WriteAllBytes(Path.Combine(game, "dxgi.dll"), Theirs);
+        var payload = Path.Combine(Fixture.Temp("cut-copies-src"), "x.dll");
+        File.WriteAllBytes(payload, Two);
+        Assert.Throws<InstallException>(() => Apply(game, ("dxgi.dll", One),
+            beforeWriting ? ("not one of ours.dll", Two) : ("winmm.dll", Blob.OfFile(payload, new string('a', 64)))));
+        Assert.Equal(["dxgi.dll"], Fixture.Walk(game).Select(f => Path.GetRelativePath(game, f)));
+        Assert.Equal(Theirs, File.ReadAllBytes(Path.Combine(game, "dxgi.dll")));
+        Assert.False(Directory.Exists(Path.Combine(game, Engine.BackupDir)));
     }
 }
