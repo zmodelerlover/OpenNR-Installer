@@ -58,6 +58,19 @@ public class DiagnosisTests
             File.WriteAllText(Path.Combine(driver, "OptiScaler.log"), line);
             Assert.Contains(Diagnosis.Of(driver, null, true), f => f.Cause.Contains("Adrenalin 26.11.2 or newer") && f.Evidence.StartsWith("OptiScaler.log"));
         }
+        // OpenFG picked in OptiScaler, its files left out by the installer (danielblnc's DLSS-FG ticked instead).
+        foreach (var line in new[]
+                 {
+                     "[W] OpenFG::Load OpenFG: OpenFgRuntime.dll is not in OptiScaler's folder (D:\\Game\\OpenFgRuntime.dll)\n",
+                     "[W] OpenFG::Load OpenFG: OpenFG is not installed in this game: tick OpenFG in the OpenNR installer (D:\\Game\\OpenFgRuntime.dll)\n",
+                     "[W] Nvngx_FG::GetProvider Nvngx FG provider ??? is not available, falling back to Nvngx FFX\n",
+                     "[E] Nvngx_FG::GetProvider Nvngx FG provider OpenFG is not available and can't fallback\n",
+                 })
+        {
+            var openFg = Fixture.Temp("diagnosis-openfg");
+            File.WriteAllText(Path.Combine(openFg, "OptiScaler.log"), line);
+            Assert.Contains(Diagnosis.Of(openFg, null, true), f => f.Cause.Contains("tick OpenFG") && f.Evidence.StartsWith("OptiScaler.log"));
+        }
         // Whole words only: "chip" and "relationship" beside a 719 are not a GPU reset.
         var quiet = Fixture.Temp("diagnosis-quiet");
         File.WriteAllText(Path.Combine(quiet, SessionLog.RuntimeLog), "chip temperature error 719\nrelationship error 719 frames\n");

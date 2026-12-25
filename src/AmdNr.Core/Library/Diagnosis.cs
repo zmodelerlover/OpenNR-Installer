@@ -56,6 +56,14 @@ public static partial class Diagnosis
         new(["OptiScaler.log"], l => l.Contains("OpenFG: no nvngx_dlssg.dll found", StringComparison.Ordinal),
             "OpenFG found no nvngx_dlssg.dll to build its network from, so it generated no frames: it needs the game's own DLSS "
             + "Frame Generation file, beside the game or OptiScaler."),
+        // "??? is not available" is how 0.8.2 and older call OpenFG there
+        new(["OptiScaler.log"],
+            l => l.Contains("OpenFG is not installed in this game", StringComparison.Ordinal)
+                 || l.Contains("OpenFgRuntime.dll is not in OptiScaler's folder", StringComparison.Ordinal)
+                 || l.Contains("Nvngx FG provider OpenFG is not available", StringComparison.Ordinal)
+                 || l.Contains("Nvngx FG provider ??? is not available", StringComparison.Ordinal),
+            "OpenFG is picked in OptiScaler but its files are not in the game's folder: tick OpenFG on the game's page here and "
+            + "install again (danielblnc's DLSS Frame Generation and OpenFG replace each other, ticking one unticks the other)."),
         new(["OptiScaler.log"], l => l.Contains("OpenFgRuntime.dll does not offer ABI", StringComparison.Ordinal),
             "OpenFgRuntime.dll is not the build this OptiScaler runs: install the game again from the installer so both match."),
         new([SessionLog.RuntimeLog], l => l.StartsWith("CRASH:", StringComparison.Ordinal),
