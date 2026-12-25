@@ -49,6 +49,10 @@ public static partial class Diagnosis
             "OpenSR did not run and the game got FSR instead: the line says why. Usually the game's nvngx_dlss.dll is missing or "
             + "older than 310.5 (K, L and M; 310.2 to 310.4 have K only), or the card is not an RX 9000 or RX 7000; opensr.log "
             + "has the runtime's side."),
+        new(["OptiScaler.log", "opennr_rr.log"],
+            l => l.Contains("is too old for OpenRR", StringComparison.Ordinal) || l.Contains("required ACO: PAL metadata version", StringComparison.Ordinal),
+            "The AMD driver is older than OpenRR's kernels, so OpenRR did not start and Ray Reconstruction went to FSR: install "
+            + "Adrenalin 26.11.2 or newer (26.1.1 is known not to work)."),
         new(["OptiScaler.log"], l => l.Contains("OpenFG: no nvngx_dlssg.dll found", StringComparison.Ordinal),
             "OpenFG found no nvngx_dlssg.dll to build its network from, so it generated no frames: it needs the game's own DLSS "
             + "Frame Generation file, beside the game or OptiScaler."),
