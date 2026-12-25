@@ -328,6 +328,7 @@ public class UninstallTests
         Assert.Equal("game log", File.ReadAllText(Path.Combine(kept, "OptiScaler.log")));
         Assert.Equal("the session before", File.ReadAllText(Path.Combine(kept, "OptiScaler.previous.log")));
         Assert.Contains("OptiScaler.previous.log", Work.Droppings);
+        Assert.Contains("OptiScaler.crash.log", Work.Droppings);
         Assert.Equal("proxy log", File.ReadAllText(Path.Combine(kept, "OptiScaler64", "dxgi-x86.log")));
         Assert.False(File.Exists(Path.Combine(kept, "OptiScaler.saved.ini")));
 
