@@ -137,7 +137,7 @@ void Flows()
     File.WriteAllText(Path.Combine(AppPaths.Root, "config.json"), $$"""
         { "App": { "Owner": "", "Repo": "" }, "Addon": { "Owner": "", "Repo": "" },
           "Payload": { "ManifestUrl": "{{ListServer.Address}}", "ApiDbUrl": "https://127.0.0.1:1/api-db.json" } }
-        """); // Payload in the shape the shipped config.json has: only the two addresses.
+        """); // No Owner and Repo under Payload: they are the list on GitHub, off this machine.
     SeedPayload("1.0.0");
     FirstRunDataFlow.Run(Check, Until, Click, (w, n) => Save(w, n));
     var game = Path.Combine(AppPaths.Root, "flow-game");

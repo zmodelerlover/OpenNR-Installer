@@ -439,4 +439,16 @@ public class DownloadFallbackTests
         Assert.Equal(File.ReadAllText(shipped), PayloadCache.Embedded("payload.json"));
         Assert.NotNull(PayloadCache.Embedded("api-db.json"));
     }
+
+    /// <summary>The "Payload" of the config.json that ships replaces the app's defaults whole, so it names the second
+    /// place too: with the addresses alone, the copy in the archives never read the list from GitHub.</summary>
+    [Fact]
+    public void TheShippedConfigNamesTheSecondPlaceTheListIsReadFrom()
+    {
+        var shipped = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "src", "AmdNr.App", "config.json");
+        var payload = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(shipped))!["Payload"]!;
+        Assert.NotEmpty((string)payload["ManifestUrl"]!);
+        Assert.NotEmpty((string)payload["Owner"]!);
+        Assert.NotEmpty((string)payload["Repo"]!);
+    }
 }
