@@ -47,6 +47,30 @@ public class DiagnosisTests
         File.WriteAllText(Path.Combine(blocked, "OptiScaler.log"),
             "[16:54:38.636853] [I] DlssNr::Backend::LmxxfBackend::SetStatus lmxxf status: mochizuki: Windows blocked MochizukiNrRuntime.dll (error 4551: Smart App Control or a code integrity policy); allow it or turn Smart App Control off (status change #2)\n");
         Assert.Contains(Diagnosis.Of(blocked, null, true), f => f.Cause.Contains("Smart App Control") && f.Evidence.StartsWith("OptiScaler.log"));
+        // Resident Evil Requiem on Adrenalin 26.1.1: OpenRR refused the driver, as 0.2.3 and as the next one say it.
+        foreach (var line in new[]
+                 {
+                     "[E] OpenNrRrFeatureDx12::InitInternal OpenRR: Create rc=-3: [backend=d3d12 pkg=shaders-aco kernel=ingest]: ingest: required ACO: PAL metadata version\n",
+                     "[E] OpenNrRrFeatureDx12::InitInternal OpenRR: Create rc=-2: the AMD driver (26.1.1) is too old for OpenRR: install Adrenalin 26.11.2 or newer\n",
+                 })
+        {
+            var driver = Fixture.Temp("diagnosis-driver");
+            File.WriteAllText(Path.Combine(driver, "OptiScaler.log"), line);
+            Assert.Contains(Diagnosis.Of(driver, null, true), f => f.Cause.Contains("Adrenalin 26.11.2 or newer") && f.Evidence.StartsWith("OptiScaler.log"));
+        }
+        // OpenFG picked in OptiScaler, its files left out by the installer (danielblnc's DLSS-FG ticked instead).
+        foreach (var line in new[]
+                 {
+                     "[W] OpenFG::Load OpenFG: OpenFgRuntime.dll is not in OptiScaler's folder (D:\\Game\\OpenFgRuntime.dll)\n",
+                     "[W] OpenFG::Load OpenFG: OpenFG is not installed in this game: tick OpenFG in the OpenNR installer (D:\\Game\\OpenFgRuntime.dll)\n",
+                     "[W] Nvngx_FG::GetProvider Nvngx FG provider ??? is not available, falling back to Nvngx FFX\n",
+                     "[E] Nvngx_FG::GetProvider Nvngx FG provider OpenFG is not available and can't fallback\n",
+                 })
+        {
+            var openFg = Fixture.Temp("diagnosis-openfg");
+            File.WriteAllText(Path.Combine(openFg, "OptiScaler.log"), line);
+            Assert.Contains(Diagnosis.Of(openFg, null, true), f => f.Cause.Contains("tick OpenFG") && f.Evidence.StartsWith("OptiScaler.log"));
+        }
         // Whole words only: "chip" and "relationship" beside a 719 are not a GPU reset.
         var quiet = Fixture.Temp("diagnosis-quiet");
         File.WriteAllText(Path.Combine(quiet, SessionLog.RuntimeLog), "chip temperature error 719\nrelationship error 719 frames\n");

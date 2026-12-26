@@ -49,9 +49,21 @@ public static partial class Diagnosis
             "OpenSR did not run and the game got FSR instead: the line says why. Usually the game's nvngx_dlss.dll is missing or "
             + "older than 310.5 (K, L and M; 310.2 to 310.4 have K only), or the card is not an RX 9000 or RX 7000; opensr.log "
             + "has the runtime's side."),
+        new(["OptiScaler.log", "opennr_rr.log"],
+            l => l.Contains("is too old for OpenRR", StringComparison.Ordinal) || l.Contains("required ACO: PAL metadata version", StringComparison.Ordinal),
+            "The AMD driver is older than OpenRR's kernels, so OpenRR did not start and Ray Reconstruction went to FSR: install "
+            + "Adrenalin 26.11.2 or newer (26.1.1 is known not to work)."),
         new(["OptiScaler.log"], l => l.Contains("OpenFG: no nvngx_dlssg.dll found", StringComparison.Ordinal),
             "OpenFG found no nvngx_dlssg.dll to build its network from, so it generated no frames: it needs the game's own DLSS "
             + "Frame Generation file, beside the game or OptiScaler."),
+        // "??? is not available" is how 0.8.2 and older call OpenFG there
+        new(["OptiScaler.log"],
+            l => l.Contains("OpenFG is not installed in this game", StringComparison.Ordinal)
+                 || l.Contains("OpenFgRuntime.dll is not in OptiScaler's folder", StringComparison.Ordinal)
+                 || l.Contains("Nvngx FG provider OpenFG is not available", StringComparison.Ordinal)
+                 || l.Contains("Nvngx FG provider ??? is not available", StringComparison.Ordinal),
+            "OpenFG is picked in OptiScaler but its files are not in the game's folder: tick OpenFG on the game's page here and "
+            + "install again (danielblnc's DLSS Frame Generation and OpenFG replace each other, ticking one unticks the other)."),
         new(["OptiScaler.log"], l => l.Contains("OpenFgRuntime.dll does not offer ABI", StringComparison.Ordinal),
             "OpenFgRuntime.dll is not the build this OptiScaler runs: install the game again from the installer so both match."),
         new([SessionLog.RuntimeLog], l => l.StartsWith("CRASH:", StringComparison.Ordinal),
