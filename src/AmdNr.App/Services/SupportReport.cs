@@ -38,7 +38,7 @@ public static partial class SupportReport
         "mochizuki_nr.log",
         // The OptiScaler route's own: which process loaded the proxy, and whether an overlay came
         // through its dxgi hooks, is only in these.
-        "OptiScaler.log", "OptiScaler.previous.log", "OptiScaler.ini", "OptiScaler.saved.ini", "amd_bridge.log", "amd_presr.log",
+        "OptiScaler.log", "OptiScaler.previous.log", "OptiScaler.crash.log", "OptiScaler.ini", "OptiScaler.saved.ini", "amd_bridge.log", "amd_presr.log",
         // WrongGPU's, when it is installed beside OptiScaler, and person protection's worker.
         "wronggpu-fsr.log", "wronggpu-rr.log", "wronggpu.ini", "WrongGPU/wronggpu.ini", "person-model/person-worker.log", "opennr_rr.log",
         // OpenSR's own; OpenFG writes into OptiScaler.log.
