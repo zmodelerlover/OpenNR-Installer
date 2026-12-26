@@ -68,8 +68,8 @@ The first-run wizard checks your card and driver, and the **This machine** page 
 - **OpenSR and OpenFG tiles** (OptiScaler route): our own DLSS Super Resolution and Frame Generation runtimes, built from
   the game's own DLSS files. OpenSR runs in D3D12 games only.
 - **OpenRR card** (OptiScaler route, ticked by default on RX 9000): our own DLSS Ray Reconstruction runtime for D3D12 and Vulkan games. It
-  needs `nvngx_dlssd.dll` 310.9.1; when the game has another version, the installer supplies 310.9.1 and keeps the
-  game's own in the backup.
+  needs `nvngx_dlssd.dll`; when the game has a version other than 310.9.1, the installer gets 310.9.1 from NVIDIA's own GitHub
+  and keeps the game's file in the backup.
 - **NRLive tab**: Caliel's [NRLive](https://github.com/Caliel666/NRLive) plays a game scaled in a window of its own,
   with FSR, frame generation and NR on top, without touching the game's files. Meant for games with anti-cheat.
 - **REFramework** (praydog, MIT) for RE Engine games: an optional card per game, on where OptiScaler does not run without it (Resident Evil Requiem and three others) and off where online play makes injection risky.
@@ -83,7 +83,8 @@ The first-run wizard checks your card and driver, and the **This machine** page 
 - 20 languages, plus Pirate English.
 
 Files are downloaded from the [zmodelerlover/amd-nr](https://huggingface.co/datasets/zmodelerlover/amd-nr) dataset on
-Hugging Face, plus GitHub releases. **Import files...** takes files you downloaded yourself.
+Hugging Face, plus GitHub releases. If Hugging Face does not answer, the list of files is read from
+[OpenNR-Extras](https://github.com/zmodelerlover/OpenNR-Extras). **Import files...** takes files you downloaded yourself.
 
 FiveM has its own route. It has its own anti-cheat, so check your server's rules first; you use it at your own risk.
 
@@ -94,7 +95,8 @@ dotnet test
 powershell -ExecutionPolicy Bypass -File tools\gate.ps1 -Ui
 ```
 
-.NET 10 SDK, Windows. The Linux version is built there too, by `tools\pack-linux.ps1` (PowerShell 7).
+The .NET SDK 10.0.405 or a newer 10.0, on Windows. [BUILDING.md](BUILDING.md) has the details, [DEVELOPMENT.md](DEVELOPMENT.md) explains the
+code, and [RELEASING.md](RELEASING.md) the steps of a release. The Linux version is built there too, by `tools\pack-linux.ps1` (PowerShell 7).
 `tools\gate.ps1` runs the build, the tests and a line limit per file; `-Ui` also renders every
 page headless against a throwaway `AMDNR_HOME`.
 
