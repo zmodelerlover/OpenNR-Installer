@@ -101,6 +101,27 @@ public class CrashEvidenceTests : IDisposable
     }
 
     [Fact]
+    public void AnXboxGameIsLookedForByItsOwnNameNotItsLaunchHelpers()
+    {
+        Put(Path.Combine(game, "gamelaunchhelper.exe"));
+        Put(Path.Combine(game, "forzahorizon6.exe"));
+        Put(Path.Combine(game, "MicrosoftGame.Config"),
+            """<Game configVersion="1"><ExecutableList><Executable Name="runtime\media\YakuzaLikeADragon.exe" Id="Game" /></ExecutableList></Game>""");
+        Put(Path.Combine(roots.LocalAppData, "CrashDumps", "forzahorizon6.exe.1234.dmp"), bytes: 10);
+        Put(Path.Combine(roots.ProgramData, "Microsoft", "Windows", "WER", "ReportArchive", "AppCrash_y", "Report.wer"),
+            "AppPath=C:\\Program Files\\WindowsApps\\y\\runtime\\media\\YakuzaLikeADragon.exe\r\n", encoding: Encoding.Unicode);
+
+        var (files, index) = Collect("gamelaunchhelper.exe");
+        var names = files.Select(f => f.Name).ToList();
+        Assert.Contains("dumps/forzahorizon6.exe.1234.dmp", names);
+        Assert.Contains("wer/AppCrash_y/Report.wer", names);
+        Assert.Contains("forzahorizon6.exe", index);
+
+        Put(Path.Combine(game, "MicrosoftGame.Config"), "not xml");
+        Assert.Contains("dumps/forzahorizon6.exe.1234.dmp", Collect("gamelaunchhelper.exe").Files.Select(f => f.Name));
+    }
+
+    [Fact]
     public void DumpsOverTheBudgetAreNamedNotTaken()
     {
         var old = Put(Path.Combine(game, "old.dmp"), bytes: (int)CrashEvidence.DumpBudget - 10);

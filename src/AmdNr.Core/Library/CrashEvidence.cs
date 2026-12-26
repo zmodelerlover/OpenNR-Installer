@@ -50,9 +50,12 @@ public static class CrashEvidence
         var dirs = folders.OfType<string>().Where(Directory.Exists).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
         var exes = executables.OfType<string>().Where(e => e.Length > 0).Select(Path.GetFileName).OfType<string>()
             .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
-        if (exes.Count == 0)
-            exes = dirs.SelectMany(d => Safe(() => new DirectoryInfo(d).GetFiles("*.exe")))
-                .Select(f => f.Name).Where(n => !NotTheGame.Contains(n, StringComparer.OrdinalIgnoreCase))
+        // An Xbox package's helper only starts the game, whose own file can't be opened from outside, so detection
+        // stops at the helper (Forza Horizon 6). The name is enough here.
+        if (exes.All(e => e.Equals("gamelaunchhelper.exe", StringComparison.OrdinalIgnoreCase)))
+            exes = exes.Concat(dirs.SelectMany(GdkNames))
+                .Concat(dirs.SelectMany(d => Safe(() => new DirectoryInfo(d).GetFiles("*.exe"))).Select(f => f.Name))
+                .Where(n => !NotTheGame.Contains(n, StringComparer.OrdinalIgnoreCase))
                 .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
 
         var files = new List<CrashFile>();
@@ -135,6 +138,18 @@ public static class CrashEvidence
                 .ToArray();
             if (lines.Length >= 2 && lines[0].Length > 0 && lines[1].Length > 0)
                 yield return (lines[0], lines[1]);
+        }
+    }
+
+    private static IEnumerable<string> GdkNames(string dir)
+    {
+        try
+        {
+            return GraphicsDetector.GdkExecutables(dir).Select(n => n[(n.LastIndexOfAny(['\\', '/']) + 1)..]);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Xml.XmlException)
+        {
+            return [];
         }
     }
 

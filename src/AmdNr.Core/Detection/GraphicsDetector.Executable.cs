@@ -212,17 +212,9 @@ public static partial class GraphicsDetector
         var root = Path.GetDirectoryName(exe)!;
         try
         {
-            var config = Disk.At(root, "MicrosoftGame.Config");
-            if (File.Exists(config))
-            {
-                var named = System.Xml.Linq.XDocument.Load(config).Descendants()
-                    .Where(e => e.Name.LocalName == "Executable")
-                    .Select(e => e.Attribute("Name")?.Value)
-                    .OfType<string>()
-                    .Select(n => Disk.At(root, n))
-                    .FirstOrDefault(p => File.Exists(p) && LooksLikeTheGame(p) && Engine.MachineOfFile(p) is not null);
-                if (named is not null) return named;
-            }
+            var named = GdkExecutables(root).Select(n => Disk.At(root, n))
+                .FirstOrDefault(p => File.Exists(p) && LooksLikeTheGame(p) && Engine.MachineOfFile(p) is not null);
+            if (named is not null) return named;
 
             var hints = Hints(root, gameName);
             return Disk.Files(root, "*.exe", new EnumerationOptions { RecurseSubdirectories = true, MaxRecursionDepth = 3 })
@@ -236,6 +228,17 @@ public static partial class GraphicsDetector
         {
             return null;
         }
+    }
+
+    /// <summary>The executables an Xbox package's MicrosoftGame.Config names, relative to its root.</summary>
+    internal static string[] GdkExecutables(string root)
+    {
+        var config = Disk.At(root, "MicrosoftGame.Config");
+        if (!File.Exists(config)) return [];
+        return System.Xml.Linq.XDocument.Load(config).Descendants()
+            .Where(e => e.Name.LocalName == "Executable")
+            .Select(e => e.Attribute("Name")?.Value)
+            .OfType<string>().ToArray();
     }
 
     /// <summary>Launchers named after their game, beside the executable they start. Assetto Corsa's
