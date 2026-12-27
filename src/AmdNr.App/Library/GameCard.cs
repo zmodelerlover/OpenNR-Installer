@@ -181,13 +181,14 @@ public sealed class GameCard(GameEntry entry) : INotifyPropertyChanged
         get => _graphics;
         set
         {
+            var folders = Folders;
             _graphics = value;
             Raise();
             Raise(nameof(RouteLabel));
             Raise(nameof(RouteTags));
             Raise(nameof(UnknownApi));
             Raise(nameof(NoRoute));
-            RefreshInstalled();
+            if (!Folders.SequenceEqual(folders)) RefreshInstalled();
         }
     }
 
@@ -262,31 +263,54 @@ public sealed class GameCard(GameEntry entry) : INotifyPropertyChanged
     /// Unreal install lands in Binaries\Win64 and a Source one in bin\, and neither is the root.</summary>
     public void RefreshInstalled()
     {
+        _reads++;
+        ShowInstalled(ReadInstalled(Folders));
+    }
+
+    /// <summary>The same, read off the thread that draws the window: a library's install records are megabytes.
+    /// An answer older than another read's is dropped.</summary>
+    public async Task RefreshInstalledAsync()
+    {
+        var read = ++_reads;
         var folders = Folders;
-        try { InstalledVia = folders.Select(GameScanner.InstalledAs).FirstOrDefault(v => v is not null); }
+        var state = await Task.Run(() => ReadInstalled(folders));
+        if (read == _reads) ShowInstalled(state);
+    }
+
+    private int _reads;
+
+    private void ShowInstalled((RouteFamily? Via, DateTime? Played, bool Outdated) state)
+    {
+        InstalledVia = state.Via;
+        Installed = state.Via is not null;
+        LastPlayed = state.Played;
+        Outdated = state.Outdated;
+    }
+
+    private (RouteFamily?, DateTime?, bool) ReadInstalled(List<string> folders)
+    {
+        RouteFamily? via = null;
+        var played = Entry.LastPlayed;
+        try { via = folders.Select(GameScanner.InstalledAs).FirstOrDefault(v => v is not null); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException)
         {
-            InstalledVia = null;
         }
-        Installed = InstalledVia is not null;
-        try { LastPlayed = new[] { Entry.LastPlayed, SessionLog.LastWrite(folders) }.Max(); }
+        try { played = new[] { Entry.LastPlayed, SessionLog.LastWrite(folders) }.Max(); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException)
         {
-            LastPlayed = Entry.LastPlayed;
         }
         // Only an install can be out of date, and only against a manifest that has arrived. Before
         // it does, the tile says nothing rather than guessing -- a badge that appears offline and
         // disappears online is worse than no badge.
         //
         // Wrapped, and deliberately wrapped around everything: this reads files out of a folder
-        // anybody can edit, on the thread that draws the window, to decide one word on a tile. A
-        // manifest somebody hand-edited, a folder that went away with its drive, a file held open
-        // by an antivirus -- none of that is worth the window closing over, and saying nothing is
+        // anybody can edit, to decide one word on a tile. A manifest somebody hand-edited, a folder
+        // that went away with its drive, a file held open by an antivirus -- none of that is worth the window closing over, and saying nothing is
         // the honest answer when the question cannot be asked.
         try
         {
             var outdated = false;
-            if (Installed && Payload is { } payload)
+            if (via is not null && Payload is { } payload)
             {
                 // The danielblnc version an install would put in now: a pick no longer offered falls back to the default.
                 var offer = Work.RuntimeChoices(Entry.Preset.IsOptiScaler() ? payload.Newest(PayloadManifest.OptiScalerComponent) : payload,
@@ -294,11 +318,11 @@ public sealed class GameCard(GameEntry entry) : INotifyPropertyChanged
                 var wanted = payload.WithRuntime(Work.RuntimePick(offer, Entry.DanielRuntime, Rdna4)).WithOpenRrVersion(Entry.OpenRrVersion);
                 outdated = folders.Any(folder => Work.PayloadMovedOn(folder, wanted));
             }
-            Outdated = outdated;
+            return (via, played, outdated);
         }
         catch (Exception)
         {
-            Outdated = false;
+            return (via, played, false);
         }
     }
 

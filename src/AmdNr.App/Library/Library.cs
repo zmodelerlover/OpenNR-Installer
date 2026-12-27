@@ -33,20 +33,24 @@ public sealed class Library(Session session)
         var entries = GameStore.Load();
         var presence = await Task.Run(() => entries.Select(e => GameScanner.PresenceOf(e.Path)).ToList());
 
-        _cards.Clear();
-        _away.Clear();
+        var here = new List<GameCard>();
+        var away = new List<GameEntry>();
         var gone = new List<string>();
         for (var i = 0; i < entries.Count; i++)
         {
             switch (presence[i])
             {
                 case Presence.Gone: gone.Add(entries[i].Display); break;
-                case Presence.Unreachable: _away.Add(entries[i]); break;
-                default: _cards.Add(new GameCard(entries[i])); break;
+                case Presence.Unreachable: away.Add(entries[i]); break;
+                default: here.Add(new GameCard(entries[i])); break;
             }
         }
+        await Task.WhenAll(here.Select(card => card.RefreshInstalledAsync()));
+        _cards.Clear();
+        _cards.AddRange(here);
+        _away.Clear();
+        _away.AddRange(away);
         Sort();
-        foreach (var card in _cards) card.RefreshInstalled();
         if (gone.Count > 0) Save();
         Changed?.Invoke();
         return gone;
@@ -122,6 +126,9 @@ public sealed class Library(Session session)
         _ = LoadCoversAsync();
         return true;
     }
+
+    /// <summary>Which route each game has and whether it is behind, read again.</summary>
+    public Task RefreshInstalledAsync() => Task.WhenAll(_cards.Select(card => card.RefreshInstalledAsync()));
 
     public void Save() => GameStore.Save(_cards.Select(c => c.Entry).Concat(_away));
 

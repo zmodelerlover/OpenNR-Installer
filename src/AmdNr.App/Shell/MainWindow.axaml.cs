@@ -61,7 +61,9 @@ public partial class MainWindow : Window
         {
             // A list that did not come from the network can be older than what is installed: it installs, and updates nothing.
             GameCard.Payload = Session.ManifestProblem is null ? Session.Manifest : null;
-            foreach (var card in Library.Cards) card.RefreshInstalled();
+            Run("recheck", Library.RefreshInstalledAsync);
+            // The open sheet is shown again right after this.
+            Sheet.Card?.RefreshInstalled();
         };
         GamesPage.Attach(this);
         SystemPage.Attach(this);
@@ -188,7 +190,7 @@ public partial class MainWindow : Window
             // Games back from a drive that returned have not been read yet; nothing to do otherwise.
             await Library.DetectAsync();
             // Back from a game, most likely: when each game last ran, and how the open one's session went.
-            foreach (var card in Library.Cards) card.RefreshInstalled();
+            await Library.RefreshInstalledAsync();
             GamesPage.Refresh();
             if (Sheet.IsOpen && Sheet.Card is { } open) Sheet.ShowSession(open);
         });
@@ -198,6 +200,7 @@ public partial class MainWindow : Window
     /// one after another through their sheet, once the list has been read. Anything else running first wins.</summary>
     private async Task AutoUpdateAsync()
     {
+        await Library.RefreshInstalledAsync();
         var due = Library.Cards.Where(c => c.Entry.AutoUpdate && c.Outdated).ToList();
         var done = 0;
         foreach (var card in due)

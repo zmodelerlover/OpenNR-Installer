@@ -58,7 +58,8 @@ public sealed class Session
     {
         try
         {
-            Manifest = await Cache().FetchManifestAsync(Config.ManifestAddresses());
+            // The list is some 6 MB, and reading it took half a second of the window's thread.
+            Manifest = await Task.Run(() => Cache().FetchManifestAsync(Config.ManifestAddresses()));
             ManifestProblem = null;
             ManifestSource = "the network, the first to answer of " + string.Join(", ", Config.ManifestAddresses());
         }
@@ -67,8 +68,7 @@ public sealed class Session
             // Offline, or every address filtered: the copy beside the executable, or the one inside
             // it, pins the same hashes, so everything already cached still installs.
             ManifestProblem = e.Message;
-            Manifest = PayloadCache.LoadLocalManifest(out var from);
-            ManifestSource = from;
+            (Manifest, ManifestSource) = await Task.Run(() => (PayloadCache.LoadLocalManifest(out var from), from));
         }
         ManifestChanged?.Invoke();
     }
@@ -86,8 +86,8 @@ public sealed class Session
     {
         try
         {
-            ApiDb = await ApiDatabase.LoadAsync(Http, Config.Payload.Owner, Config.Payload.Repo,
-                Config.Payload.Branch, Config.Payload.ApiDbUrl);
+            ApiDb = await Task.Run(() => ApiDatabase.LoadAsync(Http, Config.Payload.Owner, Config.Payload.Repo,
+                Config.Payload.Branch, Config.Payload.ApiDbUrl));
         }
         catch (Exception e) when (e is HttpRequestException or TaskCanceledException or IOException
                                       or InstallException)

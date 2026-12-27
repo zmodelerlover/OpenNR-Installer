@@ -106,10 +106,18 @@ public sealed partial class PayloadCache
         return reader.ReadToEnd();
     }
 
+    /// <summary>Windows looks for the network's proxy inside the call, and on some networks takes many seconds to give
+    /// up: from the window's thread that is a window that does not answer.</summary>
+    private sealed class OffThread(HttpMessageHandler inner) : DelegatingHandler(inner)
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancel) =>
+            Task.Run(() => base.SendAsync(request, cancel), cancel);
+    }
+
     /// <summary>A default client with a User-Agent, because GitHub refuses requests without one.</summary>
     public static HttpClient DefaultClient(string version)
     {
-        var client = new HttpClient(new SocketsHttpHandler
+        var client = new HttpClient(new OffThread(new SocketsHttpHandler
         {
             AutomaticDecompression = DecompressionMethods.All,
             // An address that is down has a mirror behind it; without this the connect attempt sits
@@ -120,7 +128,7 @@ public sealed partial class PayloadCache
             // is a session pinned to wherever the name pointed when the app opened, which is what
             // clearing the DNS cache is meant to get away from; a new one looks the name up again.
             PooledConnectionLifetime = TimeSpan.FromMinutes(2),
-        })
+        }))
         {
             // Up to the headers, for the downloads: they read their body as a stream, which this does
             // not cover, and a stall timer re-armed by every read ends a dead one. For everything read

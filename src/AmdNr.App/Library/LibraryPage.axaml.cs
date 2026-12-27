@@ -51,10 +51,13 @@ public partial class LibraryPage : UserControl
     private string _sort = "name";
     private bool _pinnedFirst = true;
     private bool _refreshQueued;
+    private const int TilesAtOnce = 8;
 
     /// <summary>A game pinned or unpinned, installed or uninstalled moves in the order. Several at once (the
     /// installed state of every game is read again after a scan) make one refresh.</summary>
-    private void QueueRefresh()
+    private void QueueRefresh() => QueueRefresh(Avalonia.Threading.DispatcherPriority.Default);
+
+    private void QueueRefresh(Avalonia.Threading.DispatcherPriority priority)
     {
         if (_refreshQueued) return;
         _refreshQueued = true;
@@ -62,7 +65,7 @@ public partial class LibraryPage : UserControl
         {
             _refreshQueued = false;
             Refresh();
-        });
+        }, priority);
     }
 
     private void OnStar(object? sender, RoutedEventArgs e)
@@ -214,6 +217,13 @@ public partial class LibraryPage : UserControl
         // Brought in line, not rebuilt. A tile is a few controls deep, and clearing the grid built
         // every one of them again: over a second for each key typed in the search with a few hundred
         // games, and the same again on every language switch. Only the tiles that come or go are.
+        // And a few at a time: a tile takes some 14 ms to build, and a whole library at once was seconds of a window
+        // that did not answer. The list builds only the rows in sight.
+        if (!_list && wanted.Count > _shown.Count + TilesAtOnce)
+        {
+            wanted.RemoveRange(_shown.Count + TilesAtOnce, wanted.Count - _shown.Count - TilesAtOnce);
+            QueueRefresh(Avalonia.Threading.DispatcherPriority.Background);
+        }
         var keep = wanted.ToHashSet();
         var changed = false;
         for (var i = _shown.Count - 1; i >= 0; i--)
