@@ -12,18 +12,21 @@
       opensr\radv\*.spv                      RX 9000 on Linux (Mesa's RADV), when there
       opensr-gfx11\*                         RX 7000 kernels and rdna3.txt
       opensr-gfx103\*                        RX 6000 kernels (preset K only) and rdna2.txt, when there
+      OpenSrRuntimeAco.dll
+      opensr-aco\*.spv                       RX 9000 on Windows, when there, with
+      opensr-aco\aco\gfx1200\*, gfx1201\*   their ACO records
       OpenFgRuntime.dll
       openfg\*.spv, openfg\net\*.spv         RX 9000
       openfg\net-gfx11\*.spv                 RX 7000 networks
       licenses\opensr\*, licenses\openfg\*   LICENSE, THIRD_PARTY.md and the permissions: into each archive, not installed
 
   Anything else there (dxgi.dll, the mochizuki files, notes, opensr\lang\ of the ASI plugin) is ignored. A payload path
-  is two levels deep at most, so a folder below opensr\ or openfg\ is spelled with a dot (opensr.aco/x for
+  is two levels deep at most, so a folder below opensr\, opensr-aco\ or openfg\ is spelled with a dot (opensr.aco/x for
   opensr\aco\x, Work.OpenSrFgDestination). What this does:
 
-    1. writes <Out>\opensr-<version>.zip, opensr-gfx11-<version>.zip (opensr-gfx103-<version>.zip, opensr-radv-<version>.zip), openfg-<version>.zip and openfg-gfx11-<version>.zip,
+    1. writes <Out>\opensr-<version>.zip, opensr-gfx11-<version>.zip (opensr-gfx103-<version>.zip, opensr-radv-<version>.zip, opensr-aco-<version>.zip), openfg-<version>.zip and openfg-gfx11-<version>.zip,
        in ordinal order and with a fixed timestamp, so the same files always make the same archives;
-    2. writes releases.optiscaler[<release>].components.opensr, opensr-gfx11, opensr-gfx103, opensr-radv (Linux alone), openfg and openfg-gfx11 (each archive and
+    2. writes releases.optiscaler[<release>].components.opensr, opensr-gfx11, opensr-gfx103, opensr-radv (Linux alone), opensr-aco (Windows alone), openfg and openfg-gfx11 (each archive and
        every file in it), which the installers already out there never ask for;
     3. refuses an NVIDIA file anywhere in -From's runtime folders (nvngx_*.dll): none is ever published;
     4. prints the upload commands. Nothing is uploaded here.
@@ -64,7 +67,7 @@ function Folder($dir, $payload) {
     if (-not (Test-Path -LiteralPath $full -PathType Container)) { Fail "$full is missing" }
     $k = @(Get-ChildItem -LiteralPath $full -File)
     if ($k.Count -eq 0) { Fail "$full is empty" }
-    $odd = $k | Where-Object { $_.Name.Length -gt 96 -or $_.Name -like 'nvngx*' -or $_.Extension -notin '.spv', '.txt', '.osra' }
+    $odd = $k | Where-Object { $_.Name.Length -gt 96 -or $_.Name -like 'nvngx*' -or ($_.Extension -notin '.spv', '.txt', '.osra' -and $_.Name -notin 'manifest.json', 'manifest.msgpack') }
     if ($odd) { Fail "not a file the app installs from ${dir}: $($odd.Name -join ', ')" }
     $k | ForEach-Object { [pscustomobject]@{ Path = "$payload/$($_.Name)"; File = $_.FullName } }
 }
@@ -123,6 +126,11 @@ if (Test-Path -LiteralPath (Join-Path $From 'opensr-gfx103') -PathType Container
 }
 if (Test-Path -LiteralPath (Join-Path $From 'opensr\radv') -PathType Container) {
     $c | Add-Member -NotePropertyName 'opensr-radv' -NotePropertyValue (Pack 'opensr-radv' $SrVersion (Folder 'opensr\radv' 'opensr.radv')) -Force
+}
+if (Test-Path -LiteralPath (Join-Path $From 'opensr-aco') -PathType Container) {
+    $c | Add-Member -NotePropertyName 'opensr-aco' -NotePropertyValue (Pack 'opensr-aco' $SrVersion (
+        @(Runtime 'OpenSrRuntimeAco.dll') + @(Folder 'opensr-aco' 'opensr-aco') + @(Folder 'opensr-aco\aco\gfx1200' 'opensr-aco.aco.gfx1200') +
+        @(Folder 'opensr-aco\aco\gfx1201' 'opensr-aco.aco.gfx1201'))) -Force
 }
 $c | Add-Member -NotePropertyName openfg -NotePropertyValue (Pack 'openfg' $FgVersion (
     @(Runtime 'OpenFgRuntime.dll') + @(Folder 'openfg' 'openfg') + @(Folder 'openfg\net' 'openfg.net'))) -Force

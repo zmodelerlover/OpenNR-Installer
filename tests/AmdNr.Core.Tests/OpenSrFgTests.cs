@@ -351,7 +351,7 @@ public class OpenSrFgTests
         foreach (var rx7000 in new[] { false, true })
         {
             var tag = rx7000 ? "sf-real-7000" : "sf-real-9000";
-            var real = rx7000 ? manifest.Without(PayloadManifest.OpenSrGfx103Component).Pins()
+            var real = rx7000 ? manifest.Without(PayloadManifest.OpenSrGfx103Component, PayloadManifest.OpenSrAcoComponent).Pins()
                 : manifest.Without(PayloadManifest.OpenSrGfx11Component, PayloadManifest.OpenSrGfx103Component, PayloadManifest.OpenFgGfx11Component).Pins();
             var (src, pins) = OptiScalerRouteTests.Payloads(tag, "0.6.10-opennr");
             var game = Game(tag, dlss: "310.9.16.0", dlssg: "310.9.16.0");
@@ -374,12 +374,10 @@ public class OpenSrFgTests
             var report = Work.Install(game, src, Preset.OptiScaler, pins);
             Assert.False(report.Failed, report.ToLog("install"));
             int Count(string dir) => Directory.Exists(Path.Combine(game, dir)) ? Directory.GetFiles(Path.Combine(game, dir)).Length : 0;
-            Assert.Equal(196, Directory.GetFiles(Path.Combine(game, "opensr"), "*.spv").Length);
-            Assert.Equal(2, Count("opensr/aco"));
-            Assert.Equal(34, Count("openfg"));
-            Assert.Equal(32, Count("openfg/net"));
-            Assert.Equal(rx7000 ? 148 : 0, Count("opensr-gfx11"));
-            Assert.Equal(rx7000 ? 34 : 0, Count("openfg/net-gfx11"));
+            foreach (var folder in Engine.OpenSrFgFolders)
+                Assert.Equal(real.OpenSrFiles.Concat(real.OpenFgFiles).Count(f => Path.GetDirectoryName(Work.OpenSrFgDestination(f.Key)!)!.Replace('\\', '/') == folder), Count(folder));
+            Assert.Equal(rx7000, Count("opensr-gfx11") > 0);
+            Assert.Equal(!rx7000 && manifest.Has(PayloadManifest.OpenSrAcoComponent), Count("opensr-aco/aco/gfx1201") > 0);
             foreach (var (path, sha) in real.OpenSrFiles.Concat(real.OpenFgFiles))
                 Assert.Equal(sha, Engine.HashFile(Path.Combine(game, Work.OpenSrFgDestination(path)!)));
             foreach (var dir in new[] { "opensr", "openfg" })
@@ -387,7 +385,7 @@ public class OpenSrFgTests
 
             var gone = Work.Uninstall(game, Preset.OptiScaler);
             Assert.False(gone.Failed, gone.ToLog("uninstall"));
-            foreach (var left in new[] { "opensr", "opensr-gfx11", "openfg", Work.OpenSrRuntimeName, Work.OpenFgRuntimeName })
+            foreach (var left in new[] { "opensr", "opensr-gfx11", "opensr-aco", "openfg", Work.OpenSrRuntimeName, Work.OpenSrAcoRuntimeName, Work.OpenFgRuntimeName })
                 Assert.False(Path.Exists(Path.Combine(game, left)), left);
         }
     }

@@ -83,7 +83,7 @@ public static class InstallState
         return
         [
             $"opensr        {(Is(Key("OpenSR", "Enabled"), "true") ? "on" : "off")} (Enabled={Key("OpenSR", "Enabled")}, "
-            + $"Preset={Key("OpenSR", "Preset")}), {Here(Work.OpenSrRuntimeName)}",
+            + $"Preset={Key("OpenSR", "Preset")}), {Here(Work.OpenSrRuntimeName)}, {Here(Work.OpenSrAcoRuntimeName)}",
             $"openfg        {(Is(Key("FrameGen", "FGOutput"), "openfg") ? "on" : "off")} (FGInput={Key("FrameGen", "FGInput")}, "
             + $"FGOutput={Key("FrameGen", "FGOutput")}, OpenFGMultiplier={Key("FrameGen", "OpenFGMultiplier")}), {Here(Work.OpenFgRuntimeName)}",
         ];

@@ -21,6 +21,11 @@ public sealed partial class PayloadManifest
     /// Linux only, as <see cref="OpenRrRadvComponent"/>.</summary>
     public const string OpenSrRadvComponent = "opensr-radv";
 
+    /// <summary>OpenSR's ACO runtime for an RX 9000 on Windows: OpenSrRuntimeAco.dll, which OpenSrRuntime.dll opens beside
+    /// itself, its kernels in opensr-aco/ and their records in opensr-aco.aco.gfx1200/ and opensr-aco.aco.gfx1201/
+    /// (opensr-aco\aco\...). Without it OpenSR runs its own kernels.</summary>
+    public const string OpenSrAcoComponent = "opensr-aco";
+
     /// <summary>OpenFG, this project's DLSS Frame Generation runtime: OpenFgRuntime.dll, its kernels in openfg/ and
     /// its networks in openfg.net/ (openfg\net\ in the game). It reads the game's own nvngx_dlssg.dll.</summary>
     public const string OpenFgComponent = "openfg";
@@ -28,11 +33,11 @@ public sealed partial class PayloadManifest
     /// <summary>OpenFG's networks for RX 7000 and RDNA3 / RDNA 3.5 graphics, openfg.net-gfx11/ (openfg\net-gfx11\).</summary>
     public const string OpenFgGfx11Component = "openfg-gfx11";
 
-    public static readonly string[] OpenSrFgComponents = [OpenSrComponent, OpenSrGfx11Component, OpenSrGfx103Component, OpenSrRadvComponent, OpenFgComponent, OpenFgGfx11Component];
+    public static readonly string[] OpenSrFgComponents = [OpenSrComponent, OpenSrGfx11Component, OpenSrGfx103Component, OpenSrRadvComponent, OpenSrAcoComponent, OpenFgComponent, OpenFgGfx11Component];
 
     private PayloadPins WithOpenSrFg(PayloadPins pins)
     {
-        (pins.OpenSrFiles, pins.OpenSrVersion) = Runtime(OpenSrComponent, OpenSrGfx11Component, OpenSrGfx103Component, OpenSrRadvComponent);
+        (pins.OpenSrFiles, pins.OpenSrVersion) = Runtime(OpenSrComponent, OpenSrGfx11Component, OpenSrGfx103Component, OpenSrRadvComponent, OpenSrAcoComponent);
         (pins.OpenFgFiles, pins.OpenFgVersion) = Runtime(OpenFgComponent, OpenFgGfx11Component);
         return pins;
     }

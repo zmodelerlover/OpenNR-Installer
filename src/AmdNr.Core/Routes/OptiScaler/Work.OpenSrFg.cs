@@ -1,7 +1,7 @@
 // OpenSR (DLSS Super Resolution K, L and M) and OpenFG (DLSS Frame Generation), this project's runtimes for RX 9000
 // (RX 7000 experimental; OpenSR on an RX 6000 too, preset K only, experimental), beside OptiScaler from 0.7.0 on, each
 // only when ticked: OpenSrRuntime.dll with opensr\ (opensr\aco\, opensr-gfx11\ on an RX 7000, opensr-gfx103\ on an
-// RX 6000), OpenFgRuntime.dll with openfg\ (openfg\net\, and openfg\net-gfx11\).
+// RX 6000), on an RX 9000 on Windows OpenSrRuntimeAco.dll with opensr-aco\ too, OpenFgRuntime.dll with openfg\ (openfg\net\, and openfg\net-gfx11\).
 // OpenSR builds its network from the game's own nvngx_dlss.dll (310.5 or newer for K, L and M; 310.2 to 310.4 have K
 // only) and OpenFG from the game's nvngx_dlssg.dll. A game without a DLSS 310.5 gets NVIDIA's nvngx_dlss.dll (host-dlss)
 // in opensr\ for OpenSR alone. A game without a DLSS-FG gets in OptiScaler\ the nvngx_dlssg.dll that
@@ -49,6 +49,7 @@ public sealed partial class PayloadPins
 public static partial class Work
 {
     public const string OpenSrRuntimeName = "OpenSrRuntime.dll";
+    public const string OpenSrAcoRuntimeName = "OpenSrRuntimeAco.dll";
     public const string OpenFgRuntimeName = "OpenFgRuntime.dll";
     private const string OpenSrLog = "opensr.log";
     private const string DlssgName = "nvngx_dlssg.dll";
@@ -68,14 +69,14 @@ public static partial class Work
     /// <summary>Where an OpenSR or OpenFG payload file goes: the runtimes beside OptiScaler, a file under a folder
     /// spelled with dots in the payload (opensr.aco/, openfg.net/) in that folder (opensr\aco\, openfg\net\).</summary>
     internal static string? OpenSrFgDestination(string payloadPath) =>
-        payloadPath is OpenSrRuntimeName or OpenFgRuntimeName ? payloadPath
+        payloadPath is OpenSrRuntimeName or OpenSrAcoRuntimeName or OpenFgRuntimeName ? payloadPath
         : payloadPath.Split('/') is [var folder, var file] && Engine.OpenSrFgFolders.Contains(folder.Replace('.', '/'), StringComparer.Ordinal)
             ? $"{folder.Replace('.', '/')}/{file}"
             : null;
 
     private static bool IsOpenSrFile(string name) =>
-        name == OpenSrRuntimeName || name.StartsWith("opensr/", StringComparison.Ordinal) || name.StartsWith("opensr-gfx11/", StringComparison.Ordinal)
-        || name.StartsWith("opensr-gfx103/", StringComparison.Ordinal);
+        name is OpenSrRuntimeName or OpenSrAcoRuntimeName || name.StartsWith("opensr/", StringComparison.Ordinal) || name.StartsWith("opensr-gfx11/", StringComparison.Ordinal)
+        || name.StartsWith("opensr-gfx103/", StringComparison.Ordinal) || name.StartsWith("opensr-aco/", StringComparison.Ordinal);
 
     /// <summary>OpenFG's files, in a 32-bit game's OptiScaler64\ too, where the nvngx_dlssg.dll is OpenFG's alone.</summary>
     private static bool IsOpenFgFile(string name) =>
@@ -305,7 +306,7 @@ public static partial class Work
         if (!sr && recorded.Any(IsOpenSrFile))
         {
             RemoveFile(dir, OpenSrLog, report);
-            PruneEmpty(dir, ["opensr/aco", "opensr", "opensr-gfx11", "opensr-gfx103"], report);
+            PruneEmpty(dir, ["opensr/aco", "opensr", "opensr-gfx11", "opensr-gfx103", "opensr-aco/aco/gfx1200", "opensr-aco/aco/gfx1201", "opensr-aco/aco", "opensr-aco"], report);
         }
         if (!fg && recorded.Any(IsOpenFgFile)) PruneEmpty(dir, ["openfg/net-gfx11", "openfg/net", "openfg"], report);
         if (pins.OpenSr is null && pins.OpenFg is null) return;

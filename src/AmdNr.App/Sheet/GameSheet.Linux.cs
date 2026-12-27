@@ -10,6 +10,8 @@ public partial class GameSheet
     /// <summary>An RX 9000 on Linux, which gets the kernels made for Mesa's RADV.</summary>
     private bool Radv => Host.Linux && Rdna4;
 
+    private bool OpenSrAco => !Host.Linux && Rdna4;
+
     /// <summary>Read off the UI thread: it opens the launchers' files and the game's prefix.</summary>
     private async void ShowLaunch(GameCard card)
     {
