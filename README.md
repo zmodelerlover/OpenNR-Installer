@@ -1,5 +1,15 @@
 # OpenNR Installer
 
+> **This project has ended.** The last version is 1.0.6, released in December 2026. It still works and can still be
+> downloaded, but nobody maintains it: there will be no fixes and no support for new drivers or games, and issues and
+> pull requests may get no answer.
+>
+> The code is free software under the MIT license. Forks are welcome: keep the license and the credits, and use a name of your
+> own. Start with [BUILDING.md](BUILDING.md) and [RELEASING.md](RELEASING.md).
+>
+> The installer needs files from other servers. If one of them goes away, that part can no longer be installed; what is
+> already installed in a game keeps working. Keep a copy of the files you use.
+
 An app for Windows, with an experimental Linux version, that sets up OpenNR, NVIDIA's DLSS 5 neural rendering (NR) and DLSS Ray Reconstruction on AMD Radeon
 cards, in your games. It finds your games, works out which renderer each one uses, downloads and checks every file,
 installs it, and takes it all back out again.
