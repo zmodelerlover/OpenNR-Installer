@@ -438,7 +438,6 @@ public partial class GameSheet
         if (!rx7000) picked = picked.Without(PayloadManifest.OpenRrGfx11Component, PayloadManifest.OpenSrGfx11Component, PayloadManifest.OpenFgGfx11Component);
         if (!rx6000) picked = picked.Without(PayloadManifest.OpenSrGfx103Component);
         if (!Radv) picked = picked.Without(PayloadManifest.RadvComponents);
-        if (!OpenSrAco) picked = picked.Without(PayloadManifest.OpenSrAcoComponent);
         // A runtime left out of this game is neither downloaded nor installed; person protection goes with the last of the two.
         if (Skips(_card, LmxxfRuntime)) picked = picked.Without(PayloadManifest.LmxxfComponents);
         // The RX 7000 and RX 6000 networks go nowhere they were not ticked, nor without mochizuki; HexNeural nowhere unticked.

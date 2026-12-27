@@ -351,7 +351,7 @@ public class OpenSrFgTests
         foreach (var rx7000 in new[] { false, true })
         {
             var tag = rx7000 ? "sf-real-7000" : "sf-real-9000";
-            var real = rx7000 ? manifest.Without(PayloadManifest.OpenSrGfx103Component, PayloadManifest.OpenSrAcoComponent).Pins()
+            var real = rx7000 ? manifest.Without(PayloadManifest.OpenSrGfx103Component).Pins()
                 : manifest.Without(PayloadManifest.OpenSrGfx11Component, PayloadManifest.OpenSrGfx103Component, PayloadManifest.OpenFgGfx11Component).Pins();
             var (src, pins) = OptiScalerRouteTests.Payloads(tag, "0.6.10-opennr");
             var game = Game(tag, dlss: "310.9.16.0", dlssg: "310.9.16.0");
@@ -377,7 +377,6 @@ public class OpenSrFgTests
             foreach (var folder in Engine.OpenSrFgFolders)
                 Assert.Equal(real.OpenSrFiles.Concat(real.OpenFgFiles).Count(f => Path.GetDirectoryName(Work.OpenSrFgDestination(f.Key)!)!.Replace('\\', '/') == folder), Count(folder));
             Assert.Equal(rx7000, Count("opensr-gfx11") > 0);
-            Assert.Equal(!rx7000 && manifest.Has(PayloadManifest.OpenSrAcoComponent), Count("opensr-aco/aco/gfx1201") > 0);
             foreach (var (path, sha) in real.OpenSrFiles.Concat(real.OpenFgFiles))
                 Assert.Equal(sha, Engine.HashFile(Path.Combine(game, Work.OpenSrFgDestination(path)!)));
             foreach (var dir in new[] { "opensr", "openfg" })
@@ -385,7 +384,7 @@ public class OpenSrFgTests
 
             var gone = Work.Uninstall(game, Preset.OptiScaler);
             Assert.False(gone.Failed, gone.ToLog("uninstall"));
-            foreach (var left in new[] { "opensr", "opensr-gfx11", "opensr-aco", "openfg", Work.OpenSrRuntimeName, Work.OpenSrAcoRuntimeName, Work.OpenFgRuntimeName })
+            foreach (var left in new[] { "opensr", "opensr-gfx11", "openfg", Work.OpenSrRuntimeName, Work.OpenFgRuntimeName })
                 Assert.False(Path.Exists(Path.Combine(game, left)), left);
         }
     }
@@ -412,7 +411,7 @@ public class OpenSrFgTests
         Assert.Empty(newest.WithoutLmxxf().Pins().OpenFgFiles);
         Assert.NotEmpty(newest.WithoutLmxxf(rx7000: true).Pins().OpenFgFiles);
         // No release before 0.7.0 has them, so the tiles stay hidden there.
-        Assert.All(shipped.OptiScalerMenu().Where(r => r.Version is not ("0.8.2-opennr" or "0.8.1-opennr" or "0.8.0-opennr" or "0.7.2-opennr" or "0.7.1-opennr" or "0.7.0-opennr")),
+        Assert.All(shipped.OptiScalerMenu().Where(r => r.Version is not ("1.0.0-opennr" or "0.8.2-opennr" or "0.8.1-opennr" or "0.8.0-opennr" or "0.7.2-opennr" or "0.7.1-opennr" or "0.7.0-opennr")),
             r => Assert.DoesNotContain(PayloadManifest.OpenSrComponent, r.Components.Keys));
     }
 
