@@ -93,7 +93,7 @@ public static partial class Work
                + (signed ? "the normal build, not the one with full add-on support"
                    : $"{version ?? "an unknown version"}, older than {MinReShade}")
                + ". Every Vulkan program loads that layer, and the add-on does not load in it: ReShade.log says it "
-               + "skipped loading the add-on for limited add-on functionality. Run the ReShade 6.8.0 setup with full "
+               + "skipped loading the add-on for limited add-on functionality. Run a ReShade setup of 6.8.0 or newer with full "
                + "add-on support as administrator and pick Vulkan, which updates that layer, or uninstall that ReShade "
                + "with its setup, and installing here again registers this app's own for your Windows user.";
     }
@@ -101,6 +101,10 @@ public static partial class Work
     /// <summary>What the manifest records as the ReShade an install on somebody else's layer runs with.</summary>
     private static string LayerReShade(ReShadeLayer layer) =>
         $"{Identify(layer.Library).Version} Vulkan layer {layer.Library}";
+
+    /// <summary>What the manifest records as the ReShade this app's payload puts in, or null without one.</summary>
+    private static string? ShippedReShade(string payloads) =>
+        Identify(Path.Combine(payloads, "ReShade64.dll")).Version is { } version ? $"{version} Full Add-on Support" : null;
 
     /// <summary>What the pre-flight says about ReShade on a Vulkan route.</summary>
     private static void NoteVulkanLayer(bool shipsReShade, Report report)
@@ -113,7 +117,7 @@ public static partial class Work
                       + "beside the executable, which is what turns it on for this program. The add-on needs that ReShade "
                       + "to be the build with full add-on support.");
         else if (shipsReShade)
-            report.Ok("ReShade 6.8.0 with full add-on support is part of this install, as a Vulkan layer for your Windows user "
+            report.Ok("ReShade with full add-on support is part of this install, as a Vulkan layer for your Windows user "
                       + "(no administrator needed), turned on for this program alone by a ReShade.ini beside it; nothing to install by hand.");
         else
             report.Warn("No ReShade Vulkan layer is registered on this PC, and the payload this app read carries no ReShade to "
@@ -137,7 +141,7 @@ public static partial class Work
             using var key = Registry.CurrentUser.CreateSubKey(ImplicitLayersKey);
             key.SetValue(manifest, 0, RegistryValueKind.DWord);
             if (layer is null)
-                report.Info($"ReShade 6.8.0 with full add-on support is registered as a Vulkan layer for your Windows user, from {OwnLayerFolder}. "
+                report.Info($"ReShade with full add-on support is registered as a Vulkan layer for your Windows user, from {OwnLayerFolder}. "
                             + "It loads only in programs with a ReShade.ini beside them.");
             else if (fresh)
                 report.Info("The ReShade Vulkan layer this app registered is now the pinned build.");
@@ -149,7 +153,7 @@ public static partial class Work
         }
     }
 
-    /// <summary>ReShade 6.8.0's own layer manifest, as its setup writes it.</summary>
+    /// <summary>ReShade's own layer manifest, as its setup writes it (the same in 6.8.0 and 6.9.1).</summary>
     private const string LayerManifest = """
         {
         	"file_format_version": "1.0.0",

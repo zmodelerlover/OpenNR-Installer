@@ -57,7 +57,7 @@ public sealed class Manifest(string preset, Route route)
 
     /// <summary>The ReShade this install runs with: the pinned build unless it is somebody else's Vulkan layer,
     /// which is named with its version and path. Read back as written; nothing decides anything on it.</summary>
-    public const string PinnedReShade = "6.8.0.2156 Full Add-on Support";
+    public const string PinnedReShade = "6.9.1.2250 Full Add-on Support";
     public string ReShade { get; set; } = PinnedReShade;
 
     /// <summary>Folders that were not there when the install first went in (REFramework's reframework\, which

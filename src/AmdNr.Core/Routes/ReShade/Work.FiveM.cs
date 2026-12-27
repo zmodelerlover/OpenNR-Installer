@@ -15,7 +15,7 @@ public static partial class Work
     public const string FiveMGame = "data/cache/subprocess";
 
     private const string FiveMSwap =
-        "It is replaced by ReShade 6.8.0 with full add-on support under the same name; yours goes to the "
+        "It is replaced by the current ReShade with full add-on support under the same name; yours goes to the "
         + "backup, and Uninstall puts it back. ReShade.ini, your presets, shaders and other add-ons are not touched.";
 
     public const string FiveMAntiCheat =
@@ -124,7 +124,8 @@ public static partial class Work
         var log = new List<string>();
         try
         {
-            Transaction.Apply(app, Preset.FiveM.ManifestPreset(), Route.X64, files, log, theirs: IsProxyName);
+            Transaction.Apply(app, Preset.FiveM.ManifestPreset(), Route.X64, files, log,
+                reShade: reshade is null ? null : ShippedReShade(payloads), theirs: IsProxyName);
             foreach (var line in log) Narrate(line, report);
         }
         catch (InstallException e)
@@ -215,7 +216,7 @@ public static partial class Work
             }
             if (Engine.IsAllowed($"{FiveMPlugins}/{name}")) return name;
             report.Err($"ReShade in plugins is loaded as {name}, and this route only replaces it as dxgi.dll, d3d11.dll "
-                       + "or dinput8.dll. Install ReShade 6.8.0 with full add-on support there yourself, then run this again.");
+                       + "or dinput8.dll. Install ReShade 6.8.0 or newer with full add-on support there yourself, then run this again.");
             return null;
         }
 
@@ -226,7 +227,7 @@ public static partial class Work
                        + "FiveM as plugins\\dxgi.dll, so the two cannot both be there.");
             return null;
         }
-        report.Info("There is no ReShade in plugins yet: ReShade 6.8.0 with full add-on support goes in as plugins\\dxgi.dll.");
+        report.Info("There is no ReShade in plugins yet: ReShade with full add-on support goes in as plugins\\dxgi.dll.");
         return "dxgi.dll";
     }
 

@@ -64,9 +64,9 @@ GitHub release asset remains a valid place to put one of these without any code 
 |---|---|---|
 | `addon` | `amd-nr.addon64` | the dataset repo |
 | `runtime` | `dlssnr_amd_pass1.dll` + `dlssnr_on_amd_weights.bin` | the dataset repo |
-| `reshade` | the official 6.8.0 Addon setup, with `ReShade64.dll`/`ReShade32.dll` extracted from it | reshade.me |
+| `reshade` | the official 6.9.1 Addon setup, with `ReShade64.dll`/`ReShade32.dll` extracted from it | reshade.me |
 | `bridge` | the 32-bit pair and the `payload.sha256` that pins it | the dataset repo |
-| `x86-extras` | pinned ReShade 6.8.0.2156 x86 and d3d8to9 v1.15.1 | the dataset repo |
+| `x86-extras` | pinned ReShade 6.9.1.2250 x86 and d3d8to9 v1.15.1 | the dataset repo |
 | `shader` | `AMD_Neural_Feed.fx`, the companion effect | the dataset repo |
 | `optiscaler` | the neural-amd-opti release archive, with every file taken out of it pinned | its GitHub release |
 | `opti-runtime` | the runtime build OptiScaler drives | the dataset repo |

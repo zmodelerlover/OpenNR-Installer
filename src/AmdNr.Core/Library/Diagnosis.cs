@@ -18,7 +18,7 @@ public static partial class Diagnosis
     [
         new([SessionLog.ReShadeLog], l => l.Contains("limited add-on functionality", StringComparison.OrdinalIgnoreCase),
             "ReShade here is a build with limited add-on functionality, so it left the add-on out: the normal build, or "
-            + "a global ReShade Vulkan layer older than 6.8.0. Install ReShade 6.8.0 with full add-on support (on Vulkan, "
+            + "a global ReShade Vulkan layer older than 6.8.0. Install ReShade 6.8.0 or newer with full add-on support (on Vulkan, "
             + "run its setup as administrator to update the global layer, or uninstall that one)."),
         new([SessionLog.ReShadeLog], l => l.Contains("Another ReShade instance was already loaded", StringComparison.OrdinalIgnoreCase),
             "Two ReShades in one process: another proxy DLL, an .asi through an ASI loader, or a global Vulkan layer. "

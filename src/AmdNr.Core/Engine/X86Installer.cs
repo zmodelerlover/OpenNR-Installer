@@ -115,14 +115,14 @@ public sealed class X86Installer(string release)
             var existing = Path.Combine(dir, reShadeName);
             Engine.Require(File.Exists(existing),
                 $"ReShade is not installed for this API: there is no {reShadeName} in the game folder. "
-                + "Install ReShade 6.8.0.2156 with full add-on support, 32-bit, against the game's own "
+                + "Install ReShade 6.9.1.2250 with full add-on support, 32-bit, against the game's own "
                 + "executable and pick the API it uses.");
             reShade = Engine.Read(existing);
             // Having *a* ReShade is not the same as having the one this was tested against, and the
             // difference is invisible unless it is said out loud.
             Engine.Require(Engine.Sha(reShade) == ReShadeSha,
                 $"The {reShadeName} already in the game folder is a different build from the one this "
-                + "was tested with. It has to be ReShade 6.8.0.2156 with full add-on support, 32-bit "
+                + "was tested with. It has to be ReShade 6.9.1.2250 with full add-on support, 32-bit "
                 + "-- a newer version is refused too, not just an older one.");
         }
         Engine.Require(Engine.Machine(reShade) == Engine.MachineX86, "ReShade must be x86");

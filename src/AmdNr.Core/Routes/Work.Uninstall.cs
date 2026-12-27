@@ -61,7 +61,7 @@ public static partial class Work
             return report;
         }
 
-        var builds = new HashSet<string>([Engine.ReShadeSha, Engine.ReShade64Sha, Engine.D3d8To9Sha, .. pinned ?? []],
+        var builds = new HashSet<string>([Engine.ReShadeSha, Engine.ReShade64Sha, .. Engine.EarlierReShadeShas, Engine.D3d8To9Sha, .. pinned ?? []],
             StringComparer.OrdinalIgnoreCase);
         var proxies = Proxies.Append("d3d8R.dll").ToArray();
         var recorded = Manifests(dir, migrate: true);

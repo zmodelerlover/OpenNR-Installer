@@ -80,8 +80,8 @@ public static partial class Work
         }
         else if (shipped is not null)
             report.Ok(preset.Route() == Route.X86
-                ? $"The pinned 32-bit ReShade 6.8.0 is part of this install, as {ProxyNameFor(preset, dir, proxy)}; nothing to install by hand."
-                : $"ReShade 6.8.0 with full add-on support is part of this install, as {ReShadeProxyFor(preset, dir, proxy)}; nothing to install by hand.");
+                ? $"The pinned 32-bit ReShade is part of this install, as {ProxyNameFor(preset, dir, proxy)}; nothing to install by hand."
+                : $"ReShade with full add-on support is part of this install, as {ReShadeProxyFor(preset, dir, proxy)}; nothing to install by hand.");
         else
             CheckReShade(dir, preset, report);
 
@@ -252,7 +252,7 @@ public static partial class Work
         {
             files[proxyName] = reShade;
             shipsReShade = true;
-            report.Info($"ReShade 6.8.0 with full add-on support goes in as {proxyName}.");
+            report.Info($"ReShade {Identify(Path.Combine(payloads, "ReShade64.dll")).Version} with full add-on support goes in as {proxyName}.");
         }
         // A ReShade.ini already here is readied too, whoever installed ReShade: one that lists this add-on
         // under DisabledAddons never loads it, and the pre-flight says the install takes it off.
@@ -286,7 +286,7 @@ public static partial class Work
         try
         {
             Transaction.Apply(dir, preset.ManifestPreset(), Route.X64, files, log, recorded, moves,
-                layer is { Ours: false } ? LayerReShade(layer) : null, theirs: IsProxyName);
+                layer is { Ours: false } ? LayerReShade(layer) : ShippedReShade(payloads), theirs: IsProxyName);
             foreach (var line in log) Narrate(line, report);
         }
         catch (InstallException e)

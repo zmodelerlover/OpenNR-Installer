@@ -49,7 +49,7 @@ public class ManifestProtocolTests
         var text = Manifest.Encode(m);
         Assert.Contains(@"""ReShade"":""6.9.1 Vulkan layer C:\\ProgramData\\ReShade\\ReShade64.dll""", text, StringComparison.Ordinal);
         Assert.Equal(m.ReShade, Manifest.Decode(text).ReShade);
-        Assert.Equal(Manifest.PinnedReShade, Manifest.Decode(WrittenByAnOlderInstall).ReShade);
+        Assert.Equal("6.8.0.2156 Full Add-on Support", Manifest.Decode(WrittenByAnOlderInstall).ReShade);
     }
 
     /// <summary>Installing over a folder set up by an older release is the ordinary upgrade, and it

@@ -41,11 +41,13 @@ public static partial class Engine
     /// 0.5.0 and 0.5.1. An older install holds one, and so do the runtime copies the add-on made of it.</summary>
     public static readonly string[] EarlierRuntimeShas = ["c8808716c286a34fe25b8cf5b41a6b0f40ac1e1237b3ac39b903f0a90cd4f2e9", "f9aa21a2fb56971895dbe4a35cd832074941cc8079069d03b44523250390949d", "f3d9f2e53b775e4870917572f1f87a28c73068a4dc97252d6fb52360ddf8597a", "c808cdb04b4cf99e806f2989bb5b258696a51c89c084c500c957b055a66479b6", "af67f066a250da5cabce87d8c70ddb148b5149eaaf0225279dd8489773bc79b0"];
     public const string WeightsSha = "6bf8dc931ef3ccffe18c82de26ab374156e7f19539ffcf8eabaa25dca5cf15ab";
-    public const string ReShadeSha = "da430e0a9c6eecefa0d1b27d05e16c426fb5d04e808b194d914eaac4b31bc0f8";
+    public const string ReShadeSha = "7010ea5137dc50973e03d355d201d02562a3ce07b9b09fa2a495203eb4f426a8";
 
-    /// <summary>ReShade64.dll from the same official ReShade_Setup_6.8.0_Addon.exe whose ReShade32.dll
+    /// <summary>ReShade64.dll from the same official ReShade_Setup_6.9.1_Addon.exe whose ReShade32.dll
     /// is <see cref="ReShadeSha"/> -- verified by extracting both from that one installer.</summary>
-    public const string ReShade64Sha = "0cee63f9c9f13f3ac909c5b4903f4dbb4b719a7ab3b4f13b0deaf83c814b94f7";
+    public const string ReShade64Sha = "df86e94e6ed75c8cc19866a33064ca6467e6122f8bcdb595f8d234241540852b";
+    /// <summary>What earlier releases installed, 6.8.0 in 32 and 64 bits: uninstall still knows them.</summary>
+    public static readonly string[] EarlierReShadeShas = ["da430e0a9c6eecefa0d1b27d05e16c426fb5d04e808b194d914eaac4b31bc0f8", "0cee63f9c9f13f3ac909c5b4903f4dbb4b719a7ab3b4f13b0deaf83c814b94f7"];
     public const string D3d8To9Version = "v1.15.1";
     public const string D3d8To9Commit = "65870f2302e9c496cd6d873d6095961d5c777668";
     public const string D3d8To9Sha = "ab6bf7a9a9f4b3e66a75ca038d8d10289c88acbfe8d52c3b5a8a9a259cb26cd5";
